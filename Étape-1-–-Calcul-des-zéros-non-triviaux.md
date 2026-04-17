@@ -34,8 +34,8 @@ Calculer les 1000 premiers zéros non triviaux de ζ(s) sur la droite critique R
 - Augmenter step à 0.2  ( Pas plus grand )
 - Réduire mp.dps à 30   ( Précision réduite 30 au lieu de 50 )
 - tol = 1e-10           ( Tolérance un peu plus grande )
+- Et ajouter un try/except autour de zeta()
 
- # Et ajouter un try/except autour de zeta()
 ### Faux positifs (~15%)
 Certains changements de signe ne correspondent pas à de vrais zéros.
 
