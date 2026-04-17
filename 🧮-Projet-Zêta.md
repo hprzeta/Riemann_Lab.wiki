@@ -1,4 +1,4 @@
-# 🧮 Riemann Lab – Documentation
+# Riemann Lab – Documentation
 
 Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann.
 
