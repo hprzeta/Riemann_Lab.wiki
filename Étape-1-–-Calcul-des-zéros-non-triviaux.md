@@ -55,7 +55,7 @@ Certains changements de signe ne correspondent pas à de vrais zéros.
 
 ## Références
 - [LMFDB – Zeros of ζ(s)](https://lmfdb.org/zeros/zeta/)
-- [Formule de Riemann-von Mangoldt](https://en.wikipedia.org/wiki/Riemann_von_Mangoldt_formula)
+- [Formule de Riemann-von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
 *Dernière mise à jour : 17 avril 2026*
