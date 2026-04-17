@@ -1,6 +1,6 @@
 # Riemann Lab – Documentation
 
-Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann.
+Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de ζ(s).
 
 ## 📚 Navigation
 
