@@ -30,10 +30,10 @@ Calculer les 1000 premiers zéros non triviaux de ζ(s) sur la droite critique R
 **Cause probable :** Pas trop fin (0.1) + précision trop haute (50 décimales)
 
 **Solutions envisagées :**
-- Réduire T_max à 300   # Plage plus petit
-- Augmenter step à 0.2  # Pas plus grand
-- Réduire mp.dps à 30   # Précision réduite (30 au lieu de 50)
-- tol = 1e-10        # Tolérance un peu plus grande
+- Réduire T_max à 300   ( Plage plus petit )
+- Augmenter step à 0.2  ( Pas plus grand )
+- Réduire mp.dps à 30   ( Précision réduite 30 au lieu de 50 )
+- tol = 1e-10           ( Tolérance un peu plus grande )
 
  # Et ajouter un try/except autour de zeta()
 ### Faux positifs (~15%)
