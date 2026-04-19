@@ -5,15 +5,16 @@
 
  $$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$
 
-Où $S= \left( \sigma + it\right)$, est un **nombre complexe**  tel que ($\sigma$ = partie réelle, $it$  = partie imaginaire)  
-avec $\sigma$, $t$ $\in \mathbb{R}$.
+Où $S= \left( \sigma + it\right)$, est un **nombre complexe**  tel que ($\sigma$ = partie réelle, $t$  = partie imaginaire)  
+avec $\sigma$, $t$ $\in \mathbb{R}$ et $i$ = Imaginaire pure tel que **$i^2$=−1**
 
 > Définie pour $\text{Re}(s) > 1$, puis étendue par prolongement analytique.
 
 > Exemple concret : Si s=2  (réel) :
 
 > $ζ(2)$ =1+ $\frac{1}{4}$ ​+ $\frac{1}{9}$ ​+ $\frac{1}{16}$ +⋯ = $\frac{6}{(\pi)^2}$ ≈1.6449 
-   C'est le célèbre problème de Bâle résolu par Euler en 1734.
+
+> C'est le célèbre problème de Bâle résolu par Euler en 1734.
 
 > Euler a montré que $\zeta(s)=0$  pour $s$=−2,−4,−6,…  (zéros triviaux). 
 
@@ -27,7 +28,7 @@ Les zéros non triviaux de $\zeta(s)$ se situent dans la **bande critique** :
 
 $$0 < \text{Re}(s) < 1$$
 
-> Hypothèse de Riemann : tous ces zéros vérifient $\text{Re}(s) = \tfrac{1}{2}$ — C'est la *droite critique*.
+> Hypothèse de Riemann : Tous ces zéros vérifient $\text{Re}(s) = \tfrac{1}{2}$ — C'est la *droite critique*.
 
 > $\zeta(s)$ sur la  droite critique s'écrit :  $\zeta \left(\tfrac{1}{2} + it\right)$ 
 
@@ -48,12 +49,12 @@ $$Z(t) = e^{i\theta(t)} \cdot \zeta \left(\tfrac{1}{2} + it\right) \in \mathbb{R
 | Zéros | $Z(t) = 0 \iff \zeta \left(\tfrac{1}{2}+it\right) = 0$ |
 
 
-Pour trouver les zéros Non-Trivisuax:
+Pour trouver les zéros Non-Triviaux:
 
 > La fonction  **$Z(t)$** est définie pour travailler sur la droite critique $\text{σ} = \tfrac{1}{2}$ 
 
 > Plus pratique à exploiter, où **$θ(t)$** est choisi pour que **$Z(t)$** soit réelle quand 
-  $\zeta \left(\tfrac{1}{2}+it\right)$  est sur la droite critique
+  $\zeta \left(\frac{1}{2}+it\right)$  est sur la droite critique
 
 > Ainsi:
 
@@ -70,32 +71,47 @@ Pour trouver les zéros Non-Trivisuax:
 
 **Définition :**
 
-$$\theta(t) = \text{Im}\!\left[\ln \Gamma\!\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right] - \frac{t}{2}\ln(\pi)$$
+$$\theta(t) = \text{Im}\ \left[\ln \Gamma\ \left(\sigma + it\right)\right] - \frac{t}{2}\ln(\pi)$$
 
-**Rôle :** c'est la « phase » de $\zeta\!\left(\tfrac{1}{2} + it\right)$.
+**Rôle :** c'est la « phase » de $\zeta\ \left(\tfrac{1}{2} + it\right)$.
 
-**θ(t)** est simplement un angle (une phase) qui dépend d'un nombre réel t. On l'utilise pour "redresser" la fonction zêta et la rendre plus facile à analyser.
+La fonction **θ(t)** est simplement un angle (une phase) qui dépend d'un nombre réel t. 
+
+On l'utilise pour "redresser" la fonction zêta et la rendre plus facile à analyser.
 
 > En multipliant $\zeta$ par $e^{i\theta}$, on annule la partie imaginaire et on obtient une fonction **réelle** $Z(t)$.
 
+> $\theta(t)$ permet de réécrire la fonction $\zeta \left(\frac{1}{2}+it\right)$ de Riemann sous une forme plus simple.
 
-**Notations1 de :**  $$\text{Im}\!\left[\ln \Gamma\!\left(\tfrac{1}{4} + \frac{it}{2}\right)\right]$$ dans **$$\theta(t)$$**
+> Exemple concret:
+
+> $\zeta \left(\frac{1}{2} + it\right) = e^{-i\theta(t)} \cdot Z(t)$
+
+
+**Notation1 :**  $$\text{Im}\ \left[\ln \Gamma\ \left(\sigma + it\right)\right]$$ dans **$$\theta(t)$$**
 
 - $\Gamma$ — fonction Gamma (généralisation de la factorielle aux réels)
-- $\text{Im}(\cdot)$ — partie imaginaire d'un nombre complexe
+- $\text{Im}[...]$ — partie imaginaire d'un nombre complexe
+- $\ln$ —  logarithme de la fonction Gamma
+ 
+Cette notation est la partie imaginaire d'un logarithme de Gamma où la fonction
+ $\Gamma$ est une généralisation de la factorielle !.
 
-La partie imaginaire d'un logarithme de Gamma où la fonction
-Γ (Gamma) est une généralisation de la factorielle :
+> Exemple concret : Si $\Gamma$ =1, 2, 3, 4  (réel) :
 
-Γ(1) = 1, Γ(2) = 1, Γ(3) = 2, Γ(4) = 6…
-En gros, Γ(n) = (n−1)! pour les entiers. Mais ici, on l'évalue en un nombre complexe : ¼ + ½it.
+> $\Gamma(1)$ = 1, $\Gamma(2)$ = 1, $\Gamma(3)$ = 2, $\Gamma(4)$ = 6 ...
 
-> Capture la rotation due à la fonction Gamma
+> En gros, $\Gamma(n)= (n−1)!$ pour les entiers. 
 
-**Notations2 de :** $$\frac{t}{2}\ln\pi$$  dans **$$\theta(t)$$**
+Mais ici, on l'évalue en un nombre complexe : $\sigma$ + $it$.
+
+> Capture la rotation due à la fonction Gamma.
+
+
+**Notation2 :** $$\frac{t}{2}\ln\pi$$  dans **$$\theta(t)$$**
 
 - Une correction logarithmique
 
-> Corrige la dérive de phase liée à π. Ce terme soustrait une quantité qui grandit doucement avec t. Il compense la "dérive" naturelle de la phase quand t augmente.
+> Corrige la dérive de phase liée à π. Ce terme soustrait une quantité qui grandit doucement avec t. Il compense la "croissance" naturelle de la phase $\theta(t)$ quand t augmente.
 
 ---
