@@ -63,8 +63,9 @@ $$\theta(t) = \text{Im}\!\left[\ln \Gamma\!\left(\tfrac{1}{4} + \tfrac{it}{2}\ri
 - $\text{Im}(\cdot)$ — partie imaginaire d'un nombre complexe
 
 
+> Capture la rotation due à la fonction Gamma
 
-La partie imaginaire d'un logarithme de Gamma
+La partie imaginaire d'un logarithme de Gamma où la fonction
 Γ (Gamma) est une généralisation de la factorielle :
 
 Γ(1) = 1, Γ(2) = 1, Γ(3) = 2, Γ(4) = 6…
@@ -76,3 +77,5 @@ Mais ici, on l'évalue en un nombre complexe : ¼ + ½it.
 **Notations2 de :** $$\frac{t}{2}\ln\pi$$  dans **$$\theta(t)$$**
 
 - Une correction logarithmique
+
+> Corrige la dérive de phase liée à π. Ce terme soustrait une quantité qui grandit doucement avec t. Il compense la "dérive" naturelle de la phase quand t augmente.
