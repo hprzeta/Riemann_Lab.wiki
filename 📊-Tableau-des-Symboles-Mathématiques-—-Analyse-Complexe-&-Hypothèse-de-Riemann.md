@@ -129,4 +129,24 @@
 |      $Z(\gamma_n)$     | **Valeur de Z au zéro**            | `Z(\gamma_n)`          | Doit être 0 (théoriquement)                  |
 |         $S(T)$         | **Variation argument**             | `S(T)`                 | $\frac{1}{\pi}\arg\zeta(1/2+iT)$             |
 
+**Formules Clés de l'Hypothèse de Riemann (en LaTeX)**
+
+| Formule                             | Description                                    | LaTeX Complet                                                                                                 |                                        |            |
+| :---------------------------------- | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------ | -------------------------------------- | ---------- |
+| **Hypothèse de Riemann**            | Tous les zéros non-triviaux sur $\Re(s) = 1/2$ | `\text{Si } \zeta(\rho) = 0 \text{ et } 0 < \Re(\rho) < 1, \text{ alors } \Re(\rho) = \frac{1}{2}`            |                                        |            |
+| **Équation fonctionnelle**          | Symétrie fondamentale                          | `\pi^{-s/2}\Gamma\left(\frac{s}{2}\right)\zeta(s) = \pi^{-(1-s)/2}\Gamma\left(\frac{1-s}{2}\right)\zeta(1-s)` |                                        |            |
+| **Forme symétrique**                | Avec ξ(s)                                      | `\xi(s) = \xi(1-s)`                                                                                           |                                        |            |
+| **Produit d'Euler**                 | Sur les premiers                               | `\zeta(s) = \prod_{p \in \mathbb{P}} \frac{1}{1-p^{-s}} \quad (\Re(s) > 1)`                                   |                                        |            |
+| **Formule explicite**               | Liens zéros ↔ premiers                         | `\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \frac{\zeta'(0)}{\zeta(0)} - \frac{1}{2}\log(1-x^{-2})`    |                                        |            |
+| **Formule de Riemann-von Mangoldt** | Comptage des zéros                             | `N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + O(\log T)`                                        |                                        |            |
+| **Approximation de Stirling**       | Pour Γ(s)                                      | `\log\Gamma(z) \sim \left(z-\frac{1}{2}\right)\log z - z + \frac{1}{2}\log(2\pi)`                             |                                        |            |
+| **Phase θ(t)**                      | Définition complète                            | `\theta(t) = \Im\log\Gamma\left(\frac{1}{4}+\frac{it}{2}\right) - \frac{t}{2}\log\pi`                         |                                        |            |
+| **Fonction Z**                      | Version réelle                                 | `Z(t) = e^{i\theta(t)}\zeta\left(\frac{1}{2}+it\right)`                                                       |                                        |            |
+| **Zêta hardy**                      | Fonction alternative                           | `\zeta_{\text{H}}(t) = Z(t)`                                                                                  |                                        |            |
+| **Moments de zêta**                 | Statistiques                                   | \`I\_k(T) = \int\_0^T \left                                                                                   | \zeta\left(\frac{1}{2}+it\right)\right | ^{2k} dt\` |
+| **Conjecture de Lindelöf**          | Bornes sur la droite critique                  | `\zeta\left(\frac{1}{2}+it\right) = O(t^{\varepsilon}) \quad \forall \varepsilon > 0`                         |                                        |            |
+| **Grand écart entre zéros**         | Gaps                                           | `\gamma_{n+1} - \gamma_n \ll \frac{1}{\log\gamma_n}`                                                          |                                        |            |
+| **Petit écart**                     | Minimal gaps                                   | `\liminf_{n\to\infty} (\gamma_{n+1}-\gamma_n)\log\gamma_n = 0`                                                |                                        |            |
+| **Conjecture des paires**           | Montgomery                                     | Distribution des écarts ressemble à matrices aléatoires GUE                                                   |                                        |            |
+
 
