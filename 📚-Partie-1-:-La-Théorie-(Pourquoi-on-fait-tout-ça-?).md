@@ -54,9 +54,7 @@ Pour trouver les zéros Non-Triviaux:
 > La fonction  **$Z(t)$** est définie pour travailler sur la droite critique $\text{σ} = \tfrac{1}{2}$ 
 
 > Plus pratique à exploiter, où **$θ(t)$** est choisi pour que **$Z(t)$** soit réelle quand 
-  $\zeta \left(\frac{1}{2}+it\right)$  est sur la droite critique
-
-> Ainsi:
+  $\zeta \left(\frac{1}{2}+it\right)$  est sur la droite critique .
 
 - $Z(t)$ est **réelle**, ce qui permet de chercher ses **changements de signe**.
 - Chaque changement de signe $\leftrightarrow$ un zéro de $\zeta$ sur la droite critique.
