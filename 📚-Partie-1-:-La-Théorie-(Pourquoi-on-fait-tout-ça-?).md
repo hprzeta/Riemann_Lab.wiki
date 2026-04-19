@@ -115,3 +115,33 @@ Mais ici, on l'évalue en un nombre complexe : $\sigma$ + $it$.
 > Corrige la dérive de phase liée à π. Ce terme soustrait une quantité qui grandit doucement avec t. Il compense la "croissance" naturelle de la phase $\theta(t)$ quand t augmente.
 
 ---
+
+## 🔗 Lien crucial : Factorielle ↔ Gamma ↔ Zêta de Riemann
+
+### La relation fondamentale
+
+$$\boxed{\Gamma(n+1) = n! \quad \text{pour } n \in \mathbb{N}}$$
+
+### Pourquoi Γ et pas ! pour les complexes ?
+
+La factorielle $n!$ n'est définie que pour $n$ entier positif. **Euler** a trouvé la fonction $\Gamma(z)$ qui :
+
+1. **Interpolle** la factorielle : $\Gamma(n+1) = n!$
+2. **Prolonge** aux nombres complexes (sauf pôles en $0, -1, -2, \ldots$)
+3. **Apparaît** dans l'équation fonctionnelle de $\zeta(s)$ !
+
+---
+
+### Dans l'équation fonctionnelle de $\zeta(s)$
+
+$$\pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s) = \pi^{-(1-s)/2} \Gamma\left(\frac{1-s}{2}\right) \zeta(1-s)$$
+
+**Le rôle de Γ** : "Complète" $\zeta(s)$ pour donner la symétrie parfaite $\xi(s) = \xi(1-s)$.
+
+---
+
+### La fonction ξ complétée
+
+$$\xi(s) = \underbrace{\frac{1}{2} s(s-1)}_{\text{élimine pôles}} \underbrace{\pi^{-s/2} \Gamma\left(\frac{s}{2}\right)}_{\text{facteur "gamma"}} \zeta(s)$$
+
+C'est ce facteur gamma qui **"tord"** le plan complexe pour révéler la symétrie cachée de Riemann !
