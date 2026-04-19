@@ -76,7 +76,7 @@ si $Z(a) &gt; 0$ et $Z(b) &lt; 0$, le <strong>Théorème des Valeurs Intermédia
      ═══════════════════════════════════════════════════════════ -->
 <p>
   <strong>▶ Visualisation interactive :</strong>
-  <a href="https://hprzeta.github.io/Riemann_Lab/animation_theta.html" target="_blank">
+  <a href="https://hprzeta.github.io/Riemann_Lab/docs/animation_theta.html" target="_blank">
     Ouvrir en plein écran
   </a>
 </p>
