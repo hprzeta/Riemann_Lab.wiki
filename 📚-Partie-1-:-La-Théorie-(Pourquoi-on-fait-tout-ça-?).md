@@ -56,8 +56,10 @@ Pour trouver les zéros Non-Triviaux:
 > Plus pratique à exploiter, où **$θ(t)$** est choisi pour que **$Z(t)$** soit réelle quand 
   $\zeta \left(\frac{1}{2}+it\right)$  est sur la droite critique .
 
-- $Z(t)$ est **réelle**, ce qui permet de chercher ses **changements de signe**.
+- $Z(t)$ est **réelle**, ce qui permet de capter les **changements de signe**.
 - Chaque changement de signe $\leftrightarrow$ un zéro de $\zeta$ sur la droite critique.
+- Du coup, au lieu de chercher quand un nombre complexe vaut zéro (ce qui est dur), on cherche 
+  quand **$Z(t)$** change de signe — ce qui est beaucoup plus simple à calculer et à visualiser.
 
 > Grâce à la propriété de réalité, on peut détecter les zéros par **changement de signe** : 
 > si $Z(a) > 0$ et $Z(b) < 0$, le **Théorème des Valeurs Intermédiaires (TVI)** garantit l'existence d'un zéro dans l'intervalle $]a, b[$.
@@ -74,6 +76,8 @@ $$\theta(t) = \text{Im}\ \left[\ln \Gamma\ \left(\sigma + it\right)\right] - \fr
 **Rôle :** c'est la « phase » de $\zeta\ \left(\tfrac{1}{2} + it\right)$.
 
 La fonction **θ(t)** est simplement un angle (une phase) qui dépend d'un nombre réel t. 
+
+Autrement dit, **θ(t)** mesure de combien l'angle a tourné à l'instant t.
 
 On l'utilise pour "redresser" la fonction zêta et la rendre plus facile à analyser.
 
