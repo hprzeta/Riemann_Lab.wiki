@@ -1,6 +1,6 @@
 ## Théorie rapide
 
-### La fonction zêta de Riemann
+### La fonction $$\zeta(s)$$  zêta de Riemann
 
 $$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$
 
@@ -14,12 +14,12 @@ Les zéros non triviaux de $\zeta$ se situent dans la **bande critique** :
 
 $$0 < \text{Re}(s) < 1$$
 
-**Hypothèse de Riemann :** tous ces zéros vérifient $\text{Re}(s) = \tfrac{1}{2}$ — c'est la *droite critique*.
+> Hypothèse de Riemann : tous ces zéros vérifient $\text{Re}(s) = \tfrac{1}{2}$ — c'est la *droite critique*.
 
 ---
 
 
-### Fonction Z de Hardy (aussi appelée fonction Z de Riemann)
+### La fonction $$Z(t)$$ de Hardy-Riemann
 
 **Définition:**
 
@@ -32,7 +32,9 @@ $$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2} + it\right) \in \mathbb{
 | Réalité | $Z(t) \in \mathbb{R}$ pour tout $t \in \mathbb{R}$ |
 | Zéros | $Z(t) = 0 \iff \zeta\!\left(\tfrac{1}{2}+it\right) = 0$ |
 
-Grâce à la propriété de réalité, on peut détecter les zéros par **changement de signe** : si $Z(a) > 0$ et $Z(b) < 0$, le **Théorème des Valeurs Intermédiaires (TVI)** garantit l'existence d'un zéro dans l'intervalle $]a, b[$.
+
+> Grâce à la propriété de réalité, on peut détecter les zéros par **changement de signe** : 
+> si $Z(a) > 0$ et $Z(b) < 0$, le **Théorème des Valeurs Intermédiaires (TVI)** garantit l'existence d'un zéro dans l'intervalle $]a, b[$.
 
 
 - $Z(t)$ est **réelle**, ce qui permet de chercher ses **changements de signe**.
@@ -41,7 +43,7 @@ Grâce à la propriété de réalité, on peut détecter les zéros par **change
 ---
 
  
-### Fonction thêta $\theta(t)$ de Riemann
+### La fonction $\theta(t)$  thêta de Riemann-Siegel
 
 **Définition :**
 
@@ -49,13 +51,28 @@ $$\theta(t) = \text{Im}\!\left[\ln \Gamma\!\left(\tfrac{1}{4} + \tfrac{it}{2}\ri
 
 **Rôle :** c'est la « phase » de $\zeta\!\left(\tfrac{1}{2} + it\right)$.
 
-En multipliant $\zeta$ par $e^{i\theta}$, on annule la partie imaginaire et on obtient une fonction **réelle** $Z(t)$.
+**θ(t)** est simplement un angle (une phase) qui dépend d'un nombre réel t. On l'utilise pour "redresser" la fonction zêta et la rendre plus facile à analyser.
+
+> En multipliant $\zeta$ par $e^{i\theta}$, on annule la partie imaginaire et on obtient une fonction **réelle** $Z(t)$.
 
 ---
 
-**Notations :**
+**Notations1 de :**  $$\text{Im}\!\left[\ln \Gamma\!\left(\tfrac{1}{4} + \frac{it}{2}\right)\right]$$ dans **$$\theta(t)$$**
 
 - $\Gamma$ — fonction Gamma (généralisation de la factorielle aux réels)
 - $\text{Im}(\cdot)$ — partie imaginaire d'un nombre complexe
 
-$$\theta(t) = \text{Im}\!\left[\ln \Gamma\!\left(\tfrac{1}{4} + \frac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
+
+
+La partie imaginaire d'un logarithme de Gamma
+Γ (Gamma) est une généralisation de la factorielle :
+
+Γ(1) = 1, Γ(2) = 1, Γ(3) = 2, Γ(4) = 6…
+En gros, Γ(n) = (n−1)! pour les entiers.
+
+Mais ici, on l'évalue en un nombre complexe : ¼ + ½it.
+
+
+**Notations2 de :** $$\frac{t}{2}\ln\pi$$  dans **$$\theta(t)$$**
+
+- Une correction logarithmique
