@@ -3,7 +3,7 @@
 ### 1- La fonction $$\zeta(s)$$  zêta de Riemann
 **Définition:**
 
- $$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$
+ $$\zeta(s) = \sum_{n=1}^{\infty} \tfrac{1}{n^s}$$
 
 Où $S= \left( \sigma + it\right)$, est un **nombre complexe**  tel que ($\sigma$ = partie réelle, $t$  = partie imaginaire)  
 avec $\sigma$, $t$ $\in \mathbb{R}$ et $i$ = Imaginaire pure tel que **$i^2$=−1**
@@ -12,11 +12,11 @@ avec $\sigma$, $t$ $\in \mathbb{R}$ et $i$ = Imaginaire pure tel que **$i^2$=−
 
 > Exemple concret : Si s=2  (réel) :
 
-> $ζ(2)$ =1+ $\frac{1}{4}$ ​+ $\frac{1}{9}$ ​+ $\frac{1}{16}$ +⋯ = $\frac{6}{(\pi)^2}$ ≈1.6449 
+> $\zeta(2) = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \cdots = \tfrac{6}{(\pi)^2} \approx 1.6449$
 
 > C'est le célèbre problème de Bâle résolu par Euler en 1734.
 
-> Euler a montré que $\zeta(s)=0$  pour $s$=−2,−4,−6,…  (zéros triviaux). 
+> Euler a montré que $\zeta(s)=0$  pour $s$= −2,−4,−6,…  (zéros triviaux). 
 
 > Mais Riemann a découvert d'autres zéros mystérieux .
 
