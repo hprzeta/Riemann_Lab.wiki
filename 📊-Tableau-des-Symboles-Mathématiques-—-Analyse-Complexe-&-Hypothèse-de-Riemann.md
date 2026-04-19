@@ -149,4 +149,25 @@
 | **Petit écart**                     | Minimal gaps                                   | `\liminf_{n\to\infty} (\gamma_{n+1}-\gamma_n)\log\gamma_n = 0`                                                |                                        |            |
 | **Conjecture des paires**           | Montgomery                                     | Distribution des écarts ressemble à matrices aléatoires GUE                                                   |                                        |            |
 
+**Ensembles et Classes de Fonctions**
+
+|      Symbole      | Nom                       | LaTeX                   | Description                       |
+| :---------------: | :------------------------ | :---------------------- | :-------------------------------- |
+|   $\mathcal{H}$   | **Espace de Hardy**       | `\mathcal{H}`           | Fonctions holomorphes bornées     |
+|   $\mathcal{A}$   | **Algèbre**               | `\mathcal{A}`           | Anneau de fonctions               |
+|  $\mathcal{O}(U)$ | **Fonctions holomorphes** | `\mathcal{O}(U)`        | Sur l'ouvert $U$                  |
+|  $\mathcal{M}(U)$ | **Fonctions méromorphes** | `\mathcal{M}(U)`        | Pôles autorisés                   |
+|       $H^p$       | **Espace de Hardy p**     | `H^p`                   | Norme $L^p$ contrôlée             |
+| $L^p(\mathbb{R})$ | **Espace Lebesgue**       | `L^p(\mathbb{R})`       | Intégrale $p$-ième                |
+|     $C^\infty$    | **Infiniment dérivable**  | `C^\infty`              | Fonctions lisses                  |
+|     $C^\omega$    | **Analytique réelle**     | `C^\omega`              | Série de Taylor convergente       |
+|  $\text{Hol}(U)$  | **Holomorphe**            | `\operatorname{Hol}(U)` | $\mathbb{C}$-dérivable            |
+|  $\text{Mer}(U)$  | **Méromorphe**            | `\operatorname{Mer}(U)` | Holomorphe sauf pôles isolés      |
+|   $\mathcal{S}$   | **Espace de Schwartz**    | `\mathcal{S}`           | Fonctions test pour Fourier       |
+|   $\mathcal{D}$   | **Espace de test**        | `\mathcal{D}`           | $C^\infty$ à support compact      |
+|   $\mathcal{E}$   | **Espace de Whitney**     | `\mathcal{E}`           | $C^\infty$ sans condition support |
+|   $\mathcal{P}$   | **Polynômes**             | `\mathcal{P}`           | Ensemble $\mathbb{C}[z]$          |
+
+
+
 
