@@ -79,10 +79,10 @@
 |      $Z(t)$      | **Fonction Z**                 | `Z(t)`                 | $e^{i\theta(t)}\zeta(\frac{1}{2}+it)$                                      |                            |
 |    $\theta(t)$   | **Thêta de Riemann**           | `\theta(t)`            | $\arg\Gamma(\frac{1}{4}+\frac{it}{2}) - \frac{t}{2}\log\pi$                |                            |
 |      $S(t)$      | **Fonction S**                 | `S(t)`                 | $\frac{1}{\pi}\arg\zeta(\frac{1}{2}+it)$                                   |                            |
-|      $N(T)$      | **Nombre de zéros**            | `N(T)`                 | $\#\{\rho : 0 < \Im(\rho) \leq T\}$                                        |                            |
+|      $N(T)$      | **Nombre de zéros**            | `N(T)`                 | $\text{card}\{\rho : 0 < \Im(\rho) \leq T\}$                                        |                            |
 |     $\psi(x)$    | **Chebyshev psi**              | `\psi(x)`              | $\sum_{n \leq x} \Lambda(n)$                                               |                            |
 |  $\vartheta(x)$  | **Chebyshev theta**            | `\vartheta(x)`         | $\sum_{p \leq x} \log p$                                                   |                            |
-|     $\pi(x)$     | **Nombre premiers**            | `\pi(x)`               | $\#\{p \leq x : p \text{ premier}\}$                                       |                            |
+|     $\pi(x)$     | **Nombre premiers**            | `\pi(x)`               |  $\text{card}\{p \leq x : p \text{ premier}\}$                                       |                            |
 |  $\text{li}(x)$  | **Logarithme intégral**        | `\operatorname{li}(x)` | $\int_2^x \frac{dt}{\log t}$                                               |                            |
 |  $\text{Li}(x)$  | **Li offset**                  | `\operatorname{Li}(x)` | $\int_0^x \frac{dt}{\log t}$ (Cauchy PV)                                   |                            |
 |    $\Gamma(z)$   | **Gamma d'Euler**              | `\Gamma(z)`            | $\int_0^{\infty} t^{z-1}e^{-t}dt$                                          |                            |
@@ -95,7 +95,7 @@
 |    $L(s,\chi)$   | **L de Dirichlet**             | `L(s,\chi)`            | $\sum_{n=1}^{\infty} \frac{\chi(n)}{n^s}$                                  |                            |
 |   $\Lambda(n)$   | **Von Mangoldt**               | `\Lambda(n)`           | $\log p$ si $n=p^k$, 0 sinon                                               |                            |
 |     $\mu(n)$     | **Möbius**                     | `\mu(n)`               | $(-1)^k$ si $n$ produit de $k$ premiers distincts                          |                            |
-|   $\varphi(n)$   | **Euler totient**              | `\varphi(n)`           | $\#\{k \leq n : \gcd(k,n)=1\}$                                             |                            |
+|   $\varphi(n)$   | **Euler totient**              | `\varphi(n)`           |  $\text{card}\{k \leq n : \gcd(k,n)=1\}$                                             |                            |
 |     $\tau(n)$    | **Diviseurs**                  | `\tau(n)`              | Nombre de diviseurs de $n$                                                 |                            |
 |   $\sigma_k(n)$  | **Somme diviseurs**            | `\sigma_k(n)`          | \$\sum\_{d                                                                 | n} d^k\$                   |
 |    $\omega(n)$   | **Nombre facteurs premiers**   | `\omega(n)`            | \$\sum\_{p                                                                 | n} 1\$ (sans multiplicité) |
