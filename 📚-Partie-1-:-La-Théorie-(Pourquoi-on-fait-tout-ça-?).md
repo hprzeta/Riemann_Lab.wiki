@@ -18,13 +18,12 @@ $$0 < \text{Re}(s) < 1$$
 
 ---
 
-### Fonction Z de Hardy
 
-##å Fonction Z de Hardy (aussi appelée fonction Z de Riemann)
+### Fonction Z de Hardy (aussi appelée fonction Z de Riemann)
 
-### Définition
+**Définition:**
 
-$$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2} + it\right)$$ \in \mathbb{R}$$
+$$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2} + it\right) \in \mathbb{R}$$
 
 ### Propriétés fondamentales
 
