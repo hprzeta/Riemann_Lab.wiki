@@ -4,7 +4,7 @@ Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de �
 
 ## 📚 Navigation
 
-| Page | Description | Théorie Maths |
+| Page | Description | Théorie Mathématiques |
 |------|-------------|---------------|
 | [[Étape 1 – Calcul des zéros non triviaux]] | Résultats numériques, 206 zéros validés | [[📚 Partie 1 : La Théorie (Pourquoi on fait tout ça ?)]] |
 | [[Étape 2 – Visualisations avancées]] | Graphiques 2D/3D (à venir) | |
