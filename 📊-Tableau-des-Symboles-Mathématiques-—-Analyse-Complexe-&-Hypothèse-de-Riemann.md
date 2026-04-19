@@ -169,5 +169,95 @@
 |   $\mathcal{P}$   | **Polynômes**             | `\mathcal{P}`           | Ensemble $\mathbb{C}[z]$          |
 
 
+**Flèches et Relations Logiques**
+|      Symbole      | Nom                       | LaTeX             | Usage                      |
+| :---------------: | :------------------------ | :---------------- | :------------------------- |
+|   $\Rightarrow$   | **Implique**              | `\Rightarrow`     | $A \Rightarrow B$          |
+|    $\Leftarrow$   | **Impliqué par**          | `\Leftarrow`      | $A \Leftarrow B$           |
+| $\Leftrightarrow$ | **Équivalence**           | `\Leftrightarrow` | $A \iff B$                 |
+|    $\therefore$   | **Donc**                  | `\therefore`      | Conclusion                 |
+|     $\because$    | **Car**                   | `\because`        | Justification              |
+|     $\forall$     | **Pour tout**             | `\forall`         | Quantificateur universel   |
+|     $\exists$     | **Il existe**             | `\exists`         | Quantificateur existentiel |
+|     $\nexists$    | **N'existe pas**          | `\nexists`        | Négation                   |
+|       $\in$       | **Appartient**            | `\in`             | $x \in A$                  |
+|      $\notin$     | **N'appartient pas**      | `\notin`          | $x \notin A$               |
+|     $\subset$     | **Sous-ensemble**         | `\subset`         | $A \subset B$              |
+|    $\subseteq$    | **Sous-ensemble ou égal** | `\subseteq`       | Inclusion                  |
+|     $\supset$     | **Sur-ensemble**          | `\supset`         | $A \supset B$              |
+|       $\cup$      | **Union**                 | `\cup`            | $A \cup B$                 |
+|       $\cap$      | **Intersection**          | `\cap`            | $A \cap B$                 |
+|    $\setminus$    | **Différence**            | `\setminus`       | $A \setminus B$            |
+|    $\emptyset$    | **Ensemble vide**         | `\emptyset`       | $\varnothing$              |
+|      $\equiv$     | **Identique**             | `\equiv`          | Égalité forte              |
+|      $\cong$      | **Isomorphe**             | `\cong`           | Structure identique        |
+|      $\simeq$     | **Homotope/équivalent**   | `\simeq`          | Équivalence faible         |
+|     $\approx$     | **Approximativement**     | `\approx`         | Numérique                  |
+|       $\sim$      | **Asymptotique**          | `\sim`            | $f \sim g$ quand $x \to a$ |
+|     $\propto$     | **Proportionnel**         | `\propto`         | $y \propto x$              |
+
+
+**Indices et Exposants Spéciaux**
+
+|      Symbole      | Nom                              | LaTeX                  | Exemple                                    |
+| :---------------: | :------------------------------- | :--------------------- | :----------------------------------------- |
+| $s = \sigma + it$ | **Variable complexe**            | `s = \sigma + it`      | Standard en théorie analytique des nombres |
+|   $\overline{s}$  | **Conjugué**                     | `\overline{s}`         | $\overline{\sigma + it} = \sigma - it$     |
+|       $s^*$       | **Conjugué (notation physique)** | `s^*`                  | Alternative                                |
+|      $\Re(s)$     | **Partie réelle**                | `\Re(s)`               | $\sigma$                                   |
+|      $\Im(s)$     | **Partie imaginaire**            | `\Im(s)`               | $t$                                        |
+|   $\text{Re}(s)$  | **Partie réelle (texte)**        | `\operatorname{Re}(s)` | Alternative                                |
+|   $\text{Im}(s)$  | **Partie imaginaire (texte)**    | `\operatorname{Im}(s)` | Alternative                                |
+
+
+**Symboles Factorielle et Fonctions Connexes**
+
+|       Symbole       | Nom                              | LaTeX                     | Définition/Usage                                                         |
+| :-----------------: | :------------------------------- | :------------------------ | :----------------------------------------------------------------------- |
+|         $n!$        | **Factorielle**                  | `n!`                      | $n! = n \times (n-1) \times \cdots \times 2 \times 1$                    |
+|         $0!$        | **Factorielle zéro**             | `0!`                      | $0! = 1$ (par convention)                                                |
+|       $(n)_k$       | **Factorielle descendante**      | `(n)_k`                   | $n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$                                |
+|        $n!!$        | **Double factorielle**           | `n!!`                     | $n(n-2)(n-4)\cdots$ (jusqu'à 1 ou 2)                                     |
+|      $(2n-1)!!$     | **Double factorielle impaire**   | `(2n-1)!!`                | $1 \cdot 3 \cdot 5 \cdots (2n-1) = \frac{(2n)!}{2^n n!}$                 |
+|       $(2n)!!$      | **Double factorielle paire**     | `(2n)!!`                  | $2 \cdot 4 \cdot 6 \cdots (2n) = 2^n n!$                                 |
+|    $\binom{n}{k}$   | **Coefficient binomial**         | `\binom{n}{k}`            | $\frac{n!}{k!(n-k)!}$                                                    |
+|       $C_n^k$       | **Combinaison (notation fr)**    | `C_n^k`                   | Identique à $\binom{n}{k}$                                               |
+|       $P(n,k)$      | **Permutations**                 | `P(n,k)`                  | $\frac{n!}{(n-k)!}$                                                      |
+|     $\Gamma(z)$     | **Gamma d'Euler**                | `\Gamma(z)`               | Généralisation de $(z-1)!$ aux complexes                                 |
+|    $\Gamma(n+1)$    | **Gamma = Factorielle**          | `\Gamma(n+1)`             | $= n!$ pour $n \in \mathbb{N}$                                           |
+|         $z!$        | **Factorielle complexe**         | `z!`                      | $\Gamma(z+1)$ (notation informelle)                                      |
+|       $\Pi(z)$      | **Pi de Gauss**                  | `\Pi(z)`                  | $= \Gamma(z+1) = z!$ (notation historique)                               |
+|   $\log \Gamma(z)$  | **Log-gamma**                    | `\log\Gamma(z)`           | $\ln(\Gamma(z))$, plus stable numériquement                              |
+|      $\psi(z)$      | **Digamma**                      | `\psi(z)`                 | $\frac{\Gamma'(z)}{\Gamma(z)} = \frac{d}{dz}\log\Gamma(z)$               |
+|   $\psi^{(m)}(z)$   | **Polygamma**                    | `\psi^{(m)}(z)`           | $m$-ième dérivée de $\psi(z)$                                            |
+|       $\gamma$      | **Constante d'Euler**            | `\gamma`                  | $\lim_{n\to\infty}(H_n - \ln n) \approx 0.5772$                          |
+|        $H_n$        | **Nombre harmonique**            | `H_n`                     | $1 + \frac{1}{2} + \cdots + \frac{1}{n} = \sum_{k=1}^n \frac{1}{k}$      |
+|     $H_n^{(r)}$     | **Harmonique généralisé**        | `H_n^{(r)}`               | $\sum_{k=1}^n \frac{1}{k^r}$                                             |
+|      $\zeta(s)$     | **Zêta (lien harmonique)**       | `\zeta(s)`                | $\lim_{n\to\infty} H_n^{(s)}$ pour $\Re(s) > 1$                          |
+|       $B(x,y)$      | **Beta d'Euler**                 | `B(x,y)`                  | $\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)} = \int_0^1 t^{x-1}(1-t)^{y-1}dt$ |
+|     $\beta(x,y)$    | **Beta incomplet**               | `\beta(x,y)`              |                                                                          |
+|      $B_z(x,y)$     | **Beta incomplet**               | `B_z(x,y)`                | $\int_0^z t^{x-1}(1-t)^{y-1}dt$                                          |
+|      $I_z(x,y)$     | **Beta régularisée**             | `I_z(x,y)`                | $\frac{B_z(x,y)}{B(x,y)}$                                                |
+|    $\Gamma(z,a)$    | **Gamma supérieure**             | `\Gamma(z,a)`             | $\int_a^{\infty} t^{z-1}e^{-t}dt$                                        |
+|    $\gamma(z,a)$    | **Gamma inférieure**             | `\gamma(z,a)`             | $\int_0^{a} t^{z-1}e^{-t}dt$                                             |
+|       $P(z,a)$      | **Gamma régularisée inf.**       | `P(z,a)`                  | $\frac{\gamma(z,a)}{\Gamma(z)}$                                          |
+|       $Q(z,a)$      | **Gamma régularisée sup.**       | `Q(z,a)`                  | $\frac{\Gamma(z,a)}{\Gamma(z)}$                                          |
+|   $\text{erf}(z)$   | **Fonction erreur**              | `\operatorname{erf}(z)`   | $\frac{2}{\sqrt{\pi}}\int_0^z e^{-t^2}dt$                                |
+|   $\text{erfc}(z)$  | **Erreur complémentaire**        | `\operatorname{erfc}(z)`  | $1 - \text{erf}(z)$                                                      |
+|    $\text{Ei}(x)$   | **Exponentielle intégrale**      | `\operatorname{Ei}(x)`    | $-\int_{-x}^{\infty} \frac{e^{-t}}{t}dt$                                 |
+|    $\text{li}(x)$   | **Logarithme intégral**          | `\operatorname{li}(x)`    | $\int_0^x \frac{dt}{\ln t}$ (PV en 1)                                    |
+|   $\text{Li}_2(z)$  | **Dilogarithme**                 | `\operatorname{Li}_2(z)`  | $-\int_0^z \frac{\ln(1-t)}{t}dt = \sum_{n=1}^{\infty} \frac{z^n}{n^2}$   |
+|   $\text{Li}_s(z)$  | **Polylogarithme**               | `\operatorname{Li}_s(z)`  | $\sum_{n=1}^{\infty} \frac{z^n}{n^s}$                                    |
+|       $_pF_q$       | **Hypergéométrique généralisée** | `\,{}_pF_q`               | Série hypergéométrique                                                   |
+|      ${}_2F_1$      | **Hypergéométrique de Gauss**    | `\,{}_2F_1`               | $\sum_{n=0}^{\infty} \frac{(a)_n(b)_n}{(c)_n} \frac{z^n}{n!}$            |
+|       $(a)_n$       | **Symbole de Pochhammer**        | `(a)_n`                   | $\frac{\Gamma(a+n)}{\Gamma(a)} = a(a+1)\cdots(a+n-1)$                    |
+| $n^{\underline{k}}$ | **Pochhammer descendant**        | `n^{\underline{k}}`       | $n(n-1)\cdots(n-k+1)$                                                    |
+|  $n^{\overline{k}}$ | **Pochhammer montant**           | `n^{\overline{k}}`        | $n(n+1)\cdots(n+k-1)$                                                    |
+| $\lfloor x \rfloor$ | **Partie entière (floor)**       | `\lfloor x \rfloor`       | Plus grand entier $\leq x$                                               |
+|  $\lceil x \rceil$  | **Partie entière (ceiling)**     | `\lceil x \rceil`         | Plus petit entier $\geq x$                                               |
+|       $\{x\}$       | **Partie fractionnaire**         | `\{x\}`                   | $x - \lfloor x \rfloor$                                                  |
+|     $x \bmod y$     | **Modulo**                       | `x \bmod y`               | Reste de la division                                                     |
+|     $\gcd(m,n)$     | **PGCD**                         | `\gcd(m,n)`               | Plus grand commun diviseur                                               |
+|  $\text{lcm}(m,n)$  | **PPCM**                         | `\operatorname{lcm}(m,n)` | Plus petit commun multiple                                               |
 
 
