@@ -1,20 +1,35 @@
 ## Théorie rapide
 
 ### 1- La fonction $$\zeta(s)$$  zêta de Riemann
+**Définition:**
 
-$$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$
+ $$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$
+
+Où $S= \left( \sigma + it\right)$, est un **nombre complexe**  tel que ($\sigma$ = partie réelle, $it$  = partie imaginaire)  
+avec $\sigma$, $t$ $\in \mathbb{R}$.
 
 > Définie pour $\text{Re}(s) > 1$, puis étendue par prolongement analytique.
 
+> Exemple concret : Si s=2  (réel) :
+
+> $ζ(2)$ =1+ $\frac{1}{4}$ ​+ $\frac{1}{9}$ ​+ $\frac{1}{16}$ +⋯ = $\frac{6}{(\pi)^2}$ ≈1.6449 
+   C'est le célèbre problème de Bâle résolu par Euler en 1734.
+
+> Euler a montré que $\zeta(s)=0$  pour $s$=−2,−4,−6,…  (zéros triviaux). 
+
+> Mais Riemann a découvert d'autres zéros mystérieux .
+
 ---
 
-### Zéros non triviaux
+### La Droite Critique et les Zéros Non-Triviaux
 
-Les zéros non triviaux de $\zeta$ se situent dans la **bande critique** :
+Les zéros non triviaux de $\zeta(s)$ se situent dans la **bande critique** :
 
 $$0 < \text{Re}(s) < 1$$
 
-> Hypothèse de Riemann : tous ces zéros vérifient $\text{Re}(s) = \tfrac{1}{2}$ — c'est la *droite critique*.
+> Hypothèse de Riemann : tous ces zéros vérifient $\text{Re}(s) = \tfrac{1}{2}$ — C'est la *droite critique*.
+
+> $\zeta(s)$ sur la  droite critique s'écrit :  $\zeta \left(\tfrac{1}{2} + it\right)$ 
 
 ---
 
@@ -23,15 +38,24 @@ $$0 < \text{Re}(s) < 1$$
 
 **Définition:**
 
-$$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2} + it\right) \in \mathbb{R}$$
+$$Z(t) = e^{i\theta(t)} \cdot \zeta \left(\tfrac{1}{2} + it\right) \in \mathbb{R}$$
 
 ### Propriétés fondamentales
 
 | Propriété | Énoncé |
 |-----------|--------|
 | Réalité | $Z(t) \in \mathbb{R}$ pour tout $t \in \mathbb{R}$ |
-| Zéros | $Z(t) = 0 \iff \zeta\!\left(\tfrac{1}{2}+it\right) = 0$ |
+| Zéros | $Z(t) = 0 \iff \zeta \left(\tfrac{1}{2}+it\right) = 0$ |
 
+
+Pour trouver les zéros Non-Trivisuax:
+
+> La fonction  **$Z(t)$** est définie pour travailler sur la droite critique $\text{σ} = \tfrac{1}{2}$ 
+
+> Plus pratique à exploiter, où **$θ(t)$** est choisi pour que **$Z(t)$** soit réelle quand 
+  $\zeta \left(\tfrac{1}{2}+it\right)$  est sur la droite critique
+
+> Ainsi:
 
 - $Z(t)$ est **réelle**, ce qui permet de chercher ses **changements de signe**.
 - Chaque changement de signe $\leftrightarrow$ un zéro de $\zeta$ sur la droite critique.
