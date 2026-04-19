@@ -6,7 +6,7 @@ Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de �
 
 | Page | Description | Théorie Mathématiques |
 |------|-------------|---------------|
-| [[Étape 1 – Calcul des zéros non triviaux]] | Résultats numériques, 206 zéros validés | [[📚 Partie 1 : La Théorie (Pourquoi on fait tout ça ?)]] |
+| [[Étape 1 – Calcul des zéros non triviaux]] | Résultats numériques, 206 zéros validés | [[📚 Partie 1 _ La Théorie (Pourquoi on fait tout ça _)]] |
 | [[Étape 2 – Visualisations avancées]] | Graphiques 2D/3D (à venir) | |
 | [[Étape 3 – Intelligence artificielle]] | IA locale avec Ollama (à venir) | |
 | [[Étape 4 – Preuves formelles Lean]] | Formalisation en Lean 4 (à venir) | |
