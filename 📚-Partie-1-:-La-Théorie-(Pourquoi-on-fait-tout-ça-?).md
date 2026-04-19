@@ -84,7 +84,7 @@ On l'utilise pour "redresser" la fonction zêta et la rendre plus facile à anal
 > En multipliant $\zeta$ par $e^{i\theta}$, on annule la partie imaginaire et on obtient une fonction **réelle** $Z(t)$.
 
 > $\theta(t)$ permet de réécrire la fonction $\zeta \left(\frac{1}{2}+it\right)$ de Riemann sous une forme plus simple
-> puisque $\theta(t)$  "enlève la rotation" de $\zeta .
+> puisque $\theta(t)$  "enlève la rotation" du nombre cpmplexe $\zeta qui tourne à mesure que $\theta(t)$  augmente .
 
 > Exemple concret:
 
