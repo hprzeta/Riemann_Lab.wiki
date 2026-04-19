@@ -260,4 +260,12 @@
 |     $\gcd(m,n)$     | **PGCD**                         | `\gcd(m,n)`               | Plus grand commun diviseur                                               |
 |  $\text{lcm}(m,n)$  | **PPCM**                         | `\operatorname{lcm}(m,n)` | Plus petit commun multiple                                               |
 
+**🔧 Solutions pour le problème # sur GitHub**
+
+| Avant (bug GitHub)       | Après (corrigé)                      |
+| :----------------------- | :----------------------------------- |
+| `$\#\{\rho : ...\}$`     | "Cardinaux des zéros avec ..."       |
+| `$\#\{p \leq x : ...\}$` | "Cardinaux des nombres premiers ..." |
+| `$\#\{k \leq n : ...\}$` | "Cardinaux des $k \leq n$ avec ..."  |
+
 
