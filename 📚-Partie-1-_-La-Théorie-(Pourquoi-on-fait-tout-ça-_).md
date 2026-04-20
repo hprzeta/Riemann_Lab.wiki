@@ -80,8 +80,6 @@ On l'utilise pour "redresser" la fonction zêta et la rendre plus facile à anal
 
 **▶ Visualisation interactive :** [Ouvrir en plein écran](https://hprzeta.github.io/Riemann_Lab/docs/animation_theta.html)
 
-<iframe src="https://hprzeta.github.io/Riemann_Lab/docs/animation_theta.html" width="100%" height="460" frameborder="0" style="border-radius:6px; border:1px solid #30363d; display:block; margin:0.5rem 0 1rem;"></iframe>
-
 > **$\theta(t)$** permet de réécrire la fonction **$\zeta \left(\frac{1}{2}+it\right)$** de Riemann sous une forme plus simple puisque **$\theta(t)$** "enlève la rotation" du nombre complexe **$\zeta$** qui tourne à mesure que **$\theta(t)$** augmente avec **$t$**.
 
 > Exemple concret:
