@@ -1,4 +1,4 @@
-## Théorie rapide
+## Théorie rapide complexes
 
 ### 1- La fonction $\zeta(s)$ zêta de Riemann
 
