@@ -36,6 +36,7 @@
 
 ```
 Fichiers locaux  →  git add  →  git commit  →  git push  →  GitHub
+git pull   →   tu travailles   →   git add   →   git commit   →   git push
 ```
 
 ---
