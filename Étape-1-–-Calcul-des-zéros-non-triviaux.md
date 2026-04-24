@@ -5,7 +5,7 @@ Calculer les 1000 premiers zéros non triviaux de ζ(s) sur la droite critique R
 
 > **Contexte :** Résultats du script [compute_zeros.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/calculs/compute_zeros.py) exécuté dans Terminal (Python 3.12).
 
-> **Configuration :** [Paramètres de lancement](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/config/zero_config.yaml)
+> **Configuration :** [Paramètres de lancement](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/config/zeros_config.yaml)
 
 ## Rapport d'exécution
 
