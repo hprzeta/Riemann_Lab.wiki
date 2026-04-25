@@ -13,7 +13,7 @@
 | [🧮 Documentation générale du projet ζ(s)](🧮-WIKI‐-Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
 | [🧭 Guide Git & GitHub](🧭-Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
 | [🖥️ Guide Vscode WorkSpaces](🖥%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
-| [📐 Symboles mathématiques](📊-Tableau-des-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
+| [📐 Symboles mathématiques](📐-Tableau-des-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
 | [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés — crash à t≈432, en cours |
 | [📚 Partie 1 — La Théorie de l'Étape 1](📚-Partie-1-_-La-Théorie-Étape-1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
