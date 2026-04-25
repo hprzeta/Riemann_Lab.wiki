@@ -9,7 +9,7 @@ Calculer les 1000 premiers zéros non triviaux de ζ(s) sur la droite critique R
 
 ## Rapport d'exécution
 
-![Rapport d'exécution ](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/images/T1000_V1/zeros_zeta_T10000_etape1_Exc_bug-overflow.png)
+![Rapport d'exécution ](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/images/T1000_V1/zeros_zeta_T10000_etape1_Exc_bug-overflow.png)
 
 ---
 
