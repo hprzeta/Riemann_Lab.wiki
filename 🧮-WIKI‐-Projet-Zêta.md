@@ -24,6 +24,7 @@ Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de �
 - [README principal](https://github.com/hprzeta/Riemann_Lab)
 - [Issues](https://github.com/hprzeta/Riemann_Lab/issues)
 - [Code source](https://github.com/hprzeta/Riemann_Lab/tree/main/src)
+- [VsCode Guide]((https://github.com/hprzeta/Riemann_Lab/wiki/🖥️-Guide-VSCode-Bonnes-Pratiques)
 
 ---
 *Dernière mise à jour : 17 avril 2026*
