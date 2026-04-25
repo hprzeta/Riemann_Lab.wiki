@@ -294,4 +294,114 @@ git merge Riemann_Lab_Test
 ```
 ---
 
+## 15. Réflexe à avoir — début de chaque session
+```
+bash
+# 1. Aller dans ton projet
+cd ~/projet_zeta
+
+# 2. Vérifier où tu es
+git branch          # l'étoile * = branche active
+
+# 3. Basculer si besoin
+git checkout Riemann_Lab_IA
+
+# 4. Récupérer les derniers changements
+git pull origin Riemann_Lab_IA
+
+# 5. Tu travailles...
+
+# 6. Fin de session → pousser
+git add .
+git commit -m "feat: ..."
+git push origin Riemann_Lab_IA
+```
+---
+
+## 16. Synchroniser wiki distant ↔ local
+```
+bash
+
+cd ~/projet_zeta/Riemann_Lab.wiki
+
+# Voir ce qui diffère entre local et distant
+git status
+git log --oneline -5
+
+```
+---
+
+## 17. Récupérer le distant vers le local (GitHub → local)
+```
+bash
+
+cd ~/projet_zeta/Riemann_Lab.wiki
+
+# Télécharger et fusionner les changements distants
+git pull origin master
+
+```
+---
+
+## 18. Envoyer le local vers GitHub (local → GitHub)
+```
+bash
+
+cd ~/projet_zeta/Riemann_Lab.wiki
+
+# Voir ce qui a changé
+git status
+
+# Ajouter tout
+git add .
+
+# Committer
+git commit -m "docs: synchronisation wiki"
+
+# Pousser
+git push origin master
+
+```
+---
+
+## 19. Copier main sur Riemann_Lab_IA :
+```
+bash
+git checkout Riemann_Lab_IA
+git reset --hard origin/main
+git push origin Riemann_Lab_IA --force
+
+```
+---
+
+
+## 20. Renommer Riemann_Test → Riemann_Lab_Test
+```
+bash
+git branch -m Riemann_Test Riemann_Lab_Test
+git push origin --delete Riemann_Test
+git push origin Riemann_Lab_Test
+git branch --set-upstream-to=origin/Riemann_Lab_Test Riemann_Lab_Test
+
+# Basculer sur Riemann_Lab_IA
+git checkout Riemann_Lab_IA
+```
+---
+
+## 20. Créer la branche locale manuellement
+
+```
+bash
+# Créer Riemann_Test localement depuis main
+git checkout main
+git checkout -b Riemann_Test
+
+# La pousser sur GitHub avec un premier commit
+git push -u origin Riemann_Test
+
+# Vérifier
+git branch -a
+
+```
+---
 *Guide personnel — hprzeta / projet_zeta — mis à jour le 21 avril 2026*
