@@ -3,13 +3,13 @@
 ## Objectif
 Calculer les 1000 premiers zéros non triviaux de ζ(s) sur la droite critique Re(s)=1/2.
 
-> **Contexte :** Résultats du script [compute_zeros.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/calculs/compute_zeros.py) exécuté dans Terminal (Python 3.12).
+> **Contexte :** Résultats du script [compute_zeros_v1.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/calculs/compute_zeros_v1.py) exécuté dans Terminal (Python 3.12).
 
 > **Configuration :** [Paramètres de lancement](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/config/zeros_config.yaml)
 
 ## Rapport d'exécution
 
-![Rapport d'exécution ](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/images/zeta_etape1_bug-overflow.png)
+![Rapport d'exécution ](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/images/T1000_V1/zeros_zeta_T10000_etape1_Exc_bug-overflow.png)
 
 ---
 
