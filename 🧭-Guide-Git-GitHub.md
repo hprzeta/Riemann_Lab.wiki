@@ -273,4 +273,23 @@ git commit -m "chore: nettoyage cache Git"
 
 ---
 
+## 14. 🎯 Flux de travail concret pour tester
+
+# 1. Basculer sur la branche de test
+git checkout Riemann_Lab_Test
+
+# 2. Récupérer le code actuel de Riemann_Lab_IA
+git merge Riemann_Lab_IA
+
+# 3. Tu testes, tu modifies, tu casses...
+python zeta_test.py
+
+# 4. Si ça marche → tu ramènes dans Riemann_Lab_IA
+git checkout Riemann_Lab_IA
+git merge Riemann_Lab_Test
+
+# 5. Si ça ne marche pas → aucun problème
+# Riemann_Lab_IA est intact, tu recommences
+
+
 *Guide personnel — hprzeta / projet_zeta — mis à jour le 21 avril 2026*
