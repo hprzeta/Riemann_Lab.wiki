@@ -10,12 +10,13 @@
 
 | Page | Statut | Description |
 |------|--------|-------------|
-| [📚 Partie 1 — La Théorie](📚-Partie-1-_-La-Théorie-(Pourquoi-on-fait-tout-ça-_)) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
-| [🧮 Documentation générale](🧮-WIKI‐-Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
-| [📐 Symboles mathématiques](📐-Tableau-des-Symboles-Mathématiques-_-Analyse-Complexe-_-Hypothèse-de-Riemann) | ✅ | Référence rapide — notations d'analyse complexe |
-| [🔬 Interprétation des tests](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
+| [🧮 Documentation générale du projet ζ(s)](🧮-WIKI‐-Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
 | [🧭 Guide Git & GitHub](🧭-Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
+| [🧭 Guide Vscode Pratique- WorkSpaces](🧭-https://github.com/hprzeta/Riemann_Lab/wiki/%F0%9F%96%A5%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
+| [📐 Symboles mathématiques](📐-Tableau-des-Symboles-Mathématiques-_-Analyse-Complexe-_-Hypothèse-de-Riemann) | ✅ | Référence rapide — notations d'analyse complexe |
+| [🔬 Interprétation des premiers tests T40](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
 | [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés — crash à t≈432, en cours |
+| [📚 Partie 1 — La Théorie de l'Étape 1](📚-Partie-1-_-La-Théorie-Étape 1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
 | [Étape 2 — Visualisations avancées](Étape-2-–-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
 | [Étape 3 — Intelligence artificielle](Étape-3-–-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
 | [Étape 4 — Preuves formelles Lean](Étape-4-–-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
@@ -25,9 +26,9 @@
 ## 🎯 État d'avancement
 
 ```
-✅ Infrastructure    Ubuntu · Python 3.12 · mpmath · zeta_env · Codespaces
-✅ Théorie           ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
-✅ Tests T40         6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
+✅ Infrastructure   Ubuntu TLS · Python 3.12 · mpmath · zeta_env · Codespaces
+✅ Théorie          ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
+✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
 🟡 Étape 1          206 zéros calculés — overflow à t≈432 en cours de résolution
 ⚪ Étape 2          Visualisations avancées
 ⚪ Étape 3          IA — ZetaCoeffNet, FrobeniusLearner
@@ -80,9 +81,9 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 
 | Branche | Rôle |
 |---------|------|
-| `Riemann_Lab_IA` ⭐ | Développement principal — ML & zêta |
+| `Riemann_Lab_IA` ⭐ | Développement principal — Local Python 3.12, zêta |
 | `main` | Branche stable de référence |
-| `Riemann_Lab_Test` | Expérimentations, tests |
+| `Riemann_Lab_Test` | Expérimentations, Tests, CodeSpaces, Zeta_env |
 
 ---
 
