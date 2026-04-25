@@ -50,7 +50,7 @@ $$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right) \in \mathbb{R}
 Un changement de signe de $Z(t)$ ↔ un zéro de $\zeta$ sur la droite critique.
 
 ### Fonction θ(t) de Riemann-Siegel
-$$\theta(t) = \operatorname{Im}\!\left[\ln\Gamma\!\left(\tfrac{1}{4}+\tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
+$$\theta(t) = \text{Im}\!\left[\ln\Gamma\!\left(\tfrac{1}{4}+\tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
 
 **▶ Visualisation interactive :** [animation_theta.html](https://hprzeta.github.io/Riemann_Lab/animation_theta.html)
 
