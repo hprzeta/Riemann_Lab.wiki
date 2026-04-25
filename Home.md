@@ -1,1 +1,99 @@
-Welcome to the Riemann_Lab wiki!
+# 🔬 Riemann_Lab — Wiki
+
+> **Exploration de l'Hypothèse de Riemann et de la fonction ζ(s)**
+> Calcul numérique · Visualisation · Intelligence Artificielle · Preuves formelles
+> — *hprzeta, 2025–2026*
+
+---
+
+## 📚 Navigation principale
+
+| Page | Statut | Description |
+|------|--------|-------------|
+| [📚 Partie 1 — La Théorie](📚-Partie-1-_-La-Théorie-(Pourquoi-on-fait-tout-ça-_)) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
+| [🧮 Documentation générale](🧮-WIKI‐-Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
+| [📐 Symboles mathématiques](📐-Tableau-des-Symboles-Mathématiques-_-Analyse-Complexe-_-Hypothèse-de-Riemann) | ✅ | Référence rapide — notations d'analyse complexe |
+| [🔬 Interprétation des tests](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
+| [🧭 Guide Git & GitHub](🧭-Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
+| [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés — crash à t≈432, en cours |
+| [Étape 2 — Visualisations avancées](Étape-2-–-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
+| [Étape 3 — Intelligence artificielle](Étape-3-–-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
+| [Étape 4 — Preuves formelles Lean](Étape-4-–-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
+
+---
+
+## 🎯 État d'avancement
+
+```
+✅ Infrastructure    Ubuntu · Python 3.12 · mpmath · zeta_env · Codespaces
+✅ Théorie           ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
+✅ Tests T40         6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
+🟡 Étape 1          206 zéros calculés — overflow à t≈432 en cours de résolution
+⚪ Étape 2          Visualisations avancées
+⚪ Étape 3          IA — ZetaCoeffNet, FrobeniusLearner
+⚪ Étape 4          Preuves formelles Lean 4
+```
+
+---
+
+## 📐 Rappel des formules clés
+
+### Fonction zêta de Riemann
+$$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p\ \text{premier}} \frac{1}{1-p^{-s}}, \quad \text{Re}(s) > 1$$
+
+### Hypothèse de Riemann
+> Tous les zéros **non triviaux** de ζ(s) vérifient $\text{Re}(s) = \dfrac{1}{2}$
+
+### Fonction Z de Hardy (détection des zéros)
+$$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right) \in \mathbb{R}$$
+
+Un changement de signe de $Z(t)$ ↔ un zéro de $\zeta$ sur la droite critique.
+
+### Fonction θ(t) de Riemann-Siegel
+$$\theta(t) = \operatorname{Im}\!\left[\ln\Gamma\!\left(\tfrac{1}{4}+\tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
+
+**▶ Visualisation interactive :** [animation_theta.html](https://hprzeta.github.io/Riemann_Lab/animation_theta.html)
+
+### Formule de Riemann–von Mangoldt
+$$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
+*Estimation du nombre de zéros jusqu'à la hauteur T.*
+
+---
+
+## 🔬 Derniers résultats — Étape 1
+
+| # | Partie imaginaire $t$ | Écart vs LMFDB |
+|---|----------------------|----------------|
+| 1 | 14.134725141734693 | 0.00e+00 ✅ |
+| 2 | 21.022039638771556 | 0.00e+00 ✅ |
+| 3 | 25.010857580145689 | 0.00e+00 ✅ |
+| 4 | 30.424876125859512 | 0.00e+00 ✅ |
+| 5 | 32.935061587739185 | 0.00e+00 ✅ |
+| 6 | 37.586178158825675 | 7.11e-15 ✅ |
+| … | … jusqu'à t≈432 | 206 zéros validés 🟡 |
+
+> Méthode : Fonction Z de Hardy + affinage Illinois · `mpmath` 50 décimales · Python 3.12
+
+---
+
+## 🌿 Branches du dépôt
+
+| Branche | Rôle |
+|---------|------|
+| `Riemann_Lab_IA` ⭐ | Développement principal — ML & zêta |
+| `main` | Branche stable de référence |
+| `Riemann_Lab_Test` | Expérimentations, tests |
+
+---
+
+## 🔗 Liens utiles
+
+- [📦 Code source](https://github.com/hprzeta/Riemann_Lab/tree/Riemann_Lab_IA/src)
+- [🐛 Issues](https://github.com/hprzeta/Riemann_Lab/issues)
+- [🚀 GitHub Pages](https://hprzeta.github.io/Riemann_Lab/)
+- [🗄️ LMFDB — Base de données L-fonctions](https://www.lmfdb.org/zeros/zeta/)
+- [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
+
+---
+
+*Dernière mise à jour : avril 2026 — hprzeta*
