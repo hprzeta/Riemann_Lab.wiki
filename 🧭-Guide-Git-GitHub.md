@@ -275,6 +275,7 @@ git commit -m "chore: nettoyage cache Git"
 
 ## 14. 🎯 Flux de travail concret pour tester
 
+```bash
 # 1. Basculer sur la branche de test
 git checkout Riemann_Lab_Test
 
@@ -290,6 +291,7 @@ git merge Riemann_Lab_Test
 
 # 5. Si ça ne marche pas → aucun problème
 # Riemann_Lab_IA est intact, tu recommences
-
+```
+---
 
 *Guide personnel — hprzeta / projet_zeta — mis à jour le 21 avril 2026*
