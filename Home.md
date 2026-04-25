@@ -12,7 +12,8 @@
 |------|--------|-------------|
 | [🧮 Documentation générale du projet ζ(s)](🧮-WIKI‐-Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
 | [🧭 Guide Git & GitHub](🧭-Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
-| [🖥️ Guide Vscode Pratique- WorkSpaces](🖥️ Guide VSCode Bonnes Pratiques) | ✅ | Techniques complet  |
+| [🧭 Guide Git & GitHub](🧭-Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
+| [🖥️ Guide Vscode WorkSpaces](🖥%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
 | [📐 Symboles mathématiques](📐-Tableau-des-Symboles-Mathématiques-_-Analyse-Complexe-_-Hypothèse-de-Riemann) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
 | [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés — crash à t≈432, en cours |
