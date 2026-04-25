@@ -16,7 +16,7 @@
 | [📐 Symboles mathématiques](📐-Tableau-des-Symboles-Mathématiques-_-Analyse-Complexe-_-Hypothèse-de-Riemann) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
 | [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés — crash à t≈432, en cours |
-| [📚 Partie 1 — La Théorie de l'Étape 1](📚-Partie-1-_-La-Théorie-Étape 1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
+| [📚 Partie 1 — La Théorie de l'Étape 1](📚-Partie-1-_-La-Théorie-Étape-1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
 | [Étape 2 — Visualisations avancées](Étape-2-–-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
 | [Étape 3 — Intelligence artificielle](Étape-3-–-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
 | [Étape 4 — Preuves formelles Lean](Étape-4-–-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
