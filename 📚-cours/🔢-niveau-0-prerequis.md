@@ -228,15 +228,17 @@ Si $|e^{i\theta}| = 1$ toujours, pourquoi $Z(14{,}1347) \approx 0$ ?
 
 ## 🗺️ Carte mentale de cette session
 
-- **Nombre complexe** $z = a + ib$
-  - **Forme algébrique**
-    - Module : $|z| = \sqrt{a^2 + b^2}$
-    - Argument : $\theta = \arctan(b/a)$
-  - **Forme polaire** : $z = r \cdot e^{i\theta}$
-    - **Formule d'Euler** ⭐ : $e^{i\theta} = \cos\theta + i\sin\theta$
-      - Cercle unité : $\left|e^{i\theta}\right| = 1$
-      - **Fonction Z de Hardy** : $Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right)$
-        - Zéros de $\zeta$ sur la droite critique $\text{Re}(s) = \tfrac{1}{2}$
+```mermaid
+graph TD
+    A["Nombre complexe z = a + ib"] --> B["Forme algébrique"]
+    A --> C["Forme polaire z = r·e^(iθ)"]
+    C --> D["Formule d'Euler : e^(iθ) = cosθ + i sinθ"]
+    D --> E["Cercle unité — |e^(iθ)| = 1"]
+    D --> F["Z(t) = e^(iθ(t)) · ζ(½+it)"]
+    F --> G["Zéros de ζ sur la droite critique"]
+    B --> H["Module = √(a²+b²)"]
+    B --> I["Argument = arctan(b/a)"]
+```
 
 ---
 
@@ -245,8 +247,8 @@ Si $|e^{i\theta}| = 1$ toujours, pourquoi $Z(14{,}1347) \approx 0$ ?
 | Concept | Formule | Rôle dans ζ |
 |---------|---------|-------------|
 | Nombre complexe | $z = a + ib$ | $s = \sigma + it$ dans $\zeta(s)$ |
-| Module | $|z| = \sqrt{a^2+b^2}$ | $|\zeta(\frac{1}{2}+it)|$ pour détecter les zéros |
+| Module | $\lvert z \rvert = \sqrt{a^2+b^2}$ | $\lvert\zeta(\tfrac{1}{2}+it)\rvert$ pour détecter les zéros |
 | Formule d'Euler | $e^{i\theta} = \cos\theta + i\sin\theta$ | Facteur de $Z(t)$ de Hardy |
-| Cercle unité | $|e^{i\theta}| = 1$ | Garantit que $Z(t)$ est réelle |
+| Cercle unité | $\lvert e^{i\theta} \rvert = 1$ | Garantit que $Z(t)$ est réelle |
 
 **Prochaine session :** Suites, limites et séries — vers la convergence de $\zeta(s)$ pour $\text{Re}(s) > 1$.
