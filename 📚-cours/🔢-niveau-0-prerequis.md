@@ -230,14 +230,14 @@ Si $|e^{i\theta}| = 1$ toujours, pourquoi $Z(14{,}1347) \approx 0$ ?
 
 ```mermaid
 graph TD
-    A["Nombre complexe z = a + ib"] --> B[Forme algébrique]
-    A --> C["Forme polaire z = r·e^{iθ}"]
-    C --> D["Formule d'Euler : e^{iθ} = cosθ + i sinθ"]
-    D --> E["Cercle unité — |e^{iθ}| = 1"]
-    D --> F["Z de Hardy = e^{iθ(t)} · ζ(½+it)"]
-    F --> G["Zéros de ζ sur la droite critique"]
-    B --> H["Module = √(a²+b²)"]
-    B --> I["Argument = arctan(b/a)"]
+    A["`Nombre complexe $z = a + ib$`"] --> B["Forme algébrique"]
+    A --> C["`Forme polaire $z = r \cdot e^{i\theta}$`"]
+    C --> D["`Formule d'Euler : $e^{i\theta} = \cos\theta + i\sin\theta$`"]
+    D --> E["`Cercle unité — $|e^{i\theta}| = 1$`"]
+    D --> F["`$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right)$`"]
+    F --> G["`Zéros de $\zeta$ sur la droite critique`"]
+    B --> H["`Module $|z| = \sqrt{a^2+b^2}$`"]
+    B --> I["`Argument $= \arctan(b/a)$`"]
 ```
 
 ---
