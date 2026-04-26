@@ -8,7 +8,7 @@
 
 ## 1. Rapport d'exécution Spyder
 
-![Rapport d'exécution Spyder — T_MAX=40](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/tests/interpreation_test/T40zero/zeros_zeta_Exec_T40_20260421_190821.png)
+![Rapport d'exécution Spyder — T_MAX=40](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/tests/interpreation_test/T40zero/zeros_zeta_Exec_T40_20260421_190821.png)
 
 ---
 
@@ -63,7 +63,7 @@ Le programme calcule Z(t) en **600 points** régulièrement espacés sur [10, 40
 | 5 | 32.935061587739185 | 32.935061587739192 | 0.00e+00 ✅ |
 | 6 | 37.586178158825675 | 37.586178158825668 | 7.11e-15 ✅ |
 
-> 📄 Données brutes : [zeros_zeta_T40_20260421_190235.csv](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/tests/interpreation_test/T40zero/zeros_zeta_T40_20260421_190235.csv)
+> 📄 Données brutes : [zeros_zeta_T40_20260421_190235.csv](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/tests/interpreation_test/T40zero/zeros_zeta_T40_20260421_190235.csv)
 
 ### Définition de l'écart
 
@@ -84,7 +84,7 @@ $$\text{écart} = |t_{\text{calculé}} - t_{\text{référence}}|$$
 
 ## 5. Graphiques — Analyse visuelle
 
-![Graphiques des zéros de ζ(1/2+it) — T_MAX=40](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/tests/interpreation_test/T40zero/zeros_zeta_T40_20260421_190235.png)
+![Graphiques des zéros de ζ(1/2+it) — T_MAX=40](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/tests/interpreation_test/T40zero/zeros_zeta_T40_20260421_190235.png)
 
 ### 5.1 Graphique gauche — Distribution des espacements
 
