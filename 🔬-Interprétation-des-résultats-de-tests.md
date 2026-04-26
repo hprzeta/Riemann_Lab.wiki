@@ -16,7 +16,7 @@
 
 | Paramètre | Valeur | Signification |
 |-----------|--------|---------------|
-| `T_MAX` | 40 | Hauteur maximale sondée sur la droite critique — on cherche tous les zéros de ζ(1/2+it) pour t ∈ [10, 40] |
+| `T_MAX` | 40 | Hauteur maximale sondée sur la droite critique — on cherche tous les zéros de $\zeta\!\left(\tfrac{1}{2}+it\right)$ pour $t \in [10,\,40]$ |
 | `STEP` | 0.05 | Pas de balayage — Z(t) est évaluée tous les 0,05 unités ; plus petit = plus fiable mais plus lent |
 | Zéros attendus | ≈ 5 | Estimation par la formule de Riemann–von Mangoldt (voir ci-dessous) |
 | Précision | 50 décimales | Arithmétique haute précision via `mpmath` (la double précision standard donne ~15 décimales) |
@@ -125,10 +125,10 @@ Sur des milliers de zéros, cette distribution convergerait vers la **distributi
 
 ### 5.2 Graphique droit — Zéros sur la droite critique
 
-Ce graphique illustre directement **l'Hypothèse de Riemann** : tous les zéros non triviaux de ζ(s) doivent avoir leur partie réelle exactement égale à 1/2.
+Ce graphique illustre directement **l'Hypothèse de Riemann** : tous les zéros non triviaux de $\zeta(s)$ doivent avoir leur partie réelle exactement égale à $\frac{1}{2}$.
 
-- Les **points bleus** représentent les 6 zéros calculés, placés en (Re(s) = 0.5, Im(s) = t)
-- La **ligne rouge pointillée verticale** matérialise la droite critique Re(s) = 1/2
+- Les **points bleus** représentent les 6 zéros calculés, placés en $(\text{Re}(s) = 0{,}5,\ \text{Im}(s) = t)$
+- La **ligne rouge pointillée verticale** matérialise la droite critique $\text{Re}(s) = \frac{1}{2}$
 - Tous les points sont alignés sur cette droite, ce qui **confirme l'hypothèse** pour ces 6 premiers zéros
 
 ---
@@ -139,7 +139,7 @@ Ce graphique illustre directement **l'Hypothèse de Riemann** : tous les zéros 
 |------------|--------|
 | Zéros trouvés | 6 |
 | Zéros attendus (formule) | ~5 |
-| Précision maximale observée | ~10⁻¹⁵ |
+| Précision maximale observée | $\sim 10^{-15}$ |
 | Durée | ~11 secondes |
 | Taux | 0.150 zéros par unité t |
 | Faux positifs | 0 |

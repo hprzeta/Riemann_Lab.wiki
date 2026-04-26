@@ -7,7 +7,7 @@
 $$\zeta(s) = \sum_{n=1}^{\infty} \tfrac{1}{n^s}$$
 
 Où $s = \left( \sigma + it\right)$, est un **nombre complexe** tel que ($\sigma$ = partie réelle, $t$ = partie imaginaire)
-avec $\sigma$, $t$ $\in \mathbb{R}$ et $i$ = Imaginaire pure tel que **$i^2$=−1**
+avec $\sigma$, $t$ $\in \mathbb{R}$ et $i$ = unité imaginaire telle que **$i^2 = -1$**
 
 > Définie pour $\text{Re}(s) > 1$, puis étendue par prolongement analytique.
 
@@ -50,9 +50,9 @@ $$Z(t) = e^{i\theta(t)} \cdot \zeta \left(\tfrac{1}{2} + it\right) \in \mathbb{R
 
 Pour trouver les zéros Non-Triviaux:
 
-> La fonction **$Z(t)$** est définie pour travailler sur la droite critique $\text{σ} = \tfrac{1}{2}$
+> La fonction **$Z(t)$** est définie pour travailler sur la droite critique $\sigma = \tfrac{1}{2}$
 
-> Plus pratique à exploiter, où **$θ(t)$** est choisi pour que **$Z(t)$** soit réelle quand $\zeta \left(\frac{1}{2}+it\right)$ est sur la droite critique.
+> Plus pratique à exploiter, où **$\theta(t)$** est choisi pour que **$Z(t)$** soit réelle quand $\zeta \left(\frac{1}{2}+it\right)$ est sur la droite critique.
 
 - $Z(t)$ est **réelle**, ce qui permet de capter les **changements de signe**.
 - Chaque changement de signe $\leftrightarrow$ un zéro de $\zeta$ sur la droite critique.
@@ -70,9 +70,9 @@ $$\theta(t) = \text{Im}\ \left[\ln \Gamma\ \left(\sigma + it\right)\right] - \fr
 
 **Rôle :** c'est la « phase » de $\zeta\ \left(\tfrac{1}{2} + it\right)$.
 
-La fonction **θ(t)** est simplement un angle (une phase) qui dépend d'un nombre réel t.
+La fonction $\theta(t)$ est simplement un angle (une phase) qui dépend d'un nombre réel $t$.
 
-Autrement dit, **θ(t)** mesure de combien l'angle a tourné à l'instant t.
+Autrement dit, $\theta(t)$ mesure de combien l'angle a tourné à l'instant $t$.
 
 On l'utilise pour "redresser" la fonction zêta et la rendre plus facile à analyser.
 

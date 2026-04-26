@@ -1,7 +1,7 @@
 # Étape 1 – Calcul des zéros non triviaux
 
 ## Objectif
-Calculer les 1000 premiers zéros non triviaux de ζ(s) sur la droite critique Re(s)=1/2.
+Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite critique $\text{Re}(s)=\frac{1}{2}$.
 
 > **Contexte :** Résultats du script [compute_zeros_v1.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/calculs/compute_zeros_v1.py) exécuté dans Terminal (Python 3.12).
 
@@ -79,7 +79,7 @@ Le problème n'était **pas** le pas ni la précision. La cause réelle est l'ut
 Re(ζ(½+it)) = |ζ(½+it)| · cos(φ(t))
 ```
 
-Ce cosinus change de signe chaque fois que φ(t) traverse π/2 — **même si |ζ| ≠ 0**. Cela génère de faux changements de signe. Newton part alors d'un point sans zéro voisin, le rapport `f(t)/f'(t)` explose quand `f'(t) ≈ 0`, et mpmath tente d'évaluer `exp(−i · 10²⁰ · log n)` → **overflow GMP dans `libelefun.py:1173`**.
+Ce cosinus change de signe chaque fois que $\varphi(t)$ traverse $\pi/2$ — **même si $|\zeta| \neq 0$**. Cela génère de faux changements de signe. Newton part alors d'un point sans zéro voisin, le rapport `f(t)/f'(t)` explose quand `f'(t) ≈ 0`, et mpmath tente d'évaluer `exp(−i · 10²⁰ · log n)` → **overflow GMP dans `libelefun.py:1173`**.
 
 ### Correction — Z de Hardy + méthode Illinois
 
