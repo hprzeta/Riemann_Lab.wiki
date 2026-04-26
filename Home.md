@@ -10,7 +10,7 @@
 
 | Page | Statut | Description |
 |------|--------|-------------|
-| [🗺️ Parcours complet — cours niveaux 0→5](📚-cours/🗺️-parcours-complet) | ✅ | Tableau récapitulatif des 6 sessions, formules clés, scripts |
+| [🗺️ Parcours complet — cours niveaux 0→5](🗺️-parcours-complet) | ✅ | Tableau récapitulatif des 6 sessions, formules clés, scripts |
 | [🧮 Documentation générale du projet ζ(s)](🧮-WIKI‐-Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
 | [🧭 Guide Git & GitHub](🧭-Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
 | [🖥️ Guide Vscode WorkSpaces](🖥%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
