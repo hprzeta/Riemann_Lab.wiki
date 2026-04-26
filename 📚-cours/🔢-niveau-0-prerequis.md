@@ -163,8 +163,9 @@ angles = [0, pi/6, pi/4, pi/3, pi/2, pi, 3*pi/2, 2*pi]
 print("θ (rad)  | cos θ   | sin θ   | e^(iθ)")
 print("-" * 55)
 for theta in angles:
-    z = exp(1j * float(theta))
-    print(f"{float(theta):.4f}   | {z.real:+.4f} | {z.imag:+.4f} | {z.real:+.4f} + {z.imag:+.4f}i")
+    z = exp(mpc(0, float(theta)))   # mpmath pur — évite la conversion via 1j Python
+    zr, zi = float(z.real), float(z.imag)
+    print(f"{float(theta):.4f}   | {zr:+.4f} | {zi:+.4f} | {zr:+.4f} + {zi:+.4f}i")
 
 # --- Animation : cercle unité ---
 theta_vals = np.linspace(0, 2 * np.pi, 500)
