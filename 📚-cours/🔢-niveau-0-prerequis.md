@@ -7,9 +7,9 @@
 
 ## 🎯 Objectif de cette session
 
-Comprendre les nombres complexes et la formule d'Euler `e^(iθ) = cos θ + i sin θ`.
+Comprendre les nombres complexes et la formule d'Euler $e^{i\theta} = \cos\theta + i\sin\theta$.
 C'est la **brique de base absolue** de tout ce qui suit :
-- La fonction Z de Hardy utilise `e^(iθ(t))`
+- La fonction Z de Hardy utilise $e^{i\theta(t)}$
 - Les zéros de ζ(s) vivent dans le plan complexe
 - Toute l'analyse complexe repose sur cette notation
 
@@ -21,14 +21,12 @@ C'est la **brique de base absolue** de tout ce qui suit :
 
 Un nombre complexe `z` est un couple `(a, b)` qu'on écrit :
 
-```
-z = a + ib
-```
+$$z = a + ib$$
 
 Où :
 - `a` = partie réelle → Re(z)
 - `b` = partie imaginaire → Im(z)
-- `i` = unité imaginaire, définie par **i² = -1**
+- `i` = unité imaginaire, définie par $i^2 = -1$
 
 **Intuition géométrique :** z est un point dans le plan (axe réel horizontal, axe imaginaire vertical).
 
@@ -49,20 +47,19 @@ Im
 
 | Opération | Formule |
 |-----------|---------|
-| Addition | (a+ib) + (c+id) = (a+c) + i(b+d) |
-| Multiplication | (a+ib)(c+id) = (ac−bd) + i(ad+bc) |
-| Conjugué | z̄ = a − ib |
-| Module | \|z\| = √(a² + b²) |
-| Argument | θ = arctan(b/a) |
+| Addition | $(a+ib) + (c+id) = (a+c) + i(b+d)$ |
+| Multiplication | $(a+ib)(c+id) = (ac-bd) + i(ad+bc)$ |
+| Conjugué | $\bar{z} = a - ib$ |
+| Module | $|z| = \sqrt{a^2 + b^2}$ |
+| Argument | $\theta = \arctan(b/a)$ |
 
 ### 1.3 Exemple à la main
 
-Soit `z = 3 + 4i`
+Soit $z = 3 + 4i$
 
-```
-|z| = √(3² + 4²) = √(9 + 16) = √25 = 5
-θ   = arctan(4/3) ≈ 0.927 rad ≈ 53.1°
-```
+$$|z| = \sqrt{3^2 + 4^2} = \sqrt{25} = 5$$
+
+$$\theta = \arctan(4/3) \approx 0{,}927 \text{ rad} \approx 53{,}1°$$
 
 ### 1.4 Code Python
 
@@ -87,21 +84,19 @@ print(f"z̄      = {z.conjugate()}")    # 3 - 4i
 
 Tout nombre complexe peut s'écrire en **forme polaire** :
 
-```
-z = |z| · (cos θ + i sin θ)
-```
+$$z = |z| \cdot (\cos\theta + i\sin\theta)$$
 
 Où :
-- `|z|` = module (distance à l'origine)
-- `θ` = argument (angle avec l'axe réel)
+- $|z|$ = module (distance à l'origine)
+- $\theta$ = argument (angle avec l'axe réel)
 
 **Intuition :** au lieu de (x, y), on repère z par sa distance et son angle.
 
 ### 2.2 Connexion avec ζ(s)
 
-Dans la fonction zêta, `s = σ + it` est un nombre complexe où :
-- `σ` = partie réelle (sur la droite critique : σ = 1/2)
-- `t` = partie imaginaire (paramètre des zéros : t ≈ 14.13, 21.02...)
+Dans la fonction zêta, $s = \sigma + it$ est un nombre complexe où :
+- $\sigma$ = partie réelle (sur la droite critique : $\sigma = 1/2$)
+- $t$ = partie imaginaire (paramètre des zéros : $t \approx 14{,}13,\ 21{,}02\ldots$)
 
 ---
 
@@ -113,46 +108,41 @@ $$e^{i\theta} = \cos\theta + i\sin\theta$$
 
 **C'est la formule la plus belle des mathématiques** (Euler, 1748).
 
-**Intuition géométrique :** `e^(iθ)` est un point sur le **cercle unité** (|z| = 1) à l'angle θ.
-Quand θ varie de 0 à 2π, on fait un tour complet du cercle.
+**Intuition géométrique :** $e^{i\theta}$ est un point sur le **cercle unité** ($|z| = 1$) à l'angle $\theta$.
+Quand $\theta$ varie de $0$ à $2\pi$, on fait un tour complet du cercle.
 
-```
-θ = 0      → e^(i·0) = 1 + 0i = 1        (point (1,0))
-θ = π/2    → e^(iπ/2) = 0 + i = i        (point (0,1))
-θ = π      → e^(iπ) = -1 + 0i = -1       (point (-1,0))
-θ = 3π/2   → e^(i3π/2) = 0 - i = -i      (point (0,-1))
-θ = 2π     → e^(i2π) = 1 + 0i = 1        (retour au départ)
-```
+| $\theta$ | $e^{i\theta}$ | Point |
+|----------|---------------|-------|
+| $0$ | $1$ | $(1,\ 0)$ |
+| $\pi/2$ | $i$ | $(0,\ 1)$ |
+| $\pi$ | $-1$ | $(-1,\ 0)$ |
+| $3\pi/2$ | $-i$ | $(0,\ -1)$ |
+| $2\pi$ | $1$ | $(1,\ 0)$ — retour au départ |
 
 ### 3.2 Cas particulier célèbre : Identité d'Euler
 
-```
-e^(iπ) + 1 = 0
-```
+$$e^{i\pi} + 1 = 0$$
 
-Relie les 5 constantes fondamentales : e, i, π, 1, 0.
+Relie les 5 constantes fondamentales : $e,\ i,\ \pi,\ 1,\ 0$.
 
 ### 3.3 Lien direct avec Z(t) de Hardy
 
 Dans votre projet, la **fonction Z de Hardy** est :
 
-```
-Z(t) = e^(iθ(t)) · ζ(½ + it)
-```
+$$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2} + it\right)$$
 
-Le terme `e^(iθ(t))` est **exactement** la formule d'Euler — c'est un nombre de module 1
-qui "tourne" pour rendre Z(t) réelle. Sans comprendre `e^(iθ)`, on ne peut pas comprendre Z(t).
+Le terme $e^{i\theta(t)}$ est **exactement** la formule d'Euler — c'est un nombre de module 1
+qui "tourne" pour rendre $Z(t)$ réelle. Sans comprendre $e^{i\theta}$, on ne peut pas comprendre $Z(t)$.
 
 ### 3.4 Exemple à la main
 
-Calculons `e^(iπ/3)` :
-```
-cos(π/3) = cos(60°) = 0.5
-sin(π/3) = sin(60°) = √3/2 ≈ 0.866
+Calculons $e^{i\pi/3}$ :
 
-e^(iπ/3) = 0.5 + 0.866i
-|e^(iπ/3)| = √(0.5² + 0.866²) = √(0.25 + 0.75) = √1 = 1  ✓
-```
+$$\cos(\pi/3) = \tfrac{1}{2}, \quad \sin(\pi/3) = \tfrac{\sqrt{3}}{2} \approx 0{,}866$$
+
+$$e^{i\pi/3} = \tfrac{1}{2} + \tfrac{\sqrt{3}}{2}\,i$$
+
+$$\left|e^{i\pi/3}\right| = \sqrt{\left(\tfrac{1}{2}\right)^2 + \left(\tfrac{\sqrt{3}}{2}\right)^2} = \sqrt{1} = 1 \checkmark$$
 
 ### 3.5 Code Python — animation du cercle unité
 
@@ -197,7 +187,7 @@ ax.set_ylim(-1.5, 1.5)
 ax.set_aspect('equal')
 ax.set_xlabel('Re(z)')
 ax.set_ylabel('Im(z)')
-ax.set_title("e^(iθ) = cos θ + i sin θ\nLe cercle unité — brique de base de Z(t)")
+ax.set_title("$e^{i\\theta} = \\cos\\theta + i\\sin\\theta$\nLe cercle unité — brique de base de Z(t)")
 ax.legend()
 ax.grid(True, alpha=0.3)
 
@@ -213,12 +203,12 @@ print("\nGraphique sauvegardé : niveau0_cercle_unite.png")
 
 ### Exercice 1 — À la main
 Calculez le module et l'argument de :
-- `z₁ = 1 + i`
-- `z₂ = -2 + 2i`
-- `z₃ = e^(iπ/4)` (sans calculatrice)
+- $z_1 = 1 + i$
+- $z_2 = -2 + 2i$
+- $z_3 = e^{i\pi/4}$ (sans calculatrice)
 
 ### Exercice 2 — Python
-Modifiez le script ci-dessus pour tracer `e^(iθ(t))` où θ(t) est la vraie fonction de Hardy pour t ∈ [0, 30]. Observez comment θ(t) fait tourner le point sur le cercle.
+Modifiez le script ci-dessus pour tracer $e^{i\theta(t)}$ où $\theta(t)$ est la vraie fonction de Hardy pour $t \in [0, 30]$. Observez comment $\theta(t)$ fait tourner le point sur le cercle.
 
 ```python
 from mpmath import siegeltheta, exp, pi
@@ -231,8 +221,8 @@ z_vals = [complex(exp(1j * th)) for th in theta_vals]
 ```
 
 ### Exercice 3 — Connexion ζ
-Vérifiez que `|e^(iθ(t))| = 1` pour t = 14.1347 (premier zéro).
-Si `|e^(iθ)| = 1` toujours, pourquoi Z(14.1347) ≈ 0 ?
+Vérifiez que $|e^{i\theta(t)}| = 1$ pour $t = 14{,}1347$ (premier zéro).
+Si $|e^{i\theta}| = 1$ toujours, pourquoi $Z(14{,}1347) \approx 0$ ?
 
 ---
 
@@ -240,14 +230,14 @@ Si `|e^(iθ)| = 1` toujours, pourquoi Z(14.1347) ≈ 0 ?
 
 ```mermaid
 graph TD
-    A[Nombre complexe z = a + ib] --> B[Forme algébrique]
-    A --> C[Forme polaire z = r·e^iθ]
-    C --> D[Formule d Euler e^iθ = cosθ + i sinθ]
-    D --> E[Cercle unité — module = 1]
-    D --> F[Z de Hardy = e^iθ·t · ζ½+it]
-    F --> G[Zéros de ζ sur la droite critique]
-    B --> H[Module = √ a²+b² ]
-    B --> I[Argument = arctan b/a ]
+    A["Nombre complexe z = a + ib"] --> B[Forme algébrique]
+    A --> C["Forme polaire z = r·e^{iθ}"]
+    C --> D["Formule d'Euler : e^{iθ} = cosθ + i sinθ"]
+    D --> E["Cercle unité — |e^{iθ}| = 1"]
+    D --> F["Z de Hardy = e^{iθ(t)} · ζ(½+it)"]
+    F --> G["Zéros de ζ sur la droite critique"]
+    B --> H["Module = √(a²+b²)"]
+    B --> I["Argument = arctan(b/a)"]
 ```
 
 ---
@@ -256,9 +246,9 @@ graph TD
 
 | Concept | Formule | Rôle dans ζ |
 |---------|---------|-------------|
-| Nombre complexe | z = a + ib | s = σ + it dans ζ(s) |
-| Module | \|z\| = √(a²+b²) | \|ζ(½+it)\| pour détecter les zéros |
-| Formule d'Euler | e^(iθ) = cos θ + i sin θ | Facteur de Z(t) de Hardy |
-| Cercle unité | \|e^(iθ)\| = 1 | Garantit que Z(t) est réelle |
+| Nombre complexe | $z = a + ib$ | $s = \sigma + it$ dans $\zeta(s)$ |
+| Module | $|z| = \sqrt{a^2+b^2}$ | $|\zeta(\frac{1}{2}+it)|$ pour détecter les zéros |
+| Formule d'Euler | $e^{i\theta} = \cos\theta + i\sin\theta$ | Facteur de $Z(t)$ de Hardy |
+| Cercle unité | $|e^{i\theta}| = 1$ | Garantit que $Z(t)$ est réelle |
 
-**Prochaine session :** Suites, limites et séries — vers la convergence de ζ(s) pour Re(s) > 1.
+**Prochaine session :** Suites, limites et séries — vers la convergence de $\zeta(s)$ pour $\text{Re}(s) > 1$.
