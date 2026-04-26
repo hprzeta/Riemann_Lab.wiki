@@ -228,17 +228,15 @@ Si $|e^{i\theta}| = 1$ toujours, pourquoi $Z(14{,}1347) \approx 0$ ?
 
 ## 🗺️ Carte mentale de cette session
 
-```mermaid
-graph TD
-    A["`Nombre complexe $z = a + ib$`"] --> B["Forme algébrique"]
-    A --> C["`Forme polaire $z = r \cdot e^{i\theta}$`"]
-    C --> D["`Formule d'Euler : $e^{i\theta} = \cos\theta + i\sin\theta$`"]
-    D --> E["`Cercle unité — $|e^{i\theta}| = 1$`"]
-    D --> F["`$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right)$`"]
-    F --> G["`Zéros de $\zeta$ sur la droite critique`"]
-    B --> H["`Module $|z| = \sqrt{a^2+b^2}$`"]
-    B --> I["`Argument $= \arctan(b/a)$`"]
-```
+- **Nombre complexe** $z = a + ib$
+  - **Forme algébrique**
+    - Module : $|z| = \sqrt{a^2 + b^2}$
+    - Argument : $\theta = \arctan(b/a)$
+  - **Forme polaire** : $z = r \cdot e^{i\theta}$
+    - **Formule d'Euler** ⭐ : $e^{i\theta} = \cos\theta + i\sin\theta$
+      - Cercle unité : $\left|e^{i\theta}\right| = 1$
+      - **Fonction Z de Hardy** : $Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right)$
+        - Zéros de $\zeta$ sur la droite critique $\text{Re}(s) = \tfrac{1}{2}$
 
 ---
 
