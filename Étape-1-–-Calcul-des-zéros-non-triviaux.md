@@ -126,7 +126,7 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 | 9 | 48.005150881167154 | 48.005150881167159 | 7.1e-15 | ✅ |
 | 10 | 49.773832477672300 | 49.773832477672302 | 0.0e+00 | ✅ |
 
-### Graphique
+### Graphiques
 
 ![Distribution des espacements et droite critique](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/images/T1000_V2/zeros_zeta_T10000_20260424_205325.png)
 
