@@ -50,7 +50,7 @@ Im
 | Addition | $(a+ib) + (c+id) = (a+c) + i(b+d)$ |
 | Multiplication | $(a+ib)(c+id) = (ac-bd) + i(ad+bc)$ |
 | Conjugué | $\bar{z} = a - ib$ |
-| Module | $|z| = \sqrt{a^2 + b^2}$ |
+| Module | $|z|$ = $\sqrt{a^2 + b^2}$ |
 | Argument | $\theta = \arctan(b/a)$ |
 
 ### 1.3 Exemple à la main
@@ -127,9 +127,9 @@ Relie les 5 constantes fondamentales : $e,\ i,\ \pi,\ 1,\ 0$.
 
 ### 3.3 Lien direct avec Z(t) de Hardy
 
-Dans votre projet, la **fonction Z de Hardy** est :
+Dans notre projet, la **fonction Z de Hardy** est :
 
-$$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2} + it\right)$$
+$$Z(t) = e^{i\theta(t)} \cdot \zeta\ \left(\tfrac{1}{2} + it\right)$$
 
 Le terme $e^{i\theta(t)}$ est **exactement** la formule d'Euler — c'est un nombre de module 1
 qui "tourne" pour rendre $Z(t)$ réelle. Sans comprendre $e^{i\theta}$, on ne peut pas comprendre $Z(t)$.
