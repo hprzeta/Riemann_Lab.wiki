@@ -36,8 +36,8 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 | 206 | 432.1386417346 | 1.10e-10 |
 
 ### Fichiers générés
-- [`zeros_zeta_final.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/images/T1000_V1/zeros_zeta_final.csv)– Résultats complets
-- [`zeros_intermediaire.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/docs/csv/T1000_V1/zeros_intermediaire.csv)– Sauvegarde à 200 zéros
+- [`zeros_zeta_final.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/csv/T1000_V1/zeros_zeta_final.csv)– Résultats complets
+- [`zeros_intermediaire.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/csv/T1000_V1/zeros_intermediaire.csv)– Sauvegarde à 200 zéros
 - [`zeros_zeta.log`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/logs/T1000_V1/zeros_zeta.log) – Logs d'exécution
 
 ## Problèmes identifiés
@@ -132,9 +132,9 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 
 ### Fichiers générés
 
-- [`zeros_zeta_T10000_20260424_205325.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/images/T1000_V2/zeros_zeta_T10000_20260424_205325.csv) – 10 142 zéros (résultats finaux)
-- [`zeros_zeta_T10000_intermediaire_20260424_205325.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/images/T1000_V2/zeros_zeta_T10000_intermediaire_20260424_205325.csv) – Sauvegardes intermédiaires
-- [`zeros_zeta_T10000_20260424_205325.log`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/images/T1000_V2/zeros_zeta_T10000_20260424_205325.log) – Journal complet d'exécution
+- [`zeros_zeta_T10000_20260424_205325.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/csv/T1000_V2/zeros_zeta_T10000_20260424_205325.csv) – 10 142 zéros (résultats finaux)
+- [`zeros_zeta_T10000_intermediaire_20260424_205325.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/csv/T1000_V2/zeros_zeta_T10000_intermediaire_20260424_205325.csv) – Sauvegardes intermédiaires
+- [`zeros_zeta_T10000_20260424_205325.log`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/logs/T1000_V2/zeros_zeta_T10000_20260424_205325.log) – Journal complet d'exécution
 
 ---
 
