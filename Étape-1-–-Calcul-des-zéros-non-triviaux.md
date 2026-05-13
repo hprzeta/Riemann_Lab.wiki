@@ -142,5 +142,29 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 - [LMFDB – Zeros of ζ(s)](https://lmfdb.org/zeros/zeta/)
 - [Formule de Riemann-von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
+
+---
+
+## Phase Optimisation — `compute_zeros_v3.py` 🔧
+
+> **Page dédiée :** [Phase Optimisation – compute_zeros_v3](Phase-Optimisation-_-compute_zeros_v3)  
+> **Rapport PDF :** [`analyse_problemes_v2_v3_phase0_20260511.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf)
+
+La v2 (21h pour T=10 000) a été intégralement optimisée en **10 corrections** :
+
+| Correction | Gain |
+|---|---|
+| Formule Riemann-Siegel (remplace mpmath.zeta) | ×50 détection |
+| θ(t) asymptotique (remplace loggamma) | ×10 sur θ |
+| 4 workers multiprocessing | ×4 parallèle |
+| Vectorisation numpy batch | ×7 à ×15 |
+| Validation Turing-Backlund N(T) | Complétude prouvée |
+| **Total mesuré (T=1000)** | **×17 confirmé** |
+
+**Statut :** 🟡 Benchmarks GPU en cours — reboot NVIDIA prévu
+
+---
+
+*Dernière mise à jour : 13 mai 2026*
 ---
 *Dernière mise à jour : 25 avril 2026*
