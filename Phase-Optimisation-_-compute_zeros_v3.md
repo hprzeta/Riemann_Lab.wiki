@@ -207,7 +207,7 @@ Temps total = Détection Z(t) [10–20%]  +  Affinage Illinois [80–90%]
 - [`src/calculs/optimisation/benchmark_15min.py`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/calculs/optimisation/benchmark_15min.py)
 
 ### Rapport d'analyse
-- [`pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf) — 12 pages, formules LaTeX
+- [`pdf/optimisation/Analyse_problemes_v2_v3_phase0_20260511-5.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/Analyse_problemes_v2_v3_phase0_20260511-5.pdf) — 12 pages, formules LaTeX
 
 ---
 
