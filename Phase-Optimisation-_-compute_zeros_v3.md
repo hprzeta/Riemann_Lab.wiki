@@ -1,7 +1,10 @@
 # Phase Optimisation — `compute_zeros_v3.py`
 
-> **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Étape-1-_-Calcul-des-zéros-non-triviaux)  
-> **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0_20260511.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf)  
+# Ligne 2 — lien Étape 1 (corriger selon le vrai nom de ta page)
+> **Lien parent :** [[Étape 1 – Calcul des zéros non triviaux]]
+
+# Ligne 3 — lien PDF (ajouter le -5)
+> **Rapport PDF :** [analyse_problemes_v2_v3_phase0_20260511-5.pdf](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf)  
 > **Date :** 11–13 mai 2026  
 > **Statut :** 🟡 En cours — benchmarks GPU en attente (reboot NVIDIA)
 
@@ -204,7 +207,7 @@ Temps total = Détection Z(t) [10–20%]  +  Affinage Illinois [80–90%]
 - [`src/calculs/optimisation/benchmark_15min.py`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/calculs/optimisation/benchmark_15min.py)
 
 ### Rapport d'analyse
-- [`pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf) — 12 pages, formules LaTeX
+- [`pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf) — 12 pages, formules LaTeX
 
 ---
 
@@ -221,7 +224,7 @@ Temps total = Détection Z(t) [10–20%]  +  Affinage Illinois [80–90%]
 
 ## Références
 
-- [Rapport complet PDF](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf)
+- [Rapport complet PDF](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf)
 - [E.C. Titchmarsh — The Theory of the Riemann Zeta-Function, §4.12](https://archive.org/details/theoryofriemann00titc)
 - [A. Turing — Some calculations of the Riemann zeta-function (1953)](https://doi.org/10.1112/plms/s3-3.1.99)
 - [A. Odlyzko & A. Schönhage — Fast algorithms (1988)](https://doi.org/10.1090/S0002-9947-1988-0936813-0)
