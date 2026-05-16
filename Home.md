@@ -77,8 +77,9 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 | … | V1 jusqu'à t≈432 | 206 zéros validés 🟡 |
 | … | V2 jusqu'à t=9998 | 10 142 zéros validés en 21h  ✅ |
 | … | V3 jusqu'à t=9998 | Optimisation V2 en cours 🟡 |
-> Méthode1 V1 -> V2 : Fonction Z de Hardy + affinage Illinois · `mpmath` 50 décimales · Python 3.12
-> Méthode2 V2 -> V3: Formule Riemann-Siegel . Parallelisation multitraitement .Vectorisation numpy batch · Benchmarks GPU Nvida
+
+> Méthode1 (V1 -> V2): Fonction Z de Hardy + affinage Illinois · `mpmath` 50 décimales 
+> Méthode2 (V2 -> V3): Formule Riemann-Siegel .Parallelisation calculs .Vectorisation numpy batch · Benchmarks GPU Nvida
 
 ---
 
