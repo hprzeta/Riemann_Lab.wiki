@@ -74,9 +74,9 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 | 4 | 30.424876125859512 | 0.00e+00 ✅ |
 | 5 | 32.935061587739185 | 0.00e+00 ✅ |
 | 6 | 37.586178158825675 | 7.11e-15 ✅ |
-| … | V1 jusqu'à t≈432 | 206 zéros validés ❌ 🟡 |
-| … | V2 jusqu'à t=9998 | 10 142 zéros validés en 21h  ✅ |
-| … | V3 jusqu'à t=9998 | Optimisation V2 en cours 🟡 |
+| … | V1 jusqu'à t≈432 | 206 zéros validés . Crash overflow ❌ |
+| … | V2 totalité t=9998 | 10 142 zéros validés en 21h  ✅ |
+| … | V3 totalité t=9998 | Optimisation V2 en cours, Objectif ≈ 45 mn   🟡 |
 
 > Méthode1 (V1 -> V2): Fonction Z de Hardy + affinage Illinois · `mpmath` 50 décimales. 
 
