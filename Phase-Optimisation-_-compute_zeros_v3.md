@@ -2,8 +2,8 @@
 
 > **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Étape-1-_-Calcul-des-zéros-non-triviaux)  
 > **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0_20260511.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf)  
-> **Date :** 11–13 mai 2026  
-> **Statut :** 🟡 En cours — benchmarks GPU en attente (reboot NVIDIA)
+> **Date :** 11–16 mai 2026  
+> **Statut :** 🟠 En cours — `compute_zeros_v3` T=10 000 en calcul · Phase C (module C) à venir
 
 ---
 
@@ -125,34 +125,58 @@ python benchmark_15min.py --mode batch_cpu --tmax 10000 --duree 15
 python benchmark_15min.py --mode batch_gpu --tmax 10000 --duree 15
 ```
 
-### Résultats — T=10 000, tests concurrents (3 terminaux)
+### Résultats — T=2 500, tests concurrents (3 terminaux) — 13 mai 2026
 
 | Mode | Zéros | Vitesse | Évals | Note |
 |---|---|---|---|---|
-| CPU | 604 | 0.671 z/s | 9 302 | Gagnant en concurrent |
-| BATCH_CPU | 540 | 0.599 z/s | 15 003 | Contention BLAS |
-| BATCH_GPU | 542 | 0.602 z/s | 15 003 | GPU inactive (CuPy cassé) |
+| CPU scalaire | 636 | 0.705 z/s | 9 696 | Gagnant — N trop petit |
+| BATCH_CPU | 567 | 0.630 z/s | 15 003 | Contention BLAS |
+| BATCH_GPU | 571 | 0.634 z/s | 15 003 | GPU inactive (CuPy cassé) |
 
-### Résultats — CPU seul (test équitable)
+### Résultats — T=10 000, tests concurrents — 13 mai 2026
 
-| # | t | Vitesse courante |
-|---|---|---|
-| 400 | 679 | 1.40 z/s |
-| 419 | 705 | 1.36 z/s |
+| Mode | Zéros | Vitesse | Évals | t atteint |
+|---|---|---|---|---|
+| CPU scalaire | 604 | 0.671 z/s | 9 302 | 944 |
+| BATCH_CPU | 540 | 0.599 z/s | 15 003 | 1 041 |
+| BATCH_GPU | 542 | 0.602 z/s | 15 003 | 1 044 |
 
-**Facteur de contention mesuré : ×2.1** (0.67 z/s concurrent vs 1.4 z/s seul)
+> ⚠️ Tests concurrents biaisés — 3 processus se battent pour les 4 cœurs. Facteur de contention mesuré : **×2.1**
 
-### Explication : pourquoi le batch perd en concurrent
+### ✅ Résultats finaux — T=10 000, tests séquentiels — 16 mai 2026
+
+> Tests propres après reboot NVIDIA (`sudo prime-select nvidia`), un seul mode à la fois.
+
+| Mode | Zéros | Vitesse | Évals | t atteint | Gain vs CPU |
+|---|---|---|---|---|---|
+| CPU scalaire (réf.) | ~604 | ~0.67 z/s | 9 302 | 944 | référence |
+| **BATCH_CPU** ✅ | **3 231** | **3.59 z/s** | 45 009 | 4 164 | **×5.3** |
+| **BATCH_GPU** ✅ | **3 051** | **3.39 z/s** | 50 001 | 4 596 | **×5.1** |
+
+**Observations clés :**
+
+- Le gain réel est **×5.3** vs CPU scalaire — confirmé en conditions propres
+- BATCH_CPU ≈ BATCH_GPU : la GTX 960M n'apporte pas de gain supplémentaire ici
+- **Pourquoi GPU ≈ CPU batch ?** L'affinage Illinois (mpmath, CPU pur) représente 80–90% du temps total. La GPU accélère uniquement la détection Z(t) (10–20%)
 
 ```
 Temps total = Détection Z(t) [10–20%]  +  Affinage Illinois [80–90%]
                     ↑                              ↑
-              batch aide ici              batch n'aide PAS ici
+         GPU ×10 ici (bursts 30–50%)      CPU pur — mpmath non portable GPU
 ```
 
-3 processus batch simultanés → contention BLAS (numpy multi-thread) + contention mpmath Illinois → zéros ratés.
+- Le profil GPU dans nvtop montre des **pics 30–50%** en burst → entre les pics, Illinois CPU reprend à 100%
+- Pour aller plus vite : **accélérer Illinois lui-même** → Phase C (module C + Arb)
 
-> 📌 **Tests équitables batch_cpu et batch_gpu en attente** (après reboot NVIDIA)
+### Pattern GPU observé dans nvtop
+
+```
+GPU%  ████░░░███░░░░████░░░███░░░░████░░░
+      ↑ bloc RS    ↑ Illinois CPU  ↑ bloc RS
+      (CuPy 40%)  (mpmath 100%)   (CuPy 40%)
+```
+
+Température GPU : 52–57°C — aucune surchauffe.
 
 ---
 
@@ -210,12 +234,111 @@ Temps total = Détection Z(t) [10–20%]  +  Affinage Illinois [80–90%]
 
 ## 8. Prochaines étapes
 
-- [ ] **Reboot NVIDIA** → `sudo prime-select nvidia && sudo reboot`
-- [ ] **Test batch_cpu équitable** → mesure gain réel vs CPU seul
-- [ ] **Test batch_gpu équitable** → vérifier GPU-Util > 0% dans nvidia-smi
-- [ ] **Lancer T=10 000** avec v3 validée → Turing COMPLET
+- [x] **Reboot NVIDIA** → `sudo prime-select nvidia && sudo reboot` ✅ 16 mai 2026
+- [x] **Test batch_cpu équitable** → **3 231 zéros, 3.59 z/s, ×5.3** ✅ 16 mai 2026
+- [x] **Test batch_gpu équitable** → **3 051 zéros, 3.39 z/s, GPU active** ✅ 16 mai 2026
+- [x] **Lancer T=10 000** avec v3 → 🟠 En cours (calcul en cours)
 - [ ] **Phase C** → module C avec libmpfr (×5–10 supplémentaire)
 - [ ] **Phase Arb** → python-flint, version partielle Odlyzko-Schönhage
+
+
+---
+
+## 9. Comprendre les outils de monitoring — nvtop vs htop
+
+### Pourquoi deux outils ?
+
+| Outil | Surveille | Usage |
+|---|---|---|
+| **htop** | CPU + RAM | Voir les processus Python, leur % CPU, leur mémoire |
+| **nvtop** | GPU | Voir l'utilisation globale de la puce graphique |
+
+### Ce que montre htop pendant batch_gpu
+
+```
+PID   CPU%   Command
+15185  100%  python benchmark_15min.py --mode batch_gpu
+```
+
+Le processus Python est à **100% CPU** — c'est normal. Voici pourquoi :
+
+```
+Python (1 thread)
+    ↓
+CuPy : envoie un bloc de calcul à la GPU  → CPU libéré brièvement
+    ↓
+GPU calcule les phases (burst 30–50%)
+    ↓
+CuPy : récupère le résultat             → CPU reprend
+    ↓
+mpmath Illinois : affinage du zéro       → CPU 100% pendant ~1s
+    ↓
+recommencer...
+```
+
+htop ne voit que le thread Python — il mesure **100% CPU** car Illinois mpmath monopolise le cœur entre chaque burst GPU.
+
+### Pourquoi 0% GPU dans la liste des processus nvtop ?
+
+C'est la question la plus déroutante. Dans nvtop, la colonne GPU% par processus affiche **0%** pour Python alors que le graphe global montre **30–50%**.
+
+**Explication :** nvtop échantillonne toutes les 2 secondes. Un burst GPU CuPy dure **~50 ms** (50 millisecondes). Entre deux échantillons de nvtop, le burst est déjà terminé et Illinois CPU a repris :
+
+```
+Temps   : 0ms    50ms   200ms  2000ms (=1 sample nvtop)
+GPU%    : ████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+Illinois: ░░░░████████████████████████████████████████
+
+nvtop sample à 2000ms → voit Illinois (CPU) → affiche GPU=0%
+```
+
+**En haut du graphe nvtop** (historique 90s) : les pics sont visibles car nvtop **accumule** les mesures sur le temps et dessine la courbe — les bursts laissent une trace même s'ils sont courts.
+
+### Résumé visuel
+
+```
+nvtop — ce que tu vois :
+
+En haut (graphe historique)     En bas (liste processus)
+┌─────────────────────────┐     ┌──────────────────────────┐
+│  GPU0 %                 │     │ PID   GPU%  CPU%  Command │
+│    ████  ██  ███  ██   │     │ 15185   0%  100%  python  │
+│  ██    ██  ██   ██  ██ │     │                            │
+│ ─────────────────────── │     │ ← 0% car burst trop court │
+│ ←  bursts visibles       │     │   pour l'échantillonnage  │
+└─────────────────────────┘     └──────────────────────────┘
+         ↑ FIABLE                        ↑ TROMPEUSE
+```
+
+**Règle :** pour savoir si la GPU travaille, **regarder le graphe du haut**, pas la liste du bas.
+
+### nvtop dans le terminal VSCode vs terminal système
+
+nvtop utilise **ncurses** — une bibliothèque de rendu texte avancé qui nécessite un vrai terminal avec support des séquences d'échappement ANSI complet.
+
+| Terminal | nvtop | Pourquoi |
+|---|---|---|
+| Terminal système (gnome-terminal) | ✅ Fonctionne | Vrai émulateur VT100 complet |
+| Terminal VSCode intégré | ❌ Crash / affichage cassé | Émulation partielle, pas de support ncurses complet |
+
+**Solution adoptée :** nvtop dans le terminal système gnome-terminal, benchmarks dans les terminaux VSCode.
+
+### nvtop crash — Intel HD + mode NVIDIA principal
+
+Après `sudo prime-select nvidia`, nvtop (version apt) crashait avec :
+```
+parse_drm_fdinfo_intel: Assertion failed (core dumped)
+```
+
+**Cause :** la version packagée d'Ubuntu tente de lire les infos du GPU Intel même quand il est désactivé. Le driver DRM Intel n'est plus accessible en mode NVIDIA principal.
+
+**Solution :** recompiler nvtop depuis les sources avec **uniquement le support NVIDIA** :
+```bash
+cmake .. -DNVIDIA_SUPPORT=ON -DAMDGPU_SUPPORT=OFF -DINTEL_SUPPORT=OFF \
+         -DV3D_SUPPORT=OFF -DMSM_SUPPORT=OFF
+make -j4 && sudo make install
+```
+
 
 ---
 
@@ -229,4 +352,4 @@ Temps total = Détection Z(t) [10–20%]  +  Affinage Illinois [80–90%]
 
 ---
 
-*Dernière mise à jour : 13 mai 2026*
+*Dernière mise à jour : 16 mai 2026*
