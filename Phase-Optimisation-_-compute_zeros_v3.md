@@ -228,7 +228,7 @@ Température GPU : 52–57°C — aucune surchauffe.
 - [`src/calculs/optimisation/benchmark_15min.py`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/calculs/optimisation/benchmark_15min.py)
 
 ### Rapport d'analyse
-- [`pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf) — 12 pages, formules LaTeX
+- [`pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf) — 12 pages, formules LaTeX
 
 ---
 
