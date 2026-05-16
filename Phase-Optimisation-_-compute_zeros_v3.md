@@ -1,9 +1,9 @@
 # Phase Optimisation — `compute_zeros_v3.py`
 
-> **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Étape-1-–-Calcul-des-zéros-non-triviaux)  
+> **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Étape-1-_-Calcul-des-zéros-non-triviaux)  
 > **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0_20260511-5.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf)  
 > **Date :** 11–16 mai 2026  
-> **Statut :** 🟠 En cours — `compute_zeros_v3` T=10 000 en calcul · Phase C (module C) à venir
+> **Statut :** 🟠 En cours — `compute_zeros_v3` T=10 000 lancé 16 mai 23h04 · Phase C à venir
 
 ---
 
@@ -237,7 +237,7 @@ Température GPU : 52–57°C — aucune surchauffe.
 - [x] **Reboot NVIDIA** → `sudo prime-select nvidia && sudo reboot` ✅ 16 mai 2026
 - [x] **Test batch_cpu équitable** → **3 231 zéros, 3.59 z/s, ×5.3** ✅ 16 mai 2026
 - [x] **Test batch_gpu équitable** → **3 051 zéros, 3.39 z/s, GPU active** ✅ 16 mai 2026
-- [x] **Lancer T=10 000** avec v3 → 🟠 En cours (calcul en cours)
+- [x] **Lancer T=10 000** avec v3 → 🟠 En cours depuis 16 mai 23h04
 - [ ] **Phase C** → module C avec libmpfr (×5–10 supplémentaire)
 - [ ] **Phase Arb** → python-flint, version partielle Odlyzko-Schönhage
 
@@ -340,6 +340,155 @@ make -j4 && sudo make install
 ```
 
 
+
+---
+
+## 10. Lancement compute_zeros_v3 — T=10 000 (en cours)
+
+> **Date :** 16 mai 2026 — 23h04  
+> **Statut :** 🟠 En cours de calcul
+
+### Configuration du run
+
+```
+T_MIN           = 14.0
+T_MAX           = 10 000
+STEP (RS)       = 0.1  (adaptatif)
+TOL_AFFINAGE    = 1e-12
+DPS_AFFINAGE    = 35
+N workers       = 4
+N zéros attendus = 10 142
+Dossier         = calculs/v3_T10000_20260516_230419
+```
+
+### Segments des 4 workers
+
+| Worker | Segment | 
+|---|---|
+| 0 | [14.0, 2510.9] |
+| 1 | [2510.1, 5007.4] |
+| 2 | [5006.6, 7503.9] |
+| 3 | [7503.1, 10000.0] |
+
+### Problème CUDA + multiprocessing — cudaErrorInitializationError
+
+Au démarrage, les 4 workers affichent :
+
+```
+⚠️  GPU erreur runtime : cudaErrorInitializationError: initialization error
+    → Bascule automatique sur CPU numpy
+    → Fix : sudo apt-get install cuda-nvrtc-11-2
+```
+
+**Cause technique :**
+
+CUDA ne supporte pas la réinitialisation après un `fork()` Unix.
+`multiprocessing.Pool` crée les workers par fork — le contexte CUDA du
+processus principal est copié mais invalide dans les workers :
+
+```
+Processus principal
+    CuPy initialisé (CUDA context valide) ✅
+    ↓ fork()
+Worker 0  ← copie du contexte CUDA → invalide ❌ cudaErrorInitializationError
+Worker 1  ← copie du contexte CUDA → invalide ❌
+Worker 2  ← copie du contexte CUDA → invalide ❌
+Worker 3  ← copie du contexte CUDA → invalide ❌
+```
+
+**Conséquence :** les workers basculent sur le fallback CPU numpy — 
+comportement identique au benchmark batch_cpu (3.5 z/s par worker).
+
+**Fix futur (Phase C) :** initialiser CuPy **après** le fork, à l'intérieur 
+de chaque worker, pas dans le processus principal.
+
+**Impact sur le calcul actuel :** aucun — les 4 workers CPU batch tournent
+normalement à ~90% CPU chacun.
+
+---
+
+## 11. Processus, threads et threads internes — comprendre htop
+
+Lors du lancement de v3, htop montre ~20 lignes pour un seul programme.
+Voici l'explication complète.
+
+### Définitions fondamentales
+
+**Un processus** = programme indépendant avec sa propre mémoire isolée.  
+**Un thread** = tâche qui tourne dans un processus, partageant sa mémoire.
+
+```
+PROCESSUS A (mémoire propre)       PROCESSUS B (mémoire propre)
+┌──────────────────────────┐       ┌──────────────────────────┐
+│  Thread 1  │  Thread 2   │       │  Thread 1  │  Thread 2   │
+└──────────────────────────┘       └──────────────────────────┘
+        ↑ isolé complètement               ↑ isolé complètement
+```
+
+### Architecture réelle dans compute_zeros_v3.py
+
+```
+Processus principal (BLANC htop)
+│   Lance multiprocessing.Pool(4)
+│   Attend les résultats
+│
+├── Worker 0 (BLANC) — processus indépendant, mémoire isolée
+│       ├── Thread BLAS (VERT) — calcul matriciel numpy
+│       ├── Thread BLAS (VERT) — calcul matriciel numpy
+│       └── Thread BLAS (VERT) — calcul matriciel numpy
+│
+├── Worker 1 (BLANC) — processus indépendant
+│       ├── Thread BLAS (VERT)
+│       ├── Thread BLAS (VERT)
+│       └── Thread BLAS (VERT)
+│
+├── Worker 2 (BLANC)
+└── Worker 3 (BLANC)
+```
+
+**Total visible dans htop : ~17-20 lignes** pour un seul programme.
+
+### Pourquoi multiprocessing (pas threads) pour les workers ?
+
+```
+Threads Python    → partagent la mémoire GMP/mpmath → corruption → crash ❌
+Processus séparés → mémoire isolée                  → GMP sûr    → OK   ✅
+```
+
+### Pourquoi numpy crée des threads internes BLAS (VERT) ?
+
+`np.dot(cos_phases, inv_sqn)` appelle BLAS (Basic Linear Algebra Subprograms).
+BLAS parallélise automatiquement la multiplication matricielle sur plusieurs
+threads pour exploiter les instructions SIMD (AVX2) du CPU :
+
+```python
+np.dot(matrice_MxN, vecteur_N)
+    ↓ BLAS décompose automatiquement
+Thread 1 → lignes 0..M/3
+Thread 2 → lignes M/3..2M/3
+Thread 3 → lignes 2M/3..M
+```
+
+### Tableau récapitulatif
+
+| | Processus (BLANC) | Thread interne (VERT) |
+|---|---|---|
+| Mémoire | Séparée et isolée | Partagée avec le parent |
+| Création | Lent (~100ms) | Rapide (~1ms) |
+| Crash | Isolé (n'affecte pas les autres) | Peut planter tout le processus |
+| Utilisé pour | Workers mpmath Illinois | Calcul matriciel BLAS numpy |
+| Visible dans htop | ✅ Oui | ✅ Oui (indenté sous le parent) |
+
+### Load average observé
+
+```
+Load average : 8.11  (4 workers × ~2 threads actifs chacun)
+```
+
+Normal avec 4 processus intensifs — la machine est utilisée au maximum
+de sa capacité de calcul.
+
+
 ---
 
 ## Références
@@ -352,4 +501,4 @@ make -j4 && sudo make install
 
 ---
 
-*Dernière mise à jour : 16 mai 2026*
+*Dernière mise à jour : 16 mai 2026 — 23h10*
