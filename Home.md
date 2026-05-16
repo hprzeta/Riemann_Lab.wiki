@@ -16,7 +16,7 @@
 | [🖥️ Guide Vscode WorkSpaces](🖥%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
 | [📐 Symboles mathématiques](📐-Tableau-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
-| [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros (V1)— crash t≈432, 10142 zéros (V2), optimisation en cours (V3) |
+| [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés (V1)— crash t≈432, 10142 zéros validés (V2), optimisation en cours (V3) |
 | [📚 Partie 1 — La Théorie de l'Étape 1](📚-Partie-1-_-La-Théorie-Étape-1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
 | [Étape 2 — Visualisations avancées](Étape-2-–-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
 | [Étape 3 — Intelligence artificielle](Étape-3-–-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
@@ -31,7 +31,8 @@
 ✅ Théorie          ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
 ✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
 🟡 Étape 1          206 zéros calculés en v1 — overflow à t≈432  
-                    Correction et 10142 zéros validés en v2, Phase d'optimisation en cours en v3
+                    Correction et 10142 zéros validés en v2
+                    Phase d'optimisation en cours en v3
 ⚪ Étape 2          Visualisations avancées
 ⚪ Étape 3          IA — ZetaCoeffNet, FrobeniusLearner
 ⚪ Étape 4          Preuves formelles Lean 4
