@@ -32,7 +32,7 @@
 ✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
 🟡 Étape 1          206 zéros calculés en v1 — overflow à t≈432  
                     Correction et 10142 zéros validés en v2
-                    Phase d'optimisation en cours en v3
+                    Phase d'optimisation time en cours en v3
 ⚪ Étape 2          Visualisations avancées
 ⚪ Étape 3          IA — ZetaCoeffNet, FrobeniusLearner
 ⚪ Étape 4          Preuves formelles Lean 4
@@ -74,7 +74,7 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 | 4 | 30.424876125859512 | 0.00e+00 ✅ |
 | 5 | 32.935061587739185 | 0.00e+00 ✅ |
 | 6 | 37.586178158825675 | 7.11e-15 ✅ |
-| … | V1 jusqu'à t≈432 | 206 zéros validés . Crash overflow ❌ |
+| … | V1 jusqu'à t≈432 | 206 zéros calculés. Arrêt crash overflow ❌ |
 | … | V2 totalité t=9998 | 10 142 zéros validés en 21h  ✅ |
 | … | V3 totalité t=9998 | Optimisation V2 en cours, Objectif ≈ 45 mn 🟡 |
 
