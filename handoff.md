@@ -207,18 +207,39 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf
 
 #### 1. LLM — Modèles locaux (via Ollama)
 
-| Modèle | Statut | Rôle | VRAM |
-|---|---|---|---|
-| `mathstral` | ✅ installé | Spécialiste maths — raisonnement ζ, formules | ~4 GB |
-| `deepseek-coder:6.7b` | ✅ installé | Génération code Python/C | ~4 GB |
-| `phi3:mini` | ✅ installé | Modèle léger — tâches simples, réponses rapides | ~2 GB |
-| `deepseek-math:7b` | 🔜 À installer | **Meilleur LLM math local** — calculs symboliques | ~4 GB |
-| `qwen2.5-coder:7b` | 🔜 À installer | Excellent code Python/C — alternative à deepseek-coder | ~4 GB |
+> Tous les modèles sont sur `/mnt/data/models_ia/ollama/` — configuré via `OLLAMA_MODELS` dans `.bashrc`.  
+> GPU forcé via `OLLAMA_CUDA=1` dans `.bashrc`.  
+> ⚠️ **Un seul modèle à la fois** — 4 GB VRAM GTX 960M.
+
+| Modèle | Taille | Statut | Rôle | Priorité |
+|---|---|---|---|---|
+| `mathstral:latest` | 4.1 GB | ✅ installé | Maths + ζ(s) — raisonnement symbolique | 1 |
+| `deepseek-coder:6.7b` | 3.8 GB | ✅ installé | Code Python/C — génération et debug | 2 |
+| `qwen3:4b` | ~2.5 GB | ✅ installé | Polyvalent rapide — tâches légères et code | 3 |
+| `deepseek-math:7b` | ~3.8 GB | 🔜 À installer | **Meilleur raisonnement math pur** | 4 |
+| `phi3:mini` | ~2.3 GB | 🔜 À installer | Modèle ultra-léger — réponses rapides | 5 |
 
 ```bash
+# Installer les 2 manquants
 ollama pull deepseek-math:7b
-ollama pull qwen2.5-coder:7b
+ollama pull phi3:mini
 ```
+
+**Configuration `.bashrc` validée (19 mai 2026) :**
+```bash
+export OLLAMA_MODELS=/mnt/data/models_ia/ollama   # ✅ modèles sur /mnt/data
+export OLLAMA_CUDA=1                               # ✅ GPU NVIDIA forcé
+export PATH="$HOME/.local/bin:$PATH"              # ✅ binaires locaux
+```
+
+**Espace disque `/mnt/data` :**
+```
+Partition : /dev/sda4 — 651 GB total — 43 GB utilisés — 576 GB libres
+Modèles actuels : ~10 GB utilisés (3 modèles)
+Après install complète : ~24 GB utilisés (5 modèles)
+```
+
+**Note canirun.ai :** le site détecte GTX 960 2 GB (erreur WebGPU) → utiliser GTX 970 4 GB dans le dropdown pour une estimation correcte.
 
 #### LLM en ligne (pas d'installation — utiliser via navigateur)
 
@@ -378,15 +399,17 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 
 ## 🚀 Prochaine session — reprendre ici
 
-> **État au 18 mai 2026 :**  
-> `compute_zeros_v3` lancé sur T=10 000 (🟠 en calcul).  
-> BATCH_CPU validé à ×5.3, GPU active (bursts 30–50%), Illinois toujours goulot d'étranglement.  
-> Phase C (module C + libmpfr) est la prochaine priorité technique pour dépasser 5–10 z/s.
+> **État au 19 mai 2026 :**  
+> Stack Ollama partiellement configurée — 3 modèles installés sur `/mnt/data`.  
+> `.bashrc` validé : `OLLAMA_MODELS` + `OLLAMA_CUDA=1` + tous les alias `zeta-*`.  
+> Branches Git : convention `Riemann_Lab_*` en place — `phase-C-core` → `Riemann_Lab_C`.  
+> Second Cerveau IA : architecture définie, installation RAG/ChromaDB à démarrer.
 
 **Reprendre avec :**
-1. Vérifier le résultat du run T=10 000 (CSV + log + Turing)
-2. Si OK → fix wiki (lien PDF) + push
-3. Démarrer Phase C : prototype module C pour Illinois
-4. Générer rapport de transition v3→v4 (`.md` + `pdflatex`)
+1. Installer les 2 modèles manquants : `ollama pull deepseek-math:7b` + `ollama pull phi3:mini`
+2. Vérifier le run `compute_zeros_v3` T=10 000 (CSV + log + Turing)
+3. Démarrer le Second Cerveau — Phase 1 : installer ChromaDB + LlamaIndex + ingérer le wiki
+4. Fix lien PDF cassé dans le wiki + `git push origin master`
+5. Connecter MCP Context7 dans Claude
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
