@@ -201,30 +201,130 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf
 - [ ] Agent Skills → routines réutilisables
 - [ ] Agent capable de : publier sur `hprzeta.github.io/Riemann_Lab/`, générer rapports v→v+1, envoyer résultats à `hprzeta@protomail.com`, collaborer avec IA universitaires spécialisées
 
-### 🤖 Stack IA locale — état et feuille de route
+### 🤖 Stack complète — Second Cerveau IA
 
-| Outil | Statut | Rôle dans le projet |
-|---|---|---|
-| **Ollama** | ✅ installé et configuré | Serveur LLM local — API REST port 11434 |
-| `mathstral` | ✅ téléchargé | Modèle spécialisé maths — calculs symboliques, raisonnement ζ |
-| `deepseek-coder:6.7b` | ✅ téléchargé | Génération et analyse de code Python/C |
-| `phi3:mini` | ✅ téléchargé | Modèle léger et rapide — tâches simples |
-| **LM Studio** | 🔜 À installer (Objectif 2) | GUI desktop + API compatible OpenAI |
+---
 
-**Pourquoi LM Studio pour l'Objectif 2 :**
-- Expose une API **compatible OpenAI** → intégration directe avec LangChain, CrewAI, AutoGen
-- Interface graphique pour tester/comparer les modèles sans terminal
-- Même modèles GGUF qu'Ollama, supporte CUDA GTX 960M
-- Brique clé pour construire l'agent autonome de recherche mathématique
+#### 1. LLM — Modèles locaux (via Ollama)
+
+| Modèle | Statut | Rôle | VRAM |
+|---|---|---|---|
+| `mathstral` | ✅ installé | Spécialiste maths — raisonnement ζ, formules | ~4 GB |
+| `deepseek-coder:6.7b` | ✅ installé | Génération code Python/C | ~4 GB |
+| `phi3:mini` | ✅ installé | Modèle léger — tâches simples, réponses rapides | ~2 GB |
+| `deepseek-math:7b` | 🔜 À installer | **Meilleur LLM math local** — calculs symboliques | ~4 GB |
+| `qwen2.5-coder:7b` | 🔜 À installer | Excellent code Python/C — alternative à deepseek-coder | ~4 GB |
 
 ```bash
-# Installation LM Studio (quand Objectif 2 démarré)
-# Télécharger depuis : https://lmstudio.ai/
-# Puis activer le serveur local sur port 1234
-# API endpoint : http://localhost:1234/v1 (compatible OpenAI)
+ollama pull deepseek-math:7b
+ollama pull qwen2.5-coder:7b
 ```
 
-> **Stratégie :** Ollama reste pour les calculs automatisés (scripts Python), LM Studio pour l'agent interactif et la collaboration avec IA universitaires.
+#### LLM en ligne (pas d'installation — utiliser via navigateur)
+
+| Outil | Usage dans le projet |
+|---|---|
+| **Claude*** | Cerveau principal de session — mémoire, structure, maths longues |
+| **Perplexity*** | Recherche web + arXiv + prépublications récentes |
+| **Kimi*** | Lecture de longs documents PDF (Titchmarsh, Odlyzko) |
+| **DeepSeek*** | Raisonnement mathématique alternatif |
+| `canirun.ai` | Vérifier si un modèle tourne sur GTX 960M avant de le télécharger |
+| `whichllm` | Comparer les LLM pour choisir le bon pour chaque tâche |
+
+#### LLM — Objectif 2 uniquement
+
+| Outil | Rôle futur |
+|---|---|
+| **LM Studio** | GUI desktop + API OpenAI-compatible → LangChain, CrewAI, AutoGen |
+| **Cursor** | IDE IA — si VSCode + Claude ne suffit plus |
+| **llm council** | Faire débattre plusieurs LLM — agent collaboratif multi-modèles |
+
+---
+
+#### 2. Skills Claude
+
+| Skill | Statut | Rôle |
+|---|---|---|
+| `riemann-lab` | ✅ en place | Mémoire projet — KaTeX, wiki, Python, Git |
+| `code-review` | 🔜 À activer | Audit automatique du code Python/C |
+| `security-review` | 🔜 À activer | Vérification sécurité des scripts |
+| `skills.sh` | 🔜 À explorer | Dépôt de skills communautaires pour Claude |
+| `mattpocock/skills` | 🔜 Objectif 2 | Skills TypeScript — interface web de l'agent futur |
+
+---
+
+#### 3. MCP (Model Context Protocol)
+
+| Outil | Statut | Rôle |
+|---|---|---|
+| **Context7** | 🔜 À connecter | Injecte la doc à jour (mpmath, numpy, LlamaIndex) dans Claude |
+
+```bash
+# Connexion via le menu MCP de Claude
+# → chercher "Context7" → connecter
+```
+
+---
+
+#### 4. RAG — Second Cerveau (pipeline d'ingestion)
+
+| Outil | Statut | Rôle |
+|---|---|---|
+| **LlamaIndex** | 🔜 À installer | RAG simple — ingérer PDFs + wiki + GitHub |
+| **ChromaDB** | 🔜 À installer | Base vectorielle locale — `~/projet_zeta/brain/` |
+| **sentence-transformers** | 🔜 À installer | Embeddings locaux CPU/GPU |
+| **LangChain** | 🔜 Objectif 2 | Framework agent complet — plus complexe que LlamaIndex |
+
+```bash
+pip install llama-index chromadb sentence-transformers
+```
+
+Sources à ingérer : wiki Riemann_Lab · PDFs (Titchmarsh, Odlyzko, rapports) · code src/ · transcripts YouTube (3Blue1Brown, etc.) · LMFDB
+
+---
+
+#### 5. Tools & Automatisation
+
+| Outil | Statut | Rôle |
+|---|---|---|
+| **Manim** | 🔜 À installer | Animations mathématiques pro (style 3Blue1Brown) — visualiser ζ(s), Z(t) |
+| **airllm** | 🔜 À installer | Faire tourner des gros LLM en 8 GB RAM par segmentation mémoire |
+| **n8n** (Docker) | 🔜 Objectif 2 | Automatisation no-code : GitHub → mail → calculs → publication |
+| **llmfit** | 🔜 Objectif 2 | Fine-tuning LLM sur tes données zêta |
+| **Ollama** (Docker) | 🔜 Objectif 2 | Isoler l'environnement Ollama en conteneur |
+| `build-your-own-x` | 🔜 À consulter | Construire RAG, agent, LLM from scratch — ressource formation |
+
+```bash
+pip install manim airllm
+```
+
+---
+
+#### 6. Formation
+
+| Ressource | Statut | Usage |
+|---|---|---|
+| **roadmap.sh*** | 🔜 À consulter | Roadmaps Python, IA, agents — structurer l'apprentissage |
+| **build-your-own-x*** | 🔜 À consulter | Implémenter RAG, agent, LLM from scratch |
+| **Anthropic Skilljar** | 🔜 Prioritaire Obj 2 | Claude Code 101 → MCP → Subagents → Agent Skills |
+
+---
+
+#### Récapitulatif — installer maintenant vs plus tard
+
+```
+── Maintenant (Objectif 1) ──────────────────────────────────────
+pip install manim airllm llama-index chromadb sentence-transformers
+ollama pull deepseek-math:7b
+ollama pull qwen2.5-coder:7b
+Connecter MCP Context7 dans Claude
+
+── Objectif 2 (agent autonome) ──────────────────────────────────
+pip install langchain n8n llmfit
+Installer LM Studio (https://lmstudio.ai)
+Installer Docker + Ollama container
+Cours Anthropic Skilljar
+```
 
 ---
 
