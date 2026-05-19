@@ -201,6 +201,31 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf
 - [ ] Agent Skills → routines réutilisables
 - [ ] Agent capable de : publier sur `hprzeta.github.io/Riemann_Lab/`, générer rapports v→v+1, envoyer résultats à `hprzeta@protomail.com`, collaborer avec IA universitaires spécialisées
 
+### 🤖 Stack IA locale — état et feuille de route
+
+| Outil | Statut | Rôle dans le projet |
+|---|---|---|
+| **Ollama** | ✅ installé et configuré | Serveur LLM local — API REST port 11434 |
+| `mathstral` | ✅ téléchargé | Modèle spécialisé maths — calculs symboliques, raisonnement ζ |
+| `deepseek-coder:6.7b` | ✅ téléchargé | Génération et analyse de code Python/C |
+| `phi3:mini` | ✅ téléchargé | Modèle léger et rapide — tâches simples |
+| **LM Studio** | 🔜 À installer (Objectif 2) | GUI desktop + API compatible OpenAI |
+
+**Pourquoi LM Studio pour l'Objectif 2 :**
+- Expose une API **compatible OpenAI** → intégration directe avec LangChain, CrewAI, AutoGen
+- Interface graphique pour tester/comparer les modèles sans terminal
+- Même modèles GGUF qu'Ollama, supporte CUDA GTX 960M
+- Brique clé pour construire l'agent autonome de recherche mathématique
+
+```bash
+# Installation LM Studio (quand Objectif 2 démarré)
+# Télécharger depuis : https://lmstudio.ai/
+# Puis activer le serveur local sur port 1234
+# API endpoint : http://localhost:1234/v1 (compatible OpenAI)
+```
+
+> **Stratégie :** Ollama reste pour les calculs automatisés (scripts Python), LM Studio pour l'agent interactif et la collaboration avec IA universitaires.
+
 ---
 
 ## 🌿 Architecture des branches Git
