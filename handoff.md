@@ -311,13 +311,26 @@ Sources à ingérer : wiki Riemann_Lab · PDFs (Titchmarsh, Odlyzko, rapports) �
 | **Manim** | 🔜 À installer | Animations mathématiques pro (style 3Blue1Brown) — visualiser ζ(s), Z(t) |
 | **airllm** | 🔜 À installer | Faire tourner des gros LLM en 8 GB RAM par segmentation mémoire |
 | **n8n** (Docker) | 🔜 Objectif 2 | Automatisation no-code : GitHub → mail → calculs → publication |
+| **Flowise** | 🔜 Fin Obj 1 | ⭐ Low-code pour construire le Second Cerveau visuellement — Ollama + ChromaDB en drag & drop |
+| **Activepieces** | 🔜 Objectif 2 | Automatisation simple open-source (alternative Zapier) — notifications, publications |
 | **llmfit** | 🔜 Objectif 2 | Fine-tuning LLM sur tes données zêta |
 | **Ollama** (Docker) | 🔜 Objectif 2 | Isoler l'environnement Ollama en conteneur |
+| **claw-code** | 🔜 Objectif 2 | Agent CLI open-source (réécriture Rust de Claude Code leaké) — supporte Ollama + skills locaux |
 | `build-your-own-x` | 🔜 À consulter | Construire RAG, agent, LLM from scratch — ressource formation |
 
 ```bash
+# Maintenant
 pip install manim airllm
+
+# Flowise (fin Objectif 1 — Second Cerveau visuel)
+npx flowise start   # interface web : http://localhost:3000
+
+# Objectif 2
+# n8n    → docker run -p 5678:5678 n8nio/n8n
+# claw-code → git clone https://github.com/ultraworkers/claw-code
 ```
+
+> **Priorité low-code :** Flowise d'abord (Second Cerveau) → n8n ensuite (automatisation complète) → Activepieces (notifications légères).
 
 ---
 
@@ -325,8 +338,8 @@ pip install manim airllm
 
 | Ressource | Statut | Usage |
 |---|---|---|
-| **roadmap.sh*** | 🔜 À consulter | Roadmaps Python, IA, agents — structurer l'apprentissage |
-| **build-your-own-x*** | 🔜 À consulter | Implémenter RAG, agent, LLM from scratch |
+| **roadmap.sh** | 🔜 À consulter | Roadmaps Python, IA, agents — structurer l'apprentissage |
+| **build-your-own-x** | 🔜 À consulter | Implémenter RAG, agent, LLM from scratch |
 | **Anthropic Skilljar** | 🔜 Prioritaire Obj 2 | Claude Code 101 → MCP → Subagents → Agent Skills |
 
 ---
@@ -337,14 +350,20 @@ pip install manim airllm
 ── Maintenant (Objectif 1) ──────────────────────────────────────
 pip install manim airllm llama-index chromadb sentence-transformers
 ollama pull deepseek-math:7b
-ollama pull qwen2.5-coder:7b
+ollama pull phi3:mini
 Connecter MCP Context7 dans Claude
+npx flowise start   ← Second Cerveau visuel
+
+── Fin Objectif 1 ───────────────────────────────────────────────
+Ingérer wiki + PDFs + YouTube dans ChromaDB via LlamaIndex
+Requêtes RAG depuis brain_query.py
 
 ── Objectif 2 (agent autonome) ──────────────────────────────────
-pip install langchain n8n llmfit
-Installer LM Studio (https://lmstudio.ai)
-Installer Docker + Ollama container
-Cours Anthropic Skilljar
+pip install langchain llmfit
+Installer LM Studio       → https://lmstudio.ai
+Installer Docker          → Ollama container + n8n + Activepieces
+git clone claw-code       → https://github.com/ultraworkers/claw-code
+Cours Anthropic Skilljar  → Claude Code 101 → MCP → Subagents
 ```
 
 ---
@@ -400,16 +419,19 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 ## 🚀 Prochaine session — reprendre ici
 
 > **État au 19 mai 2026 :**  
-> Stack Ollama partiellement configurée — 3 modèles installés sur `/mnt/data`.  
+> Stack Ollama : 3 modèles installés sur `/mnt/data` (mathstral, deepseek-coder, qwen3:4b).  
 > `.bashrc` validé : `OLLAMA_MODELS` + `OLLAMA_CUDA=1` + tous les alias `zeta-*`.  
 > Branches Git : convention `Riemann_Lab_*` en place — `phase-C-core` → `Riemann_Lab_C`.  
-> Second Cerveau IA : architecture définie, installation RAG/ChromaDB à démarrer.
+> Second Cerveau IA : architecture définie, stack complète documentée.  
+> Low-code : Flowise (Second Cerveau) + n8n + Activepieces + claw-code ajoutés.  
+> handoff.md déposé dans le wiki (`Riemann_Lab.wiki/`) — branche `master`.
 
 **Reprendre avec :**
-1. Installer les 2 modèles manquants : `ollama pull deepseek-math:7b` + `ollama pull phi3:mini`
+1. `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
 2. Vérifier le run `compute_zeros_v3` T=10 000 (CSV + log + Turing)
-3. Démarrer le Second Cerveau — Phase 1 : installer ChromaDB + LlamaIndex + ingérer le wiki
-4. Fix lien PDF cassé dans le wiki + `git push origin master`
+3. Démarrer le Second Cerveau Phase 1 : `pip install llama-index chromadb sentence-transformers`
+4. Lancer Flowise : `npx flowise start` — connecter Ollama + ChromaDB visuellement
 5. Connecter MCP Context7 dans Claude
+6. Fix lien PDF cassé dans le wiki + `git push origin master`
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
