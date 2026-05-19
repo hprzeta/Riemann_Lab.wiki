@@ -89,6 +89,7 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 | Branche | Rôle |
 |---------|------|
 | `Riemann_Lab_IA` ⭐ | Développement principal — Local Python 3.12, Zeta_env |
+| `Riemann_Lab_C` | Développement C -Optimisation (Phase C — Illinois en C/libmpfr)  |
 | `Riemann_Lab_Test` | Expérimentations occasionnelles, Inline Tests, CodeSpaces |
 | `main` | Branche stable de référence |
 
