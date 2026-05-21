@@ -1,3 +1,6 @@
+# 🗂️ Arbre du projet — Riemann_Lab
+
+```
 /home/riemann/projet_zeta
 ├── config
 │   ├── zeros_config1.yaml
@@ -317,3 +320,4 @@
 ├── CLAUDE.md
 ├── CONTRIBUTING.md
 └── README.md
+```
