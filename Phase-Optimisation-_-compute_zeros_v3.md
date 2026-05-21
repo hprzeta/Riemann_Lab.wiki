@@ -1,6 +1,6 @@
 # Phase Optimisation — `compute_zeros_v3.py`
 
-> **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Étape-1-_-Calcul-des-zéros-non-triviaux)  
+> **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](https://github.com/hprzeta/Riemann_Lab/wiki/%C3%89tape-1-%E2%80%93-Calcul-des-z%C3%A9ros-non-triviaux)  
 > **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0_20260511-5.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf)  
 > **Date :** 11–21 mai 2026  
 > **Statut :** ✅ **TERMINÉE** — 10 142 zéros · Turing COMPLET · LMFDB 19/20 · Phase C à venir
