@@ -1,4 +1,7 @@
-# 🗂️ Arbre du projet — Riemann_Lab
+# 🗂️ Arbre du projet — projet_zeta
+
+> Généré le 21 mai 2026 à 11:50  
+> Profondeur : L7 | Exclusions : `zeta_env`
 
 ```
 /home/riemann/projet_zeta
@@ -63,6 +66,7 @@
 │   │   └── zeros_zeta_T10000_20260424_205325.log
 │   └── T10Demo
 ├── notebooks
+├── nvtop
 ├── pdf
 │   └── optimisation
 │       └── analyse_problemes_v2_v3_phase0_20260511-5.pdf
@@ -92,13 +96,21 @@
 │   ├── handoff.md
 │   ├── Home.md
 │   ├── 🔬-Interprétation-des-résultats-de-tests.md
+│   ├── knowledge_base_obj2.md
 │   ├── 📋-methode.md
 │   ├── 🗺️-parcours-complet.md
 │   ├── 📚-Partie-1-_-La-Théorie-Étape 1.md
 │   ├── Phase-Optimisation-_-compute_zeros_v3.md
+│   ├── rapport_validation_T10000.md
+│   ├── SKILL.md
+│   ├── SKILL_phase_c.md
 │   ├── 📐-Tableau-Symboles-Mathématiques.md
 │   └── 🧮-WIKI‐-Projet-Zêta.md
 ├── scripts
+│   ├── arbre_projet_zeta_L2_20260521.md
+│   ├── arbre_projet_zeta_L2_20260521.txt
+│   ├── arbre_projet_zeta_L7_20260521.txt
+│   ├── gen_arbre.sh
 │   ├── install_zeta_complete.sh
 │   ├── monitor2.sh
 │   ├── requirements_zeta.sh
