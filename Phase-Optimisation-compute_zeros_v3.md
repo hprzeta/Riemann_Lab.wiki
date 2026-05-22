@@ -494,10 +494,10 @@ de sa capacité de calcul.
 ## Références
 
 - [Rapport complet PDF](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
-- [E.C. Titchmarsh — The Theory of the Riemann Zeta-Function, §4.12](https://archive.org/details/theoryofriemann00titc)
-- [A. Turing — Some calculations of the Riemann zeta-function (1953)](https://doi.org/10.1112/plms/s3-3.1.99)
-- [A. Odlyzko & A. Schönhage — Fast algorithms (1988)](https://doi.org/10.1090/S0002-9947-1988-0936813-0)
 - [LMFDB — Zeros of ζ(s)](https://lmfdb.org/zeros/zeta/)
+- [Titchmarsh — PDF libre](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf)
+- [Turing 1953 — Academia.edu](https://www.academia.edu/79483134/Some_Calculations_of_the_Riemann_Zeta_Function)
+- [Odlyzko & Schönhage — Semantic Scholar](https://www.semanticscholar.org/paper/Fast-algorithms-for-multiple-evaluations-of-the-Odlyzko-Sch%C3%B6nhage/e295fd063a88b8fb461f443dff86f468e107ed85)
 
 ---
 *Dernière mise à jour : 22 mai 2026 — 503 lignes*
