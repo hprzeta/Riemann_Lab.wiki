@@ -358,3 +358,6 @@ make && python test_illinois.py
 *Ce document est la base de connaissance principale pour l'agent IA autonome.*
 *À ingérer dans ChromaDB via LlamaIndex.*
 *Mettre à jour à chaque transition de version vN→vN+1.*
+
+---
+*Dernière mise à jour : 22 mai 2026 — 363 lignes*

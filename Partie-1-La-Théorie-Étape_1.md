@@ -141,3 +141,6 @@ $$\pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s) = \pi^{-(1-s)/2} \Gamma\lef
 $$\xi(s) = \underbrace{\frac{1}{2} s(s-1)}_{\text{élimine pôles}} \underbrace{\pi^{-s/2} \Gamma\left(\frac{s}{2}\right)}_{\text{facteur "gamma"}} \zeta(s)$$
 
 C'est ce facteur gamma qui **"tord"** le plan complexe pour révéler la symétrie cachée de Riemann !
+
+---
+*Dernière mise à jour : 22 mai 2026 — 146 lignes*

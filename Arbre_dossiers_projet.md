@@ -1,6 +1,3 @@
-# 🗂️ Arbre du projet — Riemann_Lab
-
-```
 /home/riemann/projet_zeta
 ├── config
 │   ├── zeros_config1.yaml
@@ -65,7 +62,7 @@
 ├── notebooks
 ├── pdf
 │   └── optimisation
-│       └── analyse_problemes_v2_v3_phase0_20260511-5.pdf
+│       └── analyse_problemes_v2_v3_phase0.pdf
 ├── requirements
 │   ├── requirements_workspace.txt
 │   ├── requirements_zeta_global.txt
@@ -320,4 +317,6 @@
 ├── CLAUDE.md
 ├── CONTRIBUTING.md
 └── README.md
-```
+
+---
+*Dernière mise à jour : 22 mai 2026 — 322 lignes*

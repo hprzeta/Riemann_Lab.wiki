@@ -104,5 +104,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-
-*Dernière mise à jour : avril 2026 — hprzeta*
+*Dernière mise à jour : 22 mai 2026 — 107 lignes*

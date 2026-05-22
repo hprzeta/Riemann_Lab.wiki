@@ -180,5 +180,4 @@ git push origin master
 ```
 
 ---
-
-*Guide personnel — hprzeta / Riemann_Lab — mis à jour avril 2026*
+*Dernière mise à jour : 22 mai 2026 — 183 lignes*

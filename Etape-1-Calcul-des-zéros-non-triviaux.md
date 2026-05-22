@@ -148,7 +148,7 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 ## Phase Optimisation — `compute_zeros_v3.py` 🔧
 
 > **Page dédiée :** [Phase Optimisation – compute_zeros_v3](Phase-Optimisation-_-compute_zeros_v3)  
-> **Rapport PDF :** [`Analyse_problemes_v2_v3_phase0_20260511-5.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0_20260511-5.pdf)
+> **Rapport PDF :** [`analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
 
 La v2 (21h pour T=10 000) a été intégralement optimisée en **10 corrections** :
 
@@ -164,7 +164,4 @@ La v2 (21h pour T=10 000) a été intégralement optimisée en **10 corrections*
 **Statut :** 🟡 Benchmarks GPU en cours — reboot NVIDIA prévu
 
 ---
-
-*Dernière mise à jour : 13 mai 2026*
----
-*Dernière mise à jour : 25 avril 2026*
+*Dernière mise à jour : 22 mai 2026 — 167 lignes*

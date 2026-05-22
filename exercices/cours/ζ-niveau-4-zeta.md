@@ -548,3 +548,6 @@ graph TD
 **Prochaine session :** Niveau 5 — Outils de recherche avancés :
 conjecture de Montgomery, statistiques GUE, corrélations entre zéros
 et connexion avec la physique quantique (matrices aléatoires).
+
+---
+*Dernière mise à jour : 22 mai 2026 — 553 lignes*

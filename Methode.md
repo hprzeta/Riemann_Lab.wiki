@@ -134,3 +134,6 @@ Toujours liés à $\zeta(s)$. Exemple :
 > *"Calculez la somme des 10 premiers termes de ζ(2) à la main, puis vérifiez avec mpmath"*
 
 Chaque exercice produit un module Python réutilisable rangé dans `src/`.
+
+---
+*Dernière mise à jour : 22 mai 2026 — 139 lignes*

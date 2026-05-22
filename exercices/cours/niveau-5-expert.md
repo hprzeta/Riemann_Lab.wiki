@@ -580,3 +580,6 @@ graph TD
 | Hypothèse de Lindelöf | $|\zeta(1/2+it)| = O(t^\varepsilon)$ | Plus faible que HR |
 | Moments de $\zeta$ | $\int_0^T |\zeta(1/2+it)|^{2k}\,dt$ | Connexion avec GUE |
 | Zéros de $\zeta$ et primalité | AKS, Miller-Rabin sous GRH | Théorie algorithmique |
+
+---
+*Dernière mise à jour : 22 mai 2026 — 585 lignes*

@@ -513,3 +513,6 @@ graph TD
 | Pôle de ζ | $\text{Res}_{s=1}\,\zeta(s) = 1$ | Seule singularité de ζ sur $\mathbb{C}$ |
 
 **Prochaine session :** Fonction Γ et séries de Dirichlet — vers la démonstration de l'équation fonctionnelle de $\zeta(s)$.
+
+---
+*Dernière mise à jour : 22 mai 2026 — 518 lignes*

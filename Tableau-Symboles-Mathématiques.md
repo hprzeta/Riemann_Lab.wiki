@@ -268,4 +268,5 @@
 | `$\#\{p \leq x : ...\}$` | "Cardinaux des nombres premiers ..." |
 | `$\#\{k \leq n : ...\}$` | "Cardinaux des $k \leq n$ avec ..."  |
 
-
+---
+*Dernière mise à jour : 22 mai 2026 — 272 lignes*

@@ -559,3 +559,6 @@ graph TD
 
 **Prochaine session :** Fonction ζ en profondeur — formule explicite de Riemann,
 densité des zéros et théorème des nombres premiers.
+
+---
+*Dernière mise à jour : 22 mai 2026 — 564 lignes*

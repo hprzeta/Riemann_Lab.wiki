@@ -233,3 +233,6 @@ import flint
 | **Total estimé** | **3.59 z/s** | **~15–20 z/s** | **×4–6** |
 
 Projection T=100 000 : 138 067 zéros ÷ 15 z/s ≈ **2.5h** (vs 10h actuellement).
+
+---
+*Dernière mise à jour : 22 mai 2026 — 238 lignes*

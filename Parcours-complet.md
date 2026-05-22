@@ -117,5 +117,4 @@ $$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log(2\pi) - \frac{1}{2}\log
 | Niveau 4 | Niveau 5 | Zéros non triviaux → formule explicite → distribution des premiers → cryptographie |
 
 ---
-
-*Cours rédigé avec Claude Code · Riemann_Lab Wiki · hprzeta · 2026*
+*Dernière mise à jour : 22 mai 2026 — 120 lignes*

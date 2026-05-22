@@ -27,4 +27,4 @@ Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de �
 - [VsCode Guide](https://github.com/hprzeta/Riemann_Lab/wiki/%F0%9F%96%A5%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques)
 
 ---
-*Dernière mise à jour : 17 avril 2026*
+*Dernière mise à jour : 22 mai 2026 — 30 lignes*
