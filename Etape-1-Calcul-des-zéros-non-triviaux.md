@@ -15,7 +15,7 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 
 
 ## Statut actuel
-🟡 **En cours d'optimisation** – 206 zéros validés, crash à t≈432
+🟡 **En cours d'optimisation v1 attendu vers v2** – V1 -206 zéros validés, crash à t≈432
 
 ## Résultats obtenus
 
@@ -65,7 +65,7 @@ Certains changements de signe ne correspondent pas à de vrais zéros.
 
 ---
 
-## Version 2 — `compute_zeros_v2.py` ✅ Résolu
+## Version optimisée 2 — `compute_zeros_v2.py` ✅ Résolu
 
 > **Contexte :** Résultats du script [compute_zeros_v2.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/calculs/compute_zeros_v2.py) — méthode Z de Hardy + Illinois. T_MAX = 10 000, Python 3.12, mpmath 50 décimales.
 
@@ -108,7 +108,7 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 | Taux | 1.014 zéros par unité t |
 | Premier zéro | t = 14.1347251417… |
 | Dernier zéro | t = 9998.8503970897 |
-| Durée | 1 273.6 min (≈ 21 h) |
+| Durée | 1 273.6 min  **(≈ 21 h)** |
 | Précision | 50 décimales (mpmath) |
 
 ### Vérification LMFDB — 10 premiers zéros
@@ -145,10 +145,11 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 
 ---
 
-## Phase Optimisation — `compute_zeros_v3.py` 🔧
+## Phase Optimisation v3 — `compute_zeros_v3.py` 🔧
 
-> **Page dédiée :** [Phase Optimisation – compute_zeros_v3](Phase-Optimisation-_-compute_zeros_v3)  
+> **Page dédiée :** [Phase Optimisation – compute_zeros_v3](Phase-Optimisation-compute_zeros_v3)  
 > **Rapport PDF :** [`analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
+> **Rapport de validation :** [Rapport_validation_T10000](https://github.com/hprzeta/Riemann_Lab/wiki/Rapport_validation_T10000)
 
 La v2 (21h pour T=10 000) a été intégralement optimisée en **10 corrections** :
 
@@ -161,7 +162,7 @@ La v2 (21h pour T=10 000) a été intégralement optimisée en **10 corrections*
 | Validation Turing-Backlund N(T) | Complétude prouvée |
 | **Total mesuré (T=1000)** | **×17 confirmé** |
 
-**Statut :** 🟡 Benchmarks GPU en cours — reboot NVIDIA prévu
+**Statut :** ✅ Benchmarks GPU — reboot NVIDIA 
 
 ---
 *Dernière mise à jour : 22 mai 2026 — 167 lignes*

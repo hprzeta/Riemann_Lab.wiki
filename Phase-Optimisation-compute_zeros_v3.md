@@ -1,9 +1,9 @@
 # Phase Optimisation — `compute_zeros_v3.py`
 
-> **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Étape-1-_-Calcul-des-zéros-non-triviaux)  
+> **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Étape-1-Calcul-des-zéros-non-triviaux)  
 > **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)  
-> **Date :** 11–16 mai 2026  
-> **Statut :** 🟠 En cours — `compute_zeros_v3` T=10 000 lancé 16 mai 23h04 · Phase C à venir
+> **Date :** 11–22 mai 2026  
+> **Statut :** 🟠 En cours — `compute_zeros_v3` T=10 000 lancé 22 mai 23h04 · Phase C à venir
 
 ---
 
@@ -228,7 +228,7 @@ Température GPU : 52–57°C — aucune surchauffe.
 - [`src/calculs/optimisation/benchmark_15min.py`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/calculs/optimisation/benchmark_15min.py)
 
 ### Rapport d'analyse
-- [`pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf) — 12 pages, formules LaTeX
+- [`pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf) — 14 pages, formules LaTeX
 
 ---
 

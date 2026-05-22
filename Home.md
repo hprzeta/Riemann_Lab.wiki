@@ -10,17 +10,17 @@
 
 | Page | Statut | Description |
 |------|--------|-------------|
-| [🗺️ Parcours complet — cours niveaux 0→5](🗺️-parcours-complet) | ✅ | Tableau récapitulatif des 6 sessions, formules clés, scripts |
-| [🧮 Documentation générale du projet ζ(s)](🧮-WIKI‐-Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
-| [🧭 Guide Git & GitHub](🧭-Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
-| [🖥️ Guide Vscode WorkSpaces](🖥%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
-| [📐 Symboles mathématiques](📐-Tableau-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
-| [🔬 Interprétation des premiers tests T40](🔬-Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
-| [Étape 1 — Calcul des zéros](Étape-1-–-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés (V1)— crash t≈432, 10142 zéros validés (V2), optimisation en cours (V3) |
-| [📚 Partie 1 — La Théorie de l'Étape 1](📚-Partie-1-_-La-Théorie-Étape-1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
-| [Étape 2 — Visualisations avancées](Étape-2-–-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
-| [Étape 3 — Intelligence artificielle](Étape-3-–-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
-| [Étape 4 — Preuves formelles Lean](Étape-4-–-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
+| [🗺️ Parcours complet — cours niveaux 0→5](Parcours-complet) | ✅ | Tableau récapitulatif des 6 sessions, formules clés, scripts |
+| [🧮 Documentation générale du projet ζ(s)](Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
+| [🧭 Guide Git & GitHub](Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
+| [🖥️ Guide Vscode WorkSpaces](Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
+| [📐 Symboles mathématiques](Tableau-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
+| [🔬 Interprétation des premiers tests T40](Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
+| [Étape 1 — Calcul des zéros](Étape-1-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés (V1)— crash t≈432, 10142 zéros validés (V2), optimisation en cours (V3) |
+| [📚 Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Théorie-Étape-1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
+| [Étape 2 — Visualisations avancées](Étape-2-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
+| [Étape 3 — Intelligence artificielle](Étape-3-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
+| [Étape 4 — Preuves formelles Lean](Étape-4-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
 
 ---
 
