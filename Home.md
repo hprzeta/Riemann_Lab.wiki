@@ -16,8 +16,8 @@
 | [🖥️ Guide Vscode WorkSpaces](Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
 | [📐 Symboles mathématiques](Tableau-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
-| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | 🟡 | 206 zéros calculés (V1)— crash t≈432, 10142 zéros validés (V2), optimisation en cours (V3) |
-| [📚 Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Théorie-Étape_1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
+| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | ✅ | 206 zéros calculés (V1)— crash t≈432, 10142 zéros validés (V2), optimisation en cours (V3) |
+| [Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Théorie-Étape_1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
 | [Étape 2 — Visualisations avancées](Étape-2-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
 | [Étape 3 — Intelligence artificielle](Étape-3-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
 | [Étape 4 — Preuves formelles Lean](Étape-4-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
