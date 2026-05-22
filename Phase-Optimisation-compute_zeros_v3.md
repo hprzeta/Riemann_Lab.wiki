@@ -237,7 +237,7 @@ Température GPU : 52–57°C — aucune surchauffe.
 - [x] **Reboot NVIDIA** → `sudo prime-select nvidia && sudo reboot` ✅ 16 mai 2026
 - [x] **Test batch_cpu équitable** → **3 231 zéros, 3.59 z/s, ×5.3** ✅ 16 mai 2026
 - [x] **Test batch_gpu équitable** → **3 051 zéros, 3.39 z/s, GPU active** ✅ 16 mai 2026
-- [x] **Lancer T=10 000** avec v3 → 🟠 En cours depuis 16 mai 23h04
+- [x] **Lancer T=10 000** avec v3 → ✅  **10 142 zéros, en 45 mn , CPU_BACTH active** 22 mai 23h04
 - [ ] **Phase C** → module C avec libmpfr (×5–10 supplémentaire)
 - [ ] **Phase Arb** → python-flint, version partielle Odlyzko-Schönhage
 
