@@ -495,7 +495,7 @@ de sa capacité de calcul.
 
 - [Rapport complet PDF](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
 - [LMFDB — Zeros of ζ(s)](https://lmfdb.org/zeros/zeta/)
-- [Titchmarsh (1986)vPDF — Rutgers](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) |
+- [Titchmarsh (1986) PDF — Rutgers](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) |
 - [Turing (1953) PDF — UMN/Odlyzko](https://www-users.cse.umn.edu/~odlyzko/doc/turing.zeta.pdf) |
 - [Odlyzko & Schönhage (1988) PDF — UMN officiel](https://www-users.cse.umn.edu/~odlyzko/doc/arch/fast.zeta.eval.pdf) |
 
