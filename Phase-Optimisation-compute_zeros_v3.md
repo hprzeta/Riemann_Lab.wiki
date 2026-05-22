@@ -1,7 +1,7 @@
 # Phase Optimisation — `compute_zeros_v3.py`
 
 > **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Etape-1-Calcul-des-zéros-non-triviaux)  
-> **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)  
+> **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v1_v2_v3_phase0.pdf)  
 > **Date :** 11–22 mai 2026  
 > **Statut :** 🟠 En cours — `compute_zeros_v3` T=10 000 lancé 22 mai 23h04 · Phase C à venir
 
