@@ -15,7 +15,7 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 
 
 ## Statut actuel
-🟡 **En cours d'optimisation v1 attendu vers v2** – V1 -206 zéros validés, crash à t≈432
+✅ **Optimisation v1  >> v2 >> v3 validée**  v1 -206 zéros validés, crash à t≈432,  v2 10142 zéros  en 21h , - V3 10142 zéros  en 47 mn .
 
 ## Résultats obtenus
 
@@ -150,7 +150,7 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 > **Page dédiée :** [Phase Optimisation – compute_zeros_v3](Phase-Optimisation-compute_zeros_v3)  
 > **Rapport PDF :** [`analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
 
-> **Rapport de validation :** [Rapport_validation_T10000](https://github.com/hprzeta/Riemann_Lab/wiki/Rapport_validation_T10000)
+> **Rapport de validation T = 10000 et suite :** [Rapport_validation_T10000](https://github.com/hprzeta/Riemann_Lab/wiki/Rapport_validation_T10000)
 
 La v2 (21h pour T=10 000) a été intégralement optimisée en **10 corrections** :
 
