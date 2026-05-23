@@ -54,6 +54,59 @@
 - CuPy réinstallé : `cupy-cuda12x` (CUDA 12.2 / Compute 5.0) ✅
 - GPU active, bursts 30–50% visibles dans le graphe historique nvtop ✅
 
+### Configuration Claude Code — CLAUDE.md (corrigé 23 mai 2026)
+
+> ⚠️ **Erreur corrigée :** le `CLAUDE.md` projet complet (208 lignes, contexte Riemann) avait été
+> copié par erreur dans `~/.claude/CLAUDE.md` (global), écrasant les instructions générales.
+> Deux fichiers distincts ont été recréés.
+
+**Hiérarchie correcte — Claude Code lit en cascade :**
+
+```
+~/.claude/CLAUDE.md                                          ← 🌍 GLOBAL (26 lignes — léger)
+~/projet_zeta/CLAUDE.md                                      ← ⭐ PROJET (208 lignes — Riemann complet)
+~/projet_zeta/src/calculs/optimisation/CLAUDE.md             ← 🔧 LOCAL Phase C
+~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md   ← 🔩 MODULE C
+```
+
+| Fichier | Contenu | Lignes |
+|---|---|---|
+| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères — tous projets | 26 |
+| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet — formules, stack, GPU, Git | 208 |
+| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes, précision adaptative | 108 |
+| `src/calculs/optimisation/c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170, mémoire, Makefile | 97 |
+
+**Commandes de déploiement :**
+```bash
+# 1. Global léger (téléchargé depuis Claude.ai le 23 mai)
+cp CLAUDE_global_dot-claude.md ~/.claude/CLAUDE.md
+
+# 2. Projet complet
+cp CLAUDE_projet_zeta.md ~/projet_zeta/CLAUDE.md
+
+# 3. Locaux Phase C
+cp CLAUDE_optimisation.md ~/projet_zeta/src/calculs/optimisation/CLAUDE.md
+mkdir -p ~/projet_zeta/src/calculs/optimisation/c_modules/
+cp CLAUDE_c_modules.md ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md
+```
+
+**Contenu `~/.claude/` vérifié (screenshot 23 mai 2026) :**
+```
+~/.claude/
+├── CLAUDE.md          ← 7.1 Ko (corrigé — maintenant 26 lignes légères)
+├── history.jsonl      ← historique Claude Code (29.7 Ko)
+├── MEMORY.md          ← mémoire automatique (955 octets)
+├── backups/           ← 5 éléments
+├── cache/             ← 1 élément
+├── plugins/           ← 5 éléments
+├── projects/          ← 2 éléments
+│   └── -home-r...ojet-zeta/memory/skills/zeta-lab/
+│       ├── SKILL.md           ← 8.6 Ko ✅
+│       ├── SKILL_phase_c.md   ← 7.6 Ko ✅
+│       └── references/        ← 2 éléments
+└── session-env/       ← 7 éléments
+```
+
 ---
 
 ## 📊 Résultats benchmark (tests séquentiels — 16 mai 2026)
@@ -469,33 +522,53 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 
 ## 🚀 Prochaine session — reprendre ici
 
-> **État au 19 mai 2026 :**  
-> Stack Ollama : 3 modèles installés sur `/mnt/data` (mathstral, deepseek-coder, qwen3:4b).  
-> `.bashrc` validé : `OLLAMA_MODELS` + `OLLAMA_CUDA=1` + tous les alias `zeta-*`.  
-> Branches Git : convention `Riemann_Lab_*` en place — `phase-C-core` → `Riemann_Lab_C`.  
-> Second Cerveau IA : architecture définie, stack complète documentée.  
-> Low-code : Flowise (Second Cerveau) + n8n + Activepieces + claw-code ajoutés.  
-> handoff.md déposé dans le wiki (`Riemann_Lab.wiki/`) — branche `master`.
+> **État au 23 mai 2026 :**
+> Stack Ollama : 3 modèles installés sur `/mnt/data` (mathstral, deepseek-coder, qwen3:4b).
+> `.bashrc` validé : `OLLAMA_MODELS` + `OLLAMA_CUDA=1` + tous les alias `zeta-*`.
+> Branches Git : convention `Riemann_Lab_*` en place — `phase-C-core` → `Riemann_Lab_C`.
+> Second Cerveau IA : architecture définie, stack complète documentée.
+> **CLAUDE.md corrigé** : global `~/.claude/CLAUDE.md` séparé du projet `~/projet_zeta/CLAUDE.md`.
+> Prompt Phase C prêt : `PROMPT_CLAUDE_CODE_PHASE_C.md`.
+> handoff.md mis à jour dans le wiki (`Riemann_Lab.wiki/`) — branche `master`.
 
 **Reprendre avec :**
-1. Déployer les `CLAUDE.md` locaux (téléchargés depuis Claude.ai le 23 mai) :
+
+1. ✅ Déployer les 4 `CLAUDE.md` (tous téléchargés depuis Claude.ai le 23 mai) :
    ```bash
+   # Global léger — remplace l'écrasement accidentel
+   cp CLAUDE_global_dot-claude.md ~/.claude/CLAUDE.md
+
+   # Projet complet Riemann
+   cp CLAUDE_projet_zeta.md ~/projet_zeta/CLAUDE.md
+
+   # Locaux Phase C
    cp CLAUDE_optimisation.md ~/projet_zeta/src/calculs/optimisation/CLAUDE.md
    mkdir -p ~/projet_zeta/src/calculs/optimisation/c_modules/
    cp CLAUDE_c_modules.md ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md
    ```
+
 2. Vérifier prérequis Phase C :
    ```bash
    mpfr-config --version   # doit retourner ≥ 4.0
    gcc --version
    git checkout Riemann_Lab_C
    ```
-3. Lancer Claude Code et coller le prompt `PROMPT_CLAUDE_CODE_PHASE_C.md`
+
+3. Lancer Claude Code depuis `~/projet_zeta/` et coller le prompt `PROMPT_CLAUDE_CODE_PHASE_C.md`
+   ```bash
+   cd ~/projet_zeta/
+   source zeta_env/bin/activate
+   git checkout Riemann_Lab_C
+   claude
+   ```
+
 4. `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
+
 5. Connecter MCP **Context7** dans Claude Code avant de démarrer la Phase C
+
 6. Fix lien PDF cassé dans le wiki + `git push origin master`
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 23 mai 2026 — 501 lignes*
+*Dernière mise à jour : 23 mai 2026 — 574 lignes*
