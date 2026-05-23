@@ -346,7 +346,7 @@ make -j4 && sudo make install
 ## 10. Lancement compute_zeros_v3 — T=10 000 (en cours)
 
 > **Date :** 16 mai 2026 — 23h04  
-> **Statut :** 🟠 En cours de calcul
+> **Statut du calcul en cours :** 🟠 Initialisation des 4 worckers en phase de calcul
 
 ### Configuration du run
 
