@@ -235,12 +235,12 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf
 ## 🔜 Ce qui reste à faire
 
 ### Immédiat — Objectif 1 (10 000 zéros)
-- [x] Finaliser le run `compute_zeros_v3` à T=10 000 (🟠 en calcul)
-- [x] Valider la complétude Turing-Backlund sur les 10 142 zéros
-- [x] Comparer avec les tables d'Odlyzko et la base LMFDB
-- [x] Ajouter les visualisations Python dans `/docs`
-- [x] Compléter Partie 2 du wiki (Z(t), zéros non-triviaux)
-- [x] Fix lien PDF cassé + push wiki
+- [ ] Finaliser le run `compute_zeros_v3` à T=10 000 (🟠 en calcul)
+- [ ] Valider la complétude Turing-Backlund sur les 10 142 zéros
+- [ ] Comparer avec les tables d'Odlyzko et la base LMFDB
+- [ ] Ajouter les visualisations Python dans `/docs`
+- [ ] Compléter Partie 2 du wiki (Z(t), zéros non-triviaux)
+- [ ] Fix lien PDF cassé + push wiki
 
 ### Phase C — Accélération Illinois (prochaine version v4)
 - [x] Architecture C définie et documentée dans `SKILL_phase_c.md`
