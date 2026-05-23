@@ -1,5 +1,5 @@
 # Riemann_Lab — Handoff
-> Dernière mise à jour : 18 mai 2026 — hprzeta  
+> Dernière mise à jour : 23 mai 2026 — hprzeta  
 > Branche active : `Riemann_Lab_IA`  
 > Branche C : `Riemann_Lab_C` (renommée depuis `phase-C-core` le 18 mai 2026)
 
@@ -190,7 +190,19 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf
 - [ ] Fix lien PDF cassé + push wiki
 
 ### Phase C — Accélération Illinois (prochaine version v4)
-- [ ] Module C avec `libmpfr` → ×5–10 supplémentaire sur l'affinage
+- [x] Architecture C définie et documentée dans `SKILL_phase_c.md`
+- [x] `CLAUDE.md` locaux générés (23 mai 2026) :
+  - `src/calculs/optimisation/CLAUDE.md` — formules, précision adaptative, interface ctypes, workflow Git
+  - `src/calculs/optimisation/c_modules/CLAUDE.md` — règles C, gestion mémoire libmpfr, constantes `PREC=170`
+- [x] Prompt de démarrage Claude Code rédigé : `PROMPT_CLAUDE_CODE_PHASE_C.md`
+- [ ] Vérifier prérequis : `sudo apt install libmpfr-dev libgmp-dev` + `mpfr-config --version ≥ 4.0`
+- [ ] Créer `c_modules/` et implémenter dans l'ordre :
+  1. `z_function.h / z_function.c` — θ(t) Stirling + Z(t) RS en double
+  2. `illinois_mpfr.h / illinois_mpfr.c` — Illinois en libmpfr PREC=170 bits
+  3. `Makefile` → cible `illinois_mpfr.so`
+  4. `test_illinois.py` — validation 10 premiers zéros vs LMFDB (tolérance < 1e-10)
+- [ ] Benchmark Illinois C vs Illinois mpmath sur 100 zéros → gain attendu ×5–10
+- [ ] Intégrer dans `compute_zeros_v4.py` avec fallback automatique mpmath si `.so` absent
 - [ ] Phase Arb → `python-flint`, version partielle Odlyzko-Schönhage
 - [ ] Rapport de transition v3→v4 (format `.md` + PDF LaTeX — même structure que `analyse_problemes_v2_v3_phase0`)
 
@@ -267,10 +279,30 @@ Après install complète : ~24 GB utilisés (5 modèles)
 | Skill | Statut | Rôle |
 |---|---|---|
 | `riemann-lab` | ✅ en place | Mémoire projet — KaTeX, wiki, Python, Git |
+| `phase-c-illinois` | ✅ en place | Skill dédié Phase C — libmpfr, Illinois C, ctypes, benchmarks |
 | `code-review` | 🔜 À activer | Audit automatique du code Python/C |
-| `security-review` | 🔜 À activer | Vérification sécurité des scripts |
+| `security-review` | 🔜 À activer | Vérification sécurité des scripts et des `.so` |
 | `skills.sh` | 🔜 À explorer | Dépôt de skills communautaires pour Claude |
-| `mattpocock/skills` | 🔜 Objectif 2 | Skills TypeScript — interface web de l'agent futur |
+| `mattpocock/skills` | 🔜 **Objectif 2 uniquement** | Voir note ci-dessous |
+
+**Note `mattpocock/skills` (23 mai 2026) :**
+Repo très populaire (~77 000 ⭐, #1 GitHub Trending), publié par Matt Pocock (éducateur TypeScript).
+Il publie son `.claude/skills/` personnel comme référence communautaire.
+Skills les plus utiles du repo :
+
+| Skill mattpocock | Usage dans Riemann_Lab | Quand |
+|---|---|---|
+| `/grill-with-docs` | Aligne Claude Code sur le contexte avant de coder — crée un `CONTEXT.md` projet | Début de chaque session Phase C/agent |
+| `/diagnose` | Débogage structuré — très utile pour segfaults `illinois_mpfr.c` | Quand le C plante |
+| `/caveman` | Réduit la verbosité de l'agent à zéro quand on sait ce qu'on veut | Phase C avancée |
+| `/write-a-skill` | Crée de nouveaux skills avec structure progressive | Fabrication skills agent Obj. 2 |
+
+**Verdict :** généraliste TypeScript/web — les skills Riemann_Lab maison (`SKILL.md`, `SKILL_phase_c.md`) sont plus adaptés pour la Phase C. Installer mattpocock/skills pour l'Objectif 2 (agent autonome).
+
+```bash
+# Installation (Objectif 2 — pas maintenant)
+npx mattpocock/skills install
+```
 
 ---
 
@@ -347,6 +379,11 @@ npx flowise start   # interface web : http://localhost:3000
 #### Récapitulatif — installer maintenant vs plus tard
 
 ```
+── Phase C (maintenant) ─────────────────────────────────────────
+sudo apt install libmpfr-dev libgmp-dev gcc build-essential
+Connecter MCP Context7 dans Claude Code  ← doc libmpfr 4.x live
+Activer skill code-review + security-review dans Claude
+
 ── Maintenant (Objectif 1) ──────────────────────────────────────
 pip install manim airllm llama-index chromadb sentence-transformers
 ollama pull deepseek-math:7b
@@ -364,7 +401,21 @@ Installer LM Studio       → https://lmstudio.ai
 Installer Docker          → Ollama container + n8n + Activepieces
 git clone claw-code       → https://github.com/ultraworkers/claw-code
 Cours Anthropic Skilljar  → Claude Code 101 → MCP → Subagents
+npx mattpocock/skills install  ← skills communautaires agent
 ```
+
+**Analyse `IA_tools.txt` (23 mai 2026) — outils par priorité :**
+
+| Colonne | Outil | Pertinence Phase C | Pertinence Obj. 2 |
+|---|---|---|---|
+| MCP | **Context7** | ⭐⭐⭐ doc libmpfr/gcc live | ⭐⭐ doc LangChain/MCP |
+| Skills | `code-review` | ⭐⭐⭐ audit code C/ctypes | ⭐⭐ |
+| Skills | `security-review` | ⭐⭐ vérif `.so` + interfaces | ⭐ |
+| Skills | `mattpocock/skills` | ⭐ trop généraliste (TypeScript) | ⭐⭐⭐ |
+| LLM | DeepSeek (en ligne) | ⭐⭐ raisonnement C alternatif | ⭐⭐⭐ |
+| Tools | `canirun.ai` | ⭐ vérif python-flint sur GTX 960M | ⭐ |
+| Tools | `airllm` | — | ⭐⭐ gros LLM en 8 GB RAM |
+| Formation | `build-your-own-x` | ⭐⭐ internals MPFR from scratch | ⭐⭐ |
 
 ---
 
@@ -427,14 +478,24 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 > handoff.md déposé dans le wiki (`Riemann_Lab.wiki/`) — branche `master`.
 
 **Reprendre avec :**
-1. `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
-2. Vérifier le run `compute_zeros_v3` T=10 000 (CSV + log + Turing)
-3. Démarrer le Second Cerveau Phase 1 : `pip install llama-index chromadb sentence-transformers`
-4. Lancer Flowise : `npx flowise start` — connecter Ollama + ChromaDB visuellement
-5. Connecter MCP Context7 dans Claude
+1. Déployer les `CLAUDE.md` locaux (téléchargés depuis Claude.ai le 23 mai) :
+   ```bash
+   cp CLAUDE_optimisation.md ~/projet_zeta/src/calculs/optimisation/CLAUDE.md
+   mkdir -p ~/projet_zeta/src/calculs/optimisation/c_modules/
+   cp CLAUDE_c_modules.md ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md
+   ```
+2. Vérifier prérequis Phase C :
+   ```bash
+   mpfr-config --version   # doit retourner ≥ 4.0
+   gcc --version
+   git checkout Riemann_Lab_C
+   ```
+3. Lancer Claude Code et coller le prompt `PROMPT_CLAUDE_CODE_PHASE_C.md`
+4. `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
+5. Connecter MCP **Context7** dans Claude Code avant de démarrer la Phase C
 6. Fix lien PDF cassé dans le wiki + `git push origin master`
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 440 lignes*
+*Dernière mise à jour : 23 mai 2026 — 501 lignes*
