@@ -344,7 +344,7 @@ Critère de complétude du calcul :
 2. Compter $n_{\text{calc}} = |\{t_k \leq T\}|$
 3. **Complet** $\iff n_{\text{calc}} = N_{\text{exact}}(T)$
 
-Appliqué aux points de contrôle $T \in \left\{T_{10\%},\, T_{25\%},\, T_{50\%},\, T_{75\%},\, T_{\max}\right\}$.
+Appliqué aux points de contrôle $T \in \{T_{10\%},\, T_{25\%},\, T_{50\%},\, T_{75\%},\, T_{\max}\}$.
 
 ---
 
