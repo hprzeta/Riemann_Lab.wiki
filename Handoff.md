@@ -58,7 +58,8 @@
 
 > ⚠️ **Erreur corrigée :** le `CLAUDE.md` projet complet (208 lignes, contexte Riemann) avait été
 > copié par erreur dans `~/.claude/CLAUDE.md` (global), écrasant les instructions générales.
-> Deux fichiers distincts ont été recréés.
+> Deux fichiers distincts ont été recréés. Le fichier global s'appelait `CLAUDE_global_dot-claude.md`
+> et devait être renommé en `CLAUDE.md` — Claude Code ne reconnaît **que** ce nom exact.
 
 **Hiérarchie correcte — Claude Code lit en cascade :**
 
@@ -69,42 +70,39 @@
 ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md   ← 🔩 MODULE C
 ```
 
-| Fichier | Contenu | Lignes |
-|---|---|---|
-| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères — tous projets | 26 |
-| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet — formules, stack, GPU, Git | 208 |
-| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes, précision adaptative | 108 |
-| `src/calculs/optimisation/c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170, mémoire, Makefile | 97 |
+| Fichier | Contenu | Lignes | Statut |
+|---|---|---|---|
+| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères — tous projets | 26 | ✅ en place |
+| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet — formules, stack, GPU, Git | 208 | ✅ commité sur `Riemann_Lab_IA` |
+| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes, précision adaptative | 108 | ✅ en place |
+| `src/calculs/optimisation/c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170, mémoire, Makefile | 97 | ✅ en place |
 
-**Commandes de déploiement :**
+**Lancer Claude Code depuis VS Code (méthode recommandée Phase C) :**
 ```bash
-# 1. Global léger (téléchargé depuis Claude.ai le 23 mai)
-cp CLAUDE_global_dot-claude.md ~/.claude/CLAUDE.md
-
-# 2. Projet complet
-cp CLAUDE_projet_zeta.md ~/projet_zeta/CLAUDE.md
-
-# 3. Locaux Phase C
-cp CLAUDE_optimisation.md ~/projet_zeta/src/calculs/optimisation/CLAUDE.md
-mkdir -p ~/projet_zeta/src/calculs/optimisation/c_modules/
-cp CLAUDE_c_modules.md ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md
+cd ~/projet_zeta/
+source zeta_env/bin/activate
+git checkout Riemann_Lab_C
+# Ctrl+` pour ouvrir terminal intégré VS Code, puis :
+claude
 ```
 
 **Contenu `~/.claude/` vérifié (screenshot 23 mai 2026) :**
 ```
 ~/.claude/
-├── CLAUDE.md          ← 7.1 Ko (corrigé — maintenant 26 lignes légères)
-├── history.jsonl      ← historique Claude Code (29.7 Ko)
-├── MEMORY.md          ← mémoire automatique (955 octets)
-├── backups/           ← 5 éléments
-├── cache/             ← 1 élément
-├── plugins/           ← 5 éléments
-├── projects/          ← 2 éléments
-│   └── -home-r...ojet-zeta/memory/skills/zeta-lab/
-│       ├── SKILL.md           ← 8.6 Ko ✅
-│       ├── SKILL_phase_c.md   ← 7.6 Ko ✅
-│       └── references/        ← 2 éléments
-└── session-env/       ← 7 éléments
+├── CLAUDE.md              ← ✅ global léger (renommé depuis CLAUDE_global_dot-claude.md)
+├── history.jsonl
+├── MEMORY.md
+├── skills/
+│   ├── code-review/
+│   │   └── SKILL.md       ← ✅ installé 23 mai
+│   ├── security-review/
+│   │   └── SKILL.md       ← ✅ installé 23 mai
+│   └── zeta-lab/
+│       ├── SKILL.md
+│       ├── SKILL_phase_c.md
+│       └── references/
+└── projects/
+    └── -home-r...ojet-zeta/memory/skills/zeta-lab/
 ```
 
 ---
@@ -333,9 +331,9 @@ Après install complète : ~24 GB utilisés (5 modèles)
 |---|---|---|
 | `riemann-lab` | ✅ en place | Mémoire projet — KaTeX, wiki, Python, Git |
 | `phase-c-illinois` | ✅ en place | Skill dédié Phase C — libmpfr, Illinois C, ctypes, benchmarks |
-| `code-review` | 🔜 À activer | Audit automatique du code Python/C |
-| `security-review` | 🔜 À activer | Vérification sécurité des scripts et des `.so` |
-| `skills.sh` | 🔜 À explorer | Dépôt de skills communautaires pour Claude |
+| `code-review` | ✅ **installé 23 mai** | `~/.claude/skills/code-review/SKILL.md` |
+| `security-review` | ✅ **installé 23 mai** | `~/.claude/skills/security-review/SKILL.md` |
+| `skills.sh` | 🔜 À explorer | `npx antigravity-awesome-skills` — npm requis (installé) |
 | `mattpocock/skills` | 🔜 **Objectif 2 uniquement** | Voir note ci-dessous |
 
 **Note `mattpocock/skills` (23 mai 2026) :**
@@ -363,11 +361,82 @@ npx mattpocock/skills install
 
 | Outil | Statut | Rôle |
 |---|---|---|
-| **Context7** | 🔜 À connecter | Injecte la doc à jour (mpmath, numpy, LlamaIndex) dans Claude |
+| **MCP GitHub** | ✅ **connecté 23 mai — 26 tools** | Lire/écrire dans `hprzeta/Riemann_Lab` |
+| **Context7** | 🔜 À connecter | Injecte la doc à jour (mpmath, numpy, libmpfr) dans Claude |
+| **MCP Proton Drive** | 🔜 Prochaine session | Dépôt rapports v4 (nécessite app desktop Proton) |
+| **MCP Proton Mail** | 🔜 Objectif 2 | Envoi automatique rapports à `hprzeta@protonmail.com` |
+
+**Configuration MCP GitHub — histoire complète (23 mai 2026) :**
+
+Trois tentatives avant de trouver la bonne méthode :
+
+1. `--transport http https://api.githubcopilot.com/mcp/` → **ÉCHEC** — nécessite GitHub Copilot payant, pas juste un PAT
+2. `claude mcp add-json` avec Bearer dans `~/.claude.json` → **ÉCHEC** — token tronqué lors du copier-coller terminal
+3. `@modelcontextprotocol/server-github` via npx + `.mcp.json` projet → **✅ SUCCÈS — 26 tools**
+
+**Config finale dans `~/projet_zeta/.mcp.json` :**
+```json
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "TON_TOKEN"
+      }
+    }
+  }
+}
+```
+
+**Tokens GitHub — état final (23 mai 2026) :**
+
+| Nom | Type | Expiration | Utilité | Action |
+|---|---|---|---|---|
+| `claude-code-mcp-github` | Fine-grained PAT | 21 août 2026 | MCP GitHub — 26 tools | ✅ **garder** |
+| `git-push-riemann` | Classic PAT — repo | mai 2027 | git push/pull | 🗑️ **supprimer** — SSH suffit |
+| `zeta-lab-riemann` | Classic PAT — admin | jamais | git push/pull (ancien) | 🗑️ **supprimer** — trop permissif + SSH suffit |
+
+**Pourquoi SSH remplace les tokens classic :**
+
+| Méthode | Fonctionnement | Sécurité |
+|---|---|---|
+| Token HTTPS | `https://hprzeta:TOKEN@github.com/...` | Token visible dans config |
+| **SSH** ✅ | Clé privée `~/.ssh/id_ed25519` | Jamais de token en clair |
+
+**Remote Git configuré en SSH (23 mai 2026) :**
+```bash
+git remote set-url origin git@github.com:hprzeta/Riemann_Lab.git
+git push origin Riemann_Lab_C
+# → Everything up-to-date  (sans mot de passe) ✅
+```
+
+**Seul token à conserver :** `claude-code-mcp-github` (fine-grained, MCP uniquement, read-only).
+**À supprimer :** `git-push-riemann` + `zeta-lab-riemann` sur `github.com/settings/tokens`.
+
+---
+
+**PAT vs Deploy Key vs SSH — différences expliquées :**
+
+| Type | Usage | Pour MCP GitHub |
+|---|---|---|
+| **PAT fine-grained** | Token personnel, permissions précises par repo | ✅ **C'est ça qu'on utilise** |
+| **PAT classic** | Token personnel, permissions larges (tous repos) | ⚠️ Fonctionne mais trop permissif |
+| **Deploy Key** | Clé SSH liée à UN repo — pour CI/CD automatisé | ❌ Pas pour MCP |
+| **SSH key** | Authentification Git en ligne de commande | ❌ Pas pour MCP — pour `git push/pull` |
+
+**Règle simple :**
+- `git push / git pull` → SSH key (déjà configurée si tu pousses sans mot de passe)
+- MCP GitHub / API GitHub → PAT fine-grained
+- GitHub Actions / CI → Deploy Key ou PAT dans les secrets
+
+**Leçon clé :** `api.githubcopilot.com/mcp` = endpoint Copilot Enterprise, pas pour PAT simple.
+Toujours utiliser `@modelcontextprotocol/server-github` pour un usage PAT standard.
 
 ```bash
-# Connexion via le menu MCP de Claude
-# → chercher "Context7" → connecter
+# Vérifier la connexion dans Claude Code
+/mcp
+# Doit afficher : github · ✓ connected · 26 tools
 ```
 
 ---
@@ -522,39 +591,18 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 
 ## 🚀 Prochaine session — reprendre ici
 
-> **État au 23 mai 2026 :**
-> Stack Ollama : 3 modèles installés sur `/mnt/data` (mathstral, deepseek-coder, qwen3:4b).
-> `.bashrc` validé : `OLLAMA_MODELS` + `OLLAMA_CUDA=1` + tous les alias `zeta-*`.
-> Branches Git : convention `Riemann_Lab_*` en place — `phase-C-core` → `Riemann_Lab_C`.
-> Second Cerveau IA : architecture définie, stack complète documentée.
-> **CLAUDE.md corrigé** : global `~/.claude/CLAUDE.md` séparé du projet `~/projet_zeta/CLAUDE.md`.
-> Prompt Phase C prêt : `PROMPT_CLAUDE_CODE_PHASE_C.md`.
-> handoff.md mis à jour dans le wiki (`Riemann_Lab.wiki/`) — branche `master`.
+> **État au 23 mai 2026 — fin de session setup :**
+> Skills `code-review` + `security-review` installés dans `~/.claude/skills/` ✅
+> MCP GitHub connecté — 26 tools — via `@modelcontextprotocol/server-github` + `.mcp.json` ✅
+> npm installé (`sudo apt install npm`) ✅
+> Tous les `CLAUDE.md` en place et renommés correctement ✅
+> `CLAUDE.md` commité sur branche `Riemann_Lab_IA` ✅
+> Claude Code v2.1.150 lancé depuis VS Code, branche `Riemann_Lab_C` ✅
+> **Prêt à démarrer la Phase C** — prompt dans `PROMPT_CLAUDE_CODE_PHASE_C.md`
 
 **Reprendre avec :**
 
-1. ✅ Déployer les 4 `CLAUDE.md` (tous téléchargés depuis Claude.ai le 23 mai) :
-   ```bash
-   # Global léger — remplace l'écrasement accidentel
-   cp CLAUDE_global_dot-claude.md ~/.claude/CLAUDE.md
-
-   # Projet complet Riemann
-   cp CLAUDE_projet_zeta.md ~/projet_zeta/CLAUDE.md
-
-   # Locaux Phase C
-   cp CLAUDE_optimisation.md ~/projet_zeta/src/calculs/optimisation/CLAUDE.md
-   mkdir -p ~/projet_zeta/src/calculs/optimisation/c_modules/
-   cp CLAUDE_c_modules.md ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md
-   ```
-
-2. Vérifier prérequis Phase C :
-   ```bash
-   mpfr-config --version   # doit retourner ≥ 4.0
-   gcc --version
-   git checkout Riemann_Lab_C
-   ```
-
-3. Lancer Claude Code depuis `~/projet_zeta/` et coller le prompt `PROMPT_CLAUDE_CODE_PHASE_C.md`
+1. Ouvrir VS Code → terminal intégré (`Ctrl+\``) :
    ```bash
    cd ~/projet_zeta/
    source zeta_env/bin/activate
@@ -562,13 +610,33 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
    claude
    ```
 
-4. `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
+2. Vérifier MCP au démarrage :
+   ```
+   /mcp
+   # Doit afficher : github · ✓ connected · 26 tools
+   ```
 
-5. Connecter MCP **Context7** dans Claude Code avant de démarrer la Phase C
+3. Coller le contenu du bloc prompt dans `PROMPT_CLAUDE_CODE_PHASE_C.md` → **Phase C démarre**
 
-6. Fix lien PDF cassé dans le wiki + `git push origin master`
+4. Supprimer les tokens inutiles sur `github.com/settings/tokens` :
+   - `git-push-riemann` → Delete
+   - `zeta-lab-riemann` → Delete
+   (SSH suffit pour git push/pull)
+
+4. Prérequis C à vérifier en tâche 1 du prompt :
+   ```bash
+   mpfr-config --version   # ≥ 4.0
+   gcc --version
+   ```
+
+5. **Proton Drive MCP** (prochaine session séparée) :
+   ```bash
+   git clone https://github.com/anyrxo/proton-drive-mcp.git ~/tools/proton-drive-mcp
+   cd ~/tools/proton-drive-mcp && npm install && npm run build
+   # Puis ajouter dans .mcp.json
+   ```
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 23 mai 2026 — 574 lignes*
+*Dernière mise à jour : 23 mai 2026 — 642 lignes*
