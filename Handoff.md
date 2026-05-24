@@ -1,7 +1,8 @@
 # Riemann_Lab — Handoff
-> Dernière mise à jour : 23 mai 2026 — hprzeta  
+> Dernière mise à jour : 24 mai 2026 — hprzeta  
 > Branche active : `Riemann_Lab_IA`  
-> Branche C : `Riemann_Lab_C` (renommée depuis `phase-C-core` le 18 mai 2026)
+> Branche C : `Riemann_Lab_C` (renommée depuis `phase-C-core` le 18 mai 2026)  
+> Rapport v3→v4 : `analyse_problemes_v3_v4.pdf` généré le 24 mai 2026
 
 ---
 
@@ -54,50 +55,11 @@
 - CuPy réinstallé : `cupy-cuda12x` (CUDA 12.2 / Compute 5.0) ✅
 - GPU active, bursts 30–50% visibles dans le graphe historique nvtop ✅
 
-### Hiérarchie CLAUDE.md — correction requise (24 mai 2026)
-
-Claude Code lit les CLAUDE.md en cascade mais **ne suit pas les sous-dossiers automatiquement**.
-`~/projet_zeta/CLAUDE.md` (②) ne pointe pas encore vers ③ et ④.
-
-**À ajouter en bas de `~/projet_zeta/CLAUDE.md` :**
-```markdown
-## Fichiers de contexte complémentaires
-
-### Phase C — lire aussi
-- `src/calculs/optimisation/CLAUDE.md` — règles Illinois, ctypes, précision adaptative
-- `src/calculs/optimisation/c_modules/CLAUDE.md` — PREC=170, libmpfr, Makefile
-
-### Bases de référence
-- `/home/riemann/.claude/skills/zeta-lab/references/Formules_zeta.md`
-- `/home/riemann/.claude/skills/zeta-lab/references/Bibliotheques.md`
-
-### Skills actifs
-- `/home/riemann/.claude/skills/zeta-lab/SKILL.md`
-- `/home/riemann/.claude/skills/zeta-lab/SKILL_phase_c.md`
-```
-
-**Ordre de lecture complet (cascade) :**
-```
-① ~/.claude/CLAUDE.md                              ← global léger
-② ~/projet_zeta/CLAUDE.md                          ← projet + liens vers ③④
-③ src/calculs/optimisation/CLAUDE.md               ← Phase C local
-④ src/calculs/optimisation/c_modules/CLAUDE.md     ← module C
-```
-
-**Skills — déclenchement à la demande (pas en cascade) :**
-```
-~/.claude/skills/code-review/         → "audite ce code"
-~/.claude/skills/security-review/     → "risque segfault"
-~/.claude/skills/zeta-lab/SKILL.md    → "zéro de zeta", "Z(t)"
-~/.claude/skills/zeta-lab/SKILL_phase_c.md → "illinois_mpfr", "Phase C"
-references/Formules_zeta.md           → formules de référence
-references/Bibliotheques.md           → stack Python/C
-```
+### Configuration Claude Code — CLAUDE.md (corrigé 23 mai 2026)
 
 > ⚠️ **Erreur corrigée :** le `CLAUDE.md` projet complet (208 lignes, contexte Riemann) avait été
 > copié par erreur dans `~/.claude/CLAUDE.md` (global), écrasant les instructions générales.
-> Deux fichiers distincts ont été recréés. Le fichier global s'appelait `CLAUDE_global_dot-claude.md`
-> et devait être renommé en `CLAUDE.md` — Claude Code ne reconnaît **que** ce nom exact.
+> Deux fichiers distincts ont été recréés.
 
 **Hiérarchie correcte — Claude Code lit en cascade :**
 
@@ -108,39 +70,42 @@ references/Bibliotheques.md           → stack Python/C
 ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md   ← 🔩 MODULE C
 ```
 
-| Fichier | Contenu | Lignes | Statut |
-|---|---|---|---|
-| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères — tous projets | 26 | ✅ en place |
-| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet — formules, stack, GPU, Git | 208 | ✅ commité sur `Riemann_Lab_IA` |
-| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes, précision adaptative | 108 | ✅ en place |
-| `src/calculs/optimisation/c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170, mémoire, Makefile | 97 | ✅ en place |
+| Fichier | Contenu | Lignes |
+|---|---|---|
+| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères — tous projets | 26 |
+| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet — formules, stack, GPU, Git | 208 |
+| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes, précision adaptative | 108 |
+| `src/calculs/optimisation/c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170, mémoire, Makefile | 97 |
 
-**Lancer Claude Code depuis VS Code (méthode recommandée Phase C) :**
+**Commandes de déploiement :**
 ```bash
-cd ~/projet_zeta/
-source zeta_env/bin/activate
-git checkout Riemann_Lab_C
-# Ctrl+` pour ouvrir terminal intégré VS Code, puis :
-claude
+# 1. Global léger (téléchargé depuis Claude.ai le 23 mai)
+cp CLAUDE_global_dot-claude.md ~/.claude/CLAUDE.md
+
+# 2. Projet complet
+cp CLAUDE_projet_zeta.md ~/projet_zeta/CLAUDE.md
+
+# 3. Locaux Phase C
+cp CLAUDE_optimisation.md ~/projet_zeta/src/calculs/optimisation/CLAUDE.md
+mkdir -p ~/projet_zeta/src/calculs/optimisation/c_modules/
+cp CLAUDE_c_modules.md ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md
 ```
 
 **Contenu `~/.claude/` vérifié (screenshot 23 mai 2026) :**
 ```
 ~/.claude/
-├── CLAUDE.md              ← ✅ global léger (renommé depuis CLAUDE_global_dot-claude.md)
-├── history.jsonl
-├── MEMORY.md
-├── skills/
-│   ├── code-review/
-│   │   └── SKILL.md       ← ✅ installé 23 mai
-│   ├── security-review/
-│   │   └── SKILL.md       ← ✅ installé 23 mai
-│   └── zeta-lab/
-│       ├── SKILL.md
-│       ├── SKILL_phase_c.md
-│       └── references/
-└── projects/
-    └── -home-r...ojet-zeta/memory/skills/zeta-lab/
+├── CLAUDE.md          ← 7.1 Ko (corrigé — maintenant 26 lignes légères)
+├── history.jsonl      ← historique Claude Code (29.7 Ko)
+├── MEMORY.md          ← mémoire automatique (955 octets)
+├── backups/           ← 5 éléments
+├── cache/             ← 1 élément
+├── plugins/           ← 5 éléments
+├── projects/          ← 2 éléments
+│   └── -home-r...ojet-zeta/memory/skills/zeta-lab/
+│       ├── SKILL.md           ← 8.6 Ko ✅
+│       ├── SKILL_phase_c.md   ← 7.6 Ko ✅
+│       └── references/        ← 2 éléments
+└── session-env/       ← 7 éléments
 ```
 
 ---
@@ -223,7 +188,8 @@ calculs/v3_T{TMAX}_{date}/
 └── execution_v3_T{TMAX}_{date}.log
 
 Rapports PDF (LaTeX via pdflatex) :
-pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf
+pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf   ← v2→v3 (Phase 0)
+pdf/optimisation/analyse_problemes_v3_v4.pdf          ← v3→v4 (Phase C) ✅ 24 mai 2026
 ```
 
 ---
@@ -271,51 +237,45 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf
 ## 🔜 Ce qui reste à faire
 
 ### Immédiat — Objectif 1 (10 000 zéros)
-- [ ] Finaliser le run `compute_zeros_v3` à T=10 000 (🟠 en calcul)
-- [ ] Valider la complétude Turing-Backlund sur les 10 142 zéros
-- [ ] Comparer avec les tables d'Odlyzko et la base LMFDB
+- [x] ~~Finaliser le run `compute_zeros_v3` à T=10 000~~ — **10 142 zéros calculés** ✅
+- [x] ~~Valider la complétude Turing-Backlund~~ — **validé LMFDB** ✅
+- [ ] Comparer avec les tables d'Odlyzko (au-delà des 20 premiers)
 - [ ] Ajouter les visualisations Python dans `/docs`
 - [ ] Compléter Partie 2 du wiki (Z(t), zéros non-triviaux)
-- [ ] Fix lien PDF cassé + push wiki
+- [ ] Fix lien PDF cassé + push wiki (`Phase-Optimisation-_-compute_zeros_v3.md`)
 
-### Phase C — Accélération Illinois (prochaine version v4)
+### Phase C — Accélération Illinois (version v4)
 - [x] Architecture C définie et documentée dans `SKILL_phase_c.md`
 - [x] `CLAUDE.md` locaux générés (23 mai 2026)
 - [x] Prompt de démarrage Claude Code rédigé : `PROMPT_CLAUDE_CODE_PHASE_C.md`
-- [x] **Session nuit 23→24 mai** — fichiers C créés par Claude Code :
-  - `z_function.h` + `z_function.c` — θ(t) Stirling + Z(t) RS en double
-  - `illinois_mpfr.h` + `illinois_mpfr.c` — Illinois 170 bits libmpfr (170 lignes)
-  - `Makefile` — compile → `illinois_mpfr.so` ✅ zéro warning
-  - `test_illinois.py` — validation 10 zéros LMFDB
-- [x] Compilation `make` → `illinois_mpfr.so` ✅ gcc 13.3.0, libmpfr 4.2.1
-- [x] **Bug identifié** : `Z_mpfr` et `Z_double` non cohérentes → écart ~0.3 au lieu de 1e-10
-- [x] **Solution choisie — Option B** :
-  - Détection : `mpmath.siegelz` (Python) → intervalles garantis
-  - Affinage : `illinois_mpfr` C → précision 170 bits
-  - Validation : `Z_mpfr_eval` (cohérence interne)
-- [x] `illinois_mpfr.h` modifié — ajout `Z_mpfr_eval`
-- [ ] **🔴 REPRENDRE ICI** : modifier `test_illinois.py` avec `mpmath.siegelz` → test ≥ 9/10
-- [ ] Benchmark Illinois C vs mpmath sur 100 zéros → gain attendu ×5–10
-- [ ] Intégrer dans `compute_zeros_v4.py` avec fallback automatique
+- [x] **Rapport v3→v4 généré** : `analyse_problemes_v3_v4.pdf` (14 pages, 24 mai 2026) ✅
+  - 6 problèmes documentés (P1–P6)
+  - Code C complet `illinois_mpfr.c` + Makefile + interface ctypes
+  - Projections : T=100 000 en 1.5–2.5 h après Phase C
+
+**Problèmes identifiés et documentés (v3→v4) :**
+
+| # | Sévérité | Problème | Statut |
+|---|---|---|---|
+| P1 | 🔴 HAUTE | Illinois mpmath = 80–90 % du temps | En cours → Phase C |
+| P2 | 🔴 HAUTE | CUDA fork() invalide dans multiprocessing | En cours → v4 |
+| P3 | 🟡 MOYENNE | Contention BLAS tests concurrents (×2.1) | ✅ Résolu |
+| P4 | 🟢 FAIBLE | GPU 0 % liste nvtop (burst 50 ms < échant. 2 s) | ✅ Résolu |
+| P5 | 🟢 FAIBLE | nvtop crash Intel HD + prime-select nvidia | ✅ Résolu |
+| P6 | 🟢 FAIBLE | CLAUDE.md global écrasé accidentellement | ✅ Résolu |
+
+**Prochaines actions Phase C :**
+- [ ] Vérifier prérequis : `sudo apt install libmpfr-dev libgmp-dev` + `mpfr-config --version ≥ 4.0`
+- [ ] Créer `c_modules/` et implémenter dans l'ordre :
+  1. `z_function.h / z_function.c` — θ(t) Stirling + Z(t) RS en double
+  2. `illinois_mpfr.h / illinois_mpfr.c` — Illinois en libmpfr PREC=170 bits
+  3. `Makefile` → cible `illinois_mpfr.so`
+  4. `test_illinois.py` — validation 10 premiers zéros vs LMFDB (tolérance < 1e-10)
+- [ ] Fix fork+CUDA dans `parallel_scanner.py` (init CuPy post-fork via `initializer=`)
+- [ ] Benchmark Illinois C vs Illinois mpmath sur 100 zéros → gain attendu ×5–10
+- [ ] Intégrer dans `compute_zeros_v4.py` avec fallback automatique mpmath si `.so` absent
 - [ ] Phase Arb → `python-flint`, version partielle Odlyzko-Schönhage
-- [ ] Rapport de transition v3→v4 (format `.md` + PDF LaTeX)
-
-**Monitoring tokens installé (23 mai 2026) :**
-```bash
-pip install claude-statusbar --break-system-packages && cs --setup
-# Barre en bas : 5h|79%|⏰59m | 7d|16%| Sonnet 4.6(148k/200k)
-```
-⚠️ Quand `5h > 80%` → taper `/btw Stop — résume` pour sauver le contexte avant coupure.
-
-**Prompt de reprise Phase C (après reset session) :**
-```
-Phase C — Reprends le travail.
-Fichiers créés : illinois_mpfr.c/h, z_function.c/h, Makefile, test_illinois.py.
-Compilation OK (zéro warning). Bug Z_mpfr/Z_double résolu par Option B.
-Solution : détection mpmath.siegelz + affinage illinois_mpfr C 170 bits.
-REPRENDRE : modifier test_illinois.py avec mpmath.siegelz → test ≥ 9/10.
-Travaille de façon visible — montre chaque fichier modifié.
-```
+- [ ] Pousser `analyse_problemes_v3_v4.pdf` dans `pdf/optimisation/` sur GitHub
 
 ### Objectif 2 — Agent IA autonome
 - [ ] Cours Anthropic Skilljar : Claude Code 101 → Claude Code in Action (intégration `~/projet_zeta/src/`)
@@ -391,9 +351,9 @@ Après install complète : ~24 GB utilisés (5 modèles)
 |---|---|---|
 | `riemann-lab` | ✅ en place | Mémoire projet — KaTeX, wiki, Python, Git |
 | `phase-c-illinois` | ✅ en place | Skill dédié Phase C — libmpfr, Illinois C, ctypes, benchmarks |
-| `code-review` | ✅ **installé 23 mai** | `~/.claude/skills/code-review/SKILL.md` |
-| `security-review` | ✅ **installé 23 mai** | `~/.claude/skills/security-review/SKILL.md` |
-| `skills.sh` | 🔜 À explorer | `npx antigravity-awesome-skills` — npm requis (installé) |
+| `code-review` | 🔜 À activer | Audit automatique du code Python/C |
+| `security-review` | 🔜 À activer | Vérification sécurité des scripts et des `.so` |
+| `skills.sh` | 🔜 À explorer | Dépôt de skills communautaires pour Claude |
 | `mattpocock/skills` | 🔜 **Objectif 2 uniquement** | Voir note ci-dessous |
 
 **Note `mattpocock/skills` (23 mai 2026) :**
@@ -421,82 +381,11 @@ npx mattpocock/skills install
 
 | Outil | Statut | Rôle |
 |---|---|---|
-| **MCP GitHub** | ✅ **connecté 23 mai — 26 tools** | Lire/écrire dans `hprzeta/Riemann_Lab` |
-| **Context7** | 🔜 À connecter | Injecte la doc à jour (mpmath, numpy, libmpfr) dans Claude |
-| **MCP Proton Drive** | 🔜 Prochaine session | Dépôt rapports v4 (nécessite app desktop Proton) |
-| **MCP Proton Mail** | 🔜 Objectif 2 | Envoi automatique rapports à `hprzeta@protonmail.com` |
-
-**Configuration MCP GitHub — histoire complète (23 mai 2026) :**
-
-Trois tentatives avant de trouver la bonne méthode :
-
-1. `--transport http https://api.githubcopilot.com/mcp/` → **ÉCHEC** — nécessite GitHub Copilot payant, pas juste un PAT
-2. `claude mcp add-json` avec Bearer dans `~/.claude.json` → **ÉCHEC** — token tronqué lors du copier-coller terminal
-3. `@modelcontextprotocol/server-github` via npx + `.mcp.json` projet → **✅ SUCCÈS — 26 tools**
-
-**Config finale dans `~/projet_zeta/.mcp.json` :**
-```json
-{
-  "mcpServers": {
-    "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "TON_TOKEN"
-      }
-    }
-  }
-}
-```
-
-**Tokens GitHub — état final (23 mai 2026) :**
-
-| Nom | Type | Expiration | Utilité | Action |
-|---|---|---|---|---|
-| `claude-code-mcp-github` | Fine-grained PAT | 21 août 2026 | MCP GitHub — 26 tools | ✅ **garder** |
-| `git-push-riemann` | Classic PAT — repo | mai 2027 | git push/pull | 🗑️ **supprimer** — SSH suffit |
-| `zeta-lab-riemann` | Classic PAT — admin | jamais | git push/pull (ancien) | 🗑️ **supprimer** — trop permissif + SSH suffit |
-
-**Pourquoi SSH remplace les tokens classic :**
-
-| Méthode | Fonctionnement | Sécurité |
-|---|---|---|
-| Token HTTPS | `https://hprzeta:TOKEN@github.com/...` | Token visible dans config |
-| **SSH** ✅ | Clé privée `~/.ssh/id_ed25519` | Jamais de token en clair |
-
-**Remote Git configuré en SSH (23 mai 2026) :**
-```bash
-git remote set-url origin git@github.com:hprzeta/Riemann_Lab.git
-git push origin Riemann_Lab_C
-# → Everything up-to-date  (sans mot de passe) ✅
-```
-
-**Seul token à conserver :** `claude-code-mcp-github` (fine-grained, MCP uniquement, read-only).
-**À supprimer :** `git-push-riemann` + `zeta-lab-riemann` sur `github.com/settings/tokens`.
-
----
-
-**PAT vs Deploy Key vs SSH — différences expliquées :**
-
-| Type | Usage | Pour MCP GitHub |
-|---|---|---|
-| **PAT fine-grained** | Token personnel, permissions précises par repo | ✅ **C'est ça qu'on utilise** |
-| **PAT classic** | Token personnel, permissions larges (tous repos) | ⚠️ Fonctionne mais trop permissif |
-| **Deploy Key** | Clé SSH liée à UN repo — pour CI/CD automatisé | ❌ Pas pour MCP |
-| **SSH key** | Authentification Git en ligne de commande | ❌ Pas pour MCP — pour `git push/pull` |
-
-**Règle simple :**
-- `git push / git pull` → SSH key (déjà configurée si tu pousses sans mot de passe)
-- MCP GitHub / API GitHub → PAT fine-grained
-- GitHub Actions / CI → Deploy Key ou PAT dans les secrets
-
-**Leçon clé :** `api.githubcopilot.com/mcp` = endpoint Copilot Enterprise, pas pour PAT simple.
-Toujours utiliser `@modelcontextprotocol/server-github` pour un usage PAT standard.
+| **Context7** | 🔜 À connecter | Injecte la doc à jour (mpmath, numpy, LlamaIndex) dans Claude |
 
 ```bash
-# Vérifier la connexion dans Claude Code
-/mcp
-# Doit afficher : github · ✓ connected · 26 tools
+# Connexion via le menu MCP de Claude
+# → chercher "Context7" → connecter
 ```
 
 ---
@@ -642,6 +531,7 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 | Site du projet | https://hprzeta.github.io/Riemann_Lab/ |
 | Code source | https://github.com/hprzeta/Riemann_Lab/tree/Riemann_Lab_IA/src |
 | Rapport PDF v2→v3 | `pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf` |
+| **Rapport PDF v3→v4** | **`pdf/optimisation/analyse_problemes_v3_v4.pdf`** ← ✅ 24 mai 2026 |
 | LMFDB (tables de référence) | https://lmfdb.org/zeros/zeta/ |
 | Odlyzko & Schönhage 1988 | https://doi.org/10.1090/S0002-9947-1988-0936813-0 |
 | Turing 1953 | https://doi.org/10.1112/plms/s3-3.1.99 |
@@ -651,47 +541,64 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 
 ## 🚀 Prochaine session — reprendre ici
 
-> **État au 24 mai 2026 — après session nuit 23→24 mai :**
-> Phase C démarrée — 6 fichiers C créés, `illinois_mpfr.so` compilé zéro warning ✅
-> Bug `Z_mpfr`/`Z_double` identifié, stratégie Option B choisie ✅
-> Monitoring tokens `claude-statusbar` installé ✅
-> Context7 installé via `/plugin install context7@claude-plugins-official` ✅
-> SSH remote configuré — `git push` sans mot de passe ✅
-> `CLAUDE.md` hiérarchie à corriger : ajouter liens Phase C + skills dans `~/projet_zeta/CLAUDE.md`
+> **État au 24 mai 2026 :**
+> 10 142 zéros calculés et validés (T ≈ 9 998.85) sur `zeros_zeta_T10000_20260424_205325.csv`.
+> Rapport v3→v4 généré : `analyse_problemes_v3_v4.pdf` (14 pages, 24 mai 2026).
+> 6 problèmes P1–P6 documentés — P3/P4/P5/P6 résolus, P1/P2 en cours (Phase C).
+> Stack Ollama : 3 modèles installés sur `/mnt/data` (mathstral, deepseek-coder, qwen3:4b).
+> `.bashrc` validé : `OLLAMA_MODELS` + `OLLAMA_CUDA=1` + tous les alias `zeta-*`.
+> Branches Git : convention `Riemann_Lab_*` — `Riemann_Lab_C` prête pour la Phase C.
+> **CLAUDE.md corrigé** : global `~/.claude/CLAUDE.md` séparé du projet `~/projet_zeta/CLAUDE.md`.
+> Prompt Phase C prêt : `PROMPT_CLAUDE_CODE_PHASE_C.md`.
 
 **Reprendre avec :**
 
-1. Ouvrir VS Code → terminal intégré (`Ctrl+\``) :
+1. ✅ Déployer les 4 `CLAUDE.md` (téléchargés depuis Claude.ai le 23 mai) :
+   ```bash
+   cp CLAUDE_global_dot-claude.md ~/.claude/CLAUDE.md
+   cp CLAUDE_projet_zeta.md ~/projet_zeta/CLAUDE.md
+   cp CLAUDE_optimisation.md ~/projet_zeta/src/calculs/optimisation/CLAUDE.md
+   mkdir -p ~/projet_zeta/src/calculs/optimisation/c_modules/
+   cp CLAUDE_c_modules.md ~/projet_zeta/src/calculs/optimisation/c_modules/CLAUDE.md
+   ```
+
+2. Pousser le rapport v3→v4 sur GitHub :
+   ```bash
+   cp analyse_problemes_v3_v4.pdf ~/projet_zeta/pdf/optimisation/
+   cd ~/projet_zeta
+   git checkout Riemann_Lab_IA
+   git add pdf/optimisation/analyse_problemes_v3_v4.pdf
+   git commit -m "docs(pdf): add v3->v4 analysis report - Phase C Illinois C/libmpfr"
+   git push origin Riemann_Lab_IA
+   ```
+
+3. Vérifier prérequis Phase C et démarrer :
+   ```bash
+   mpfr-config --version   # doit retourner >= 4.0
+   gcc --version
+   git checkout Riemann_Lab_C
+   cd ~/projet_zeta/src/calculs/optimisation/c_modules/
+   # Implémenter illinois_mpfr.c (voir SKILL_phase_c.md + rapport v3→v4)
+   ```
+
+4. Lancer Claude Code avec le prompt Phase C :
    ```bash
    cd ~/projet_zeta/
    source zeta_env/bin/activate
    git checkout Riemann_Lab_C
    claude
+   # Coller le contenu de PROMPT_CLAUDE_CODE_PHASE_C.md
    ```
 
-2. Coller ce prompt de reprise Phase C :
-   ```
-   Phase C — Reprends le travail.
-   Fichiers créés : illinois_mpfr.c/h, z_function.c/h, Makefile, test_illinois.py.
-   Compilation OK (zéro warning). Bug Z_mpfr/Z_double résolu par Option B.
-   Solution : détection mpmath.siegelz + affinage illinois_mpfr C 170 bits.
-   REPRENDRE : modifier test_illinois.py avec mpmath.siegelz → test ≥ 9/10.
-   Travaille de façon visible — montre chaque fichier modifié.
-   ```
+5. Fix wiki :
+   - Corriger lien PDF dans `Phase-Optimisation-_-compute_zeros_v3.md` → pointer vers `analyse_problemes_v3_v4.pdf`
+   - `git push wiki` (branche `master`)
 
-3. Corriger `~/projet_zeta/CLAUDE.md` — ajouter section liens (voir section "Hiérarchie CLAUDE.md")
+6. `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
 
-4. Supprimer tokens inutiles sur `github.com/settings/tokens` :
-   - `git-push-riemann` → Delete
-   - `zeta-lab-riemann` → Delete
-
-5. **Proton Drive MCP** (session séparée) :
-   ```bash
-   git clone https://github.com/anyrxo/proton-drive-mcp.git ~/tools/proton-drive-mcp
-   cd ~/tools/proton-drive-mcp && npm install && npm run build
-   ```
+7. Connecter MCP **Context7** dans Claude Code avant de démarrer la Phase C
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 24 mai 2026 — 697 lignes*
+*Dernière mise à jour : 24 mai 2026 — 604 lignes*
