@@ -54,7 +54,45 @@
 - CuPy réinstallé : `cupy-cuda12x` (CUDA 12.2 / Compute 5.0) ✅
 - GPU active, bursts 30–50% visibles dans le graphe historique nvtop ✅
 
-### Configuration Claude Code — CLAUDE.md (corrigé 23 mai 2026)
+### Hiérarchie CLAUDE.md — correction requise (24 mai 2026)
+
+Claude Code lit les CLAUDE.md en cascade mais **ne suit pas les sous-dossiers automatiquement**.
+`~/projet_zeta/CLAUDE.md` (②) ne pointe pas encore vers ③ et ④.
+
+**À ajouter en bas de `~/projet_zeta/CLAUDE.md` :**
+```markdown
+## Fichiers de contexte complémentaires
+
+### Phase C — lire aussi
+- `src/calculs/optimisation/CLAUDE.md` — règles Illinois, ctypes, précision adaptative
+- `src/calculs/optimisation/c_modules/CLAUDE.md` — PREC=170, libmpfr, Makefile
+
+### Bases de référence
+- `/home/riemann/.claude/skills/zeta-lab/references/Formules_zeta.md`
+- `/home/riemann/.claude/skills/zeta-lab/references/Bibliotheques.md`
+
+### Skills actifs
+- `/home/riemann/.claude/skills/zeta-lab/SKILL.md`
+- `/home/riemann/.claude/skills/zeta-lab/SKILL_phase_c.md`
+```
+
+**Ordre de lecture complet (cascade) :**
+```
+① ~/.claude/CLAUDE.md                              ← global léger
+② ~/projet_zeta/CLAUDE.md                          ← projet + liens vers ③④
+③ src/calculs/optimisation/CLAUDE.md               ← Phase C local
+④ src/calculs/optimisation/c_modules/CLAUDE.md     ← module C
+```
+
+**Skills — déclenchement à la demande (pas en cascade) :**
+```
+~/.claude/skills/code-review/         → "audite ce code"
+~/.claude/skills/security-review/     → "risque segfault"
+~/.claude/skills/zeta-lab/SKILL.md    → "zéro de zeta", "Z(t)"
+~/.claude/skills/zeta-lab/SKILL_phase_c.md → "illinois_mpfr", "Phase C"
+references/Formules_zeta.md           → formules de référence
+references/Bibliotheques.md           → stack Python/C
+```
 
 > ⚠️ **Erreur corrigée :** le `CLAUDE.md` projet complet (208 lignes, contexte Riemann) avait été
 > copié par erreur dans `~/.claude/CLAUDE.md` (global), écrasant les instructions générales.
@@ -242,20 +280,42 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf
 
 ### Phase C — Accélération Illinois (prochaine version v4)
 - [x] Architecture C définie et documentée dans `SKILL_phase_c.md`
-- [x] `CLAUDE.md` locaux générés (23 mai 2026) :
-  - `src/calculs/optimisation/CLAUDE.md` — formules, précision adaptative, interface ctypes, workflow Git
-  - `src/calculs/optimisation/c_modules/CLAUDE.md` — règles C, gestion mémoire libmpfr, constantes `PREC=170`
+- [x] `CLAUDE.md` locaux générés (23 mai 2026)
 - [x] Prompt de démarrage Claude Code rédigé : `PROMPT_CLAUDE_CODE_PHASE_C.md`
-- [ ] Vérifier prérequis : `sudo apt install libmpfr-dev libgmp-dev` + `mpfr-config --version ≥ 4.0`
-- [ ] Créer `c_modules/` et implémenter dans l'ordre :
-  1. `z_function.h / z_function.c` — θ(t) Stirling + Z(t) RS en double
-  2. `illinois_mpfr.h / illinois_mpfr.c` — Illinois en libmpfr PREC=170 bits
-  3. `Makefile` → cible `illinois_mpfr.so`
-  4. `test_illinois.py` — validation 10 premiers zéros vs LMFDB (tolérance < 1e-10)
-- [ ] Benchmark Illinois C vs Illinois mpmath sur 100 zéros → gain attendu ×5–10
-- [ ] Intégrer dans `compute_zeros_v4.py` avec fallback automatique mpmath si `.so` absent
+- [x] **Session nuit 23→24 mai** — fichiers C créés par Claude Code :
+  - `z_function.h` + `z_function.c` — θ(t) Stirling + Z(t) RS en double
+  - `illinois_mpfr.h` + `illinois_mpfr.c` — Illinois 170 bits libmpfr (170 lignes)
+  - `Makefile` — compile → `illinois_mpfr.so` ✅ zéro warning
+  - `test_illinois.py` — validation 10 zéros LMFDB
+- [x] Compilation `make` → `illinois_mpfr.so` ✅ gcc 13.3.0, libmpfr 4.2.1
+- [x] **Bug identifié** : `Z_mpfr` et `Z_double` non cohérentes → écart ~0.3 au lieu de 1e-10
+- [x] **Solution choisie — Option B** :
+  - Détection : `mpmath.siegelz` (Python) → intervalles garantis
+  - Affinage : `illinois_mpfr` C → précision 170 bits
+  - Validation : `Z_mpfr_eval` (cohérence interne)
+- [x] `illinois_mpfr.h` modifié — ajout `Z_mpfr_eval`
+- [ ] **🔴 REPRENDRE ICI** : modifier `test_illinois.py` avec `mpmath.siegelz` → test ≥ 9/10
+- [ ] Benchmark Illinois C vs mpmath sur 100 zéros → gain attendu ×5–10
+- [ ] Intégrer dans `compute_zeros_v4.py` avec fallback automatique
 - [ ] Phase Arb → `python-flint`, version partielle Odlyzko-Schönhage
-- [ ] Rapport de transition v3→v4 (format `.md` + PDF LaTeX — même structure que `analyse_problemes_v2_v3_phase0`)
+- [ ] Rapport de transition v3→v4 (format `.md` + PDF LaTeX)
+
+**Monitoring tokens installé (23 mai 2026) :**
+```bash
+pip install claude-statusbar --break-system-packages && cs --setup
+# Barre en bas : 5h|79%|⏰59m | 7d|16%| Sonnet 4.6(148k/200k)
+```
+⚠️ Quand `5h > 80%` → taper `/btw Stop — résume` pour sauver le contexte avant coupure.
+
+**Prompt de reprise Phase C (après reset session) :**
+```
+Phase C — Reprends le travail.
+Fichiers créés : illinois_mpfr.c/h, z_function.c/h, Makefile, test_illinois.py.
+Compilation OK (zéro warning). Bug Z_mpfr/Z_double résolu par Option B.
+Solution : détection mpmath.siegelz + affinage illinois_mpfr C 170 bits.
+REPRENDRE : modifier test_illinois.py avec mpmath.siegelz → test ≥ 9/10.
+Travaille de façon visible — montre chaque fichier modifié.
+```
 
 ### Objectif 2 — Agent IA autonome
 - [ ] Cours Anthropic Skilljar : Claude Code 101 → Claude Code in Action (intégration `~/projet_zeta/src/`)
@@ -591,14 +651,13 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 
 ## 🚀 Prochaine session — reprendre ici
 
-> **État au 23 mai 2026 — fin de session setup :**
-> Skills `code-review` + `security-review` installés dans `~/.claude/skills/` ✅
-> MCP GitHub connecté — 26 tools — via `@modelcontextprotocol/server-github` + `.mcp.json` ✅
-> npm installé (`sudo apt install npm`) ✅
-> Tous les `CLAUDE.md` en place et renommés correctement ✅
-> `CLAUDE.md` commité sur branche `Riemann_Lab_IA` ✅
-> Claude Code v2.1.150 lancé depuis VS Code, branche `Riemann_Lab_C` ✅
-> **Prêt à démarrer la Phase C** — prompt dans `PROMPT_CLAUDE_CODE_PHASE_C.md`
+> **État au 24 mai 2026 — après session nuit 23→24 mai :**
+> Phase C démarrée — 6 fichiers C créés, `illinois_mpfr.so` compilé zéro warning ✅
+> Bug `Z_mpfr`/`Z_double` identifié, stratégie Option B choisie ✅
+> Monitoring tokens `claude-statusbar` installé ✅
+> Context7 installé via `/plugin install context7@claude-plugins-official` ✅
+> SSH remote configuré — `git push` sans mot de passe ✅
+> `CLAUDE.md` hiérarchie à corriger : ajouter liens Phase C + skills dans `~/projet_zeta/CLAUDE.md`
 
 **Reprendre avec :**
 
@@ -610,33 +669,29 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
    claude
    ```
 
-2. Vérifier MCP au démarrage :
+2. Coller ce prompt de reprise Phase C :
    ```
-   /mcp
-   # Doit afficher : github · ✓ connected · 26 tools
+   Phase C — Reprends le travail.
+   Fichiers créés : illinois_mpfr.c/h, z_function.c/h, Makefile, test_illinois.py.
+   Compilation OK (zéro warning). Bug Z_mpfr/Z_double résolu par Option B.
+   Solution : détection mpmath.siegelz + affinage illinois_mpfr C 170 bits.
+   REPRENDRE : modifier test_illinois.py avec mpmath.siegelz → test ≥ 9/10.
+   Travaille de façon visible — montre chaque fichier modifié.
    ```
 
-3. Coller le contenu du bloc prompt dans `PROMPT_CLAUDE_CODE_PHASE_C.md` → **Phase C démarre**
+3. Corriger `~/projet_zeta/CLAUDE.md` — ajouter section liens (voir section "Hiérarchie CLAUDE.md")
 
-4. Supprimer les tokens inutiles sur `github.com/settings/tokens` :
+4. Supprimer tokens inutiles sur `github.com/settings/tokens` :
    - `git-push-riemann` → Delete
    - `zeta-lab-riemann` → Delete
-   (SSH suffit pour git push/pull)
 
-4. Prérequis C à vérifier en tâche 1 du prompt :
-   ```bash
-   mpfr-config --version   # ≥ 4.0
-   gcc --version
-   ```
-
-5. **Proton Drive MCP** (prochaine session séparée) :
+5. **Proton Drive MCP** (session séparée) :
    ```bash
    git clone https://github.com/anyrxo/proton-drive-mcp.git ~/tools/proton-drive-mcp
    cd ~/tools/proton-drive-mcp && npm install && npm run build
-   # Puis ajouter dans .mcp.json
    ```
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 23 mai 2026 — 642 lignes*
+*Dernière mise à jour : 24 mai 2026 — 697 lignes*
