@@ -627,38 +627,85 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 > - Biais `Z_mpfr` identifié et mesuré (delta moyen ~9e-3)
 > - 9 PDF + 2 prompts opérationnels produits avec GPT-4.5 (Copilot/Teams)
 > - Rapport de synthèse Claude : voie B/v5 en prérequis de v4.1
-> - Fichiers prompts disponibles dans `src/ia/prompts/` sur branche `Riemann_Lab_C`
+> - Fichiers prompts détaillés dans `src/ia/prompts/` sur branche `Riemann_Lab_C`
 
-**Reprendre avec :**
+---
 
-1. **Lancer la Phase C voie B sur Claude Code** (priorité absolue) :
-   ```bash
-   cd ~/projet_zeta/
-   source zeta_env/bin/activate
-   git checkout Riemann_Lab_C
-   claude
-   # → coller le prompt combiné ci-dessus (section Phase C)
-   ```
+### Étape 1 — Ouvrir Claude Code
 
-2. **Vérifier que les prompts sont bien en place** sur la branche `Riemann_Lab_C` :
-   ```bash
-   ls src/ia/prompts/
-   # doit contenir :
-   # prompt_claude_code_phase_c_voie_b_v5.md
-   # PROMPT_CLAUDE_CODE_V4_INTEGRATION.md
-   ```
+```bash
+cd ~/projet_zeta/
+source zeta_env/bin/activate
+git checkout Riemann_Lab_C
+claude
+```
 
-3. **Rapport v3→v4** — à générer APRÈS validation Illinois_C pur :
-   Format : `.md` + PDF via `pdflatex` (même structure que `analyse_problemes_v2_v3_phase0.pdf`)  
-   Chemin : `pdf/optimisation/analyse_problemes_v3_v4.pdf`
+---
 
-4. **Fix wiki** : corriger lien PDF cassé dans `Phase-Optimisation-_-compute_zeros_v3.md` + `git push wiki`
+### Étape 2 — Coller ce texte exactement dans Claude Code
 
-5. `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
+> **Explication :** ce texte court dit à Claude Code quoi faire et dans quel ordre.
+> Claude Code lit ensuite lui-même les deux fichiers `.md` détaillés qui sont déjà
+> dans le repo (`src/ia/prompts/`). Ce sont les cahiers des charges complets —
+> tu n'as pas besoin de les coller toi-même.
 
-6. Connecter MCP **Context7** dans Claude Code avant de démarrer
+```
+Lis src/ia/prompts/prompt_claude_code_phase_c_voie_b_v5.md.
+Travaille uniquement sur la branche Riemann_Lab_C.
+Ne casse pas compute_zeros_v4.py validé.
+
+Phase 1 — Voie B / v5 (obligatoire en premier) :
+Crée le script diagnostic_zmpfr_vs_mpmath.py qui compare Z_double, Z_mpfr
+et mpmath.siegelz autour des 20 premiers zéros, autour de t=300 et t=500-650.
+Produit un CSV avec colonnes : t, Z_double, Z_mpfr, mpmath_siegelz,
+abs_Zdouble_minus_mpmath, abs_Zmpfr_minus_mpmath, gamma_c, gamma_true,
+delta_gamma, residu_c.
+Audite z_function.c : theta_double, theta_mpfr, signe (-1)^(N-1), termes C0+C1.
+Propose un patch v5 (compute_zeros_v5.py ou z_function_v2.c) sans toucher v4.
+Critère de passage : abs(mpmath.siegelz(gamma_c)) < 1e-8 sur une proportion
+significative des zéros testés. Illinois_C pur doit dépasser 0% sur run T=650.
+
+Phase 2 — v4.1 (seulement si Phase 1 validée) :
+Lis src/ia/prompts/PROMPT_CLAUDE_CODE_V4_INTEGRATION.md.
+Crée compute_zeros_v4_1.py en corrigeant les 5 erreurs architecturales de v4 :
+  1. Détection : Z_batch() partout — mpmath.siegelz interdit en détection
+  2. Parallélisme : 4 workers via calculer_zeros_parallele() de parallel_scanner.py
+  3. Charger uniquement illinois_mpfr() depuis le .so — pas Z_double
+  4. Seuil T_SEUIL_ILLINOIS_C = 300.0 — fallback mpmath seulement pour t < 300
+  5. Arrêt immédiat si illinois_mpfr.so absent — FileNotFoundError
+Ne pas modifier compute_zeros_v3.py ni compute_zeros_v4.py.
+
+Critères de succès finaux :
+- make clean && make OK
+- test_illinois.py 10/10
+- benchmark_illinois.py OK
+- Illinois_C pur > 50% sur T=650
+- Turing-Backlund complet (0 zéro manquant)
+- LMFDB 20/20 < 1e-10
+- Ensuite seulement : T=1000, puis T=10000
+```
+
+---
+
+### Étape 3 — Après validation Phase C
+
+- **Rapport v3→v4** : générer `.md` + PDF via `pdflatex`
+  (même structure que `analyse_problemes_v2_v3_phase0.pdf`)
+  → chemin : `pdf/optimisation/analyse_problemes_v3_v4.pdf`
+
+- **Fix wiki** : corriger lien PDF cassé dans `Phase-Optimisation-_-compute_zeros_v3.md`
+  ```bash
+  cd ~/projet_zeta/Riemann_Lab.wiki/
+  # corriger le lien
+  git add . && git commit -m "fix(wiki): correct PDF link in Phase-Optimisation page"
+  git push origin master
+  ```
+
+- `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
+
+- Connecter MCP **Context7** dans Claude Code
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 28 mai 2026 — 664 lignes*
+*Dernière mise à jour : 28 mai 2026 — 711 lignes*
