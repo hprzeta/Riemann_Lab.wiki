@@ -257,36 +257,59 @@ pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf
 - [x] Turing-Backlund complet sur T=80/T=300/T=650 — 0 zéro manquant
 - [x] LMFDB : 19/20 premiers zéros < 1e-10 (zéro #20 ≈ 8.06e-10)
 
-#### Problème central identifié ⚠️
+#### Diagnostic complet — nuit du 28-29 mai 2026 ✅
 
-**`Illinois_C` pur = 0 % sur tous les runs v4.** Cause mesurée :
+**Session de diagnostic avec Copilot (GPT-4.5) + Claude simultanément.**
+
+Script Python pur de décomposition sur t ∈ [300, 650] :
 
 ```
-gamma_c produit par illinois_mpfr.so est éloigné du vrai zéro :
-  moyenne  |gamma_c − gamma_vrai| ≈ 9.17e-03
-  médiane  |delta|                ≈ 8.35e-03
-  max      |delta|                ≈ 2.53e-02
-  plus petit abs(Z(gamma_c))      ≈ 5.30e-04  (seuil = 1e-8 → toujours rejeté)
+theta  : mean=7.6e-14  max=2.3e-13  ✅ theta_double est PARFAIT
+sum    : mean=1.95e-01 max=3.26e-01 ✅ normal sans correction C0+C1
+fullRS : mean=7.3e-04  max=1.5e-03  ⚠️ biais résiduel — voir ci-dessous
 ```
 
-**Cause probable :** `Z_mpfr` dans `z_function.c` calcule une fonction différente de $Z(t)$
-exact (erreur dans `theta_mpfr`, signe $(-1)^{N-1}$, ou termes $C_0, C_1$).
-Illinois converge vers un zéro de cette mauvaise fonction → écart systématique ~0.01.
+**Conclusion du diagnostic :**
 
-**Règle absolue :** ne PAS assouplir le seuil 1e-8. Corriger la source du biais.
+> Le biais **n'est PAS un bug de code**. C'est une **limitation mathématique structurelle** :
+> la formule RS tronquée à C0+C1 seulement donne une précision ~1e-3 maximum.
+> `mpmath.siegelz` utilise bien plus de termes (Euler-Maclaurin adaptatif).
 
-#### Deux correctifs à appliquer dans l'ordre 🔜
+| Méthode | Précision |
+|---|---|
+| RS sans correction | ~1e-1 |
+| RS + C0 seulement | ~1e-2 |
+| RS + C0 + C1 | ~**1e-3** (état actuel) |
+| RS + 3–5 termes | ~1e-8 |
+| mpmath.siegelz | ~1e-12 |
 
-**Étape 1 — Voie B / v5 : corriger le biais Z_mpfr (prérequis mathématique)**
+**Patches tentés et annulés :**
+- ❌ Patch 1 (π manquant dans dPsi) → biais aggravé à 4e-2
+- ❌ Patch 2 (nouvelle formule C1 analytique) → biais aggravé à 2e-2
+- ✅ `git checkout z_function.c` → revenu à l'état original
 
-> Prompt opérationnel : `src/ia/prompts/prompt_claude_code_phase_c_voie_b_v5.md`  
-> (aussi dans le wiki sous `PROMPT_CLAUDE_CODE_PHASE_C.md`)
+**Solution retenue : Option B — remplacer Z_mpfr par ζ(1/2+it) direct**
 
-- [ ] Créer `diagnostic_zmpfr_vs_mpmath.py` → CSV comparatif :
-      `t, Z_double, Z_mpfr, mpmath_siegelz, abs_diff, gamma_c, gamma_true, delta_gamma`
-- [ ] Auditer `z_function.c` : `theta_double`, `theta_mpfr`, signe `(-1)^(N-1)`, termes RS C0+C1
-- [ ] Créer `compute_zeros_v5.py` / `z_function_v2.c` expérimental (sans casser v4)
-- [ ] Critère : `abs(Z(gamma_c)) < 1e-8` sur proportion significative → Illinois_C pur > 0 %
+$$Z(t) = \Re\left(e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right)\right)$$
+
+- `mpc_zeta` testé → **ABSENT** dans libmpc 1.3.1 (pas implémenté dans libmpc standard)
+- **Solution prochaine session :** wrapper Python/C appelant `mpmath.siegelz(t)` depuis le `.so`
+
+#### Prochaine étape — wrapper Python/C 🔜
+
+```python
+# Concept : illinois_mpfr.c appelle Python via ctypes inversé
+# ou : Z_mpfr délègue à un sous-process Python mpmath
+# Contrainte : illinois_mpfr.so reste appelable depuis Python via ctypes
+```
+
+**Commande de reprise :**
+```
+Donne-moi le wrapper Python/C qui permet à illinois_mpfr.c
+d'appeler mpmath.siegelz(t) avec précision 1e-12,
+sans mpc_zeta (absent dans libmpc 1.3.1).
+Contrainte : illinois_mpfr.so reste appelable depuis Python via ctypes.
+```
 
 **Étape 2 — v4.1 : corriger l'architecture (après validation voie B)**
 
@@ -408,14 +431,48 @@ Après install complète : ~24 GB utilisés (5 modèles)
 
 #### LLM en ligne (pas d'installation — utiliser via navigateur)
 
-| Outil | Usage dans le projet |
-|---|---|
-| **Claude*** | Cerveau principal de session — mémoire, structure, maths longues |
-| **Perplexity*** | Recherche web + arXiv + prépublications récentes |
-| **Kimi*** | Lecture de longs documents PDF (Titchmarsh, Odlyzko) |
-| **DeepSeek*** | Raisonnement mathématique alternatif |
-| `canirun.ai` | Vérifier si un modèle tourne sur GTX 960M avant de le télécharger |
-| `whichllm` | Comparer les LLM pour choisir le bon pour chaque tâche |
+| Outil | Modèle | Usage dans le projet |
+|---|---|---|
+| **Claude** | Claude Sonnet 4.5 | Cerveau principal de session — mémoire, structure, maths longues, wiki |
+| **Copilot** ⭐ | GPT-4.5 Reflexion | Cadrage Phase C, génération 9 PDF + prompts voie B/v5 — **auteur de la base de travail v4→v5** |
+| **Perplexity** | — | Recherche web + arXiv + prépublications récentes |
+| **Kimi** | — | Lecture de longs documents PDF (Titchmarsh, Odlyzko) |
+| **DeepSeek** | — | Raisonnement mathématique alternatif |
+| `canirun.ai` | — | Vérifier si un modèle tourne sur GTX 960M avant de le télécharger |
+| `whichllm` | — | Comparer les LLM pour choisir le bon pour chaque tâche |
+
+**Accéder à Copilot (GPT-4.5) depuis la station Linux personnelle :**
+
+> Copilot est accessible depuis n'importe quel navigateur avec le compte professionnel Microsoft.
+> Pas d'installation requise — évite le copier-coller entre ordi de travail et station zeta-lab.
+
+```
+# Option A — Copilot standalone (recommandé)
+https://copilot.microsoft.com
+→ Se connecter avec le compte professionnel @entreprise.com
+→ Même modèle GPT-4.5 que dans Teams
+
+# Option B — Teams web (si contexte projet Teams nécessaire)
+https://teams.microsoft.com
+→ Même compte professionnel
+→ Accès Copilot directement dans Teams depuis Linux
+
+# Option C — VS Code (si licence GitHub Copilot séparée disponible)
+# Extensions VS Code → chercher "GitHub Copilot"
+# ⚠️ Nécessite une licence GitHub Copilot distincte de la licence M365
+# → Vérifier avec le service IT si incluse dans la licence Enterprise
+```
+
+**Workflow recommandé multi-machine :**
+```
+Station Linux (zeta-lab)          Ordi de travail
+─────────────────────────         ──────────────────────────
+Claude.ai         (ici)           Copilot via Teams
+copilot.microsoft.com ← même URL  Copilot via Teams
+↓                                 ↓
+Télécharger le fichier .md        Générer le .md
+→ cp ~/Téléchargements/X.md ~/projet_zeta/...
+```
 
 #### LLM — Objectif 2 uniquement
 
@@ -622,12 +679,13 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 
 ## 🚀 Prochaine session — reprendre ici
 
-> **État au 28 mai 2026 :**
-> - `compute_zeros_v4.py` validé sur T=80/T=300/T=650, Illinois_C→mpmath à 100%
-> - Biais `Z_mpfr` identifié et mesuré (delta moyen ~9e-3)
-> - 9 PDF + 2 prompts opérationnels produits avec GPT-4.5 (Copilot/Teams)
-> - Rapport de synthèse Claude : voie B/v5 en prérequis de v4.1
-> - Fichiers prompts détaillés dans `src/ia/prompts/` sur branche `Riemann_Lab_C`
+> **État au 29 mai 2026 — 2h30 :**
+> - Diagnostic complet z_function.c terminé (nuit 28-29 mai)
+> - Biais = insuffisance RS (C0+C1 → ~1e-3) — PAS un bug de code
+> - mpc_zeta absent dans libmpc 1.3.1 → patch MPC impossible
+> - Solution : wrapper Python/C pour Z_mpfr via mpmath.siegelz
+> - z_function.c revenu à l'état original (git checkout)
+> - Agent Copilot `Riemann_Lab` créé sur m365.cloud.microsoft ✅
 
 ---
 
@@ -642,70 +700,43 @@ claude
 
 ---
 
-### Étape 2 — Coller ce texte exactement dans Claude Code
-
-> **Explication :** ce texte court dit à Claude Code quoi faire et dans quel ordre.
-> Claude Code lit ensuite lui-même les deux fichiers `.md` détaillés qui sont déjà
-> dans le repo (`src/ia/prompts/`). Ce sont les cahiers des charges complets —
-> tu n'as pas besoin de les coller toi-même.
+### Étape 2 — Coller ce texte dans Claude Code
 
 ```
 Lis src/ia/prompts/prompt_claude_code_phase_c_voie_b_v5.md.
 Travaille uniquement sur la branche Riemann_Lab_C.
 Ne casse pas compute_zeros_v4.py validé.
 
-Phase 1 — Voie B / v5 (obligatoire en premier) :
-Crée le script diagnostic_zmpfr_vs_mpmath.py qui compare Z_double, Z_mpfr
-et mpmath.siegelz autour des 20 premiers zéros, autour de t=300 et t=500-650.
-Produit un CSV avec colonnes : t, Z_double, Z_mpfr, mpmath_siegelz,
-abs_Zdouble_minus_mpmath, abs_Zmpfr_minus_mpmath, gamma_c, gamma_true,
-delta_gamma, residu_c.
-Audite z_function.c : theta_double, theta_mpfr, signe (-1)^(N-1), termes C0+C1.
-Propose un patch v5 (compute_zeros_v5.py ou z_function_v2.c) sans toucher v4.
-Critère de passage : abs(mpmath.siegelz(gamma_c)) < 1e-8 sur une proportion
-significative des zéros testés. Illinois_C pur doit dépasser 0% sur run T=650.
+Contexte : le biais Z_mpfr (~1e-3) vient d'une insuffisance du
+développement RS (C0+C1 seulement). mpc_zeta est absent dans
+libmpc 1.3.1. La solution retenue est un wrapper Python/C.
 
-Phase 2 — v4.1 (seulement si Phase 1 validée) :
-Lis src/ia/prompts/PROMPT_CLAUDE_CODE_V4_INTEGRATION.md.
-Crée compute_zeros_v4_1.py en corrigeant les 5 erreurs architecturales de v4 :
-  1. Détection : Z_batch() partout — mpmath.siegelz interdit en détection
-  2. Parallélisme : 4 workers via calculer_zeros_parallele() de parallel_scanner.py
-  3. Charger uniquement illinois_mpfr() depuis le .so — pas Z_double
-  4. Seuil T_SEUIL_ILLINOIS_C = 300.0 — fallback mpmath seulement pour t < 300
-  5. Arrêt immédiat si illinois_mpfr.so absent — FileNotFoundError
-Ne pas modifier compute_zeros_v3.py ni compute_zeros_v4.py.
+Mission : implémenter un wrapper qui permet à illinois_mpfr.c
+d'obtenir Z(t) avec précision ~1e-12 en appelant mpmath.siegelz(t).
+Contrainte absolue : illinois_mpfr.so reste appelable depuis Python
+via ctypes exactement comme maintenant.
 
-Critères de succès finaux :
-- make clean && make OK
-- test_illinois.py 10/10
-- benchmark_illinois.py OK
-- Illinois_C pur > 50% sur T=650
-- Turing-Backlund complet (0 zéro manquant)
+Critères de succès :
+- biais Z moyen < 1e-8 sur t ∈ [300, 650]
+- Illinois_C pur > 50% sur run T=650
+- Turing-Backlund complet
 - LMFDB 20/20 < 1e-10
-- Ensuite seulement : T=1000, puis T=10000
 ```
 
 ---
 
 ### Étape 3 — Après validation Phase C
 
-- **Rapport v3→v4** : générer `.md` + PDF via `pdflatex`
-  (même structure que `analyse_problemes_v2_v3_phase0.pdf`)
-  → chemin : `pdf/optimisation/analyse_problemes_v3_v4.pdf`
-
-- **Fix wiki** : corriger lien PDF cassé dans `Phase-Optimisation-_-compute_zeros_v3.md`
+- **Rapport v3→v4** : `.md` + PDF via `pdflatex`
+  → `pdf/optimisation/analyse_problemes_v3_v4.pdf`
+- **Fix wiki** : lien PDF cassé dans `Phase-Optimisation-_-compute_zeros_v3.md`
   ```bash
   cd ~/projet_zeta/Riemann_Lab.wiki/
-  # corriger le lien
-  git add . && git commit -m "fix(wiki): correct PDF link in Phase-Optimisation page"
+  git add . && git commit -m "fix(wiki): correct PDF link"
   git push origin master
   ```
-
-- `ollama pull deepseek-math:7b` + `ollama pull phi3:mini` — compléter la stack LLM
-
-- Connecter MCP **Context7** dans Claude Code
 
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 28 mai 2026 — 711 lignes*
+*Dernière mise à jour : 29 mai 2026 — 742 lignes*
