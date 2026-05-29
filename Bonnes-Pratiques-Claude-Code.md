@@ -1,0 +1,183 @@
+# Bonnes pratiques — Claude & Claude Code
+> Guide vivant — enrichi au fur et à mesure des sessions  
+> Projet : Riemann_Lab / hprzeta  
+> Dernière mise à jour : 29 mai 2026
+
+---
+
+## 🖥️ Claude Code — Gestion des tokens et du contexte
+
+### Surveiller la barre de contexte
+La barre en bas de Claude Code affiche :
+```
+5h | 30% | 3h31m restantes | cache COLD
+```
+
+| Seuil | Action |
+|---|---|
+| < 50% | ✅ Continuer normalement |
+| 50% | ⚠️ Faire un `git commit` de ce qui est fait |
+| 70% | 🔴 Dire à Claude Code de tout committer et s'arrêter |
+| 80%+ | 🔴 Taper `/clear` pour repartir propre |
+
+### Ne pas laisser Claude Code trop faire à la fois
+- Lui donner **une mission claire à la fois**
+- Si la mission est longue → lui demander de **committer étape par étape**
+- Éviter les boucles infinies de tests qui consomment des tokens inutilement
+
+---
+
+## 📋 Prompts — Bonnes pratiques
+
+### Structure d'un bon prompt Claude Code
+```
+1. Lis [fichier de contexte]
+2. Travaille sur [branche Git précise]
+3. Ne casse pas [fichier validé]
+4. Mission : [action précise]
+5. Contrainte : [limite stricte]
+6. Critères de succès : [mesurables]
+```
+
+### Toujours préciser les contraintes négatives
+- "Ne pas lancer T=10000 avant validation T=650"
+- "Ne pas modifier compute_zeros_v4.py"
+- "Ne pas assouplir le seuil 1e-8"
+
+### Demander le plan avant le code
+Pour les tâches complexes, commencer par :
+```
+Donne-moi ton plan détaillé étape par étape
+avant de commencer à coder.
+```
+→ Valider le plan avant de dire "Go"
+
+---
+
+## 💾 Sauvegarder la session
+
+### Récupérer le terminal après une session
+Le terminal de Claude Code s'efface à la fermeture. Pour garder une trace :
+- Clic droit dans le terminal → "Save Terminal Output"
+- Ou demander à Claude Code en fin de session :
+```
+Génère un rapport markdown de synthèse docs/session_YYYYMMDD.md
+avec tous les fichiers créés, résultats de tests et commandes git.
+```
+
+### Augmenter le scrollback terminal VSCode
+```
+Paramètres VSCode → terminal.integrated.scrollback → 10000
+```
+
+---
+
+## 🔀 Git — Règles du projet
+
+### Branches
+| Branche | Usage |
+|---|---|
+| `Riemann_Lab_IA` | Développement principal, docs, wiki |
+| `Riemann_Lab_C` | Phase C — Illinois C/libmpfr |
+| `main` | Stable uniquement |
+
+### Fichiers MD → toujours dans le wiki
+```bash
+# Tous les .md vont dans le wiki (repo séparé)
+cd ~/projet_zeta/Riemann_Lab.wiki/
+cp fichier.md .
+git add fichier.md
+git commit -m "docs: ..."
+git push origin master
+```
+⚠️ **Handoff.md ne va JAMAIS dans le repo principal**
+
+### Convention de commit
+```
+feat(phase-c): nouvelle fonctionnalité
+fix(z_function): correction bug
+docs(handoff): mise à jour état
+chore: nettoyage, revert
+```
+
+---
+
+## 🤖 Multi-LLM — Bonnes pratiques
+
+### Répartition des rôles
+| LLM | Rôle optimal |
+|---|---|
+| **Claude** (ici) | Sessions longues, mémoire, structure, maths, wiki |
+| **Claude Code** | Exécution code sur la machine Linux |
+| **Copilot GPT-4.5** | Cadrage, PDF, analyse documents longs |
+| **Perplexity** | Recherche web, arXiv, publications récentes |
+
+### Utiliser Copilot sur Linux sans copier-coller
+Copilot M365 (licence pro) accessible via navigateur Linux :
+```
+https://copilot.microsoft.com
+→ Compte professionnel @entreprise.com
+```
+⚠️ Les fichiers uploadés sont sur **SharePoint pro** — visible par l'IT.
+→ Pour usage perso : créer un compte Microsoft **personnel** sur outlook.com
+
+### Agent Copilot permanent
+Créer un agent `Riemann_Lab` dans Copilot :
+```
+m365.cloud.microsoft → Nouvel agent → "Ignorer pour configurer →"
+→ Nom, Instructions, Upload Handoff.md + prompts
+→ Sauvegardé dans "Mes assistants" pour toutes les sessions
+```
+
+### Valider qu'un LLM a bien compris le contexte
+Premier message après chargement du Handoff :
+```
+Résume en 5 points l'état actuel du projet
+et dis-moi quelle est la priorité immédiate.
+```
+→ Si la réponse est correcte → continuer  
+→ Sinon → re-uploader les fichiers
+
+---
+
+## 🧪 Diagnostic — Méthode scientifique
+
+### Avant de patcher du code C
+1. **Mesurer d'abord** le biais exact (Python pur, sans toucher le C)
+2. **Décomposer** chaque composant séparément (theta, somme, C0, C1)
+3. **Identifier** la source avant de coder
+4. **Tester le patch** sur une grille t ∈ [300, 650] avant tout run long
+5. **Toujours avoir un `git checkout fichier.c`** de secours
+
+### One-liner de diagnostic biais Z_mpfr
+```bash
+python3 -c "
+import math, mpmath as mp
+mp.mp.dps = 50
+# ... (voir Handoff.md section diagnostic)
+"
+```
+
+### Leçon apprise — nuit 28-29 mai 2026
+Le biais Z_mpfr (~1e-3) n'était **pas un bug de code** mais une **limitation mathématique** :
+- RS tronqué à C0+C1 → précision max ~1e-3
+- mpmath.siegelz utilise bien plus de termes
+- Solution : wrapper Python/C appelant mpmath.siegelz directement
+- `mpc_zeta` absent dans libmpc 1.3.1 — ne pas chercher à l'utiliser
+
+---
+
+## ⚠️ Pièges connus
+
+| Piège | Symptôme | Solution |
+|---|---|---|
+| Mauvaise branche Git | Fichiers C absents dans le dossier | `git checkout Riemann_Lab_C && git pull` |
+| `plt.show()` dans un script non-interactif | Bloque la génération de logs | Toujours `plt.savefig()` + `plt.close()` |
+| BLAS thread contention | CPU scalar > batch en mode concurrent | Benchmarker en isolation |
+| `mpc_zeta` non disponible | Erreur linkage | Utiliser wrapper mpmath à la place |
+| Test sur t < 300 pour valider Illinois C | Toujours 0% Illinois C pur | Tester sur t ∈ [300, 650] |
+
+---
+
+*Guide vivant — ajouter une entrée à chaque conseil utile découvert*  
+*29 mai 2026 — 28 lignes de conseils*
