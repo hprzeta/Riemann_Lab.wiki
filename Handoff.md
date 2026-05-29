@@ -728,11 +728,17 @@ Délimiteurs : `$...$` inline, `$$...$$` display — dans `index.html` ET le wik
 
 ## 🚀 Prochaine session — reprendre ici
 
-> **État au 29 mai 2026 — 15h30 :**
+> **État au 29 mai 2026 — 21h30 :**
 > - Voie B VALIDÉE — commit `b8018c0` sur `Riemann_Lab_C`
 > - `compute_zeros_v5.py` : Illinois_C pur 100%, biais < 1e-13
-> - Goulot : mpmath.siegelz en détection séquentielle → ~30 min pour T=650
-> - Prochaine priorité : v4.1 — Z_batch + parallélisme + seuil 300
+> - Archive fichiers obsolètes créée dans `docs/archive/`
+> - `.mcp.json` nettoyé 2x — `No secrets found` sur GitHub ✅
+> - 9 PDF uploadés dans le projet Claude ✅
+> - CLAUDE.md mis à jour (285L) avec règles auto-compact
+> - Handoff 788 lignes — 29 mai 2026
+> - Bonnes pratiques enrichies (auto-compact, multi-LLM)
+> - Projet Claude optimisé — fichiers obsolètes supprimés
+> - Limite de session atteinte — reprise à 00h30
 
 ---
 
@@ -782,7 +788,18 @@ Critères de succès :
 - Rapport v3→v4 : `pdf/optimisation/analyse_problemes_v3_v4.pdf`
 - Fix wiki lien PDF cassé → `git push origin master`
 
+### ⚠️ Rappel sécurité Git
+
+```bash
+# TOUJOURS vérifier avant git add -A
+git status
+
+# Ne JAMAIS committer .mcp.json
+# Il est dans .gitignore — vérifier avant chaque push
+grep mcp .gitignore
+```
+
 <!-- Mettre à jour cette section avant de fermer Claude -->
 
 ---
-*Dernière mise à jour : 29 mai 2026 — 788 lignes*
+*Dernière mise à jour : 29 mai 2026 — 805 lignes*
