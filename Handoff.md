@@ -1,5 +1,5 @@
 # Riemann_Lab — Handoff
-> Dernière mise à jour : 28 mai 2026 — hprzeta  
+> Dernière mise à jour : 29 mai 2026 — hprzeta  
 > Branche active : `Riemann_Lab_IA`  
 > Branche C : `Riemann_Lab_C` (renommée depuis `phase-C-core` le 18 mai 2026)
 
