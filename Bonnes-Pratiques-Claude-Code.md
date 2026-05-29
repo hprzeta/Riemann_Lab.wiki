@@ -20,7 +20,33 @@ La barre en bas de Claude Code affiche :
 | 70% | 🔴 Dire à Claude Code de tout committer et s'arrêter |
 | 80%+ | 🔴 Taper `/clear` pour repartir propre |
 
-### Ne pas laisser Claude Code trop faire à la fois
+### Auto-compact — comprendre et éviter
+
+**Auto-compact** = quand Claude Code atteint la limite de contexte, il résume
+automatiquement toute la conversation pour libérer de la place.
+Ce résumé est imparfait → il peut oublier des contraintes ou répéter du travail.
+
+```
+200 000 tokens disponibles par session
+  42% utilisés  = ~84 000 tokens consommés
+  11% restants  → auto-compact imminent ⚠️
+```
+
+**Quand fermer proprement :**
+- Le travail est commité et poussé sur GitHub
+- Il ne reste rien à faire dans la session
+- La prochaine mission doit démarrer propre à 0%
+
+**Comment fermer :**
+```bash
+exit   # dans le terminal VSCode
+```
+Ou Ctrl+C dans la fenêtre Claude Code → fermer l'onglet.
+
+**Règle :** ne jamais laisser Claude Code dépasser 80% si du travail important reste à faire.
+Une nouvelle session repart à 0% — toujours plus efficace qu'une session compressée.
+
+
 - Lui donner **une mission claire à la fois**
 - Si la mission est longue → lui demander de **committer étape par étape**
 - Éviter les boucles infinies de tests qui consomment des tokens inutilement
@@ -180,4 +206,4 @@ Le biais Z_mpfr (~1e-3) n'était **pas un bug de code** mais une **limitation ma
 ---
 
 *Guide vivant — ajouter une entrée à chaque conseil utile découvert*  
-*29 mai 2026 — 28 lignes de conseils*
+*29 mai 2026 — 209 lignes*
