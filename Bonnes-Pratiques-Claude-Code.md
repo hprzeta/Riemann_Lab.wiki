@@ -135,6 +135,31 @@ Par ordre d'impact (du plus rentable au moins) :
 4. **Fermer les gros fichiers** dans l'éditeur quand Claude Code n'en a pas besoin.
 5. **Une mission claire à la fois**, committer étape par étape.
 
+### Script — convertir tout un dossier de PDF en `.md` (marker)
+
+`scripts/pdf_to_md.sh` : convertit chaque `fichier.pdf` d'un dossier en
+`fichier.md` (même nom, même dossier) via `marker_single`. Le dossier est
+passé en argument dynamique. Saute les `.md` déjà créés, gère les noms avec
+espaces, affiche un bilan.
+
+```bash
+# Activer le venv (marker y est installé)
+source ~/projet_zeta/zeta_env/bin/activate
+
+# Convertir un dossier de PDF
+~/projet_zeta/scripts/pdf_to_md.sh ~/projet_zeta/pdf/optimisation/Voie_b_5
+```
+
+**Sortie :** `Voie_b_5/rapport.pdf` → `Voie_b_5/rapport.md` (texte + formules LaTeX).
+
+**Notes :**
+- 1ʳᵉ exécution = téléchargement des modèles marker (~quelques centaines de Mo) ;
+  utilise le GPU GTX 960M si CUDA dispo.
+- Ne **pas** commiter les `.md` générés (fichiers de travail) → seul le script va sur Git.
+  Optionnel : ajouter `pdf/**/*.md` au `.gitignore`.
+- Erreur *unrecognized arguments: --output_dir* → vieille version : `pip install -U marker-pdf`.
+- Le script est du **code** → repo principal, branche `Riemann_Lab_IA` (pas le wiki).
+
 ---
 
 ## 📋 Prompts — Bonnes pratiques
@@ -294,4 +319,4 @@ Le biais Z_mpfr (~1e-3) n'était **pas un bug de code** mais une **limitation ma
 ---
 
 *Guide vivant — ajouter une entrée à chaque conseil utile découvert*  
-*30 mai 2026 — 297 lignes*
+*30 mai 2026 — 322 lignes*
