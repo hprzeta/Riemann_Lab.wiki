@@ -1,7 +1,7 @@
 # Bonnes pratiques — Claude & Claude Code
 > Guide vivant — enrichi au fur et à mesure des sessions  
 > Projet : Riemann_Lab / hprzeta  
-> Dernière mise à jour : 29 mai 2026
+> Dernière mise à jour : 30 mai 2026
 
 ---
 
@@ -50,6 +50,90 @@ Une nouvelle session repart à 0% — toujours plus efficace qu'une session comp
 - Lui donner **une mission claire à la fois**
 - Si la mission est longue → lui demander de **committer étape par étape**
 - Éviter les boucles infinies de tests qui consomment des tokens inutilement
+
+---
+
+## 📊 Suivre sa consommation de tokens — ccusage
+
+### Comprendre les deux limites de l'abonnement (≠ « 5h par jour »)
+
+L'abonnement Claude a **DEUX compteurs superposés**, partagés entre Claude Code,
+le chat Claude.ai et Cowork (brûler dans l'un = perdre dans les autres) :
+
+| Compteur | Fonctionnement | Reset |
+|---|---|---|
+| **Fenêtre 5h** (glissante) | Démarre au 1er message, dure 5h | Auto, 5h après le 1er message |
+| **Plafond hebdomadaire** | Budget d'heures de calcul / semaine | Tous les 7 jours |
+
+⚠️ Ce n'est **pas** « 5h par jour » : on peut enchaîner plusieurs fenêtres de 5h
+dans une journée. Mais le **plafond hebdo** peut bloquer jusqu'au lundi suivant
+si l'usage est intense. C'est souvent lui qui force à racheter de l'usage.
+
+### Voir le RESTANT (la seule source fiable)
+
+`ccusage` ne montre que le **passé consommé**, JAMAIS le restant.
+Pour le quota restant à l'instant T :
+- **claude.ai → Settings → Usage** → barres session 5h + hebdo + date de reset
+- Dans Claude Code : commande `/status`
+- Renouvellement / extra acheté : **Settings → Billing**
+
+### ccusage — installer et lire (suivi du passé)
+
+```bash
+# Usage occasionnel — RIEN à installer (npx télécharge à la volée)
+npx ccusage@latest            # résumé par jour
+npx ccusage@latest blocks     # par blocs de session (fenêtres 5h)
+npx ccusage@latest monthly    # par mois
+
+# Élargir la fenêtre du terminal AVANT de lancer
+# sinon "Compact Mode" cache les colonnes Cache Create / Cache Read / Total
+```
+
+**Colonnes du tableau ccusage :**
+
+| Colonne | Signification |
+|---|---|
+| Input | Texte neuf que TU tapes (toujours petit) |
+| Output | Ce que Claude génère |
+| Cache Create | 1ère mise en cache d'un contenu |
+| **Cache Read** | **Contexte relu à chaque tour** (CLAUDE.md, fichiers, historique) — domine tout |
+| Total Tokens | Somme des 4 |
+| Cost (USD) | Coût équivalent au tarif API (≠ ce qui est décompté de l'abo) |
+
+> 💡 La colonne **Cache Read** explique pourquoi un Input minuscule peut coûter cher :
+> tout le contexte est relu à chaque message. D'où l'intérêt de `/clear` et des `.md` légers.
+
+### ⚠️ Piège npm : JAMAIS `npm install -g` avec sudo
+
+```bash
+sudo npm install -g ccusage   # ❌ fichiers en root → EPERM chmod au lancement
+```
+
+**Solution propre (une fois pour toutes) — prefix dans le HOME :**
+```bash
+sudo npm uninstall -g ccusage          # nettoyer la version root cassée
+mkdir -p ~/.npm-global
+npm config set prefix ~/.npm-global
+echo 'export PATH="$HOME/.npm-global/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+npm install -g ccusage                 # SANS sudo → OK
+```
+→ Tous les futurs `npm install -g` (n8n, flowise…) iront dans `~/.npm-global`,
+plus jamais de EACCES/EPERM ni de sudo.
+
+---
+
+## 💰 Économiser les tokens — réflexes prioritaires
+
+Par ordre d'impact (du plus rentable au moins) :
+
+1. **PDF → `.md` AVANT de charger.** Un PDF est lourd à traiter ET reste en
+   Cache Read (relu à chaque tour). Un `.md` pèse 10–50× moins en tokens.
+   > Leçon 29 mai : 9 PDF chargés ont vidé la fenêtre 5h très vite.
+2. **`/clear`** entre deux tâches sans rapport → vide le contexte accumulé.
+3. **Donner des extraits ciblés**, pas le document entier (politique RAG max 3 chunks).
+4. **Fermer les gros fichiers** dans l'éditeur quand Claude Code n'en a pas besoin.
+5. **Une mission claire à la fois**, committer étape par étape.
 
 ---
 
@@ -202,8 +286,12 @@ Le biais Z_mpfr (~1e-3) n'était **pas un bug de code** mais une **limitation ma
 | BLAS thread contention | CPU scalar > batch en mode concurrent | Benchmarker en isolation |
 | `mpc_zeta` non disponible | Erreur linkage | Utiliser wrapper mpmath à la place |
 | Test sur t < 300 pour valider Illinois C | Toujours 0% Illinois C pur | Tester sur t ∈ [300, 650] |
+| `sudo npm install -g` | EPERM chmod au lancement (fichiers root) | `npm config set prefix ~/.npm-global` puis install sans sudo |
+| ccusage en "Compact Mode" | Colonnes cache/total masquées | Élargir la fenêtre du terminal avant de lancer |
+| Croire que ccusage montre le restant | ccusage = passé seulement | Voir le restant : Settings → Usage ou `/status` |
+| Charger des PDF bruts | Cache Read explose, fenêtre 5h vidée | Convertir en `.md` avant de charger |
 
 ---
 
 *Guide vivant — ajouter une entrée à chaque conseil utile découvert*  
-*29 mai 2026 — 209 lignes*
+*30 mai 2026 — 297 lignes*
