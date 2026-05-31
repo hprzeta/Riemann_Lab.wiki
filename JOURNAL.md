@@ -1,0 +1,196 @@
+# Riemann_Lab — Journal de bord
+
+> 📓 **Fichier append-only.** On n'allège jamais ce fichier : on **ajoute** un pavé daté
+> en haut à chaque session. Il n'est *pas* relu en entier au démarrage (utiliser
+> `grep` ou demander à Claude de chercher dans ce fichier précis).
+>
+> Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+
+---
+
+## 2026-05-31 — 02h00 — v4.1 validée (justesse) — commit `368d090` (`Riemann_Lab_C`)
+
+**Résultat :** v4.1 juste mais lente (1.1 z/s). Le goulot a migré de la détection vers l'affinage.
+
+### Point d'arrêt N°1 — validation détection `Z_vect_correct`
+
+Comparaison `Z_vect_correct(t)` (vectorisée) vs `mpmath.siegelz(t)` (référence) sur 4 plages.
+Critère : mêmes changements de signe (CS) ⇒ aucun zéro raté.
+
+| Plage | Écart max | Écart moyen | CS vect | CS mpm | Désaccords | Gain |
+|---|---|---|---|---|---|---|
+| t ∈ [14, 100]     | 1.38e-02 | 4.18e-03 | 29  | 29  | **0 ✅** | ×73 |
+| t ∈ [300, 400]    | 1.50e-03 | 8.49e-04 | 64  | 64  | **0 ✅** | ×4379 |
+| t ∈ [3000, 3100]  | 2.81e-04 | 1.46e-04 | 98  | 98  | **0 ✅** | ×9854 |
+| t ∈ [9900, 10000] | 1.19e-04 | 1.07e-04 | 117 | 117 | **0 ✅** | ×19568 |
+
+L'écart numérique max décroît avec t (1.4e-2 → 1.2e-4) : c'est l'erreur résiduelle
+théorique de RS tronquée à C0+C1, en $O(t^{-3/2})$. **Ce n'est pas un bug.** Pour la
+détection seul le **signe** compte ⇒ 0 désaccord = détection fiable.
+
+### Bug corrigé au point d'arrêt N°1
+
+Première version `Z_batch` : **359 désaccords** (zéros ratés). Cause : `N_max` FIXE
+$= \lfloor\sqrt{t_{\max}/2\pi}\rfloor + 1$ pour TOUS les points du batch. Or RS exige
+$N(t) = \lfloor\sqrt{t/2\pi}\rfloor$ propre à chaque $t$ ; les termes $n > N(t)$ faussent
+le signe. Correction `Z_vect_correct` : masque booléen `mask[k,n] = (n ≤ N(t_k))` par
+ligne ⇒ chaque ligne n'accumule que ses $N(t_k)$ termes exacts.
+
+### Point d'arrêt N°2 — run T=300
+
+| Critère | v5 (réf.) | v4.1 | OK ? |
+|---|---|---|---|
+| Zéros trouvés | 138 | 138 | ✅ |
+| Turing COMPLET | ✅ | ✅ | ✅ |
+| LMFDB 19/20 < 1e-10 | ✅ | ✅ | ✅ |
+| Illinois_C pur | ~100 % | 100 % | ✅ |
+| Vitesse | ~1 z/s | **1.1 z/s** | ⚠️ |
+
+### Diagnostic vitesse — cause racine = affinage Illinois
+
+Décomposition du temps pour T=300 :
+$$\underbrace{138}_{\text{zéros}} \times \underbrace{102}_{\text{appels Illinois}} \times \underbrace{1.5\ \text{ms}}_{\text{siegelz @ dps=35}} \approx 21\ \text{s séquentiel} \times \frac{1}{1.84} \approx 122\ \text{s}$$
+
+- Callback ctypes `illinois_c_exact` appelle `mpmath.siegelz` à dps=35 → 1.5–10 ms/appel.
+- Sérialisation partielle du callback ⇒ gain parallèle **×1.84** au lieu de ×4
+  (test : `Pool(sleep)`=×3.9 OK, `Pool(worker_chunk)`=×1.84).
+
+### Fix proposé (à appliquer prochaine session — pas encore fait)
+
+Remplacer le callback ctypes par `mpmath.findroot(siegelz, solver="illinois")` à
+**dps=15** dans les workers ⇒ vrai parallélisme ×4 ; dps=15 suffit pour `tol=1e-12`.
+Estimation T=10000 → ~6 z/s. Contrepartie : méthode `mpmath` au lieu de `Illinois_C`.
+
+### Fichiers ajoutés (commit `368d090`)
+- `src/calculs/optimisation/compute_zeros_v4_1.py`
+- `src/calculs/optimisation/test_v4_1_T300.py`
+- `src/calculs/optimisation/test_zbatch_validation.py`
+- `src/ia/prompts/prompt_claude_code_phase_prompt_v4.1.md`
+
+### 🔐 Incident sécurité résolu
+
+Un ancien GitHub PAT était commité en clair dans `.mcp.json:7` (commit `b2f579a`).
+GitHub Push Protection (GH013) bloquait le push.
+
+**Leçon clé :** `.gitignore` empêche les futurs commits mais **ne purge pas le passé** —
+un secret dans l'historique reste détectable tant que le commit existe.
+
+Résolution (dans l'ordre) :
+1. Révocation de l'ancien token sur GitHub (geste n°1, le plus urgent).
+2. `git filter-repo --path .mcp.json --invert-paths` → effacé de 220 commits.
+3. Vérification : `git log --all --oneline -- .mcp.json` = VIDE.
+4. `git push --force` → blocage levé (`afcaab3`).
+5. `main` vérifié : intact.
+6. Nouveau token régénéré, remis dans `.mcp.json` **local** (ignoré par `.gitignore`).
+
+> **Ne jamais suivre le lien « unblock-secret » de GitHub.** Un secret exposé = secret mort.
+
+---
+
+## 2026-05-29 — 21h30 — Voie B validée — commit `b8018c0` (`Riemann_Lab_C`)
+
+**Résultat :** `compute_zeros_v5.py` valide **Illinois_C pur 100 %**, biais `Z_mpfr` < 1e-13.
+
+### Fichiers créés / modifiés
+| Fichier | Rôle |
+|---|---|
+| `compute_zeros_v5.py` | Script principal v5 — wrapper `mpmath.siegelz` |
+| `illinois_mpfr.c` / `.h` | Callback Python/C `illinois_mpfr_cb` |
+| `illinois_mpfr.so` | Recompilé |
+| `illinois_pyZ.py` | Wrapper Python pour `Z_mpfr` via mpmath |
+| `test_illinois_v5.py` | Validation Voie B (20/20) |
+| `docs/phase_c_voie_b_v5_plan.md` | Livrable Phase C Voie B |
+
+### Validation
+```
+Run T=80 (21 zéros) :
+  Illinois_C pur    : 100 %  ✅  (v4 était à 0 %)
+  Turing-Backlund   : COMPLET ✅
+  LMFDB             : 19/20 ✅  (zéro #20 = cas limite 8.06e-10)
+  Durée             : 25.8 s
+test_illinois_v5.py : 20/20 ✅ · biais Z_mpfr < 1e-13 (avant ~9e-3)
+```
+
+**Note LMFDB 19/20 :** le zéro #20 (γ₂₀ ≈ 77.1448) est un cas limite,
+$|Z(\gamma_{20})| = 8.6\text{e-}15$ — vrai zéro confirmé. L'écart vient de la précision
+de la valeur de référence (15 décimales) ou de la limite de `siegelz` à 35 dps.
+**Pas un échec de méthode.**
+
+### Diagnostic du biais RS (avec Copilot / GPT-4.5 + Claude)
+
+Décomposition sur t ∈ [300, 650] :
+```
+theta  : max 2.3e-13  ✅ theta_double parfait
+sum    : max 3.26e-01 ✅ normal sans correction C0+C1
+fullRS : max 1.5e-03  ⚠️ biais résiduel structurel
+```
+
+**Conclusion :** le biais **n'est pas un bug** mais une **limite mathématique** — RS
+tronquée à C0+C1 plafonne à ~1e-3.
+
+| Méthode | Précision |
+|---|---|
+| RS sans correction | ~1e-1 |
+| RS + C0 | ~1e-2 |
+| RS + C0 + C1 | ~**1e-3** (état alors) |
+| RS + 3–5 termes | ~1e-8 |
+| `mpmath.siegelz` | ~1e-12 |
+
+Patches tentés et annulés : Patch 1 (π manquant dans dPsi) → biais 4e-2 ❌ ;
+Patch 2 (C1 analytique) → biais 2e-2 ❌ ; `git checkout z_function.c` → retour origine ✅.
+
+**Solution retenue :** wrapper Python/C appelant `mpmath.siegelz(t)` depuis le `.so`
+(`mpc_zeta` absent de libmpc 1.3.1).
+
+### Phase C — état validé à cette date
+- `c_modules` compile : `make clean && make` → `illinois_mpfr.so` OK.
+- `benchmark_illinois.py` : gain isolé C/libmpfr **×48.73** sur t≈500–638.
+- 5 erreurs architecturales de v4 identifiées (détection via `mpmath.siegelz`,
+  parallélisme abandonné, `Z_double` en détection, fallback global, `.so` absent
+  silencieux) → à corriger dans v4.1.
+- Seuil justifié : $N=\lfloor\sqrt{t/2\pi}\rfloor \Rightarrow t<300 \Rightarrow N<7$ (imprécis),
+  $t\geq 300 \Rightarrow N\geq 7$ (fiable). D'où `T_SEUIL = 300.0`.
+- 9 PDF de cadrage produits (session GPT-4.5 / Copilot) — voir `STACK.md`.
+
+---
+
+## 2026-05-16 — Benchmark séquentiel équitable (post-reboot NVIDIA)
+
+Tests équitables : un seul mode à la fois après reboot.
+
+| Mode | Zéros / 15 min | Vitesse | t atteint | Gain vs CPU |
+|---|---|---|---|---|
+| CPU scalaire (réf.) | ~604 | ~0.67 z/s | 944 | — |
+| **BATCH_CPU** | **3 231** | **3.59 z/s** | 4 164 | **×5.3** |
+| **BATCH_GPU** | **3 051** | **3.39 z/s** | 4 596 | **×5.1** |
+
+**Clé :** BATCH_CPU ≈ BATCH_GPU — la GTX 960M n'apporte pas de gain. L'affinage Illinois
+(mpmath, CPU pur) = **80–90 % du temps total** ; la GPU n'accélère que la détection Z(t)
+(10–20 %). GPU GTX 960M opérationnel depuis le 16 mai (`prime-select nvidia` + reboot,
+CuPy `cupy-cuda12x`).
+
+---
+
+## 2026-05-23 — Correction hiérarchie CLAUDE.md
+
+Le `CLAUDE.md` projet (208 lignes, Riemann) avait été copié par erreur dans
+`~/.claude/CLAUDE.md` (global), écrasant les instructions générales. Deux fichiers
+distincts recréés :
+
+| Fichier | Contenu | Lignes |
+|---|---|---|
+| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères | 26 |
+| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet | 208 |
+| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes | 108 |
+| `.../c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170 | 97 |
+
+---
+
+## ~2026-04-24 — Objectif 1 atteint — 10 142 zéros
+
+`compute_zeros_v2.py` : 10 142 zéros calculés (jusqu'à T ≈ 9998.85) en ~21 h,
+validés contre LMFDB. Fichier : `zeros_zeta_T10000_20260424_205325.csv`.
+Base de référence vitesse : CPU scalaire 1.4 z/s solo.
+
+---
+> *Mise à jour : 31 mai 2026 — 02h00 · JOURNAL.md (1 fichier MD modifié) · ~205 lignes · append-only*

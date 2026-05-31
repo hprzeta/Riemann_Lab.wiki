@@ -1,0 +1,183 @@
+# Riemann_Lab — Stack & Roadmap
+
+> 🛠️ **Référence stable.** Outils, branches, matériel, roadmap formation. Change rarement.
+> N'est *pas* relu au démarrage d'une session de calcul. État courant → `Handoff.md`,
+> historique daté → `JOURNAL.md`.
+
+---
+
+## 🗺️ Contexte général
+
+| Élément | Valeur |
+|---|---|
+| Dépôt GitHub | `hprzeta/Riemann_Lab` |
+| Branche dév. Python | `Riemann_Lab_IA` ⭐ |
+| Branche dév. C | `Riemann_Lab_C` (Phase C — Illinois en C/libmpfr) |
+| Branche test | `Riemann_Lab_Test` |
+| Branche production | `main` |
+| GitHub Pages | `https://hprzeta.github.io/Riemann_Lab/` (depuis `/docs` sur `Riemann_Lab_IA`) |
+| Wiki (dépôt séparé) | `~/projet_zeta/Riemann_Lab.wiki/` — branche `master` |
+| venv Python | `~/projet_zeta/zeta_env/` (Python 3.12) |
+| Sources optimisation | `~/projet_zeta/src/calculs/optimisation/` |
+| Mail projet | `hprzeta@protonmail.com` |
+
+**Objectifs :**
+1. **Numérique** — calculer les 10 000 premiers zéros non-triviaux de ζ(s) sur Re(s)=½ ✅ (10 142).
+2. **Recherche** — agent IA autonome de recherche mathématique collaborant avec des IA universitaires.
+
+---
+
+## 🌿 Branches Git
+
+| Branche | Rôle |
+|---|---|
+| `Riemann_Lab_IA` ⭐ | Développement principal — Python, wiki, docs, benchmarks |
+| `Riemann_Lab_C` | Phase C — module C, libmpfr, Illinois accéléré, ASM |
+| `Riemann_Lab_Test` | Tests ponctuels, Codespaces |
+| `main` | Production — merge depuis `Riemann_Lab_IA` |
+
+> Convention : toutes les branches suivent le préfixe `Riemann_Lab_*`.
+> `phase-C-core` supprimée le 18 mai 2026 → renommée `Riemann_Lab_C`.
+
+```bash
+git checkout Riemann_Lab_IA   # Python, wiki, docs
+git checkout Riemann_Lab_C    # Module C, libmpfr, Illinois C
+git checkout Riemann_Lab_Test # Tests ponctuels
+```
+
+---
+
+## 🖥️ Matériel
+
+| Composant | Valeur |
+|---|---|
+| CPU | Intel i7, 4 cœurs |
+| RAM | 8 GB + 16 GB swap |
+| GPU affichage | Intel HD Graphics 620 |
+| GPU calcul | NVIDIA GeForce GTX 960M — 4 GB VRAM |
+| CUDA | 12.0 / 12.2 — Compute Capability 5.0 |
+| OS | Ubuntu, VSCode, Python 3.12 |
+
+> **nvtop :** lire le graphe historique du haut (fiable), pas la colonne GPU%
+> par processus (bursts ~50 ms invisibles à l'échantillonnage 2 s).
+> `OLLAMA_MODELS=/mnt/data/models_ia/ollama` · `OLLAMA_CUDA=1` (`.bashrc`).
+> 1 seul modèle LLM à la fois (4 GB VRAM).
+
+---
+
+## 🤖 Stack « Second Cerveau IA »
+
+### LLM locaux (Ollama)
+
+| Modèle | Taille | Statut | Rôle |
+|---|---|---|---|
+| `mathstral:latest` | 4.1 GB | ✅ | Maths + ζ(s) symbolique |
+| `deepseek-coder:6.7b` | 3.8 GB | ✅ | Code Python/C |
+| `qwen3:4b` | ~2.5 GB | ✅ | Polyvalent rapide |
+| `deepseek-math:7b` | ~3.8 GB | 🔜 | Meilleur raisonnement math pur |
+| `phi3:mini` | ~2.3 GB | 🔜 | Ultra-léger |
+
+```bash
+ollama pull deepseek-math:7b
+ollama pull phi3:mini
+```
+
+### LLM en ligne (navigateur)
+
+| Outil | Modèle | Usage |
+|---|---|---|
+| Claude | Sonnet 4.5 | Cerveau de session — mémoire, structure, maths longues, wiki |
+| Copilot ⭐ | GPT-4.5 | Cadrage Phase C, génération PDF + prompts voie B/v5 |
+| Perplexity | — | Recherche web + arXiv |
+| Kimi | — | Lecture longs PDF (Titchmarsh, Odlyzko) |
+| DeepSeek | — | Raisonnement math alternatif |
+
+### Skills Claude
+
+| Skill | Statut | Rôle |
+|---|---|---|
+| `riemann-lab` | ✅ | Mémoire projet — KaTeX, wiki, Python, Git |
+| `phase-c-illinois` | ✅ | Phase C — libmpfr, Illinois C, ctypes |
+| `code-review` | 🔜 | Audit code Python/C |
+| `security-review` | 🔜 | Vérif sécurité scripts et `.so` |
+| `mattpocock/skills` | 🔜 (Obj. 2) | Skills communautaires généralistes |
+
+### MCP · RAG · Tools
+
+| Outil | Statut | Rôle |
+|---|---|---|
+| Context7 (MCP) | 🔜 | Doc à jour (mpmath, numpy, libmpfr) injectée dans Claude |
+| LlamaIndex | 🔜 | RAG — ingestion PDFs + wiki + GitHub |
+| ChromaDB | 🔜 | Base vectorielle locale `~/projet_zeta/brain/` |
+| sentence-transformers | 🔜 | Embeddings locaux |
+| Manim | 🔜 | Animations math (style 3Blue1Brown) |
+| Flowise | 🔜 (fin Obj. 1) | Second Cerveau visuel low-code |
+| n8n / Activepieces | 🔜 (Obj. 2) | Automatisation GitHub → mail → publication |
+| LangChain / LM Studio | 🔜 (Obj. 2) | Framework agent complet |
+
+```bash
+pip install manim llama-index chromadb sentence-transformers
+npx flowise start   # http://localhost:3000
+```
+
+---
+
+## 📋 Roadmap
+
+### Objectif 1 — finalisation (10 000 zéros)
+- [ ] Run `compute_zeros_v4_1` à T=10 000 après fix `findroot` (voir `Handoff.md`).
+- [ ] Comparer aux tables d'Odlyzko + LMFDB.
+- [ ] Visualisations Python dans `/docs`.
+- [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
+- [ ] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`.
+
+### Phase C — accélération Illinois
+- [ ] Appliquer + valider le fix `findroot` (T=300 → T=1000 → T=10 000).
+- [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
+
+### Objectif 2 — agent IA autonome
+- [ ] Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → Subagents → Agent Skills.
+- [ ] MCP → connexion GitHub / wiki.
+- [ ] Agent capable de : publier sur `hprzeta.github.io/Riemann_Lab/`, générer les
+      rapports v→v+1, envoyer les résultats à `hprzeta@protonmail.com`, collaborer
+      avec des IA universitaires.
+
+### Formation
+| Ressource | Usage |
+|---|---|
+| roadmap.sh | Roadmaps Python, IA, agents |
+| build-your-own-x | Implémenter RAG / agent / LLM from scratch |
+| Anthropic Skilljar | Parcours Claude Code → MCP → Subagents |
+
+---
+
+## 📚 9 PDF de cadrage (session GPT-4.5 / Copilot)
+
+| PDF | Thème | Message clé |
+|---|---|---|
+| 01 | Cartographie diagnostic | Conserver l'historique, ne pas repartir de zéro |
+| 02 | Migration / Brain Vault / RAG | Structure, recovery, données validées |
+| 03 | Checklist Linux | Git, GPU, Python, Ollama, partitions |
+| 04 | Scripts post-audit | Extraction archive, mini-audit Git |
+| 05 | Complément Git | Branches confirmées, `Riemann_Lab_C` = c_modules |
+| 06 | Lexique IA & Brain Vault | Vault, RAG, Skills, agents, grounding |
+| 07 | Pavé primalité | Premiers, produit eulérien, ψ(x), formule explicite |
+| 08 | CryptoZeta | RSA, ECC, post-quantique, hash, recovery |
+| 09 | Synthèse Phase C v4 voie B | v4 hybride validé T=650 |
+| 10 | Résumé + prompt v5 | Passerelle → Claude Code voie B/v5 |
+
+---
+
+## 🔗 Références
+
+| Ressource | Lien |
+|---|---|
+| Site du projet | https://hprzeta.github.io/Riemann_Lab/ |
+| Code source | https://github.com/hprzeta/Riemann_Lab/tree/Riemann_Lab_IA/src |
+| LMFDB | https://lmfdb.org/zeros/zeta/ |
+| Odlyzko & Schönhage 1988 | https://doi.org/10.1090/S0002-9947-1988-0936813-0 |
+| Turing 1953 | https://doi.org/10.1112/plms/s3-3.1.99 |
+| Titchmarsh — Theory of ζ (§4.12) | https://archive.org/details/theoryofriemann00titc |
+
+---
+> *Mise à jour : 31 mai 2026 — 02h00 · STACK.md (1 fichier MD modifié) · ~175 lignes*
