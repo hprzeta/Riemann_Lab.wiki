@@ -18,20 +18,17 @@
 - **MAIS vitesse = 1.1 z/s** (cible 15–20). La détection n'est **plus** le goulot.
 - Goulot restant : **l'affinage Illinois** (callback ctypes lent + parallélisme cassé ×1.84).
 
-### Prochaine action (point d'arrêt avant tout run long)
+### Prochaine action
 
-Appliquer + tester le **fix `findroot`** :
-- Remplacer le callback ctypes `illinois_c_exact` par
-  `mpmath.findroot(siegelz, solver="illinois")` à **dps=15** directement dans les workers.
-- Avantages : vrai parallélisme ×4 ; dps=15 suffit pour `tol=1e-12`.
-- Estimation : T=10000 → **~6 z/s** (> cible 5 z/s).
-- Contrepartie : la méthode passe de `Illinois_C` à `mpmath` dans les stats.
+Fix findroot commité (non validé). Reprendre à la Vérif A (T=300)
+du prompt `prompt_v4_1_findroot_20260531.md`, puis Vérif B (précision grand t).
 
 **Séquence :**
-1. Appliquer + tester le fix `findroot` (⛔ point d'arrêt avant run long).
-2. Run T=300 puis T=1000 de validation.
-3. Rapport de transition `v5 → v4.1` (auteur hprzeta, date, formules LaTeX).
-4. MAJ `CLAUDE.md` (état projet) + ajouter un pavé daté dans `JOURNAL.md`.
+1. ⛔ Vérif A — run T=300 : 138/138, Turing COMPLET, LMFDB 19/20, vitesse > 1.1 z/s. Stop, montre les chiffres.
+2. ⛔ Vérif B — précision grands t (~9900) : valider DPS_AFFINAGE=15 ou remonter à 20/25.
+3. Run T=1000 de confirmation (après feu vert sur A et B).
+4. Rapport de transition `v5 → v4.1` (auteur hprzeta, date, formules LaTeX).
+5. MAJ `CLAUDE.md` (état projet) + pavé daté dans `JOURNAL.md`.
 
 ### Commandes d'ouverture
 

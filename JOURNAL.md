@@ -8,6 +8,14 @@
 
 ---
 
+## 2026-05-31 — après-midi — fix findroot appliqué (NON validé) — commit `7f5bd02`
+- Affinage : callback ctypes illinois_c_exact → mpmath.findroot(solver="illinois")
+- dps=35 global, DPS_AFFINAGE=15 local · plus de dépendance au .so
+- Objectif : vrai parallélisme ×4. ⚠️ PAS ENCORE validé (aucun run effectué).
+- Reprise : lancer Vérif A (T=300) du prompt prompt_v4_1_findroot_20260531.md.
+
+---
+
 ## 2026-05-31 — 02h00 — v4.1 validée (justesse) — commit `368d090` (`Riemann_Lab_C`)
 
 **Résultat :** v4.1 juste mais lente (1.1 z/s). Le goulot a migré de la détection vers l'affinage.
