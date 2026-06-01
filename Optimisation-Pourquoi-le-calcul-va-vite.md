@@ -35,6 +35,9 @@ $$\zeta\!\left(\tfrac{1}{2} + it\right) = 0 \iff Z(t) = 0$$
 Chercher un zéro de $\zeta$ (fonction complexe, compliquée) revient donc à chercher un zéro
 d'une **fonction réelle**, c'est-à-dire un simple **changement de signe**. Énorme simplification.
 
+> 📖 **Fondamentaux** — définition de $\zeta$, équation fonctionnelle et factorisation
+> $\zeta\!\left(\tfrac{1}{2}+it\right) = e^{-i\theta(t)} Z(t)$ : voir [[Formules_zeta]] et le cours [[niveau-4-zeta]].
+
 ---
 
 ## 3. Étape 1 — Détection : seul le **signe** compte
@@ -64,6 +67,9 @@ $$Z(t) \approx 2 \sum_{n=1}^{N} \frac{\cos\!\left(\theta(t) - t \ln n\right)}{\s
 \qquad N = \left\lfloor \sqrt{\tfrac{t}{2\pi}} \right\rfloor$$
 
 où $R(t)$ est un terme de reste (corrections $C_0, C_1, \ldots$).
+
+> 📖 **Détails** — dérivation de la formule de Riemann-Siegel et de $\theta(t)$ :
+> voir [[niveau-5-expert]] et [[Formules_zeta]].
 
 Le point crucial : **$N$ dépend de $t$**. Pour petit $t$, la somme a très peu de termes :
 
@@ -152,10 +158,33 @@ Un run complet jusqu'à $T = 10\,000$ passe ainsi de plusieurs heures à environ
 ---
 
 ## Voir aussi
-- [[Methode]]
-- [[Phase-Optimisation-compute_zeros_v3]]
-- [[niveau-5-expert]]
+
+### Cours progressif (du débutant à l'expert)
+- [[niveau-0-prerequis]] — prérequis
+- [[niveau-1-series]] — séries de Dirichlet
+- [[niveau-2-analyse-complexe]] — analyse complexe, prolongement analytique
+- [[niveau-3-gamma-dirichlet]] — fonction Gamma, équation fonctionnelle
+- [[niveau-4-zeta]] — la fonction $\zeta$, fonction $Z$ de Hardy, $\theta(t)$
+- [[niveau-5-expert]] — Riemann-Siegel, méthodes avancées
+- [[Parcours-complet]] — vue d'ensemble du parcours
+
+### Formules et références
+- [[Formules_zeta]] — recueil des formules clés ($\zeta$, $\theta$, $Z$, $\Xi$)
+- [[Katex-cheatsheet]] — commandes KaTeX validées sur GitHub
+
+### Méthode numérique et phases du projet
+- [[Methode]] — méthodologie générale de calcul des zéros
+- [[Etape-1-Calcul-des-zéros-non-triviaux]] — première approche du calcul
+- [[Phase-Optimisation-compute_zeros_v3]] — orchestrateur v3 (Riemann-Siegel + Turing)
+- [[Phase-C-compute_zeros_v4]] — accélération Illinois en C / libmpfr
+- [[Interprétation-des-résultats-de-tests]] — lecture et validation des résultats
 
 ---
 
-*Page créée le 1er juin 2026 — `Optimisation-Pourquoi-le-calcul-va-vite.md` — 1 fichier MD créé, 161 lignes.*
+> ⚠️ **À vérifier avant le push** : les noms entre `[[ ]]` doivent correspondre **exactement**
+> aux titres réels de tes pages wiki (sans le `.md`). Corrige ou retire les liens vers des pages
+> qui n'existent pas encore, sinon ils seront morts.
+
+---
+
+*Page créée le 1er juin 2026 — `Optimisation-Pourquoi-le-calcul-va-vite.md` — 1 fichier MD créé, 190 lignes.*
