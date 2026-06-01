@@ -5,6 +5,32 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-06-01 — nettoyage skill zeta-lab (4 branches) + sécurisation .mcp.json
+
+**Résultat :** ancien skill `zeta-lab` (cassé) retiré de Git sur les 4 branches ;
+faille `.mcp.json` non ignoré découverte et corrigée sur `main` et `Riemann_Lab_Test`.
+
+### Skills
+- Audit `git ls-tree` : `zeta-lab` était commité sur les 4 branches.
+- Retiré via `git rm -r` + commit + push sur chacune :
+  C (`2a4cde4`, + ancien prompt v4.1 retiré / prompt findroot ajouté) ·
+  IA (`e68ebca`) · main (`5c08cf0`) · Test (`c3396b7`).
+- Les BONS skills (riemann-lab, phase-c-illinois, riemann-code-review,
+  riemann-security-review) sont toujours dans `~/.claude/skills/`,
+  pas encore versionnés → Phase 2 du plan.
+
+### Sécurité — .mcp.json
+- Découvert : le `.gitignore` divergeait entre branches ; `.mcp.json` n'était
+  PAS ignoré sur `main` ni `Riemann_Lab_Test`.
+- `git ls-files | grep mcp` = VIDE partout → le token n'a JAMAIS été commité.
+  Pas de révocation nécessaire (contrairement à l'incident du 31 mai).
+- Corrigé : `echo ".mcp.json" >> .gitignore` sur main et Test → `PROTÉGÉ ✅`.
+
+### Leçon durable
+Le `.gitignore` n'est pas synchronisé entre branches. Après toute manip
+multi-branches : vérifier `git check-ignore .mcp.json` sur CHAQUE branche.
 
 ---
 

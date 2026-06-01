@@ -11,24 +11,20 @@
 
 ## 🚀 REPRENDRE ICI
 
-**État au 31 mai 2026 — 02h00 :**
-- v4.1 créée et **validée sur la justesse** (commit `368d090` sur `Riemann_Lab_C`).
-- `Z_vect_correct` : détection vectorisée corrigée, **0 désaccord** vs `mpmath.siegelz`.
-- Run T=300 : 138/138 zéros, Turing **COMPLET**, LMFDB 19/20 ✅.
-- **MAIS vitesse = 1.1 z/s** (cible 15–20). La détection n'est **plus** le goulot.
-- Goulot restant : **l'affinage Illinois** (callback ctypes lent + parallélisme cassé ×1.84).
-
 ### Prochaine action
 
-Fix findroot commité (non validé). Reprendre à la Vérif A (T=300)
-du prompt `prompt_v4_1_findroot_20260531.md`, puis Vérif B (précision grand t).
+**État :** ménage skills terminé — `zeta-lab` obsolète retiré des 4 branches,
+`.mcp.json` protégé partout, token jamais exposé.
 
-**Séquence :**
-1. ⛔ Vérif A — run T=300 : 138/138, Turing COMPLET, LMFDB 19/20, vitesse > 1.1 z/s. Stop, montre les chiffres.
-2. ⛔ Vérif B — précision grands t (~9900) : valider DPS_AFFINAGE=15 ou remonter à 20/25.
-3. Run T=1000 de confirmation (après feu vert sur A et B).
-4. Rapport de transition `v5 → v4.1` (auteur hprzeta, date, formules LaTeX).
-5. MAJ `CLAUDE.md` (état projet) + pavé daté dans `JOURNAL.md`.
+**Deux chantiers en attente (au choix de l'ordre) :**
+
+1. **Versionner les bons skills** — Phase 2 du plan `docs/plan_versionner_skills_20260601.md` :
+   sur `Riemann_Lab_IA`, déplacer les 4 skills de `~/.claude/skills/` vers `.claude/skills/`,
+   commit + push, puis Phase 3 (merge IA→C). (Les bons skills sont intacts dans le perso.)
+
+2. **Valider v4.1** — fix findroot déjà commité (`7f5bd02`). Lancer la Vérif A (T=300)
+   puis Vérif B (précision grand t) du prompt `src/ia/prompts/prompt_v4_1_findroot_20260531.md`.
+
 
 ### Commandes d'ouverture
 
