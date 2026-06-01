@@ -1,6 +1,6 @@
 # Riemann_Lab — Handoff
 > Dernière mise à jour : **1ᵉʳ juin 2026** · hprzeta
-> Branche active : `Riemann_Lab_C` · Dernier commit : `2a4cde4`
+> Branche active : `Riemann_Lab_C` · Dernier commit : `d9bb267`
 
 > 🧭 **Ce fichier est volontairement court.** Il ne contient que *l'état courant* et la
 > *prochaine action*. Il est **remplacé** (pas enrichi) à chaque fin de session.
@@ -13,17 +13,23 @@
 
 ### Prochaine action
 
-**État :** ménage skills terminé — `zeta-lab` obsolète retiré des 4 branches,
-`.mcp.json` protégé partout, token jamais exposé.
+**État :** v4.1 « illinois_mpfr post-fork » implémentée et committée (`d9bb267`).
+Le `.so` Illinois_C est chargé **après le fork** des workers → chaque process a son
+propre handle → vrai parallélisme ×4 retrouvé, **tout en gardant Illinois_C** (au lieu
+du fallback `mpmath.findroot` de `7f5bd02`). Fallback mpmath conservé pour `t < 300`.
+**Mesuré : 41 z/s (×39).** ⚠️ Tests **unitaires** OK — run de validation complet PAS encore fait.
 
-**Deux chantiers en attente (au choix de l'ordre) :**
+**Prochaine action — valider v4.1 avant tout run long :**
 
-1. **Versionner les bons skills** — Phase 2 du plan `docs/plan_versionner_skills_20260601.md` :
-   sur `Riemann_Lab_IA`, déplacer les 4 skills de `~/.claude/skills/` vers `.claude/skills/`,
-   commit + push, puis Phase 3 (merge IA→C). (Les bons skills sont intacts dans le perso.)
+1. **Vérif A (T=300)** puis **Vérif B (précision grand t)** —
+   prompt `src/ia/prompts/prompt_v4_1_findroot_20260531.md`.
+   Critères : Turing COMPLET · LMFDB 19/20 < 1e-10 · Illinois_C pur ~100 %.
+2. Si A+B ✅ → run **T=1000**, puis **T=10 000** (Turing-Backlund complet).
+3. Puis rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
-2. **Valider v4.1** — fix findroot déjà commité (`7f5bd02`). Lancer la Vérif A (T=300)
-   puis Vérif B (précision grand t) du prompt `src/ia/prompts/prompt_v4_1_findroot_20260531.md`.
+**En attente (non bloquant) :** versionner les bons skills — Phase 2 du plan
+`docs/plan_versionner_skills_20260601.md` (déplacer les 4 skills de `~/.claude/skills/`
+vers `.claude/skills/` sur `Riemann_Lab_IA`, puis Phase 3 merge IA→C).
 
 
 ### Commandes d'ouverture
@@ -45,7 +51,7 @@ claude
 | `compute_zeros_v2.py` | Z(t) + Illinois + mpmath 50 dps | ✅ 10 142 zéros |
 | `compute_zeros_v3.py` | Orchestrateur parallèle + Turing | ✅ opérationnel |
 | `compute_zeros_v5.py` | Illinois_C pur 100 %, biais < 1e-13 | ✅ validé (lent) |
-| `compute_zeros_v4_1.py` | Détection `Z_vect_correct` + 4 workers | ⚠️ juste mais lent (1.1 z/s) |
+| `compute_zeros_v4_1.py` | Détection `Z_vect_correct` + Illinois_C post-fork + 4 workers | ✅ 41 z/s (×39) · tests unitaires OK · validation complète à confirmer |
 | `riemann_siegel.py` | Formule RS | ✅ |
 | `theta_rapide.py` | θ(t) via Stirling | ✅ |
 | `turing_validation.py` | N(T) Turing-Backlund | ✅ |
@@ -109,4 +115,4 @@ Un secret exposé = secret mort : **on le révoque toujours**, on ne suit jamais
 3. Ne pas toucher au reste de ce fichier ni à `STACK.md` (sauf nouvel outil).
 
 ---
-> *Mise à jour : 1ᵉʳ juin 2026 · Handoff.md (1 fichier MD modifié) · ~135 lignes*
+> *Mise à jour : 1ᵉʳ juin 2026 · Handoff.md (1 fichier MD modifié) · ~140 lignes*
