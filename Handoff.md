@@ -1,6 +1,6 @@
 # Riemann_Lab — Handoff
-> Dernière mise à jour : **31 mai 2026 — 02h00** · hprzeta
-> Branche active : `Riemann_Lab_C` · Dernier commit : `368d090`
+> Dernière mise à jour : **1ᵉʳ juin 2026** · hprzeta
+> Branche active : `Riemann_Lab_C` · Dernier commit : `2a4cde4`
 
 > 🧭 **Ce fichier est volontairement court.** Il ne contient que *l'état courant* et la
 > *prochaine action*. Il est **remplacé** (pas enrichi) à chaque fin de session.
@@ -109,4 +109,4 @@ Un secret exposé = secret mort : **on le révoque toujours**, on ne suit jamais
 3. Ne pas toucher au reste de ce fichier ni à `STACK.md` (sauf nouvel outil).
 
 ---
-> *Mise à jour : 31 mai 2026 — 02h00 · Handoff.md (1 fichier MD modifié) · ~135 lignes*
+> *Mise à jour : 1ᵉʳ juin 2026 · Handoff.md (1 fichier MD modifié) · ~135 lignes*
