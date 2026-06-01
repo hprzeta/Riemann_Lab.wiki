@@ -1,4 +1,5 @@
 # 📋 Méthode d'apprentissage — Riemann Lab
+> Auteur : hprzeta · Mise à jour : 1ᵉʳ juin 2026
 
 ## 1. Hiérarchie des prérequis — du sol au sommet
 
@@ -136,4 +137,4 @@ Toujours liés à $\zeta(s)$. Exemple :
 Chaque exercice produit un module Python réutilisable rangé dans `src/`.
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 139 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — ~140 lignes*

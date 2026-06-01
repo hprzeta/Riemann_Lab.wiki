@@ -1,4 +1,5 @@
 # KaTeX Cheatsheet — Riemann Lab
+> Auteur : hprzeta · Mise à jour : 1ᵉʳ juin 2026
 
 Référence des commandes KaTeX validées pour le projet Riemann_Lab.
 Moteur : KaTeX (GitHub Wiki + auto-render dans index.html).
@@ -112,4 +113,4 @@ $$
 ```
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 115 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — ~116 lignes*

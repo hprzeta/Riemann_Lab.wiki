@@ -1,6 +1,6 @@
 # Bibliothèques Python — Référence Zeta-Lab
 > Version enrichie — Projet Riemann_Lab · hprzeta
-> Mise à jour : 2026 — intègre tous les patterns de compute_zeros_v3.py
+> Mise à jour : 1ᵉʳ juin 2026 — intègre tous les patterns de compute_zeros_v3.py
 
 ---
 
@@ -346,4 +346,4 @@ pip install cupy-cuda12x --break-system-packages
 | `psutil` | Monitoring CPU/RAM | Diagnostic |
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 349 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — 349 lignes*

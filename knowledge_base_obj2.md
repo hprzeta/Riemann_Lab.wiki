@@ -1,6 +1,6 @@
 # Base de Connaissance — Riemann_Lab
 ## Pour l'entraînement de l'agent IA autonome (Objectif 2)
-> Généré le 19 mai 2026 — hprzeta
+> Généré le 19 mai 2026 · Mis à jour le 1ᵉʳ juin 2026 — hprzeta
 
 ---
 
@@ -10,7 +10,7 @@
 **Chercheur :** hprzeta  
 **GitHub :** https://github.com/hprzeta/Riemann_Lab  
 **Site :** https://hprzeta.github.io/Riemann_Lab/  
-**Mail :** hprzeta@protomail.com  
+**Mail :** hprzeta@protonmail.com  
 **Wiki :** https://github.com/hprzeta/Riemann_Lab/wiki  
 
 **Double objectif :**
@@ -253,7 +253,7 @@ pip install llama-index chromadb sentence-transformers
 4. Agent Skills → routines réutilisables zêta
 
 **MCP + Subagents = brique manquante** entre compute_zeros_v3.py et l'agent
-publiant sur hprzeta.github.io, générant rapports, envoyant résultats à hprzeta@protomail.com.
+publiant sur hprzeta.github.io, générant rapports, envoyant résultats à hprzeta@protonmail.com.
 
 ---
 
@@ -360,4 +360,4 @@ make && python test_illinois.py
 *Mettre à jour à chaque transition de version vN→vN+1.*
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 363 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — 363 lignes*
