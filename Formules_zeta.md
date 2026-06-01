@@ -1,6 +1,6 @@
 # Formules de référence — Fonction zêta de Riemann
 > Version enrichie — Projet Riemann_Lab · hprzeta
-> Mise à jour : mai 2026 — intègre toutes les formules appliquées dans compute_zeros_v1/v2/v3
+> Mise à jour : 1ᵉʳ juin 2026 — formules v1/v2/v3 + leçons v4.1 (Z_vect_correct, troncature RS)
 
 ---
 
@@ -148,6 +148,60 @@ Z = 2.0 * np.dot(np.cos(phases), inv_sqn)                  # shape (M,)
 ```
 
 **Gain mesuré** : ×7 à ×15 (CPU numpy) · ×8 à ×12 supplémentaires (GPU GTX 960M).
+
+> ⚠️ **Le code ci-dessus est la version NAÏVE** (un $N_{\max}$ fixe pour tout le bloc).
+> Elle est **fausse** dès que le bloc couvre une large plage de $t$ — voir §5.4.
+
+### 5.4 ⚠️ Piège de la vectorisation naïve — $N(t)$ variable (bug détecté session v4.1)
+
+$N(t) = \lfloor\sqrt{t/2\pi}\rfloor$ **dépend de $t$** et change à chaque point du batch.
+Une version vectorisée naïve qui applique un $N_{\max}$ **fixe** (calculé sur le plus
+grand $t$ du bloc) à **tous** les points est **fausse** : pour un point $t_k$ donné, les
+termes $n > N(t_k)$ ne font pas partie de la somme de Riemann-Siegel et **faussent le
+signe** de $Z(t_k)$.
+
+**Symptôme mesuré (v4.1)** : la première version `Z_batch` produisait **359 désaccords
+de signe** vs `mpmath.siegelz` → autant de zéros potentiellement ratés lors d'un run long.
+
+**Solution `Z_vect_correct`** : masque booléen ligne par ligne
+
+$$
+\text{mask}[k, n] = \mathbb{1}\!\left[\, n \leq N(t_k) \,\right]
+$$
+
+Chaque ligne $k$ n'accumule alors que ses $N(t_k)$ termes exacts :
+
+```python
+N_k    = np.floor(np.sqrt(ts / (2*np.pi))).astype(int)   # N(t_k) propre à chaque point
+mask   = ns[None, :] <= N_k[:, None]                      # (M, N_max) booléen
+phases = thetas[:, None] - ts[:, None] * log_ns[None, :]
+Z      = 2.0 * np.sum(np.where(mask, np.cos(phases) * inv_sqn, 0.0), axis=1)
+```
+
+**Résultat après correction** : **0 désaccord** sur 4 plages testées
+($t \in [14,100]$, $[300,400]$, $[3000,3100]$, $[9900,10000]$).
+
+### 5.5 Erreur de troncature de Riemann-Siegel
+
+La somme tronquée à la correction $C_0 + C_1$ a une erreur résiduelle **structurelle**
+(c'est une limite mathématique, **pas un bug**) :
+
+$$
+\text{erreur}_{\text{RS}} = O\!\left(t^{-3/2}\right) \quad\text{(décroît quand } t \text{ augmente)}
+$$
+
+| Niveau de correction | Précision typique |
+|---|---|
+| RS sans correction | ~$10^{-1}$ |
+| RS + $C_0$ | ~$10^{-2}$ |
+| RS + $C_0 + C_1$ | ~$10^{-3}$ |
+| RS + 3–5 termes | ~$10^{-8}$ |
+| `mpmath.siegelz` | ~$10^{-12}$ |
+
+**Conséquence pratique (v4.1)** : l'écart $|Z_{\text{vect}}(t) - \text{siegelz}(t)|$ passe de
+$1.4\times10^{-2}$ ($t\approx 14$) à $1.2\times10^{-4}$ ($t\approx 9900$). Pour la
+**détection**, seul le **signe** compte → cette erreur n'empêche pas de localiser les bons
+intervalles ; l'**affinage Illinois** (§6) corrige ensuite la position exacte à $10^{-12}$.
 
 ---
 
@@ -497,4 +551,4 @@ def affiner_zero(t_gauche: float, t_droite: float, tol: float = 1e-20) -> float:
 
 ---
 
-*Dernière mise à jour : 23 mai 2026 — 563 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — ~560 lignes*
