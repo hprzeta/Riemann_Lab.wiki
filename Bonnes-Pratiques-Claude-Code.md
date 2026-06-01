@@ -1,5 +1,5 @@
 # Bonnes Pratiques Claude Code — Riemann_Lab
-> Mis à jour : **31 mai 2026** — enrichi après la session v4.1
+> Auteur : hprzeta · Mis à jour : **1ᵉʳ juin 2026** — enrichi après les sessions v4.1 et nettoyage wiki
 
 ---
 
@@ -101,6 +101,29 @@ Do you want to make this edit?
 
 ---
 
+## 📋 Coller un bloc de commandes généré par une IA
+
+Les blocs de commandes fournis par Claude (ou autre) contiennent parfois des
+**placeholders** à remplacer — typiquement `~/chemin/vers/fichier.md`. Collés tels
+quels, ils provoquent une **chaîne de non-opérations silencieuse** :
+```bash
+cp ~/chemin/vers/Handoff.md .   # ÉCHOUE → git add ne trouve rien
+                                # → commit "aucune modification" → push "up-to-date"
+```
+Aucune erreur bloquante, mais **rien n'a été poussé.** (Vécu le 1ᵉʳ juin.)
+
+Réflexes :
+1. **Lire le bloc avant de le coller** — repérer tout `chemin/vers`, `<branche>`, `FICHIER` à remplacer.
+2. Mettre le **vrai chemin** (`~/Téléchargements/...`).
+3. **Vérifier le résultat** : `head -3 fichier.md` après un `cp`, et toujours regarder
+   la sortie de `git commit` / `git push` (« 1 file changed » = OK ; « up-to-date »
+   après une modification attendue = quelque chose a échoué en amont).
+
+> Détail des pièges Git associés (`git rm` vs `rm`, untracked ≠ page wiki) :
+> voir `Guide-Git-GitHub.md` § 21.
+
+---
+
 ## 🔐 Sécurité Git — secrets
 
 **Règle d'or :** un secret (token, mot de passe, clé) ne va JAMAIS dans un
@@ -158,4 +181,4 @@ qui résume l'état exact → gain de 20 min au redémarrage.
 
 ---
 
-> Mise à jour : 31 mai 2026 — 02h00 · 1 fichier MD modifié (Bonnes-Pratiques-Claude-Code.md)
+> Auteur : hprzeta · Mise à jour : 1ᵉʳ juin 2026 · 1 fichier MD modifié (Bonnes-Pratiques-Claude-Code.md)

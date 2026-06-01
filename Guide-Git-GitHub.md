@@ -404,4 +404,50 @@ git branch -a
 
 ```
 ---
-*Guide personnel — hprzeta / projet_zeta — mis à jour le 21 avril 2026*
+
+## 21. ⚠️ Pièges vécus — réflexes de vérification (session 1ᵉʳ juin 2026)
+
+### 🐛 Le piège du placeholder dans une commande copiée
+Quand tu colles un bloc de commandes fourni par une IA, repère les **placeholders**
+du type `~/chemin/vers/fichier.md`. Collé tel quel :
+```bash
+cp ~/chemin/vers/Handoff.md .     # ÉCHOUE : "Aucun fichier ou dossier de ce nom"
+```
+Le piège est que la suite devient une **chaîne de non-opérations silencieuse** :
+`cp` échoue → `git add` ne trouve rien de neuf → `git commit` répond *« aucune
+modification »* → `git push` répond *« Everything up-to-date »*. Aucune erreur
+bloquante, mais **rien n'a été poussé.**
+
+Réflexe : remplacer le placeholder par le **vrai dossier** (`~/Téléchargements/`),
+puis vérifier juste après le `cp` :
+```bash
+cp ~/Téléchargements/Handoff.md .
+head -3 Handoff.md          # confirme que la BONNE version est bien là
+```
+
+### 🗑️ `git rm` ≠ `rm`
+- `git rm fichier` ne marche **que sur un fichier suivi** (déjà committé).
+  Sur un fichier non suivi → `fatal: ... ne correspond à aucun fichier`.
+- Pour supprimer un fichier **non suivi** (jamais committé) : `rm fichier` tout court.
+
+### 🔒 Un fichier non suivi n'est JAMAIS une page wiki
+Le wiki GitHub ne sert que les fichiers **committés ET poussés** à la racine du
+repo wiki. Un fichier listé en rouge sous *« Fichiers non suivis »* n'a jamais
+quitté ta machine → **aucun risque « public »**, même s'il traîne dans le dossier wiki.
+
+### 🔍 Vérifier AVANT de s'inquiéter d'un secret
+Avant de paniquer sur un fichier « public », chercher d'abord un éventuel secret :
+```bash
+grep -iE "token|secret|key|password|ghp_|github_pat" fichier.md
+```
+Vide = aucun danger. Sinon → **secret exposé = secret mort → révocation immédiate**
+(voir `Bonnes-Pratiques-Claude-Code.md`, section Sécurité).
+
+### ✅ Toujours vérifier APRÈS un push
+```bash
+head -3 Handoff.md                      # la bonne version est-elle en place ?
+git log --oneline -2 -- Handoff.md      # le commit attendu touche-t-il bien ce fichier ?
+```
+
+---
+*Guide personnel — hprzeta / projet_zeta — mis à jour le 1ᵉʳ juin 2026*
