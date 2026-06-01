@@ -162,6 +162,22 @@ Patch 2 (C1 analytique) → biais 2e-2 ❌ ; `git checkout z_function.c` → ret
 
 ---
 
+## 2026-05-23 — Correction hiérarchie CLAUDE.md
+
+Le `CLAUDE.md` projet (208 lignes, Riemann) avait été copié par erreur dans
+`~/.claude/CLAUDE.md` (global), écrasant les instructions générales. Deux fichiers
+distincts recréés :
+
+| Fichier | Contenu | Lignes |
+|---|---|---|
+| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères | 26 |
+| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet | 208 |
+| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes | 108 |
+| `.../c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170 | 97 |
+
+---
+
+
 ## 2026-05-16 — Benchmark séquentiel équitable (post-reboot NVIDIA)
 
 Tests équitables : un seul mode à la fois après reboot.
@@ -176,21 +192,6 @@ Tests équitables : un seul mode à la fois après reboot.
 (mpmath, CPU pur) = **80–90 % du temps total** ; la GPU n'accélère que la détection Z(t)
 (10–20 %). GPU GTX 960M opérationnel depuis le 16 mai (`prime-select nvidia` + reboot,
 CuPy `cupy-cuda12x`).
-
----
-
-## 2026-05-23 — Correction hiérarchie CLAUDE.md
-
-Le `CLAUDE.md` projet (208 lignes, Riemann) avait été copié par erreur dans
-`~/.claude/CLAUDE.md` (global), écrasant les instructions générales. Deux fichiers
-distincts recréés :
-
-| Fichier | Contenu | Lignes |
-|---|---|---|
-| `~/.claude/CLAUDE.md` | Langue FR, style, règles légères | 26 |
-| `~/projet_zeta/CLAUDE.md` | Contexte Riemann complet | 208 |
-| `src/calculs/optimisation/CLAUDE.md` | Phase C — Illinois, ctypes | 108 |
-| `.../c_modules/CLAUDE.md` | Règles C — libmpfr, PREC=170 | 97 |
 
 ---
 
