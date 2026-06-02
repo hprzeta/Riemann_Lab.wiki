@@ -927,3 +927,55 @@ Le mur de latence ne pèse que dans **un** des deux objectifs (rappel §11.1) :
 ---
 
 *Auteur : hprzeta · Dernière mise à jour : 2 juin 2026 — ~929 lignes*
+---
+
+## §18 — Profil de pipeline v4.1 : résultats mesurés et leçon workprec (3 juin 2026)
+
+### 18.1 Profil mesuré (T=1000, 4 workers, branche `Riemann_Lab_C`)
+
+| Phase | temps cumulé (4 workers) | appels | ms/appel | % mur×W |
+|---|---|---|---|---|
+| `mpmath_petit_t` | 11.27 s | 138 | 81.65 | 35.6 % |
+| `illinois_C` | 5.22 s | 511 | 10.21 | 16.5 % |
+| `turing` | 2.33 s | 1 | 2 330.99 | 7.4 % |
+| `detection` | 0.09 s | 4 | 21.53 | 0.3 % |
+
+**Vitesse globale : 82 z/s (×80 vs v3 à 1.02 z/s).** Turing COMPLET, LMFDB 19/20.
+
+### 18.2 Interprétation du profil
+
+Le noyau Illinois_C est **réellement rapide** en pipeline (10 ms/appel). Le goulot
+résiduel est `mpmath_petit_t` : les 138 zéros à $t < 300$ affinés par `mpmath.siegelz`
+à `dps=35`. Ce coût croît en $\mathcal{O}(\sqrt{t})$ par le nombre de termes RS :
+
+$$N(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor \quad \text{termes dans la somme principale}$$
+
+À $t < 300$, $N < 7$ — la somme est courte, mais l'arithmétique multi-précision
+(`dps=35` ≈ 116 bits) coûte cher par terme. La détection (`Z_vect_correct`) est négligeable.
+
+### 18.3 Leçon workprec — piège mpmath
+
+**Tentative :** `with _mp.workprec(50): _mp.findroot(_mp.siegelz, (a,b), ...)`.
+
+**Résultat :** gain marginal (~12 %). Cause : `mpmath.siegelz` re-lit `mp.dps`
+**global** (35) à chaque appel interne. Le contexte `workprec` contrôle la précision
+de la boucle d'itération Illinois, pas la précision des évaluations de la fonction.
+
+$$\text{workprec}(50) \not\Rightarrow \text{siegelz à 50 bits}$$
+
+**La seule façon** d'appeler siegelz en float64 natif :
+```python
+_mp.fp.siegelz(t)   # float64 pur — précision ~1e-15, coût ~×40 plus faible
+```
+
+### 18.4 Prochain levier : fp.siegelz pour t < 300
+
+Pour $t < 300$, $N < 7$ termes et `tol = 1e-12` → `fp.siegelz` (float64) est
+amplement suffisant. La précision float64 ($\varepsilon \approx 10^{-16}$) est bien
+sous la tolérance, et l'erreur de bracket est dominée par `STEP = 0.1`.
+
+Gain estimé : 81 ms → ~2 ms par appel → 138 zéros en ~0.3 s au lieu de 11.3 s
+→ pipeline T=1000 : **~6 s → ~200+ z/s**.
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026*
