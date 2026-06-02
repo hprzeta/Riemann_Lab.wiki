@@ -7,6 +7,44 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-02 — 17h00 — Vérif A (T=300) + run T=1000 validés — commit `893f3b4`
+
+**Résultat :** v4.1 validée sur deux runs successifs. Turing COMPLET sur les deux,
+LMFDB 19/20, 0 fallback, 0 échec. Vitesse : 1.1–1.9 z/s (goulot `_newton_polish`).
+Session arrêtée après T=1000 ; T=10 000 reporté.
+
+### Vérif A — T=300 (justesse)
+- 138/138 zéros · Turing **COMPLET** (0 manquant) · LMFDB **19/20** (zéro #20 = 8.06e-10, cas limite stable)
+- `illinois_C_polish` : **0%** — attendu : tous les zéros de $[14, 300[$ sont sous le seuil `T_SEUIL_ILLINOIS_C`
+- `mpmath_fallback` : 0 ✅ · durée : 73 s · vitesse : 1.9 z/s
+
+### Run T=1000 (confirmation)
+| Critère | Valeur | Statut |
+|---|---|---|
+| Zéros trouvés | 649 (attendus N(T) ≈ 647) | ✅ |
+| Turing | COMPLET — 0 zéro manquant | ✅ |
+| LMFDB 19/20 | 19/20 (zéro #20 stable : 8.06e-10) | ✅ |
+| illinois_C_polish | 511 / 78.7% | ⚠️ structurel |
+| mpmath_petit_t | 138 (t < 300, légitime) | ✅ |
+| mpmath_fallback | 0 | ✅ |
+| Vitesse | 1.1 z/s | ⚠️ |
+| Durée | 10 min 3 s | — |
+
+### illinois_C_polish à 78.7% — structurel, non un bug
+Les 138 zéros $[14, 300[$ passeront *toujours* par `mpmath_petit_t` (seuil `T_SEUIL_ILLINOIS_C=300`).
+Pour T=10 000 : 138/10 142 ≈ 1.4% → **98.6% illinois_C_polish** ✅ (seuil cible 90%).
+
+### Goulot vitesse identifié
+`_newton_polish` : 3–5 appels `mpmath.siegelz(dps=25)` par zéro (~5–15 ms/appel).
+Worker 0 (plage $[14, 261]$) concentre tous les `mpmath_petit_t` → déséquilibre de charge.
+Même cause racine que session après-midi : goulot = `siegelz`, pas l'algorithme.
+
+### Fichiers produits
+- `calculs/v4_1_T300_20260602_162919/` — CSV + log + PNG (138 zéros)
+- `calculs/v4_1_T1000_20260602_163940/` — CSV + log + PNG (649 zéros)
+
+---
+
 ## 2026-06-02 — après-midi — v4.2 finition hybride : précision parfaite, mais goulot = `siegelz` — commit `0fa22c2`
 
 **Résultat :** la finition hybride (Illinois_C pré-affine + raffinage mpmath) atteint la

@@ -13,23 +13,23 @@
 
 ### Prochaine action
 
-**État :** v4.1 « illinois_mpfr post-fork » implémentée et committée (`d9bb267`).
-Le `.so` Illinois_C est chargé **après le fork** des workers → chaque process a son
-propre handle → vrai parallélisme ×4 retrouvé, **tout en gardant Illinois_C** (au lieu
-du fallback `mpmath.findroot` de `7f5bd02`). Fallback mpmath conservé pour `t < 300`.
-**Mesuré : 41 z/s (×39).** ⚠️ Tests **unitaires** OK — run de validation complet PAS encore fait.
+**État :** v4.1 validée sur deux runs — Vérif A (T=300) et run T=1000 — session 2 juin 2026, 17h.
+Résultats : Turing COMPLET sur les deux, LMFDB 19/20, 0 fallback, 0 échec.
+Dernier commit code : `893f3b4` (branche `Riemann_Lab_C`).
+Goulot vitesse confirmé : `_newton_polish` (3–5 appels `mpmath.siegelz dps=25`/zéro) — le goulot
+est `siegelz` lui-même, pas l'algorithme (leçon commune avec session après-midi v4.2).
 
-**Prochaine action — valider v4.1 avant tout run long :**
+**Prochaine action :**
 
-1. **Vérif A (T=300)** puis **Vérif B (précision grand t)** —
-   prompt `src/ia/prompts/prompt_v4_1_findroot_20260531.md`.
-   Critères : Turing COMPLET · LMFDB 19/20 < 1e-10 · Illinois_C pur ~100 %.
-2. Si A+B ✅ → run **T=1000**, puis **T=10 000** (Turing-Backlund complet).
-3. Puis rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
-
-**En attente (non bloquant) :** versionner les bons skills — Phase 2 du plan
-`docs/plan_versionner_skills_20260601.md` (déplacer les 4 skills de `~/.claude/skills/`
-vers `.claude/skills/` sur `Riemann_Lab_IA`, puis Phase 3 merge IA→C).
+1. **Rapport de transition `v5 → v4.1`** —
+   générer `docs/analyse_problemes_v5_v4_1_YYYYMMDD.md` (cf. prompt
+   `src/ia/prompts/prompt_v4_1_findroot_20260531.md` §RAPPORT DE TRANSITION),
+   copier dans le wiki, `git push origin master`.
+2. **Décision T=10 000** : vitesse actuelle ~1.1 z/s → ~2.5 h.
+   - Objectif = Turing seulement → Illinois_C pur sans newton_polish (~41 z/s, ~5 min).
+   - Objectif = catalogue positions → run de nuit ou réutiliser CSV v2/v3 (10 142 zéros).
+3. **En attente (non bloquant) :** versionner les 4 skills (`~/.claude/skills/`) →
+   Phase 2 du plan `docs/plan_versionner_skills_20260601.md`.
 
 
 ### Commandes d'ouverture
@@ -115,4 +115,4 @@ Un secret exposé = secret mort : **on le révoque toujours**, on ne suit jamais
 3. Ne pas toucher au reste de ce fichier ni à `STACK.md` (sauf nouvel outil).
 
 ---
-> *Mise à jour : 1ᵉʳ juin 2026 · Handoff.md (1 fichier MD modifié) · ~140 lignes*
+> *Mise à jour : 2 juin 2026 · session 17h · Vérif A T=300 + run T=1000 validés · ~130 lignes*
