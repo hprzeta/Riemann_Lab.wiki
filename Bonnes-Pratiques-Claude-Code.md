@@ -1,5 +1,7 @@
-# Bonnes Pratiques Claude Code — Riemann_Lab
-> Auteur : hprzeta · Mis à jour : **1ᵉʳ juin 2026** — enrichi après les sessions v4.1 et nettoyage wiki
+# Bonnes Pratiques — Claude Code & Claude (app web)
+> Auteur : hprzeta · Mis à jour : **2 juin 2026**
+> Guide vivant — enrichi à chaque nouvelle leçon de session
+> Fusion : version wiki 1ᵉʳ juin + leçons session 2 juin (529, crédits, modèle, capture)
 
 ---
 
@@ -10,20 +12,24 @@ C'est la confusion n°1. Il y a deux choses **différentes** à surveiller :
 ### 1. Les fenêtres de plafond (5h / 7d)
 Affichées en bas de Claude Code :
 ```
-5h[ 18% ] ⏱4h18m | 7d[ 21% ] ⏱3d13h | Sonnet 4.6 (26.0k/200.0k)
+5h[█ 18%]⏱4h18m | 7d[█ 21%]⏱3d13h | Sonnet 4.6(26.0k/200.0k) | cache 1m46s
+↳ Riemann_Lab ⑂ Riemann_Lab_C
 ```
-- `5h[ XX% ]` = part de ton quota Claude Pro consommée sur la fenêtre glissante de 5h
-- `7d[ XX% ]` = idem sur la semaine
-- `⏱` = temps avant le prochain reset de la fenêtre
-- Ces compteurs limitent **combien tu peux travailler** dans la journée/semaine
+
+| Segment | Ce que c'est | Quand agir |
+|---|---|---|
+| `5h[█ X%]⏱Yh` | Quota **fenêtre glissante 5h** — forfait Pro | Proche 100% → pause forcée |
+| `7d[█ X%]⏱Yh` | Quota **semaine glissante 7j** | Rarement critique |
+| `Sonnet 4.6(Xk/200k)` | **Contexte session** — mémoire de travail | ⚠️ Seuils tableau ci-dessous |
+| `cache Xm Xs` | Cache prompt — expire en ~5 min | Relancer vite = plus rapide/moins cher |
+| `cache COLD` | Cache expiré | Pas grave — Claude recharge au prochain appel |
+| `↳ Repo ⑂ Branche` | Repère Git actif | Vérifier branche avant tout commit |
 
 ### 2. Le contexte / auto-compact (le plus important pour la qualité)
-Affiché soit comme `XX% context used` (en bas à droite), soit comme
-`(XX.0k/200.0k)` à côté du modèle.
+Affiché comme `XX% context used` (bas droite) ou `(XX.0k/200.0k)` à côté du modèle.
 - C'est la **mémoire de travail** de Claude Code dans la session en cours
-- À ~200k tokens pleins, l'**auto-compact** se déclenche : Claude Code RÉSUME
-  l'historique pour faire de la place → il peut OUBLIER des contraintes ou
-  RÉPÉTER du travail déjà fait
+- À ~200k tokens, l'**auto-compact** se déclenche : Claude Code RÉSUME l'historique
+  → il peut OUBLIER des contraintes ou RÉPÉTER du travail déjà fait
 - C'est CE compteur qui dicte quand committer/pousser
 
 | Compteur | Ce qu'il limite | Quand s'inquiéter |
@@ -33,27 +39,25 @@ Affiché soit comme `XX% context used` (en bas à droite), soit comme
 
 ---
 
-## 📊 Seuils d'action selon le CONTEXTE (% context used)
-
-Repris et affiné après la session v4.1 (où on a frôlé l'auto-compact à 92%).
+## 📊 Seuils d'action selon le contexte (% context used)
 
 | Seuil contexte | Action OBLIGATOIRE |
 |---|---|
 | **< 50%** | Travail normal. On peut démarrer une grosse tâche. |
-| **50%** | `git commit` checkpoint (wip). Tâche déjà en cours = on continue. |
+| **50%** | `git commit` checkpoint (wip). Tâche en cours = on continue. |
 | **70%** | `git push origin <branche>`. NE PAS démarrer de nouvelle grosse tâche. |
 | **80%** | STOP nouvelles tâches. Finir/sécuriser uniquement. |
-| **85-90%** | URGENCE : commit + push IMMÉDIAT. Aucun nouveau test/run. |
+| **85–90%** | URGENCE : commit + push IMMÉDIAT. Aucun nouveau test/run. |
 | **> 90%** | Commit/push depuis le TERMINAL BASH (pas Claude Code) pour ne pas consommer plus de contexte. Puis fermer. |
 
 ### Leçon vécue (31 mai)
-À 85-92% de contexte, Claude Code continuait à lancer des tests de diagnostic
+À 85–92% de contexte, Claude Code continuait à lancer des tests de diagnostic
 au lieu de committer, malgré les STOP. **Solution qui a marché :** taper la
-commande git directement dans le TERMINAL BASH (fond violet), pas dans Claude
-Code. Le bash exécute instantanément SANS consommer de contexte Claude Code.
+commande git directement dans le **TERMINAL BASH** (fond violet), pas dans
+Claude Code. Le bash exécute instantanément SANS consommer de contexte Claude Code.
 
 ```bash
-# Commande de sauvetage à 90%+ (dans le terminal bash, pas Claude Code) :
+# Commande de sauvetage à 90%+ (terminal bash, PAS Claude Code) :
 cd ~/projet_zeta && git add -A && git commit -m "wip: checkpoint" && git push origin Riemann_Lab_C
 ```
 
@@ -63,9 +67,8 @@ cd ~/projet_zeta && git add -A && git commit -m "wip: checkpoint" && git push or
 
 C'est la leçon la plus rentable de la session v4.1.
 
-**Principe :** avant tout run long (plusieurs minutes), insérer dans le prompt
-des POINTS D'ARRÊT où Claude Code DOIT montrer ses chiffres et attendre un
-"OK continue" explicite. Formulation type :
+**Principe :** avant tout run long (plusieurs minutes), insérer des POINTS D'ARRÊT
+où Claude Code DOIT montrer ses chiffres et attendre un "OK continue" explicite.
 ```
 - STOP ici. Montre-moi ces chiffres et attends mon "OK continue".
 ```
@@ -80,85 +83,201 @@ en quelques minutes, avant le run long.
 | Ce que tu vois | Décision |
 |---|---|
 | 0 désaccord + mêmes changements de signe partout | "OK continue" |
-| Écart numérique ~1e-3 mais 0 désaccord | "OK continue" (normal, c'est la troncature RS) |
+| Écart numérique ~1e-3 mais 0 désaccord | "OK continue" (normal = troncature RS) |
 | Désaccords > 0, ou nb de changements de signe différent | STOP — diagnostiquer avant tout run |
 
 ---
 
-## 🤖 Permissions d'édition — ne pas cliquer "allow all"
+## 🧠 Choix du modèle — Sonnet par défaut, pas Opus
 
-Quand Claude Code demande d'éditer un fichier :
+| Modèle | Usage | Coût relatif | Verdict projet |
+|---|---|---|---|
+| Opus 4.x | Décisions d'architecture délicates, diagnostic complexe | ×5 à ×10 | Surdimensionné au quotidien — épuise les crédits vite |
+| **Sonnet 4.6** | Code, math, documents, sessions longues | ×1 | ✅ **Modèle cible** |
+| Haiku 4.x | Réponses courtes, classification simple | ×0.2 | Trop léger pour le raisonnement zêta |
+
+Rester sur **Sonnet par défaut**. Basculer sur Opus (`/model`) uniquement pour
+les vrais blocages d'architecture, puis repasser sur Sonnet.
+
+**Deux endroits à configurer (une seule fois) :**
+```bash
+# 1. Claude Code — dans ~/.claude/CLAUDE.md (LOCAL, ne jamais committer)
+## Modèle par défaut
+# Utiliser Claude Sonnet 4.6. Ne pas basculer sur Opus sauf demande hprzeta.
+```
+```
+2. App web claude.ai : Paramètres → Général → Modèle par défaut → Sonnet 4.6
+```
+
+**Changer en cours de session :**
+```bash
+/model claude-sonnet-4-6    # basculer sur Sonnet
+/model                      # voir le modèle actuel
+```
+
+---
+
+## ⚠️ Erreurs serveur — 529 Overloaded
+
+```
+API Error: 529 Overloaded. This is a server-side issue, usually temporary.
+```
+Pas un problème de ton code ou de ta machine.
+Vérifier en temps réel : **https://status.claude.com**
+
+| Statut | Signification | Action |
+|---|---|---|
+| 🟢 Opérationnel | Tout va bien | — |
+| 🟡 Panne partielle | Dégradé | Réessayer toutes les 30–60 secondes |
+| 🔴 Panne complète | Attendre | S'abonner aux mises à jour |
+
+Le travail déjà écrit sur le disque n'est **pas perdu** — retaper la même commande.
+Si l'incident touche Opus mais pas Sonnet (fréquent) : encore une raison de rester Sonnet.
+
+**Bon réflexe :** vérifier `status.claude.com` avant toute longue session.
+
+---
+
+## 💳 Crédits et limite de dépenses — les deux chiffres
+
+| Chiffre | Rôle | Que faire si atteint |
+|---|---|---|
+| **Solde de crédits** (ex. 17,58 €) | L'argent réellement disponible. Renouvellement mensuel. | Acheter des crédits si besoin |
+| **Limite mensuelle** (ex. 25 €) | Frein **volontaire** — ne **jamais** supprimer | Augmenter modérément via le `+` |
+
+**⚠️ Ne jamais cliquer « Supprimer la limite »** — tu perdrais tout garde-fou et
+pourrais dépenser l'intégralité du solde sans alerte.
+
+**Si la limite mensuelle bloque :**
+1. Paramètres → Utilisation → Crédits d'utilisation.
+2. Cliquer `+` → monter de quelques euros → Enregistrer. Déblocage immédiat.
+3. Ne jamais monter la limite au-delà de ton solde réel (inutile).
+
+**Lire la page Utilisation :**
+```
+Barre rouge  → quota session 5h de l'app WEB (≠ Claude Code)
+Barre bleue  → quota 7 jours tous modèles
+Barre jaune  → % du plafond mensuel consommé
+Solde actuel → vrais euros disponibles
+```
+**Important :** app web (claude.ai) et Claude Code (terminal) ont des quotas
+**séparés**. Barre rouge à 100% dans l'app web ne bloque **pas** Claude Code.
+
+---
+
+## 📹 Capturer une session Claude Code en fichier .md relisible
+
+Pour relire tranquillement tout ce que Claude Code a affiché.
+
+### Script `capture.sh`
+```bash
+#!/usr/bin/env bash
+# capture.sh — session Claude Code → .log brut + .md propre — hprzeta
+DOSSIER="$HOME/projet_zeta/claude-traitement-journalier"
+mkdir -p "$DOSSIER"
+HORODATAGE=$(date +%Y%m%d_%H%M)
+BRUT="$DOSSIER/session_${HORODATAGE}.log"
+PROPRE="$DOSSIER/session_${HORODATAGE}.md"
+echo "📹 Enregistrement → $BRUT  (tape 'exit' pour arrêter)"
+script -q -f "$BRUT"
+sed 's/\x1b\[[0-9;]*[mGKHF]//g' "$BRUT" | sed 's/\r$//' > "$PROPRE"
+echo "✅ Version lisible : $PROPRE"
+```
+
+```bash
+# Installation (une seule fois)
+mkdir -p ~/projet_zeta/scripts
+nano ~/projet_zeta/scripts/capture.sh    # coller le script ci-dessus
+chmod +x ~/projet_zeta/scripts/capture.sh
+echo "claude-traitement-journalier/" >> ~/projet_zeta/.gitignore
+
+# Utilisation quotidienne
+~/projet_zeta/scripts/capture.sh    # AVANT de lancer Claude Code
+claude
+exit                                 # arrête l'enregistrement + génère le .md propre
+```
+
+> **Pourquoi `script` et pas `> fichier` ?** Claude Code est une TUI
+> (interactive). Une redirection `>` lui retire le terminal et casse
+> l'affichage. `script` crée un pseudo-TTY intermédiaire — tout fonctionne
+> normalement à l'écran, et le flux est enregistré en parallèle. Les codes
+> couleur ANSI sont nettoyés automatiquement ; les emojis (✅ ⚠️ 🛑) restent.
+
+---
+
+## 🖱️ Permissions d'édition — ne pas cliquer "allow all"
+
 ```
 Do you want to make this edit?
 1. Yes
 2. Yes, allow all edits during this session (shift+tab)
 3. No
 ```
-- Choisir **1 (Yes)** pour valider l'édition au cas par cas
+- Choisir **1 (Yes)** — valider au cas par cas, tu gardes la visibilité
 - ÉVITER **2 (allow all)** en phase de débogage délicat : tu perds le contrôle
-  et la visibilité sur chaque modification
-- Les petits tests de diagnostic (ex: test parallélisme avec sleep) sont sûrs → Yes
+- Les petits tests de diagnostic sont sûrs → Yes
 
 ---
 
 ## 📋 Coller un bloc de commandes généré par une IA
 
-Les blocs de commandes fournis par Claude (ou autre) contiennent parfois des
-**placeholders** à remplacer — typiquement `~/chemin/vers/fichier.md`. Collés tels
-quels, ils provoquent une **chaîne de non-opérations silencieuse** :
+Les blocs contiennent parfois des **placeholders** à remplacer :
+`~/chemin/vers/fichier.md`, `<branche>`, `FICHIER`. Collés tels quels,
+ils provoquent une **chaîne de non-opérations silencieuse** :
 ```bash
-cp ~/chemin/vers/Handoff.md .   # ÉCHOUE → git add ne trouve rien
-                                # → commit "aucune modification" → push "up-to-date"
+cp ~/chemin/vers/Handoff.md .   # ÉCHOUE silencieusement
+                                # → git add ne trouve rien
+                                # → commit "aucune modification"
+                                # → push "up-to-date" — rien n'a été poussé
 ```
 Aucune erreur bloquante, mais **rien n'a été poussé.** (Vécu le 1ᵉʳ juin.)
 
-Réflexes :
-1. **Lire le bloc avant de le coller** — repérer tout `chemin/vers`, `<branche>`, `FICHIER` à remplacer.
-2. Mettre le **vrai chemin** (`~/Téléchargements/...`).
-3. **Vérifier le résultat** : `head -3 fichier.md` après un `cp`, et toujours regarder
-   la sortie de `git commit` / `git push` (« 1 file changed » = OK ; « up-to-date »
-   après une modification attendue = quelque chose a échoué en amont).
+**Réflexes :**
+1. Lire le bloc avant de le coller — repérer tout placeholder.
+2. Mettre le vrai chemin (`~/Téléchargements/...`).
+3. Vérifier : `head -3 fichier.md` après un `cp` ; regarder la sortie de
+   `git commit` (« 1 file changed » = OK ; « up-to-date » inattendu = échec amont).
 
-> Détail des pièges Git associés (`git rm` vs `rm`, untracked ≠ page wiki) :
-> voir `Guide-Git-GitHub.md` § 21.
+> Détail des pièges Git (`git rm` vs `rm`, untracked ≠ page wiki) :
+> voir `Guide-Git-GitHub.md` §21.
 
 ---
 
 ## 🔐 Sécurité Git — secrets
 
-**Règle d'or :** un secret (token, mot de passe, clé) ne va JAMAIS dans un
-fichier suivi par Git.
+**Règle d'or :** un secret (token, mot de passe, clé) ne va JAMAIS dans
+un fichier suivi par Git.
 
-- Mettre les fichiers de config sensibles (ex: `.mcp.json`) dans `.gitignore`
-  AVANT le premier commit
-- `.gitignore` ne purge PAS le passé : si un secret est déjà commité, il faut
-  réécrire l'historique (`git filter-repo --path FICHIER --invert-paths`)
+- Mettre les fichiers sensibles (`.mcp.json`) dans `.gitignore` AVANT le 1er commit.
+- `.gitignore` ne purge PAS le passé : si un secret est commité, réécrire
+  l'historique (`git filter-repo --path FICHIER --invert-paths`).
 - Si GitHub Push Protection bloque (GH013) : **révoquer le token d'abord**,
-  puis purger l'historique. NE JAMAIS cliquer "unblock-secret".
-- Vérifier qu'un fichier est bien ignoré : `git check-ignore .mcp.json`
+  puis purger. NE JAMAIS cliquer "unblock-secret".
+- Vérifier : `git check-ignore .mcp.json`
+- Le `.gitignore` n'est **pas** synchronisé entre branches : vérifier sur CHAQUE branche.
 
 ---
 
-## 💾 Sauvegarder une session
+## 💾 Fin de session propre
 
-### Fin de session propre
 ```bash
 git add -A
-git commit -m "wip: checkpoint [description]"
+git commit -m "wip: checkpoint [description courte]"
 git push origin <branche>
 ```
 
-### Si la session a produit des résultats à transmettre
-Créer `docs/session_checkpoint_YYYYMMDD.md` avec : état actuel, résultats
-validés, problème restant, prochaine étape. À reprendre au démarrage suivant.
+Si la session a produit des résultats à transmettre :
+- Créer `docs/session_checkpoint_YYYYMMDD.md` : état actuel, résultats validés,
+  problème restant, prochaine étape.
+- Mettre à jour **Handoff.md** (section « REPRENDRE ICI »).
+- Ajouter un **pavé daté en haut de `JOURNAL.md`** (résumé de la session).
 
-### Mémo de reprise
-Toujours laisser dans le Handoff un bloc "À recoller au prochain démarrage"
-qui résume l'état exact → gain de 20 min au redémarrage.
+**Mémo de reprise :** toujours laisser dans `Handoff.md` un état exact → gain
+de ~20 min au redémarrage.
 
 ---
 
-## 🔀 Git — Règles du projet
+## 🔀 Git — règles du projet
 
 | Branche | Usage |
 |---|---|
@@ -166,19 +285,65 @@ qui résume l'état exact → gain de 20 min au redémarrage.
 | `Riemann_Lab_C` | Phase C — Illinois C/libmpfr |
 | `main` | Stable uniquement |
 
-- Tous les `.md` → wiki (`~/projet_zeta/Riemann_Lab.wiki/`, branche `master`)
-- `Handoff.md` ne va JAMAIS dans le repo principal `Riemann_Lab_IA`
+- Tous les `.md` → wiki (`~/projet_zeta/Riemann_Lab.wiki/`, branche `master`).
+- `Handoff.md` ne va **JAMAIS** dans le repo principal `Riemann_Lab_IA`.
 - Convention commit : `feat(...)`, `fix(...)`, `docs(...)`, `chore: ...`, `wip: ...`
 
 ---
 
-## 🧠 Choix du modèle (Sonnet vs Opus)
+## ⚙️ ~/.claude/CLAUDE.md global — structure recommandée
 
-- **Sonnet 4.6** : code routinier, exécution, tests → consomme moins les fenêtres
-- **Opus 4.8** : décisions d'architecture délicates, diagnostic complexe → plus cher
-- Sur Pro : rester sur Sonnet par défaut, basculer (`/model`) sur Opus seulement
-  pour les blocages d'architecture.
+Ce fichier est **LOCAL** — ne jamais committer dans un dépôt projet.
+
+```markdown
+# ~/.claude/CLAUDE.md — Instructions globales
+## Modèle par défaut
+Utiliser Claude Sonnet 4.6. Ne pas basculer sur Opus sauf demande hprzeta.
+## Langue et style
+- Toujours répondre en français
+- Code commenté ligne par ligne
+- Distinguer : théorème prouvé / conjecture / heuristique / intuition
+- Formules en LaTeX
+## Règles code
+- plt.savefig() + plt.close() — jamais plt.show() en production
+- Ne pas utiliser joblib avec mpmath (GMP non thread-safe)
+## Sécurité
+- git status AVANT tout git add -A
+- .mcp.json ne doit JAMAIS être commité
+- Un secret exposé = secret mort : révoquer, ne jamais suivre "unblock-secret"
+```
+
+| Fichier | Portée | Committer ? | Contenu |
+|---|---|---|---|
+| `~/.claude/CLAUDE.md` | Toute la machine | ❌ Jamais | Règles globales légères |
+| `~/projet_zeta/CLAUDE.md` | Projet uniquement | ✅ Oui | Contexte complet, formules, état Phase C |
 
 ---
 
-> Auteur : hprzeta · Mise à jour : 1ᵉʳ juin 2026 · 1 fichier MD modifié (Bonnes-Pratiques-Claude-Code.md)
+## 🔧 Commandes utiles du quotidien
+
+```bash
+# Modèle
+/model                           # voir le modèle actif
+/model claude-sonnet-4-6         # basculer sur Sonnet
+
+# Checkpoint Git (règle 50% contexte)
+git add -A && git commit -m "wip: checkpoint $(date +%Y%m%d_%H%M)"
+git push origin Riemann_Lab_C
+
+# Sauvetage à 90%+ (terminal bash, PAS Claude Code)
+cd ~/projet_zeta && git add -A && git commit -m "wip: urgence" && git push origin Riemann_Lab_C
+
+# Capture de session (lancer AVANT claude)
+~/projet_zeta/scripts/capture.sh
+
+# Vérifier les serveurs Anthropic
+# → ouvrir https://status.claude.com dans le navigateur
+
+# Vérifier l'usage des crédits
+# → claude.ai → Paramètres → Utilisation
+```
+
+---
+
+*Auteur : hprzeta · Mise à jour : 2 juin 2026 — ~349 lignes*
