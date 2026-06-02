@@ -1,6 +1,6 @@
 # Formules de référence — Fonction zêta de Riemann
 > Version enrichie — Projet Riemann_Lab · hprzeta
-> Mise à jour : 2 juin 2026 — formules v1/v2/v3 + leçons v4.1 (Z_vect_correct, troncature RS)
+> Mise à jour : 2 juin 2026 · Auteur : hprzeta
 >   + leçons Vérif A/B v4.1 : erreur de position (perturbation 1ᵉʳ ordre) et distinction comptage/position
 >   + leçon v4.2 : finition Newton (ordre 2, dérivée analytique, critère dps vs LMFDB absolu)
 >   + leçon v4.2 mesurée : Newton réfuté (Z' coûteux), goulot = mpmath.siegelz, pas l'algorithme

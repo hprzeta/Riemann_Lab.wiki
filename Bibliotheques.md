@@ -1,6 +1,6 @@
 # Bibliothèques Python — Référence Zeta-Lab
 > Version enrichie — Projet Riemann_Lab · hprzeta
-> Mise à jour : 2 juin 2026 — patterns compute_zeros_v3.py + §12 Arb/FLINT (levier d'affinage, voir Formules_zeta §17)
+> Mise à jour : 2 juin 2026 · Auteur : hprzeta
 
 ---
 
