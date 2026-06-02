@@ -7,6 +7,68 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-02 — après-midi — v4.2 finition hybride : précision parfaite, mais goulot = `siegelz` — commit `0fa22c2`
+
+**Résultat :** la finition hybride (Illinois_C pré-affine + raffinage mpmath) atteint la
+**précision parfaite** ($\text{Écart}_P = 0.00$ vs LMFDB) à toutes les hauteurs. Mais aucune
+optimisation algorithmique du raffinage n'est possible : le goulot est **`mpmath.siegelz`
+lui-même** (~296 ms/appel à $t\approx 9000$), pas le solveur. Newton est **réfuté** (plus lent
+qu'Illinois). Décision de livrable en attente (vérifier HR vs cataloguer les positions).
+
+### Vérif A — comptage (✅ COMPLET)
+- 138/138 zéros · Turing **COMPLET** · LMFDB 19/20 < 1e-10 (zéro #20 = cas limite 8.06e-10).
+- Illinois_C 0 % à T=300 : **normal** (tous les zéros à $t<300 = $ seuil → 100 % fallback mpmath).
+
+### Vérif B — précision des positions (3 itérations)
+| Itération | Méthode finale | Précision (Écart_P) | Vitesse ×4 | Verdict |
+|---|---|---|---|---|
+| B v1 | Illinois_C **pur** (racine de $Z_{\text{mpfr}}$) | 1e-4 à 1e-2 ❌ | 41 z/s | rejeté (positions) |
+| B v2 | Illinois + polish `findroot` dps=30 | **0.00** ✅ | 0.5 z/s | juste mais lent |
+| B v3 | Newton analytique dps=25, 5 pas | **0.00** ✅ | **0.4 z/s** | **plus lent qu'Illinois** |
+
+### Cause racine confirmée (leçon décisive)
+- Illinois_C pur trouve les zéros de la RS **tronquée** $C_0+C_1$ → biais de **position**
+  $|\gamma_{\text{mpfr}}-\gamma| \approx |R(\gamma)|/|Z'(\gamma)|$, soit 1e-4 (croisement raide)
+  à 1e-2 (croisement plat). Structurel, **pas un bug** (série asymptotique).
+- Newton ne gagne **pas** : `siegelz(t, derivative=1)` ne rend pas $Z'$ gratuitement —
+  $\zeta'(s) = -\sum \ln(n)/n^s$ a des poids log ⇒ série plus lente ⇒ $Z'$ **plus cher** que $Z$.
+  Newton (2 appels/pas, dont $Z'$) ≈ Illinois (1 appel/pas, 27 itér) en coût total.
+- **Goulot = vitesse intrinsèque de `mpmath.siegelz` à grand $t$**, pas le nombre d'itérations.
+  → aucune optimisation algorithmique du raffinage tant qu'on passe par `siegelz`.
+
+### Distinction comptage / position (clé pour trancher)
+- **Vérifier HR jusqu'à T** = comptage Turing ($n_{\text{calc}} = N(T)$). Indépendant de la
+  précision des positions → **Illinois_C pur (41 z/s, ~5 min pour T=10000) suffit.**
+- **Catalogue de positions < 1e-10** = exige le polish lent (~7 h pour T=10000)… mais ce
+  catalogue **existe déjà** (run v2/v3 : CSV 10 142 zéros, 50 dps).
+
+### Estimation de temps (×4 workers, mesurée/extrapolée)
+| Run | Zéros | Temps ×4 | Note |
+|---|---|---|---|
+| T=300 | 138 | ~60 s (mesuré) | tout fallback mpmath |
+| T=1000 | ~396 | ~16 min | validation complète faisable |
+| T=10000 | ~10 142 | ~7 h | run de nuit si catalogue voulu |
+
+### Git
+- `0fa22c2` (`Riemann_Lab_C`) — feat(v4.1) : finition Newton analytique dps=25 après Illinois_C
+  (2 files, +575 / −42). Poussé : `71e6774..0fa22c2`.
+
+### Documentation
+- `Formules_zeta.md` enrichi (→ ~826 lignes) : §5.6 (erreur de position, perturbation 1ᵉʳ ordre),
+  §6.4 (3 architectures d'affinage), §6.5 (finition Newton : ordre 2, dérivée analytique, `dps`
+  vs LMFDB absolu), **§6.5.5 (mesure : Newton réfuté, goulot `siegelz`)**, §11.1–11.2 (comptage
+  vs position + condition de validité détection).
+
+### Prochaine action (DÉCISION DE LIVRABLE, pas technique)
+1. **Si objectif = vérifier HR jusqu'à T=10000** → lancer Illinois_C pur (~5 min), Turing COMPLET.
+2. **Si objectif = catalogue positions < 1e-10** → soit réutiliser le CSV v2/v3 existant,
+   soit run de nuit polish T=10000 (~7 h).
+3. Ne **pas** chercher d'autre solveur : le goulot est `siegelz`, pas l'algorithme.
+4. (À valider avant tout abaissement de `dps` : tester sur $t\approx 9900$, jamais sur T=1000 —
+   critère LMFDB absolu, cf. §6.5.3.)
+
+---
+
 ## 2026-06-01 — nettoyage skill zeta-lab (4 branches) + sécurisation .mcp.json
 
 **Résultat :** ancien skill `zeta-lab` (cassé) retiré de Git sur les 4 branches ;
