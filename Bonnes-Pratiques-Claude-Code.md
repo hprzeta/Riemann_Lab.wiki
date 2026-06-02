@@ -346,4 +346,73 @@ cd ~/projet_zeta && git add -A && git commit -m "wip: urgence" && git push origi
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 2 juin 2026 — ~349 lignes*
+*Auteur : hprzeta · Mise à jour : 2 juin 2026 — $~418 lignes*
+
+---
+
+## 📹 Capture de session — comportement détaillé (leçon 2 juin)
+
+### Ce que `capture.sh` enregistre exactement
+
+Tout ce qui s'affiche dans le terminal Claude Code est capturé :
+- Les messages de Claude Code (insights, analyses, décisions)
+- Les sorties bash (workers, résultats, tableaux)
+- Les erreurs et avertissements
+- Les confirmations (1. Yes / 2. No)
+- La barre de statut du bas
+
+**Ce qui n'est PAS dans la capture :**
+- Les onglets VS Code (éditeur, explorateur)
+- Les autres terminaux
+- L'app web claude.ai
+
+### Quand le `.md` propre est généré
+
+```
+capture.sh lancé → .log brut créé IMMÉDIATEMENT (enregistrement en direct)
+                 → .md propre créé SEULEMENT quand tu tapes 'exit'
+```
+
+| Moment | Fichier disponible | Lisible ? |
+|---|---|---|
+| Pendant la session | `.log` uniquement | ❌ Caractères bizarres |
+| Après `exit` | `.log` + `.md` | ✅ `.md` propre dans VS Code |
+
+### Lire en direct pendant que ça tourne (sans attendre exit)
+
+Dans un **2ème terminal bash** (pas Claude Code) :
+
+```bash
+# Voir les 50 dernières lignes nettoyées
+tail -50 ~/projet_zeta/claude-traitement-journalier/session_*.log \
+  | sed 's/\x1b\[[0-9;]*[mGKHF]//g'
+
+# Suivre en temps réel (comme un tail -f nettoyé)
+tail -f ~/projet_zeta/claude-traitement-journalier/session_*.log \
+  | sed 's/\x1b\[[0-9;]*[mGKHF]//g'
+# Ctrl+C pour arrêter le suivi
+```
+
+### Où trouver les fichiers
+
+```
+~/projet_zeta/
+└── claude-traitement-journalier/     ← dossier ignoré par Git (.gitignore)
+    ├── session_20260602_1600.log     ← brut (illisible directement)
+    └── session_20260602_1600.md      ← propre (généré à la fin, après exit)
+```
+
+### Ouvrir le `.md` dans VS Code après exit
+
+```bash
+# Depuis un terminal bash
+code ~/projet_zeta/claude-traitement-journalier/session_20260602_1600.md
+
+# Ou dans l'explorateur VS Code à gauche :
+# projet_zeta → claude-traitement-journalier → session_*.md
+```
+
+### Problème connu : le `.log` s'ouvre avec des caractères bizarres
+
+Si VS Code ouvre le `.log` directement → ferme-le, ouvre le `.md` à la place.
+Le `.log` n'est pas fait pour être lu dans un éditeur — c'est une archive brute.
