@@ -1,6 +1,6 @@
 # Bibliothèques Python — Référence Zeta-Lab
 > Version enrichie — Projet Riemann_Lab · hprzeta
-> Mise à jour : 1ᵉʳ juin 2026 — intègre tous les patterns de compute_zeros_v3.py
+> Mise à jour : 2 juin 2026 — patterns compute_zeros_v3.py + §12 Arb/FLINT (levier d'affinage, voir Formules_zeta §17)
 
 ---
 
@@ -330,7 +330,47 @@ pip install cupy-cuda12x --break-system-packages
 
 ---
 
-## 12. Tableau récapitulatif — rôle par bibliothèque
+## 12. Arb / FLINT — affinage rapide haute précision (levier Phase C)
+
+> **Pourquoi cette section** : la §17 de `Formules_zeta.md` (mur de latence) montre que le
+> goulot du calcul est la **latence d'un appel `mpmath.siegelz`** (~296 ms à $t\approx 9000$),
+> répétée ~27 fois par zéro. Le **seul levier réaliste** pour des positions $<10^{-10}$ sous
+> 30 min n'est ni le GPU ni la RAM (absents de la formule de coût), mais le remplacement de
+> `mpmath` par **Arb** à l'étape d'affinage.
+
+**Rôle** : évaluer $Z(t)$ de Hardy en arithmétique de boules (intervalles certifiés, en C),
+≈ ×10–20 plus vite que `mpmath.siegelz` à précision égale.
+
+```bash
+# ── Installation (Ubuntu) ────────────────────────────────────────────────
+sudo apt install libflint-dev libarb-dev            # bibliothèques C
+pip install python-flint --break-system-packages    # binding Python (FLINT + Arb)
+```
+
+```python
+# ── Précision en BITS (≈ dps · 3.33) ─────────────────────────────────────
+from flint import arb, ctx
+ctx.prec = 200    # ~60 chiffres décimaux
+
+# Fonction clé côté Arb : acb_dirichlet_hardy_z  → Z(t) de Hardy avec bornes
+# d'erreur rigoureuses. Si python-flint ne l'expose pas directement, l'appeler
+# via un petit wrapper ctypes vers libarb (acb_dirichlet_hardy_z).
+```
+
+> ⚠️ Le facteur ×10–20 est une **estimation à mesurer** : benchmark `affinage_arb.py`
+> contre `siegelz` sur $[300, 700]$ AVANT toute réécriture. Bonus à grand volume :
+> l'algorithme **Odlyzko–Schönhage** (multi-évaluation par FFT) casse le coût asymptotique —
+> pertinent seulement pour $T \gg 10\,000$.
+
+| Outil | Rôle | Statut projet |
+|---|---|---|
+| `mpmath.siegelz` | affinage actuel (Voie B) | production, lent à grand $t$ |
+| Arb `acb_dirichlet_hardy_z` | affinage cible (levier §17) | à benchmarker |
+| FLINT | dépendance d'Arb (entiers, polynômes) | requis pour Arb |
+
+---
+
+## 13. Tableau récapitulatif — rôle par bibliothèque
 
 | Bibliothèque | Usage dans v3 | Mode |
 |---|---|---|
@@ -344,6 +384,7 @@ pip install cupy-cuda12x --break-system-packages
 | `tqdm` | Barres de progression | Interface |
 | `sympy` | Exploration symbolique seulement | Hors prod. |
 | `psutil` | Monitoring CPU/RAM | Diagnostic |
+| `arb` / `python-flint` | Affinage Z(t) rapide (levier §17, à benchmarker) | CPU certifié |
 
 ---
-*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — 349 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 2 juin 2026 — 390 lignes*
