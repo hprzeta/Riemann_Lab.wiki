@@ -15,7 +15,7 @@
 
 **État :** v4.1 validée sur deux runs — Vérif A (T=300) et run T=1000 — session 2 juin 2026, 17h.
 Résultats : Turing COMPLET sur les deux, LMFDB 19/20, 0 fallback, 0 échec.
-Dernier commit code : `893f3b4` (branche `Riemann_Lab_C`).
+Dernier commit code : `d953d6d` (branche `Riemann_Lab_C`) — rapport analyse_problemes_v5_v4_1_20260602.md.
 Goulot vitesse confirmé : `_newton_polish` (3–5 appels `mpmath.siegelz dps=25`/zéro) — le goulot
 est `siegelz` lui-même, pas l'algorithme (leçon commune avec session après-midi v4.2).
 
@@ -115,4 +115,4 @@ Un secret exposé = secret mort : **on le révoque toujours**, on ne suit jamais
 3. Ne pas toucher au reste de ce fichier ni à `STACK.md` (sauf nouvel outil).
 
 ---
-> *Mise à jour : 2 juin 2026 · session 17h · Vérif A T=300 + run T=1000 validés · ~130 lignes*
+> *Mise à jour : 2 juin 2026 · rapport v5→v4.1 commité (`d953d6d`) · ~130 lignes*
