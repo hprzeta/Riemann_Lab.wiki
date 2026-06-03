@@ -445,3 +445,78 @@ float64 ($\varepsilon \approx 10^{-16}$) est sous la tolérance → précision s
 
 ---
 *Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026*
+
+---
+
+## §14 — ctypes — interface Python ↔ illinois_mpfr.so (Option B, 3 juin 2026)
+
+> Contexte : Phase C, branche `Riemann_Lab_C`. Le module C `illinois_mpfr.so`
+> expose `illinois_refine` depuis le commit `581e34d`. Règle post-fork obligatoire
+> (voir skill `phase-c-illinois`).
+
+### Règle post-fork — chargement dans chaque worker
+
+```python
+import ctypes, os, multiprocessing
+
+SO_PATH = os.path.join(
+    os.path.dirname(__file__),
+    "c_modules", "illinois_mpfr.so"
+)
+
+_lib = None   # handle par-process, initialisé APRÈS le fork
+
+def _init_worker():
+    """Chargé dans chaque worker du Pool — post-fork obligatoire."""
+    global _lib
+    _lib = ctypes.CDLL(SO_PATH)
+    # ── illinois_refine : fa/fb passés depuis Python (Option B) ──────────
+    _lib.illinois_refine.restype  = ctypes.c_double
+    _lib.illinois_refine.argtypes = [
+        ctypes.c_double,   # a      — borne gauche de l'intervalle
+        ctypes.c_double,   # b      — borne droite
+        ctypes.c_double,   # fa     = Z_vect_correct(a) déjà calculé
+        ctypes.c_double,   # fb     = Z_vect_correct(b)
+        ctypes.c_int,      # prec_bits (170 bits = ~51 décimales)
+        ctypes.c_double,   # tol    (1e-12)
+        ctypes.c_int,      # max_iter (200)
+    ]
+
+# ⚠️ Le .so ne doit PAS être chargé dans le processus parent (avant Pool)
+# → chargement pré-fork = handle sérialisé → ×1.8 au lieu de ×4
+with multiprocessing.Pool(4, initializer=_init_worker) as pool:
+    resultats = pool.map(worker_func, args_list)
+```
+
+### Appel dans le worker
+
+```python
+def affiner_illinois_c(a: float, b: float,
+                       fa: float, fb: float,
+                       tol: float = 1e-12) -> float:
+    """Affinage illinois via C/libmpfr (Option B).
+    fa/fb : valeurs Z déjà calculées par Z_vect_correct — zéro recalcul."""
+    return _lib.illinois_refine(a, b, fa, fb, 170, tol, 200)
+```
+
+**Pourquoi passer fa/fb ?** Si Illinois recalculait $Z(a), Z(b)$ en C avec $Z_{\text{mpfr}}$
+(RS tronquée $C_0+C_1$), une incohérence de signe avec Python produisait un biais ~0.3.
+En passant fa/fb depuis Python, l'encadrement initial est ancré sur les vrais zéros de
+$\zeta(\tfrac{1}{2}+it)$ — seules les itérations intermédiaires utilisent $Z_{\text{mpfr}}$.
+
+### Résumé comparatif — méthodes d'affinage
+
+| Méthode | ms/appel ($t\!\sim\!500$) | ms/appel ($t\!\sim\!9000$) | Précision position | Statut |
+|---|---|---|---|---|
+| `mpmath.findroot(siegelz)` dps=35 | ~296 ms | ~296 ms | $<10^{-13}$ ✅ | lent mais fiable |
+| `illinois_refine` C/libmpfr 170 bits | ~58.9 ms | ~159 ms | $<10^{-13}$ ✅ | **production** |
+| `mp.fp.siegelz` (float64) | ~7 ms | ~7 ms | $\sim10^{-15}$ ✅ | t<300 seulement |
+
+> ⚠️ Arrêt immédiat si `.so` absent — **pas de fallback silencieux** :
+> ```python
+> if not os.path.exists(SO_PATH):
+>     raise FileNotFoundError(f"illinois_mpfr.so introuvable : {SO_PATH} — `make`")
+> ```
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§14 ajouté)*

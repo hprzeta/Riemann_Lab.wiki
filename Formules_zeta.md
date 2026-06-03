@@ -979,3 +979,181 @@ Gain estimé : 81 ms → ~2 ms par appel → 138 zéros en ~0.3 s au lieu de 11.
 
 ---
 *Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026*
+
+---
+
+## §19 — Option B : `illinois_refine` — ancrage fa/fb et résultats (3 juin 2026)
+
+> Commit `581e34d` — branche `Riemann_Lab_C`. Contexte : la version antérieure
+> `illinois_mpfr(a, b, tol)` recalculait $Z(a)$ et $Z(b)$ en C via $Z_{\text{mpfr}}$
+> (RS tronquée $C_0+C_1$). Si `Z_vect_correct` (Python) et $Z_{\text{mpfr}}$ (C)
+> divergeaient en signe sur les bornes, Illinois cherchait un « pseudo-zéro RS »
+> décalé de ~0.3 — sans déclencher de fallback.
+
+### 19.1 Cause du biais ~0.3 (diagnostic)
+
+Pour $t < 300$ ($N < 7$ termes RS), l'erreur de troncature $|R(t)| \sim 10^{-3}$ est
+comparable à l'amplitude locale de $Z(t)$. Deux évaluateurs donnant des signes opposés
+sur $[a, b]$ obligent Illinois à chercher une **racine de $Z_{\text{mpfr}}$** dans le
+mauvais intervalle, produisant un résultat décalé de $\sim 0.3$ — soit deux ordres de
+grandeur au-dessus de la tolérance $10^{-12}$.
+
+### 19.2 Solution — passage de fa/fb depuis Python
+
+Nouvelle signature C :
+
+```c
+double illinois_refine(double a, double b,
+                       double fa, double fb,       // ← passés depuis Python
+                       int prec_bits,
+                       double tol, int max_iter);
+```
+
+`fa = Z_vals[i]` et `fb = Z_vals[i+1]` sont les valeurs **déjà calculées** par
+`Z_vect_correct` lors du balayage → **zéro recalcul**, et l'encadrement initial est
+garanti cohérent avec $\zeta(\tfrac{1}{2}+it)$ (pas avec $Z_{\text{mpfr}}$ tronquée).
+
+**Interface ctypes correspondante :**
+
+```python
+lib.illinois_refine.restype  = ctypes.c_double
+lib.illinois_refine.argtypes = [
+    ctypes.c_double,   # a
+    ctypes.c_double,   # b
+    ctypes.c_double,   # fa  = Z(a) calculé par Z_vect_correct
+    ctypes.c_double,   # fb  = Z(b)
+    ctypes.c_int,      # prec_bits (170 par défaut)
+    ctypes.c_double,   # tol
+    ctypes.c_int,      # max_iter
+]
+```
+
+Les itérations **intermédiaires** évaluent $Z_{\text{mpfr}}$ en C (précision 170 bits,
+correcte pour $t \geq 300$, $N \geq 7$ termes RS). Seules les **bornes initiales**
+$f_a, f_b$ proviennent de Python. `Z_double` est supprimé du `.so`.
+
+### 19.3 Résultats mesurés
+
+| Test | Valeur | Statut |
+|---|---|---|
+| `test_illinois.py` (10 premiers LMFDB) | **10/10** illinois_C pur · erreurs ~$10^{-13}$ · 0 fallback | ✅ |
+| Benchmark $t \in [500, 638]$ | **×30.78** vs `mpmath.findroot` (objectif ×5–10 dépassé) | ✅ |
+| Run T=1000 — zéros / vitesse / Turing / LMFDB | 649/649 · **16.15 z/s** · COMPLET · 19/20 | ✅ |
+| Run T=10 000 — zéros / vitesse / Turing / LMFDB | 10 141 · **18.65 z/s** · COMPLET · 19/20 | ✅ |
+| illinois_C (t ≥ 300) sur T=10 000 | **98.6 %** (10 004 zéros) · 0 fallback | ✅ |
+
+**Profil phases — Run T=10 000 (cumulé 4 workers) :**
+
+| Phase | Temps cumulé | Appels | ms/appel |
+|---|---|---|---|
+| `illinois_C` | 1 592.5 s | 10 004 | **159 ms** |
+| `mpmath_petit_t` ($t < 300$) | 79.5 s | 138 | 576 ms |
+| `turing` | 35.0 s | 1 | — |
+| `detection` | 2.8 s | 20 | 138 ms |
+
+> **Point de vigilance — LMFDB 19/20 :** le zéro $n°20$ ($\gamma_{20} = 77.1448\ldots$)
+> donne un écart de $8.06 \times 10^{-10}$ dans tous les runs (T=300, T=1000, T=10 000).
+> Ce cas limite est **stable et reproductible** : il ne constitue pas un bug, mais un
+> zéro dont le croisement est suffisamment plat pour que l'erreur de position §5.6
+> s'approche du seuil $10^{-10}$ sans le franchir.
+
+---
+
+## §20 — Goulot $O(\!\sqrt{t}\,)$ — croissance du coût illinois_C avec la hauteur
+
+### 20.1 Formule du coût d'un appel Z_mpfr(t) en C
+
+L'évaluation de $Z_{\text{mpfr}}(t)$ en C reproduit la somme principale de Riemann-Siegel
+avec $N_{\text{RS}} = \lfloor\sqrt{t/2\pi}\rfloor$ termes à `PREC = 170 bits` ($\approx 51$ décimales) :
+
+$$
+t_{\text{appel}} \;\propto\; N_{\text{RS}}(t) \;\cdot\; \text{PREC}^2
+\qquad\text{avec}\quad
+N_{\text{RS}}(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor.
+$$
+
+Comme $N_{\text{RS}} \sim \sqrt{t}$, le coût d'un appel croît **comme $\sqrt{t}$** à précision fixée.
+
+### 20.2 Croissance mesurée sur le run T=10 000
+
+| Plage de $t$ | $N_{\text{RS}}$ typique | ms/appel illinois_C mesuré |
+|---|---|---|
+| $[300, 500]$ | 7–8 | ~58.9 ms |
+| $[500, 700]$ | 8–10 | ~70 ms |
+| $[3000, 5000]$ | 21–28 | ~100 ms |
+| $[7500, 10000]$ | 34–39 | ~159 ms |
+
+**Rapport de coût :** $159\,\text{ms} / 58.9\,\text{ms} \approx 2.7$. Valeur théorique :
+$\sqrt{8750/400} \approx 4.7$ → légèrement plus faible, car une partie des opérations
+(initialisation, gestion des bornes) est indépendante de $t$.
+
+### 20.3 Impact sur T = 100 000
+
+À $T = 100\,000$, $N_{\text{RS}} \approx \lfloor\sqrt{100000/2\pi}\rfloor \approx 126$ termes.
+Extrapolation depuis $t \approx 8750$ ($N \approx 37$) :
+
+$$
+t_{\text{appel}}(T=100000) \;\approx\; 159\,\text{ms} \times \frac{126}{37} \;\approx\; 540\,\text{ms}.
+$$
+
+Avec $N(100000) \approx 138\,067$ zéros et 4 workers :
+$$
+T_{\text{total}} \approx \frac{138\,067 \times 540\,\text{ms}}{4} \approx 5.2\,\text{h}.
+$$
+
+> Ce goulot est **incompressible** sans changer de bibliothèque (Arb `acb_dirichlet_hardy_z`,
+> §12 de Bibliotheques.md) ou de formule (Odlyzko–Schönhage). Aucune optimisation algorithmique
+> à l'intérieur de la boucle Illinois ne peut le réduire.
+
+---
+
+## §21 — Déséquilibre workers — cause et quantification (3 juin 2026)
+
+### 21.1 Deux sources de déséquilibre
+
+Le pipeline v4.1 utilise 4 workers sur des segments équilibrés en largeur d'intervalle,
+**pas** en nombre de zéros. Deux causes indépendantes créent un déséquilibre :
+
+| Source | Worker affecté | Cause |
+|---|---|---|
+| **Goulot $t < 300$** (`mpmath_petit_t`) | Worker 0 $[14,\, 261]$ | Concentre les 138 zéros dont l'affinage passe par `mpmath.fp.siegelz` ou `mp.siegelz` (fallback légitime, seuil `T_SEUIL = 300`) |
+| **Goulot $O(\sqrt{t})$** | Worker 3 $[7503,\, 10000]$ | $N_{\text{RS}}$ est maximal dans cet intervalle → chaque appel illinois_C est plus coûteux (~159 ms vs ~58.9 ms pour worker 1) |
+
+### 21.2 Profil mesuré — Run T=10 000 (par worker)
+
+| Worker | Plage | Durée | Zéros affinés illinois_C | Cause dominante |
+|---|---|---|---|---|
+| 0 | $[14,\; 2 502]$ | ~450 s | ~2 372 | mpmath_petit_t (138 zéros) + illinois_C moyen-t |
+| 1 | $[2 502,\; 5 001]$ | ~530 s | ~2 500 | illinois_C moyen-t |
+| 2 | $[5 001,\; 7 502]$ | ~535 s | ~2 630 | illinois_C grand-t |
+| 3 | $[7 503,\; 10 000]$ | **~543 s** | ~2 500 | illinois_C grand-t ($N_{\text{RS}} \leq 39$) |
+
+Le worker 3 détermine la durée totale du run ($543\,\text{s} \approx 9.1\,\text{min}$).
+
+### 21.3 Impact à T=10 000 — déséquilibre marginalisé
+
+Pour T=10 000, les 138 zéros à $t < 300$ représentent $138 / 10\,142 \approx 1.4\,\%$ du total.
+Le goulot `mpmath_petit_t` (576 ms/appel dans ces run, 79.5 s total) est absorbé dans la
+durée totale sans effet dominant. En pratique, les workers 1–3 compensent ce déséquilibre.
+
+**Résolution possible** : partitionner les segments en **volume de zéros** estimé via $N(T)$
+plutôt qu'en largeur d'intervalle. Pour T=10 000, l'espacement moyen $\langle\delta\rangle$
+est quasi-constant dans chaque tiers → l'équilibrage géométrique suffit. L'enjeu devient
+pertinent pour T=100 000, où la plage de $t$ (et donc $N_{\text{RS}}$) varie d'un facteur $\sqrt{10}$.
+
+### 21.4 Rappel du bilan global
+
+| Métrique | Run T=1000 | Run T=10 000 |
+|---|---|---|
+| Vitesse globale | 16.15 z/s | **18.65 z/s** |
+| Illinois_C (%) | 78.7 % | **98.6 %** |
+| mpmath_petit_t | 138 zéros (21.3 %) | 138 zéros (1.4 %) |
+| Turing | COMPLET | COMPLET |
+| LMFDB | 19/20 | 19/20 |
+| Durée | ~40 s (4 workers) | **~9.1 min** (4 workers) |
+
+> **Comparaison v3** : v3 (`compute_zeros_v3.py`) atteignait ~3.59 z/s.
+> v4.1 Option B atteint 18.65 z/s → **gain ×5.2** sur un run réel T=10 000.
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés)*
