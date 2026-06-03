@@ -416,3 +416,124 @@ code ~/projet_zeta/claude-traitement-journalier/session_20260602_1600.md
 
 Si VS Code ouvre le `.log` directement → ferme-le, ouvre le `.md` à la place.
 Le `.log` n'est pas fait pour être lu dans un éditeur — c'est une archive brute.
+> **Fichier :** Bonnes-Pratiques-Claude-Code.md · **Dossier :** wiki racine
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-03
+
+# Nouvelles sections à ajouter — session 3 juin 2026
+
+---
+
+## 🔄 Nouvelle conversation vs rouvrir une ancienne — quand choisir ?
+
+Si tu fermes accidentellement une fenêtre Claude.ai :
+
+| Situation | Action | Pourquoi |
+|---|---|---|
+| Conversation récente, peu de tokens | Rouvrir | Contexte encore léger |
+| Conversation longue (>50k tokens) | **Nouvelle conversation** | Rouvrir = recharger TOUS les vieux tokens → coûteux |
+| Tu changes de tâche | **Nouvelle conversation** | Contexte propre = moins cher et plus efficace |
+| Tu es en milieu de tâche critique | Rouvrir | Ne pas perdre le fil |
+
+**Règle simple :** si la conversation avait déjà beaucoup tourné → nouvelle conv + coller le Handoff.
+
+---
+
+## 📦 Workflow inbox-ia — lire des docs sans les uploader
+
+Pour donner des documents à lire à Claude sans surcharger le projet :
+
+```
+1. Convertir PDF → MD (script pdf_to_md_voie_b5.sh)
+   → résultat dans ~/projet_zeta/pdf/optimisation/Voie_b_5/md_to_claude/
+
+2. Pousser sur inbox-ia :
+   git checkout inbox-ia
+   cp ~/projet_zeta/pdf/optimisation/Voie_b_5/md_to_claude/*.md .
+   git add *.md
+   git commit -m "inbox: ajout N pavés ($(date +%F))"
+   git push origin inbox-ia
+   git checkout Riemann_Lab_IA
+
+3. Donner l'URL à Claude :
+   "Lis les fichiers sur la branche inbox-ia de hprzeta/Riemann_Lab"
+
+4. Archiver quand Claude a fini :
+   git checkout inbox-ia && git rm FICHIER.md
+   git commit -m "inbox: archive FICHIER ($(date +%F))"
+   git push origin inbox-ia
+   git checkout Riemann_Lab_IA
+```
+
+**Règles inbox-ia :**
+- ✅ Fichiers `.md` légers uniquement (convertis depuis PDF)
+- ❌ Jamais de secrets, tokens, chemins système
+- ❌ Jamais de PDFs directement (trop lourds)
+- Le dossier `.pdf_to_md/` est LOCAL et dans `.gitignore` — jamais pushé
+
+---
+
+## 🖥️ 2 terminaux en parallèle — sans conflit
+
+Tu peux ouvrir un 2ème terminal VS Code (`Ctrl+Shift+\``) pendant que Claude Code tourne :
+
+| Terminal 1 (Claude Code) | Terminal 2 (bash libre) |
+|---|---|
+| Claude Code bosse | Tu pousses des fichiers |
+| Sur branche X | Sur branche Y différente |
+| Ne pas interrompre | Aucun conflit possible |
+
+**Condition :** travailler sur des **branches différentes**. Si même branche → risque de conflit.
+
+---
+
+## 📊 Règle des 50k tokens non cachés
+
+Dans la barre de statut Claude Code :
+```
+~87k uncached · /clear to start fresh
+```
+
+| uncached | Action |
+|---|---|
+| < 30k | Normal, continuer |
+| 30–50k | Surveiller |
+| > 50k | `/clear` entre deux tâches |
+| cache COLD | `/clear` recommandé avant grosse tâche |
+
+**Après `/clear` :** Claude Code relit automatiquement les `CLAUDE.md` en cascade → pas besoin de tout ré-expliquer.
+
+---
+
+## ⚡ `high · effort` dans la barre de statut
+
+```
+Sonnet 4.6(36.0k/200.0k) | cache 4m13s · high · effort
+```
+
+`high · effort` = Claude Code est en mode raisonnement approfondi sur une tâche complexe (ex: git multi-branches, diagnostic algorithme). C'est **normal et attendu** — pas un problème. Consomme un peu plus de tokens mais produit une meilleure analyse.
+
+---
+
+## 📚 Recueil des prompts — ia_prompts/
+
+Tous les prompts du projet sont documentés dans :
+```
+~/projet_zeta/scripts/ia_prompts/ia_prompts_riemann_lab_complet.md
+```
+
+Contient 14 sessions (mai → juin 2026) + 10 leçons sur les prompts.
+Versionné sur `Riemann_Lab_IA`.
+
+**Pour ajouter un nouveau prompt :**
+```bash
+# Éditer le fichier
+code ~/projet_zeta/scripts/ia_prompts/ia_prompts_riemann_lab_complet.md
+# Ajouter la nouvelle session avec date + contexte + prompt complet
+git add scripts/ia_prompts/
+git commit -m "docs: ajout prompt SESSION_DATE"
+git push origin Riemann_Lab_IA
+```
+
+---
+
+*Sections à intégrer dans Bonnes-Pratiques-Claude-Code.md · wiki master · hprzeta · MAJ 2026-06-03*
