@@ -388,3 +388,60 @@ ctx.prec = 200    # ~60 chiffres décimaux
 
 ---
 *Auteur : hprzeta · Dernière mise à jour : 2 juin 2026 — 390 lignes*
+---
+
+## §13 — workprec vs fp : précision locale en mpmath (3 juin 2026)
+
+### Contexte
+Découvert lors du diagnostic pipeline v4.1 (3 juin 2026) : `workprec` ne contrôle
+pas la précision des fonctions mpmath internes.
+
+### workprec — précision de la boucle, pas de la fonction
+
+```python
+import mpmath as mp
+mp.mp.dps = 35   # global : 35 dps
+
+with mp.workprec(50):           # 50 bits ≈ 15 dps — contexte local
+    x = mp.siegelz(100.0)       # ⚠️ siegelz re-lit mp.dps = 35 → précision 35 dps
+    y = mp.findroot(
+        mp.siegelz, (14.1, 14.2),
+        solver="illinois"
+    )
+    # La boucle Illinois tourne à 50 bits, MAIS chaque éval siegelz = 35 dps
+```
+
+**Usage correct de workprec :** opérations arithmétiques pures (additions, multiplications,
+racines) — PAS pour les fonctions de haut niveau comme `siegelz`, `zeta`, `gamma`.
+
+### fp — float64 natif (×40 plus rapide que dps=35)
+
+```python
+# float64 natif — ~1e-15 de précision, pas de surcharge multi-précision
+z = mp.fp.siegelz(t)        # float64
+theta = mp.fp.siegeltheta(t)
+
+# findroot en float64 (bracket obligatoire pour stabilité) :
+zero = mp.fp.findroot(
+    mp.fp.siegelz, (a, b),
+    solver="illinois", tol=1e-12, maxsteps=80,
+)
+```
+
+**Quand utiliser fp :** t < 300 (N < 7 termes RS), tol = 1e-12, bracket fourni.
+float64 ($\varepsilon \approx 10^{-16}$) est sous la tolérance → précision suffisante.
+
+**Quand NE PAS utiliser fp :** grand t, précision < 1e-12 exigée, ou validation LMFDB
+(qui nécessite ≥ 30 dps pour comparer γ à 14 décimales significatives).
+
+### Résumé comparatif
+
+| API | Précision | Coût relatif | Usage recommandé |
+|---|---|---|---|
+| `mp.siegelz(t)` dps=35 | ~1e-35 | référence (1×) | affinage final, LMFDB |
+| `mp.siegelz(t)` dps=15 | ~1e-15 | ~×4 plus rapide | — (workprec ne marche pas) |
+| `mp.fp.siegelz(t)` | ~1e-15 | **~×40 plus rapide** | t<300, bracket fourni |
+| C/libmpfr PREC=170 bits | ~1e-50 | ~×10 vs mpmath | t≥300, Illinois_C |
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026*
