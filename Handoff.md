@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **4 juin 2026** — après session 3 juin (Option B validée T=10 000)
+> Mis à jour : **4 juin 2026** — section performances ajoutée à `docs/index.html`
 
 ---
 
@@ -117,15 +117,16 @@ Voir §12 de `Bibliotheques.md` pour l'API.
 
 ---
 
-## Documentation enrichie (session 3 juin)
+## Documentation enrichie (session 3–4 juin)
 
-| Fichier | Sections ajoutées |
-|---|---|
-| `Formules_zeta.md` | §19 illinois_refine, §20 goulot O(√t), §21 déséquilibre workers |
-| `Bibliotheques.md` | §14 ctypes post-fork, comparatif ms/appel |
-| `SKILL.md phase-c-illinois` | v0.3.0 — Option B, gains mesurés, étapes restantes |
+| Fichier | Sections ajoutées | Commit |
+|---|---|---|
+| `Formules_zeta.md` | §19 illinois_refine, §20 goulot O(√t), §21 déséquilibre workers | `11cc5b2` wiki |
+| `Bibliotheques.md` | §14 ctypes post-fork, comparatif ms/appel | `11cc5b2` wiki |
+| `SKILL.md phase-c-illinois` | v0.3.0 — Option B, gains mesurés, étapes restantes | `2ef3cf2` C |
+| `docs/index.html` | Section performances v2→v4.1 (tableau ×138, 3 leviers, métriques) | `71a13fc` main |
 
-Wiki poussé : commit `11cc5b2` (master).
+`docs/index.html` synchronisé sur les 4 branches (C `6dfb282`, IA `5720afb`, Test `a3b3edb`, main `71a13fc`).
 
 ---
 
