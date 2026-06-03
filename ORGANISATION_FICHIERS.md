@@ -101,6 +101,17 @@ Conséquences pratiques :
 
 > 💡 Coût token : la simple *présence* d'un fichier dans le projet ne coûte presque rien (récupération à la demande, par recherche) ; c'est la *lecture* d'un gros fichier qui coûte. Donc on évite d'y laisser de gros CSV / logs.
 
+### Inbox IA — staging public (branche `inbox-ia`)
+
+Pour un fichier **pas encore poussé** ou un **lot** pénible à coller : plutôt qu'encombrer le projet Claude.ai, on utilise une **branche orpheline** dédiée `inbox-ia` (isolée du graphe de merge). On y dépose, Claude lit la branche, puis on **archive en local daté** (`~/archive_ia/AAAAMMJJ/`) et on vide la branche.
+
+- ⚠️ **Public + historique permanent** : l'inbox ne contient **QUE du safe-pour-toujours**. Jamais un secret, jamais un log à chemins/identifiants sensibles → ceux-là se collent **dans le chat** (zéro trace).
+- Le `git rm` + archive = **rangement**, **pas** confidentialité (l'historique git garde tout).
+- Nom volontairement **distinct** des branches de code (`Riemann_Lab_IA`) pour éviter la confusion.
+- Brique réutilisable pour l'**Objectif 2** : l'agent autonome pourra y déposer / lire automatiquement.
+
+Workflow : `git checkout inbox-ia` → déposer les fichiers → `commit` + `push` → « lis la branche `inbox-ia` » → une fois traité : archive locale datée + `git rm` + `push` + retour sur la branche de travail.
+
 ---
 
 ## 6. Ce qui ne va JAMAIS nulle part
@@ -124,4 +135,4 @@ Conséquences pratiques :
 - [[Bonnes-Pratiques-Claude-Code]] — gestion du contexte / tokens
 
 ---
-*ORGANISATION_FICHIERS.md · wiki racine · branche master · hprzeta · MAJ 2026-06-03 · 127 lignes*
+*ORGANISATION_FICHIERS.md · wiki racine · branche master · hprzeta · MAJ 2026-06-03 · 138 lignes*
