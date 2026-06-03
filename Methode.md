@@ -1,5 +1,7 @@
 # 📋 Méthode d'apprentissage — Riemann Lab
-> Auteur : hprzeta · Mise à jour : 1ᵉʳ juin 2026
+
+> **Fichier :** Methode.md · **Dossier :** wiki (racine)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-03
 
 ## 1. Hiérarchie des prérequis — du sol au sommet
 
@@ -110,22 +112,30 @@ Gratuit, exporte en PNG/SVG pour vos `.md`.
 
 ## 5. Structure du wiki cours
 
+> ⚠️ **GitHub Wiki ne sert PAS les pages depuis un sous-dossier.** Toute page doit être
+> à la **racine** du dépôt wiki. On utilise donc des **noms de fichiers à plat**, jamais
+> une arborescence de dossiers. *(Vérifié en production : une page placée dans `formules/`
+> n'était tout simplement pas accessible — d'où le déplacement de `Animations.md` à la racine.)*
+
+Disposition réelle (tout à la racine de `Riemann_Lab.wiki/`) :
+
 ```
 Riemann_Lab.wiki/
-├── 📚 cours/
-│   ├── 🔢 niveau-0-prerequis.md       ← suites, dérivées, complexes
-│   ├── 📈 niveau-1-series.md          ← séries, DL, exp complexe
-│   ├── 🌀 niveau-2-analyse-complexe.md
-│   ├── 🎯 niveau-3-gamma-dirichlet.md
-│   ├── ζ  niveau-4-zeta.md
-│   └── 🏆 niveau-5-expert.md
-├── 📐 formules/
-│   ├── 📋 formulaire-zeta.md
-│   └── 🎬 animations.md
-└── ✏️ exercices/
-    ├── 📝 exo-niveau-0.md
-    └── 📝 exo-niveau-1.md
+├── niveau-0-prerequis.md        ← suites, dérivées, complexes
+├── niveau-1-series.md           ← séries, DL, exp complexe
+├── niveau-2-analyse-complexe.md
+├── niveau-3-gamma-dirichlet.md
+├── niveau-4-zeta.md
+├── niveau-5-expert.md
+├── Formules_zeta.md             ← formulaire ζ
+├── Animations.md                ← animations / visualisations
+├── Bibliotheques.md             ← bibliographie / références
+└── ... (autres pages, toujours à plat)
 ```
+
+> 💡 Pour **regrouper visuellement** des pages liées, on **préfixe le nom**
+> (ex. `cours-niveau-0-prerequis.md`) plutôt que de créer un dossier `cours/`.
+> Liens internes entre pages : `[[Nom de la page]]`.
 
 ---
 
@@ -137,4 +147,4 @@ Toujours liés à $\zeta(s)$. Exemple :
 Chaque exercice produit un module Python réutilisable rangé dans `src/`.
 
 ---
-*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — ~140 lignes*
+*Methode.md · wiki racine · branche master · hprzeta · MAJ 2026-06-03 · 150 lignes*
