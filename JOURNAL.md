@@ -7,7 +7,7 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
-## 2026-06-03 — 22h56 — Option B : illinois_refine + run T=1000 + T=10000 lancé — commit `581e34d`
+## 2026-06-03 — 22h56 — Option B : illinois_refine + T=1000 + T=10000 validés — commit `581e34d`
 
 **Résultat :** Option B implémentée et validée. L'erreur ~0.3 (biais d'initialisation RS)
 est corrigée. Run T=1000 : 649/649, 16.15 z/s, Turing COMPLET, LMFDB 19/20. Run T=10 000 lancé.
@@ -87,6 +87,9 @@ Pour T=100 000 ($N_{\text{RS}} \approx 40$ termes), il faudra estimer l'impact.
 ### Fichiers produits
 - `calculs/v4_1_T1000_20260603_225629/` — CSV + log + PNG (649 zéros)
 - `calculs/v4_1_T10000_20260603_225948/` — CSV + log + PNG (10 141 zéros)
+
+### Clôture session
+Run T=100 000 non lancé (session fermée). Prochain démarrage : reprendre depuis Handoff.md.
 
 ---
 
