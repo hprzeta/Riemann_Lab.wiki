@@ -128,6 +128,7 @@ Voir §12 de `Bibliotheques.md` pour l'API.
 
 `docs/index.html` synchronisé sur les 4 branches (C `6dfb282`, IA `5720afb`, Test `a3b3edb`, main `71a13fc`).
 | `JOURNAL.md` | Session 4 juin ajoutée en tête (doc wiki + site + skills) | `7ee88a4` wiki |
+| `JOURNAL.md` | Sync final 4 branches ajouté en tête | `c783ef7` wiki |
 
 ---
 
