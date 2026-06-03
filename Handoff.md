@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **4 juin 2026** — section performances ajoutée à `docs/index.html`
+> Mis à jour : **4 juin 2026** — session clôturée (doc wiki, site performances, skills, journal)
 
 ---
 
@@ -127,6 +127,7 @@ Voir §12 de `Bibliotheques.md` pour l'API.
 | `docs/index.html` | Section performances v2→v4.1 (tableau ×138, 3 leviers, métriques) | `71a13fc` main |
 
 `docs/index.html` synchronisé sur les 4 branches (C `6dfb282`, IA `5720afb`, Test `a3b3edb`, main `71a13fc`).
+| `JOURNAL.md` | Session 4 juin ajoutée en tête (doc wiki + site + skills) | `7ee88a4` wiki |
 
 ---
 
