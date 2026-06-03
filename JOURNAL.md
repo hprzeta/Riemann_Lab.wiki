@@ -7,6 +7,48 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-04 — documentation + site + skills sync — commits `11cc5b2` wiki · `71a13fc` main
+
+**Résultat :** session de consolidation post-Option B. Pas de code modifié.
+Trois axes : enrichissement wiki, publication site GitHub Pages, synchronisation skills 4 branches.
+
+### Wiki — enrichissement Formules_zeta.md + Bibliotheques.md (commit `11cc5b2` master)
+
+| Fichier | Sections ajoutées |
+|---|---|
+| `Formules_zeta.md` | §19 Option B / illinois_refine (fa/fb, interface ctypes, résultats T=1000/T=10000) |
+| `Formules_zeta.md` | §20 Goulot O(√t) — coût illinois_C croissant avec la hauteur (formule + mesures) |
+| `Formules_zeta.md` | §21 Déséquilibre workers — deux causes, profil par worker, impact T=10000 |
+| `Bibliotheques.md` | §14 ctypes post-fork — interface Option B, règle arrêt si .so absent, comparatif ms/appel |
+
+### Site GitHub Pages — section performances (commit `71a13fc` main)
+
+Insertion de `~/Téléchargements/section_performances_index.html` dans `docs/index.html`
+juste avant `<footer>` — tableau v2→v4.1 (×138 vs v2), 3 leviers (Illinois C, post-fork,
+Option B), métriques de validation (Turing COMPLET, LMFDB 19/20, illinois_C 98.6 %).
+Synchronisé sur les 4 branches :
+
+| Branche | Commit |
+|---|---|
+| `main` | `71a13fc` |
+| `Riemann_Lab_IA` | `5720afb` |
+| `Riemann_Lab_Test` | `a3b3edb` |
+| `Riemann_Lab_C` | `6dfb282` |
+
+### Skills — versionnement et sync 4 branches
+
+`phase-c-illinois` mis à jour v0.2.0 → **v0.3.0** (Option B, résultats T=10000, goulot O(√t)).
+`riemann-code-review`, `riemann-lab`, `riemann-security-review` versionnés depuis
+`~/.claude/skills/` (source de vérité) — noms canoniques `riemann-*` alignés.
+Synchronisés sur les 4 branches depuis `Riemann_Lab_C`.
+
+### Handoff.md — créé (commit `24d0f48` master, mis à jour `cd56081`)
+
+Premier Handoff.md du projet : état Option B validée, goulots résiduels, prochaines
+actions (T=100 000, rapport v5→v4.1, Arb), rappels techniques non-négociables.
+
+---
+
 ## 2026-06-03 — 22h56 — Option B : illinois_refine + T=1000 + T=10000 validés — commit `581e34d`
 
 **Résultat :** Option B implémentée et validée. L'erreur ~0.3 (biais d'initialisation RS)
