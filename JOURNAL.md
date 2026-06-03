@@ -57,8 +57,36 @@ Nouvelle fonction `illinois_refine(a, b, fa, fb, prec_bits, tol, max_iter)` :
 **Goulot résiduel :** `mpmath_petit_t` reste dominant en temps cumulé (138 zéros, 37 % du temps).
 Pour T=10 000, ces 138 zéros représentent ~1.4 % du total → goulot marginalisé.
 
+### Run T=10 000 (validation finale Option B)
+
+| Critère | Valeur | Statut |
+|---|---|---|
+| Zéros trouvés | 10 141 (attendus 10 143) | ✅ |
+| Durée | 9.1 min (543.7 s) | — |
+| Vitesse | **18.65 z/s** | ✅ |
+| Turing | COMPLET — 0 manquant, surplus 5 (chevauchement) | ✅ |
+| LMFDB 19/20 | 19/20 (zéro #20 = 8.06e-10, stable) | ✅ |
+| illinois_C | **98.6 %** (10 004 zéros) | ✅ objectif 90 % dépassé |
+| mpmath_petit_t | 1.4 % (138 zéros, t < 300, constant) | ✅ |
+| mpmath_fallback | **0** | ✅ |
+
+**Profil phases (cumulé 4 workers) :**
+
+| Phase | Temps cumulé | Appels | ms/appel |
+|---|---|---|---|
+| `illinois_C` | 1592.5 s | 10 004 | **159 ms** |
+| `mpmath_petit_t` | 79.5 s | 138 | 576 ms |
+| `turing` | 35.0 s | 1 | — |
+| `detection` | 2.8 s | 20 | 138 ms |
+
+**Nouveau goulot identifié :** `illinois_C` à grands t — 159 ms/appel pour t~7500–10000
+vs 58.9 ms à t~500. Cause : $N_{\text{RS}} = \lfloor\sqrt{t/2\pi}\rfloor$ croît avec $t$,
+Z_mpfr calcule plus de termes. Worker 3 [7503–10000] = plus lent (543 s).
+Pour T=100 000 ($N_{\text{RS}} \approx 40$ termes), il faudra estimer l'impact.
+
 ### Fichiers produits
 - `calculs/v4_1_T1000_20260603_225629/` — CSV + log + PNG (649 zéros)
+- `calculs/v4_1_T10000_20260603_225948/` — CSV + log + PNG (10 141 zéros)
 
 ---
 
