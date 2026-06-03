@@ -7,6 +7,61 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-03 — 22h56 — Option B : illinois_refine + run T=1000 + T=10000 lancé — commit `581e34d`
+
+**Résultat :** Option B implémentée et validée. L'erreur ~0.3 (biais d'initialisation RS)
+est corrigée. Run T=1000 : 649/649, 16.15 z/s, Turing COMPLET, LMFDB 19/20. Run T=10 000 lancé.
+
+### Cause de l'erreur ~0.3 — diagnostic définitif
+
+`illinois_mpfr(a, b, tol)` recalculait Z(a)/Z(b) en C avec Z_mpfr (RS + C₀+C₁,
+biais structurel ~1e-3). Si la détection Python (`Z_vect_correct`) et Z_mpfr
+donnaient des signes différents sur les bornes, Illinois cherchait un
+« pseudo-zéro RS » décalé de ~0.3 — sans déclencher le fallback (hors-intervalle).
+
+### Solution — Option B
+
+Nouvelle fonction `illinois_refine(a, b, fa, fb, prec_bits, tol, max_iter)` :
+- `fa = float(Z_vals[i])` et `fb = float(Z_vals[i+1])` passés depuis Python
+  (valeurs déjà calculées par `Z_vect_correct` lors du balayage — zéro recalcul).
+- Encadrement initial ancré sur les vrais zéros de $\zeta(\tfrac{1}{2}+it)$.
+- Itérations intermédiaires : Z_mpfr en C (correct pour t ≥ 300, N ≥ 7 termes RS).
+- `Z_double` supprimé du `.so` — détection entièrement côté Python.
+
+### Modifications
+
+| Fichier | Changement |
+|---|---|
+| `illinois_mpfr.c` | `theta_mpfr`/`Z_mpfr` paramétrées (`prec_bits`), `#include z_function.h` retiré, `illinois_refine` ajoutée |
+| `illinois_mpfr.h` | déclaration publique `illinois_refine` |
+| `Makefile` | `z_function.c` retiré de la compilation |
+| `compute_zeros_v4_1.py` | binding ctypes `illinois_refine`, fa/fb depuis `Z_vals` |
+| `test_illinois.py`, `benchmark_illinois.py`, `illinois_pyZ.py` | adaptés Option B |
+
+### Résultats
+
+| Test | Résultat |
+|---|---|
+| `test_illinois.py` (10 LMFDB) | **10/10** Illinois C pur · erreurs ~1e-13 · aucun fallback |
+| benchmark t ∈ [500, 638] | **×30.78** vs mpmath.findroot (objectif ×5–10 dépassé) |
+| Run T=1000 | 649/649 · **16.15 z/s** · Turing **COMPLET** · LMFDB 19/20 · fallback=0 |
+
+### Profil phases — Run T=1000
+
+| Phase | Temps cumulé | Appels | ms/appel |
+|---|---|---|---|
+| `mpmath_petit_t` (t < 300) | 60.1 s | 138 | 435 |
+| `illinois_C` (t ≥ 300) | 30.1 s | 511 | 58.9 |
+| `detection` | 0.7 s | 4 | 176 |
+
+**Goulot résiduel :** `mpmath_petit_t` reste dominant en temps cumulé (138 zéros, 37 % du temps).
+Pour T=10 000, ces 138 zéros représentent ~1.4 % du total → goulot marginalisé.
+
+### Fichiers produits
+- `calculs/v4_1_T1000_20260603_225629/` — CSV + log + PNG (649 zéros)
+
+---
+
 ## 2026-06-02 — 17h00 — Vérif A (T=300) + run T=1000 validés — commit `893f3b4`
 
 **Résultat :** v4.1 validée sur deux runs successifs. Turing COMPLET sur les deux,
