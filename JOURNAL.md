@@ -7,6 +7,19 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-04 — sync final 4 branches sur main — commits `4a891e0` · `191d60a` · `3fecbba` · `61e2e16`
+
+**Résultat :** toutes les branches alignées sur `main` en fin de session.
+
+| Opération | Branche | Commit |
+|---|---|---|
+| merge Riemann_Lab_C → main | `main` | `4a891e0` |
+| merge main → Riemann_Lab_C | `Riemann_Lab_C` | `191d60a` |
+| merge main → Riemann_Lab_IA | `Riemann_Lab_IA` | `3fecbba` |
+| merge main → Riemann_Lab_Test | `Riemann_Lab_Test` | `61e2e16` |
+
+---
+
 ## 2026-06-04 — documentation + site + skills sync — commits `11cc5b2` wiki · `71a13fc` main
 
 **Résultat :** session de consolidation post-Option B. Pas de code modifié.
