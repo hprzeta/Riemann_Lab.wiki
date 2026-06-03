@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **4 juin 2026** — session clôturée (doc wiki, site performances, skills, journal)
+> Mis à jour : **4 juin 2026** — 4 branches synchronisées sur main
 
 ---
 
@@ -141,6 +141,19 @@ Voir §12 de `Bibliotheques.md` pour l'API.
 | `tol = 1e-12` à 35 dps — jamais `1e-20` | §6.2 Formules_zeta.md |
 | `plt.savefig()` + `plt.close()` — jamais `plt.show()` | CLAUDE.md global |
 | Valider tout changement de dps sur t ≈ 9900, pas T=1000 | §6.5.3 Formules_zeta.md |
+
+---
+
+## État des branches (4 juin 2026 — fin de session)
+
+Toutes les branches sont alignées sur `main` :
+
+| Branche | Dernier commit | Opération |
+|---|---|---|
+| `main` | `4a891e0` | merge Riemann_Lab_C → main |
+| `Riemann_Lab_IA` | `3fecbba` | merge main → IA |
+| `Riemann_Lab_Test` | `61e2e16` | merge main → Test |
+| `Riemann_Lab_C` | `191d60a` | merge main → C |
 
 ---
 *Handoff.md — Riemann_Lab — hprzeta — Créé le 4 juin 2026*
