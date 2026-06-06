@@ -5,6 +5,14 @@
 
 ---
 
+## 🎬 Animation interactive
+
+| Animation | Ce qu'elle montre |
+|-----------|------------------|
+| [▶ Plan complexe](https://hprzeta.github.io/Riemann_Lab/animation_plan_complexe.html) | Heatmap $\lvert\zeta(\sigma+it)\rvert$ — pôle en $s=1$ — bande critique — zéros non-triviaux |
+
+---
+
 ## 🎯 Objectif de cette session
 
 Comprendre pourquoi $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ ne converge que pour $\text{Re}(s) > 1$,

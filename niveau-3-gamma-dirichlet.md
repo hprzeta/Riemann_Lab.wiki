@@ -5,6 +5,15 @@
 
 ---
 
+## 🎬 Animations interactives
+
+| Animation | Ce qu'elle montre |
+|-----------|------------------|
+| [▶ Fonction Γ](https://hprzeta.github.io/Riemann_Lab/animation_gamma.html) | $\Gamma(x)$ sur $\mathbb{R}$ — pôles — réflexion Euler — lien avec $\xi(s)$ sur la droite critique |
+| [▶ Produit eulérien](https://hprzeta.github.io/Riemann_Lab/animation_produit_eulerien.html) | $\prod(1-p^{-s})^{-1}$ — connexion avec l'équation fonctionnelle via Hadamard |
+
+---
+
 ## 🎯 Objectif de cette session
 
 Comprendre la **fonction Gamma** $\Gamma(s)$, qui généralise la factorielle aux complexes,

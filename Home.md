@@ -16,7 +16,7 @@
 | [🖥️ Guide Vscode WorkSpaces](Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
 | [📐 Symboles mathématiques](Tableau-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
-| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | ✅ | 206 zéros calculés (V1)— crash t≈432, 10142 zéros validés en 21h  (V2), 10142 zéros validés optimisation en 47 mn (V3) |
+| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | ✅ | v4.1 — 10 141 zéros validés en 9 min (T=10 000), Phase C Option B |
 | [Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Théorie-Étape_1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
 | [Étape 2 — Visualisations avancées](Étape-2-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
 | [Étape 3 — Intelligence artificielle](Étape-3-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
@@ -24,15 +24,49 @@
 
 ---
 
+## 📖 Cours — Parcours structuré (niveaux 0 → 5)
+
+| Niveau | Page | Thèmes |
+|--------|------|--------|
+| 📋 | [Méthode d'apprentissage](Methode) | Hiérarchie des prérequis · approche théorie → animation → code |
+| 🔢 0 | [Prérequis — Nombres complexes](🔢-niveau-0-prerequis) | $z = a+ib$ · $e^{i\theta}$ · cercle unité · module · argument |
+| 📈 1 | [Suites, séries et exponentielle complexe](📈-niveau-1-series) | Convergence · Taylor · $\zeta(s) = \sum 1/n^s$ · série harmonique |
+| 🌀 2 | [Analyse complexe](🌀-niveau-2-analyse-complexe) | Holomorphie · Cauchy · prolongement analytique de $\zeta$ |
+| 🎯 3 | [Fonction Γ, Dirichlet et équation fonctionnelle](🎯-niveau-3-gamma-dirichlet) | $\Gamma(s)$ · Mellin · produit eulérien · équation fonctionnelle |
+| ζ 4 | [Zéros, Hardy et Riemann-Siegel](ζ-niveau-4-zeta) | HR · $Z(t)$ · $\theta(t)$ · formule de Riemann-Siegel · détection numérique |
+| 🏆 5 | [Expert — TNP, GUE, fonctions L](🏆-niveau-5-expert) | TNP · formule explicite · matrices aléatoires · fonctions $L$ · cryptographie |
+
+---
+
+## 🎬 Animations interactives
+
+Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.github.io/Riemann_Lab/) :
+
+| Animation | Description | Niveau |
+|-----------|-------------|--------|
+| [θ(t) de Riemann-Siegel](https://hprzeta.github.io/Riemann_Lab/animation_theta.html) | θ(t), Z(t), Backlund — 3 vues simultanées | 4 |
+| [Séries de Dirichlet](https://hprzeta.github.io/Riemann_Lab/animation_series_dirichlet.html) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | 1 |
+| [Produit eulérien](https://hprzeta.github.io/Riemann_Lab/animation_produit_eulerien.html) | $\prod(1-p^{-s})^{-1}$, premiers infinis | 1-3 |
+| [Plan complexe](https://hprzeta.github.io/Riemann_Lab/animation_plan_complexe.html) | Heatmap $\lvert\zeta\rvert$, bande critique, zéros | 2 |
+| [Fonction Γ](https://hprzeta.github.io/Riemann_Lab/animation_gamma.html) | Pôles, réflexion Euler, lien $\xi$ | 3 |
+| [Distribution des zéros](https://hprzeta.github.io/Riemann_Lab/animation_distribution_zeros.html) | $N(T)$, GUE vs Poisson | 4-5 |
+| [Zéros non triviaux](https://hprzeta.github.io/Riemann_Lab/animation_zeros_non_triviaux.html) | Plan ℂ + $Z(t)$ + HR | 4 |
+| [Mur de latence](https://hprzeta.github.io/Riemann_Lab/animation_mur_latence.html) | Goulot $O(\sqrt{t})$, performance v4.1 | 5 |
+
+→ Voir [[Animations]] pour la description complète de chaque animation.
+
+---
+
 ## 🎯 État d'avancement
 
 ```
-✅ Infrastructure   Ubuntu TLS · Python 3.12 · mpmath · zeta_env · Codespaces
+✅ Infrastructure   Ubuntu · Python 3.12 · mpmath · zeta_env · Phase C (libmpfr)
 ✅ Théorie          ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
 ✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
-🟡 Étape 1          206 zéros calculés en v1 — overflow à t≈432  
-                    Correction et 10142 zéros validés en v2
-                    Phase d'optimisation time en cours en v3
+✅ Étape 1          v4.1 — 10 141 zéros (T=10 000) en 9 min — 18.65 z/s — Turing OK
+                    Phase C Option B : Illinois C pur (98.6 % des appels à T=10 000)
+                    Run T=100 000 à lancer (~5 h, goulot O(√t))
+✅ Animations       8 animations pédagogiques GitHub Pages (juin 2026, vérifiées Playwright)
 ⚪ Étape 2          Visualisations avancées
 ⚪ Étape 3          IA — ZetaCoeffNet, FrobeniusLearner
 ⚪ Étape 4          Preuves formelles Lean 4
@@ -104,4 +138,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 107 lignes*
+*Dernière mise à jour : 6 juin 2026 — cours niveaux 0→5 + 8 animations intégrées*

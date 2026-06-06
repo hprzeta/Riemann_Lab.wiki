@@ -5,6 +5,15 @@
 
 ---
 
+## 🎬 Animations interactives
+
+| Animation | Ce qu'elle montre |
+|-----------|------------------|
+| [▶ Séries de Dirichlet](https://hprzeta.github.io/Riemann_Lab/animation_series_dirichlet.html) | Convergence $\sum 1/n^s$ selon $\sigma$ — frontière $\sigma=1$ — série $\eta$ alternée |
+| [▶ Produit eulérien](https://hprzeta.github.io/Riemann_Lab/animation_produit_eulerien.html) | $\prod(1-p^{-s})^{-1}$ — connexion séries ↔ premiers |
+
+---
+
 ## 🎯 Objectif de cette session
 
 Comprendre les **séries** et les **développements de Taylor** — et voir comment

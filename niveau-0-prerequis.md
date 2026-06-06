@@ -5,6 +5,14 @@
 
 ---
 
+## 🎬 Animation interactive
+
+| Animation | Ce qu'elle montre |
+|-----------|------------------|
+| [▶ Plan complexe](https://hprzeta.github.io/Riemann_Lab/animation_plan_complexe.html) | Le plan $\mathbb{C}$ en action : $\lvert\zeta(\sigma+it)\rvert$ — pôle, bande critique, zéros |
+
+---
+
 ## 🎯 Objectif de cette session
 
 Comprendre les nombres complexes et la formule d'Euler $e^{i\theta} = \cos\theta + i\sin\theta$.

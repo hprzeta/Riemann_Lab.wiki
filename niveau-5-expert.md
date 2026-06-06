@@ -5,6 +5,15 @@
 
 ---
 
+## 🎬 Animations interactives
+
+| Animation | Ce qu'elle montre |
+|-----------|------------------|
+| [▶ Distribution des zéros](https://hprzeta.github.io/Riemann_Lab/animation_distribution_zeros.html) | $N(T)$ von Mangoldt — espacements normalisés — **GUE vs Poisson** (conjecture de Montgomery) |
+| [▶ Mur de latence](https://hprzeta.github.io/Riemann_Lab/animation_mur_latence.html) | Goulot $O(\sqrt{t})$ — coût Illinois-C par $t$ — performance v4.1 (18.65 z/s) |
+
+---
+
 ## 🎯 Objectif de cette session
 
 Ce niveau franchit la frontière entre apprentissage et recherche.

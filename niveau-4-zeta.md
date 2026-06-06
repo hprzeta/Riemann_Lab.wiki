@@ -5,6 +5,16 @@
 
 ---
 
+## 🎬 Animations interactives
+
+| Animation | Ce qu'elle montre |
+|-----------|------------------|
+| [▶ θ(t) de Riemann-Siegel](https://hprzeta.github.io/Riemann_Lab/animation_theta.html) | Définition exacte de $\theta(t)$, $Z(t)$, équation fonctionnelle, Backlund — slider $t$ |
+| [▶ Zéros non triviaux](https://hprzeta.github.io/Riemann_Lab/animation_zeros_non_triviaux.html) | Plan ℂ + $Z(t)$ avec changements de signe → zéros sur $\text{Re}(s) = \tfrac{1}{2}$ |
+| [▶ Distribution des zéros](https://hprzeta.github.io/Riemann_Lab/animation_distribution_zeros.html) | $N(T)$ von Mangoldt, espacements normalisés, début de la conjecture GUE |
+
+---
+
 ## 🎯 Objectif de cette session
 
 Tout ce qui précède convergeait vers ce niveau :
