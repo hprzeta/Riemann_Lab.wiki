@@ -67,6 +67,7 @@ Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.git
                     Phase C Option B : Illinois C pur (98.6 % des appels à T=10 000)
                     Run T=100 000 à lancer (~5 h, goulot O(√t))
 ✅ Animations       8 animations pédagogiques GitHub Pages (juin 2026, vérifiées Playwright)
+✅ Logo SVG         Logo animé (ζ doré, ligne critique Re(s)=½, 6 zéros pulsants) — juin 2026
 ⚪ Étape 2          Visualisations avancées
 ⚪ Étape 3          IA — ZetaCoeffNet, FrobeniusLearner
 ⚪ Étape 4          Preuves formelles Lean 4
@@ -138,4 +139,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 6 juin 2026 — cours niveaux 0→5 + 8 animations intégrées*
+*Dernière mise à jour : 6 juin 2026 — cours niveaux 0→5 + 8 animations + logo SVG animé*
