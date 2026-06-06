@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **6 juin 2026** — session animations (Riemann_Lab_IA)
+> Mis à jour : **6 juin 2026 — 18h50** — session maintenance + pdf_to_md (Riemann_Lab_IA)
 
 ---
 
@@ -9,9 +9,10 @@
 
 **Branche active :** `Riemann_Lab_IA` (docs/animations) · `Riemann_Lab_C` (calculs)
 
-**État :** Session animations terminée — 6 fichiers HTML créés/enrichis, vérifiés
-Playwright (0 erreur JS, 0 erreur KaTeX). Calculs : Phase C Option B validée T=10 000,
-run T=100 000 à lancer (run de nuit, ~5 h).
+**État :** Session maintenance — instrumentation v4.1 confirmée sur `Riemann_Lab_C`
+(`d26ed12` ancêtre de `191d60a`). Nettoyage `.gitignore` (calculs/, test-results/).
+8 PDFs de cours + `pdf_to_md_voie_b5.sh` ajoutés. 13 MD Voie_b_5 regénérés (28 fichiers).
+Calculs : Phase C Option B validée T=10 000, run T=100 000 à lancer (run de nuit, ~5 h).
 
 ### Commandes de reprise
 
@@ -179,11 +180,25 @@ Six fichiers HTML dans `docs/`, dark theme KaTeX + canvas + sliders, vérifiés 
 | Branche | Dernier commit | Note |
 |---|---|---|
 | `main` | `6bc2fb2` | merge IA → main (6 animations + index) ✅ |
-| `Riemann_Lab_IA` | `11cfad0` | feat(index): add all animation pavés and cards ✅ |
+| `Riemann_Lab_IA` | `b41b448` | chore(docs): regénérer 13 MD Voie_b_5 + supprimer doublon ✅ |
 | `Riemann_Lab_Test` | `244875a` | merge main → Test (6 juin 2026) ✅ |
 | `Riemann_Lab_C` | `191d60a` | calculs — Phase C Option B |
 
-> Toutes les branches sont alignées sur `main` (`6bc2fb2`).
+> `Riemann_Lab_IA` est en avance sur `main` (commits de maintenance non encore mergés).
 
 ---
-*Handoff.md — Riemann_Lab — hprzeta — Créé le 4 juin 2026 — MAJ 6 juin 2026*
+---
+
+## Session 6 juin 2026 — 18h45 — maintenance + pdf_to_md
+
+| Action | Commit / Résultat |
+|---|---|
+| Vérification `chrono_phases.py` + `compute_zeros_v4_1.py` sur `Riemann_Lab_C` | `d26ed12` déjà présent (ancêtre `191d60a`) ✅ |
+| `.gitignore` : ajout `calculs/` + `test-results/` | `d6541e5` IA |
+| Ajout 8 PDFs cours (`pdf/cours/`) + `pdf_to_md_voie_b5.sh` | `0deda6c` IA |
+| `bash pdf_to_md_voie_b5.sh` — regénération MD Voie_b_5 | 13 OK · 1 introuvable (déjà présent) |
+| Suppression doublon `13_pave2-index_primalite.md` | 28 fichiers MD restants |
+| Commit MD regénérés | `b41b448` IA |
+
+---
+*Handoff.md — Riemann_Lab — hprzeta — Créé le 4 juin 2026 — MAJ 6 juin 2026 18h50*

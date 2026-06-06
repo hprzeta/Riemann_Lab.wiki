@@ -151,7 +151,7 @@ npx flowise start   # http://localhost:3000
 
 ---
 
-## 📚 9 PDF de cadrage (session GPT-4.5 / Copilot)
+## 📚 PDF de cadrage et cours (Voie B5)
 
 | PDF | Thème | Message clé |
 |---|---|---|
@@ -180,4 +180,4 @@ npx flowise start   # http://localhost:3000
 | Titchmarsh — Theory of ζ (§4.12) | https://archive.org/details/theoryofriemann00titc |
 
 ---
-> *Mise à jour : 31 mai 2026 — 02h00 · STACK.md (1 fichier MD modifié) · ~175 lignes*
+> *Mise à jour : 6 juin 2026 — 18h50 · STACK.md · ~175 lignes*

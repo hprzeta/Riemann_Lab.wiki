@@ -7,6 +7,23 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-06 — 18h45 — maintenance : instrumentation v4.1 + gitignore + pdf_to_md_voie_b5 — commits `d6541e5` · `0deda6c` · `b41b448` IA
+
+**Résultat :** session maintenance sur `Riemann_Lab_IA`. Vérification que les fichiers
+d'instrumentation v4.1 (`chrono_phases.py`, `compute_zeros_v4_1.py`) sont bien sur
+`origin/Riemann_Lab_C` (confirmé : `d26ed12` est ancêtre de `191d60a`). Nettoyage
+`.gitignore`, ajout 8 PDFs de cours et script `pdf_to_md_voie_b5.sh`, regénération
+de 13 MD Voie_b_5.
+
+| Action | Commit / Résultat |
+|---|---|
+| Vérif. instrumentation v4.1 sur `Riemann_Lab_C` | `d26ed12` déjà présent ✅ |
+| `.gitignore` : `calculs/` + `test-results/` | `d6541e5` IA |
+| 8 PDFs cours + `pdf_to_md_voie_b5.sh` | `0deda6c` IA |
+| 13 MD Voie_b_5 regénérés + doublon supprimé | `b41b448` IA — 28 fichiers MD |
+
+---
+
 ## 2026-06-06 — animations interactives + sync 4 branches — commits `411111d` · `7363241` · `11cfad0` · `6bc2fb2` IA→main · `244875a` Test
 
 **Résultat :** session docs/animations sur `Riemann_Lab_IA`. Six fichiers HTML créés ou enrichis
