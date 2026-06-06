@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **6 juin 2026** — logo SVG animé + sync 4 branches + note wiki
+> Mis à jour : **6 juin 2026** — logo PNG statique + wiki Home.md
 
 ---
 
@@ -14,7 +14,7 @@
 - *Docs/animations* : 6 animations HTML + index.html 12 corrections, validées Playwright. Mergées dans `main` (`deee522`).
 - *Wiki* : `session_20260606.md` créé, `Formules_zeta.md` §22 (Vérif B), `Bibliotheques.md` §15 (chrono_phases) ajoutés. Commit `fb36c42` master.
 - *Documentation* : README complet restauré depuis backup mai 2026 (19 432 octets, SHA `9e5bf81`) + section "État actuel — juin 2026" ajoutée (10 142 zéros, v4.1). Fix lien wiki `docs/index.html` ligne 573. 4 branches synchronisées.
-- *Logo SVG* : `docs/images/logo_riemann_lab.svg` créé et intégré en tête du README (`320b9e3` IA). Fond sombre, ζ doré, ligne critique Re(s)=½ animée, 6 zéros pulsants. Sync sur les 4 branches (`ce9b874` main · `2b0a000` Test · `3b89500` C · `bbb03f9` IA). Note wiki ajoutée (`aa0be8b` · `4cfbbbd` master).
+- *Logo PNG* : `docs/images/logo_riemann_lab.png` généré depuis le SVG via cairosvg (500×235 px, 11 Ko). README mis à jour (`196af4e` IA → `f178b03` main). Logo affiché en tête du wiki `Home.md` via URL absolue raw.githubusercontent.com (`f49fb74` master). Rendu vérifié HTTP 200 sur GitHub main et wiki.
 
 ### Commandes de reprise
 
@@ -164,13 +164,13 @@ Playwright (6 animations + index) : 0 erreur JS, 0 erreur KaTeX, sliders réacti
 
 | Branche | Dernier commit | Note |
 |---|---|---|
-| `main` | `ce9b874` | merge IA→main — logo SVG animé ✅ |
-| `Riemann_Lab_IA` | `bbb03f9` | merge main→IA — logo SVG animé ✅ |
-| `Riemann_Lab_C` | `3b89500` | merge main→C — logo SVG animé ✅ |
-| `Riemann_Lab_Test` | `2b0a000` | merge main→Test — logo SVG animé ✅ |
-| wiki `master` | `4cfbbbd` | JOURNAL.md + Home.md — logo SVG ✅ |
+| `main` | `f178b03` | merge IA→main — logo PNG statique ✅ |
+| `Riemann_Lab_IA` | `196af4e` | fix(readme): logo PNG statique ✅ |
+| `Riemann_Lab_C` | `3b89500` | merge main→C — logo SVG animé (à sync) |
+| `Riemann_Lab_Test` | `2b0a000` | merge main→Test — logo SVG animé (à sync) |
+| wiki `master` | `f49fb74` | Home.md — logo PNG via URL absolue ✅ |
 
-> Toutes les branches sont synchronisées sur `main`. Logo SVG présent sur les 4 branches (`docs/images/logo_riemann_lab.svg`, 2 444 octets, SHA `bcbf8d7`).
+> `main` et `Riemann_Lab_IA` synchronisées sur le logo PNG. `docs/images/logo_riemann_lab.png` (500×235 px, 11 Ko). Branches C et Test à synchroniser si besoin.
 
 ---
-*Handoff.md — Riemann_Lab — hprzeta — MAJ 6 juin 2026*
+*Handoff.md — Riemann_Lab — hprzeta — MAJ 6 juin 2026 (logo PNG)*
