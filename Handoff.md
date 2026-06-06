@@ -180,11 +180,10 @@ Six fichiers HTML dans `docs/`, dark theme KaTeX + canvas + sliders, vérifiés 
 |---|---|---|
 | `main` | `6bc2fb2` | merge IA → main (6 animations + index) ✅ |
 | `Riemann_Lab_IA` | `11cfad0` | feat(index): add all animation pavés and cards ✅ |
-| `Riemann_Lab_Test` | `61e2e16` | à synchroniser avec main si besoin |
+| `Riemann_Lab_Test` | `244875a` | merge main → Test (6 juin 2026) ✅ |
 | `Riemann_Lab_C` | `191d60a` | calculs — Phase C Option B |
 
-> `Riemann_Lab_Test` en retard sur main (`4a891e0` → `6bc2fb2`). Synchroniser avant
-> tout test de régression des animations.
+> Toutes les branches sont alignées sur `main` (`6bc2fb2`).
 
 ---
 *Handoff.md — Riemann_Lab — hprzeta — Créé le 4 juin 2026 — MAJ 6 juin 2026*
