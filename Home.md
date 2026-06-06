@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/docs/images/logo_riemann_lab.png" width="500"/></p>
+
 # 🔬 Riemann_Lab — Wiki
 
 > **Exploration de l'Hypothèse de Riemann et de la fonction ζ(s)**
