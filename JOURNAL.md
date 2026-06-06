@@ -7,6 +7,52 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-06 — animations interactives + sync 4 branches — commits `411111d` · `7363241` · `11cfad0` · `6bc2fb2` IA→main · `244875a` Test
+
+**Résultat :** session docs/animations sur `Riemann_Lab_IA`. Six fichiers HTML créés ou enrichis
+dans `docs/`, vérifiés Playwright headless (0 erreur JS, 0 erreur KaTeX, canvas dessinés,
+sliders réactifs). Toutes les branches synchronisées sur `main` en fin de session.
+
+### Animations créées / enrichies (branche `Riemann_Lab_IA`)
+
+| Commit | Fichier | Contenu |
+|---|---|---|
+| `411111d` | `animation_theta.html` | Réécriture complète — 6 sections de cours (def. Γ, Stirling, eq. fonctionnelle ζ=e^{−iθ}Z, détection zéros, formule de Backlund), animation combinée slider t → θ(t) + Z(t) + plan complexe simultanés |
+| `7363241` | `animation_series_dirichlet.html` | Convergence Σ1/nˢ selon Re(s), frontière σ=1, série η alternée (prolongement analytique), sliders σ + N termes |
+| `7363241` | `animation_produit_eulerien.html` | Π(1−p⁻ˢ)⁻¹ premier par premier, preuve infinité des premiers, produit de Hadamard, slider σ + nb de premiers (jusqu'à p₂₅=97), tableau des contributions |
+| `7363241` | `animation_plan_complexe.html` | Heatmap \|ζ(σ+it)\| (grille 80×110, série η, 50 termes), pôle s=1, bande critique, zéros LMFDB, coupes verticale/horizontale, sliders σ + t |
+| `7363241` | `animation_gamma.html` | Γ(x) réel (Lanczos g=7), pôles aux entiers négatifs, formule de réflexion, \|Γ(½+it)\|=√(π/cosh(πt)) exact vs Lanczos, lien ξ(s) |
+| `7363241` | `animation_distribution_zeros.html` | N(T) von Mangoldt vs comptage escalier LMFDB, espacements normalisés, histogramme GUE (Wigner) vs Poisson, table 20 spacings |
+
+### index.html mis à jour (`11cfad0` IA)
+
+- **Grille animations** : 6 nouveaux pavés `links-grid` (∑ ∏ ℂ Γ ⊞ θ) sous la hero-card θ
+- **Grille cours** : 5 nouvelles cartes ANIMATION (série Dirichlet, produit eulérien, plan complexe, Gamma, distribution des zéros) — total 15 cartes
+- Chaque animation référencée 2 fois : pavé (haut) + carte cours (bas)
+
+### Vérification Playwright (headless Chromium, serveur localhost:8765)
+
+| Page | KaTeX | Canvas | JS errors | Slider |
+|---|---|---|---|---|
+| `animation_theta` | 62 / 0 err | 2/2 | aucune | ✅ θ(t), Z(t), plan ℂ mis à jour |
+| `animation_series_dirichlet` | 61 / 0 err | 2/2 | aucune | ✅ σ=3.25, S_N→ζ(σ) |
+| `animation_plan_complexe` | 31 / 0 err | 3/3 | aucune | ✅ σ=1.50, \|ζ\|=0.9540 |
+| `animation_gamma` | 56 / 0 err | 3/3 | aucune | ✅ x=3.65, Γ(3.65)=3.9358 |
+| `animation_produit_eulerien` | 43 / 0 err | 1/1 | aucune | ✅ σ=4.10, écart=0.000000 |
+| `animation_distribution_zeros` | 25 / 0 err | 2/2 | aucune | ✅ T=117, N=37 vs 36.83 |
+| `animation_zeros_non_triviaux` | 37 / 0 err | 1/1 | aucune | ✅ badge HR `✓`→`✗ violée` |
+| `index.html` | 48 / 0 err | — | aucune | ✅ 9 pavés, 15 cartes, 5 liens ×2 |
+
+### Synchronisation branches
+
+| Opération | Branche | Commit |
+|---|---|---|
+| merge IA → main (animations) | `main` | `6bc2fb2` |
+| merge main → Riemann_Lab_Test | `Riemann_Lab_Test` | `244875a` |
+| Handoff.md + JOURNAL.md mis à jour | wiki `master` | `3a6745a` |
+
+---
+
 ## 2026-06-04 — sync final 4 branches sur main — commits `4a891e0` · `191d60a` · `3fecbba` · `61e2e16`
 
 **Résultat :** toutes les branches alignées sur `main` en fin de session.
