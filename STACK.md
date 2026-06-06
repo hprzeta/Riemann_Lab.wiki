@@ -17,7 +17,7 @@
 | Branche production | `main` |
 | GitHub Pages | `https://hprzeta.github.io/Riemann_Lab/` (depuis `/docs` sur `Riemann_Lab_IA`) |
 | Wiki (dépôt séparé) | `~/projet_zeta/Riemann_Lab.wiki/` — branche `master` |
-| Logo SVG | `docs/images/logo_riemann_lab.svg` — ζ doré, ligne Re(s)=½ animée, 6 zéros pulsants |
+| Logo PNG | `docs/images/logo_riemann_lab.png` — 500×235 px, 11 Ko, exporté via cairosvg depuis le SVG animé |
 | venv Python | `~/projet_zeta/zeta_env/` (Python 3.12) |
 | Sources optimisation | `~/projet_zeta/src/calculs/optimisation/` |
 | Mail projet | `hprzeta@protonmail.com` |
@@ -129,7 +129,7 @@ npx flowise start   # http://localhost:3000
 - [x] Run `compute_zeros_v4_1` à T=10 000 — **10 141 zéros, Turing COMPLET, 18.65 z/s** ✅
 - [x] Comparer aux tables LMFDB — 19/20 précision ≤ 1e-10 ✅
 - [x] Visualisations dans `/docs` — 8 animations HTML + index.html, validées Playwright ✅
-- [x] Logo SVG animé `docs/images/logo_riemann_lab.svg` — intégré README, 4 branches ✅
+- [x] Logo PNG statique `docs/images/logo_riemann_lab.png` — README + wiki Home.md, 4 branches ✅
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
 - [ ] Run T=100 000 (~5 h, run de nuit, voir `Handoff.md`).
 - [ ] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`.
@@ -183,4 +183,4 @@ npx flowise start   # http://localhost:3000
 | Titchmarsh — Theory of ζ (§4.12) | https://archive.org/details/theoryofriemann00titc |
 
 ---
-> *Mise à jour : 6 juin 2026 · STACK.md · ~180 lignes*
+> *Mise à jour : 6 juin 2026 · STACK.md · ~180 lignes · logo PNG*
