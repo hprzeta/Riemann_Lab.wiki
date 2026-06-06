@@ -7,6 +7,23 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-06 — logo SVG animé + note wiki — commits `320b9e3` · `ce9b874` · `aa0be8b`
+
+**Résultat :** ajout du logo SVG animé Riemann Lab sur `Riemann_Lab_IA`, mergé sur `main` puis synchronisé sur les 4 branches. Note ajoutée dans le wiki (`Home.md`).
+
+| Action | Commit / Résultat |
+|---|---|
+| Création `docs/images/logo_riemann_lab.svg` + intégration README | `320b9e3` IA |
+| Merge IA → `main` | `ce9b874` |
+| Merge `main` → `Riemann_Lab_Test` | `2b0a000` |
+| Merge `main` → `Riemann_Lab_C` | `3b89500` |
+| Merge `main` → `Riemann_Lab_IA` (retour sync) | `bbb03f9` |
+| Note logo dans `Home.md` wiki | `aa0be8b` wiki/master |
+
+**Logo :** fond sombre `#0d1117`, ζ doré (88 px), ligne critique `Re(s)=½` cyan animée (drift), 6 zéros pulsants aux valeurs exactes 14.13 · 21.02 · 25.01 · 30.42 · 32.93 · 37.58. Animations CSS actives hors GitHub (sandbox `<img>`). Taille : 2 444 octets.
+
+---
+
 ## 2026-06-06 — documentation : README complet + fix lien wiki — commits `3974a87` · `f564bd8` · `bfbd9fc` IA → main → 4 branches
 
 **Résultat :** session documentation sur `Riemann_Lab_IA`. Création du README racine,
