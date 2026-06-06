@@ -17,6 +17,7 @@
 | Branche production | `main` |
 | GitHub Pages | `https://hprzeta.github.io/Riemann_Lab/` (depuis `/docs` sur `Riemann_Lab_IA`) |
 | Wiki (dépôt séparé) | `~/projet_zeta/Riemann_Lab.wiki/` — branche `master` |
+| Logo SVG | `docs/images/logo_riemann_lab.svg` — ζ doré, ligne Re(s)=½ animée, 6 zéros pulsants |
 | venv Python | `~/projet_zeta/zeta_env/` (Python 3.12) |
 | Sources optimisation | `~/projet_zeta/src/calculs/optimisation/` |
 | Mail projet | `hprzeta@protonmail.com` |
@@ -125,14 +126,16 @@ npx flowise start   # http://localhost:3000
 ## 📋 Roadmap
 
 ### Objectif 1 — finalisation (10 000 zéros)
-- [ ] Run `compute_zeros_v4_1` à T=10 000 après fix `findroot` (voir `Handoff.md`).
-- [ ] Comparer aux tables d'Odlyzko + LMFDB.
-- [ ] Visualisations Python dans `/docs`.
+- [x] Run `compute_zeros_v4_1` à T=10 000 — **10 141 zéros, Turing COMPLET, 18.65 z/s** ✅
+- [x] Comparer aux tables LMFDB — 19/20 précision ≤ 1e-10 ✅
+- [x] Visualisations dans `/docs` — 8 animations HTML + index.html, validées Playwright ✅
+- [x] Logo SVG animé `docs/images/logo_riemann_lab.svg` — intégré README, 4 branches ✅
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
+- [ ] Run T=100 000 (~5 h, run de nuit, voir `Handoff.md`).
 - [ ] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`.
 
 ### Phase C — accélération Illinois
-- [ ] Appliquer + valider le fix `findroot` (T=300 → T=1000 → T=10 000).
+- [x] Appliquer + valider Option B (`illinois_refine` fa/fb depuis Python) — T=10 000 ✅
 - [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
 ### Objectif 2 — agent IA autonome
@@ -180,4 +183,4 @@ npx flowise start   # http://localhost:3000
 | Titchmarsh — Theory of ζ (§4.12) | https://archive.org/details/theoryofriemann00titc |
 
 ---
-> *Mise à jour : 6 juin 2026 — 18h50 · STACK.md · ~175 lignes*
+> *Mise à jour : 6 juin 2026 · STACK.md · ~180 lignes*
