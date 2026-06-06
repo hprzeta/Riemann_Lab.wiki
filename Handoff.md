@@ -94,17 +94,7 @@ python compute_zeros_v4_1.py --T_max 100000
 **Avant de lancer :** échantillon de profil sur t ∈ [20 000, 21 000] pour
 vérifier la montée O(√t) (~255 ms/appel attendu).
 
-### 2. Merger IA → Riemann_Lab_Test
-
-La branche Test n'a pas reçu les derniers commits IA (maintenance + PDFs, `deee522`).
-
-```bash
-git checkout Riemann_Lab_Test
-git merge main
-git push origin Riemann_Lab_Test
-```
-
-### 3. Envisager Arb pour T > 100 000
+### 2. Envisager Arb pour T > 100 000
 
 Levier documenté : `acb_dirichlet_hardy_z` (Arb/FLINT) — ×10–20 vs mpmath.
 Benchmarker `affinage_arb.py` sur [300, 700] avant toute réécriture.
@@ -175,11 +165,10 @@ Playwright (6 animations + index) : 0 erreur JS, 0 erreur KaTeX, sliders réacti
 | `main` | `deee522` | merge IA→main — animations + maintenance + PDFs ✅ |
 | `Riemann_Lab_IA` | `b41b448` | chore: regénérer 13 MD Voie_b_5 ✅ |
 | `Riemann_Lab_C` | `191d60a` | calculs — Phase C Option B — stable |
-| `Riemann_Lab_Test` | `244875a` | merge main→Test (avant maintenance) — **en retard** |
+| `Riemann_Lab_Test` | `465b1f1` | merge main→Test — à jour ✅ |
 | wiki `master` | `fb36c42` | enrichissement session 6 juin ✅ |
 
-> ⚠️ `Riemann_Lab_Test` n'a pas reçu les commits de maintenance du 6 juin
-> (gitignore, PDFs, MD Voie_b_5). Merger `main` → Test à la prochaine session.
+> Toutes les branches sont synchronisées sur `main`.
 
 ---
 *Handoff.md — Riemann_Lab — hprzeta — MAJ 6 juin 2026 21h00*
