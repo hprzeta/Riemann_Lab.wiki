@@ -519,4 +519,77 @@ $\zeta(\tfrac{1}{2}+it)$ — seules les itérations intermédiaires utilisent $Z
 > ```
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§14 ajouté)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§14 ajouté) · 6 juin 2026 (§15 ajouté)*
+
+---
+
+## §15 — chrono_phases.py — Profileur 3+1 phases pipeline v4.1 (6 juin 2026)
+
+> Présent sur `Riemann_Lab_C` depuis commit `d26ed12`.
+> Confirmé le 6 juin 2026 (ancêtre de `191d60a`).
+
+### Rôle
+
+Mesurer le temps cumulé, le nombre d'appels et le coût ms/appel pour chacune des
+4 phases du pipeline `compute_zeros_v4_1.py` :
+
+| Phase (clé) | Description | Implémentation |
+|---|---|---|
+| `detection` | Balayage $Z(t)$ vectorisé, changements de signe | `Z_vect_correct` (numpy) |
+| `illinois_C` | Affinage haute précision (t ≥ 300) | `illinois_refine` (C/libmpfr, 170 bits) |
+| `mpmath_petit_t` | Fallback t < 300 ($N_{\text{RS}} < 7$) | `mp.fp.siegelz` ou `mp.siegelz` dps=35 |
+| `turing` | Validation Turing-Backlund en fin de run | `turing_validation.py` |
+
+### Usage
+
+```python
+from chrono_phases import ChronoPhases
+
+chrono = ChronoPhases()
+
+# ── Dans la boucle worker ────────────────────────────────────────────────
+with chrono.phase("detection"):
+    Z_vals = Z_vect_correct(ts)
+
+with chrono.phase("illinois_C"):
+    gamma = affiner_illinois_c(a, b, fa, fb)
+
+with chrono.phase("mpmath_petit_t"):
+    gamma = mp.fp.findroot(mp.fp.siegelz, (a, b),
+                           solver="illinois", tol=1e-12)
+
+with chrono.phase("turing"):
+    turing_ok = valider_turing(zeros, T_MAX)
+
+# ── Rapport de fin de run ───────────────────────────────────────────────
+chrono.rapport()
+# → affiche : Phase | temps cumulé | appels | ms/appel | % mur×W
+```
+
+### Résultats typiques
+
+**Run T=1 000 (4 workers, cumulé) — goulot = mpmath_petit_t :**
+
+| Phase | Temps cumulé | Appels | ms/appel | % mur×W |
+|---|---|---|---|---|
+| `mpmath_petit_t` | 11.27 s | 138 | 81.65 | **35.6 %** |
+| `illinois_C` | 5.22 s | 511 | 10.21 | 16.5 % |
+| `turing` | 2.33 s | 1 | 2 330.99 | 7.4 % |
+| `detection` | 0.09 s | 4 | 21.53 | 0.3 % |
+
+**Run T=10 000 (4 workers, cumulé) — goulot = illinois_C :**
+
+| Phase | Temps cumulé | Appels | ms/appel |
+|---|---|---|---|
+| `illinois_C` | 1 592.5 s | 10 004 | **159 ms** |
+| `mpmath_petit_t` | 79.5 s | 138 | 576 ms |
+| `turing` | 35.0 s | 1 | — |
+| `detection` | 2.8 s | 20 | 138 ms |
+
+> **Lecture clé :** à T=1 000, le goulot est `mpmath_petit_t` (138 zéros $t < 300$
+> via `mp.siegelz` dps=35). À T=10 000, il bascule sur `illinois_C` dont le coût
+> croît en $O(\sqrt{t})$ (§20 de `Formules_zeta.md`). La `detection` est
+> toujours négligeable (< 0.3 %).
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté)*

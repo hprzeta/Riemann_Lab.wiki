@@ -1156,4 +1156,46 @@ pertinent pour T=100 000, où la plage de $t$ (et donc $N_{\text{RS}}$) varie d'
 > v4.1 Option B atteint 18.65 z/s → **gain ×5.2** sur un run réel T=10 000.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés)*
+
+## §22 — Vérif B — synthèse positions Illinois_C (6 juin 2026)
+
+> Entrée rapide pour retrouver les chiffres clés de Vérif B sans relire §5.6 et §6.4–6.5.
+
+### 22.1 Formule centrale
+
+L'erreur de **position** d'un zéro affiné par Illinois_C pur (sur $Z_{\text{mpfr}}$ tronquée
+$C_0 + C_1$) est donnée par le développement de Taylor au premier ordre (§5.6) :
+
+$$
+\boxed{\;\big|\gamma_{\text{Illinois\_C}} - \gamma_{\text{réf}}\big|
+       \;\approx\; \frac{|R(\gamma)|}{|Z'(\gamma)|}\;}
+$$
+
+### 22.2 Résultats chiffrés
+
+| Méthode d'affinage | Erreur amplitude RS $|R(\gamma)|$ | Erreur position typique | Critère LMFDB |
+|---|---|---|---|
+| **Illinois_C pur** (Z_mpfr RS $C_0+C_1$) | $\sim 10^{-3}$ | $10^{-4}$ à $10^{-2}$ | ❌ |
+| **Illinois_C + polish** `mpmath.siegelz` | — | $< 10^{-10}$ | ✅ |
+
+**Exemple mesuré (Vérif B, bracket $[350.400,\, 350.440]$) :**
+
+| Méthode | Racine trouvée | Cible LMFDB |
+|---|---|---|
+| `illinois_refine` C/libmpfr (Z_mpfr $C_0+C_1$) | $350.424$ | — |
+| `mpmath.findroot(siegelz)` dps=50 | $350.408$ | $\gamma_{\text{réf}}$ |
+| **Écart** | **$0.016 \approx 1.6\times10^{-2}$** | $= |R|/|Z'|$ à $t\approx 350$ |
+
+### 22.3 Interprétation — comptage vs catalogue
+
+| Objectif | Illinois_C pur | Avec polish siegelz |
+|---|---|---|
+| Vérifier HR (comptage Turing) | ✅ suffit (~41 z/s) | non requis |
+| Catalogue de positions LMFDB | ❌ (~1e-2 erreur) | ✅ (<1e-10, ~0.5 z/s) |
+
+> La variabilité $10^{-4}$ à $10^{-2}$ vient de $|Z'(\gamma)|$ (pente du croisement),
+> **pas** de $|R(\gamma)|$ qui est quasi-constante à hauteur fixée.
+> Références approfondies : §5.6 (analyse Taylor), §6.4 (architectures), §6.5 (Newton vs Illinois).
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté)*
