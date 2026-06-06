@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **6 juin 2026** — logo PNG statique + wiki Home.md
+> Mis à jour : **6 juin 2026** — logo PNG + vérifications rendu GitHub
 
 ---
 
@@ -14,7 +14,7 @@
 - *Docs/animations* : 6 animations HTML + index.html 12 corrections, validées Playwright. Mergées dans `main` (`deee522`).
 - *Wiki* : `session_20260606.md` créé, `Formules_zeta.md` §22 (Vérif B), `Bibliotheques.md` §15 (chrono_phases) ajoutés. Commit `fb36c42` master.
 - *Documentation* : README complet restauré depuis backup mai 2026 (19 432 octets, SHA `9e5bf81`) + section "État actuel — juin 2026" ajoutée (10 142 zéros, v4.1). Fix lien wiki `docs/index.html` ligne 573. 4 branches synchronisées.
-- *Logo PNG* : `docs/images/logo_riemann_lab.png` généré depuis le SVG via cairosvg (500×235 px, 11 Ko). README mis à jour (`196af4e` IA → `f178b03` main). Logo affiché en tête du wiki `Home.md` via URL absolue raw.githubusercontent.com (`f49fb74` master). Rendu vérifié HTTP 200 sur GitHub main et wiki.
+- *Logo PNG* : `docs/images/logo_riemann_lab.png` généré via cairosvg (500×235 px, 11 Ko). README (`196af4e` IA → `f178b03` main), wiki `Home.md` (`f49fb74`), 4 branches sync (`71357e0` C · `8090d5e` Test). Rendus vérifiés : HTTP 200 ✅ · README GitHub ✅ · wiki Home ✅ · STACK.md ✅ · `Formules_zeta.md` 22 sections intact ✅. Sidebar "Uh oh!" = artefact JS WebFetch, inoffensif en navigateur.
 
 ### Commandes de reprise
 
