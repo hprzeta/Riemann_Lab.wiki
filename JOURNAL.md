@@ -7,6 +7,24 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-06 — logo PNG statique + sync 4 branches + wiki — commits `196af4e` · `f178b03` · `f49fb74` · `71357e0` · `8090d5e`
+
+**Résultat :** remplacement du logo SVG animé par un PNG statique 500×235 px dans le README et le wiki. SVG bloqué par la CSP GitHub — PNG exporté via cairosvg, vérifié HTTP 200 sur `raw.githubusercontent.com`. Les 4 branches synchronisées.
+
+| Action | Commit / Résultat |
+|---|---|
+| Conversion SVG → PNG via cairosvg (`--output-width 500`) | `docs/images/logo_riemann_lab.png` — 11 Ko |
+| README.md : `<img>` SVG → PNG | `196af4e` IA |
+| Merge `Riemann_Lab_IA` → `main` | `f178b03` main |
+| Logo PNG en tête de `Home.md` wiki (URL absolue raw.githubusercontent.com) | `f49fb74` wiki/master |
+| Merge `main` → `Riemann_Lab_C` | `71357e0` C |
+| Merge `main` → `Riemann_Lab_Test` | `8090d5e` Test |
+| Handoff.md mis à jour (2 commits) | `fa77842` · `6ac70d2` wiki/master |
+
+**Vérifications :** rendu PNG affiché localement ✅ · HTTP 200 `raw.githubusercontent.com/main/` ✅ · README GitHub main ✅ · wiki `Home.md` GitHub ✅
+
+---
+
 ## 2026-06-06 — logo SVG animé + note wiki — commits `320b9e3` · `ce9b874` · `aa0be8b`
 
 **Résultat :** ajout du logo SVG animé Riemann Lab sur `Riemann_Lab_IA`, mergé sur `main` puis synchronisé sur les 4 branches. Note ajoutée dans le wiki (`Home.md`).
