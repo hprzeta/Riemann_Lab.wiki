@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **6 juin 2026 — 21h00** — enrichissement wiki session (session_20260606.md, §22, §15)
+> Mis à jour : **6 juin 2026 — 23h00** — documentation : README complet v4.1 + fix lien wiki + sync 4 branches
 
 ---
 
@@ -13,6 +13,7 @@
 - *Calculs* : Phase C Option B validée T=10 000 (18.65 z/s, Turing COMPLET). Prochain run : T=100 000 (~5 h, run de nuit).
 - *Docs/animations* : 6 animations HTML + index.html 12 corrections, validées Playwright. Mergées dans `main` (`deee522`).
 - *Wiki* : `session_20260606.md` créé, `Formules_zeta.md` §22 (Vérif B), `Bibliotheques.md` §15 (chrono_phases) ajoutés. Commit `fb36c42` master.
+- *Documentation* : README complet restauré depuis backup mai 2026 (19 432 octets, SHA `9e5bf81`) + section "État actuel — juin 2026" ajoutée (10 142 zéros, v4.1). Fix lien wiki `docs/index.html` ligne 573. 4 branches synchronisées.
 
 ### Commandes de reprise
 
@@ -158,17 +159,17 @@ Playwright (6 animations + index) : 0 erreur JS, 0 erreur KaTeX, sliders réacti
 
 ---
 
-## État des branches (6 juin 2026 — fin de journée)
+## État des branches (6 juin 2026 — 23h00)
 
 | Branche | Dernier commit | Note |
 |---|---|---|
-| `main` | `deee522` | merge IA→main — animations + maintenance + PDFs ✅ |
-| `Riemann_Lab_IA` | `b41b448` | chore: regénérer 13 MD Voie_b_5 ✅ |
-| `Riemann_Lab_C` | `191d60a` | calculs — Phase C Option B — stable |
-| `Riemann_Lab_Test` | `465b1f1` | merge main→Test — à jour ✅ |
-| wiki `master` | `fb36c42` | enrichissement session 6 juin ✅ |
+| `main` | `e586839` | merge IA→main — README complet v4.1 ✅ |
+| `Riemann_Lab_IA` | `bfbd9fc` | docs: README complet + fix lien wiki ✅ |
+| `Riemann_Lab_C` | `790d641` | merge main→C — README complet ✅ |
+| `Riemann_Lab_Test` | `c6f3c5a` | merge main→Test — README complet ✅ |
+| wiki `master` | `67589f4` | JOURNAL.md session 2026-06-06 docs ✅ |
 
-> Toutes les branches sont synchronisées sur `main`.
+> Toutes les branches sont synchronisées sur `main`. README identique sur les 4 branches (SHA `9e5bf81`).
 
 ---
-*Handoff.md — Riemann_Lab — hprzeta — MAJ 6 juin 2026 21h00*
+*Handoff.md — Riemann_Lab — hprzeta — MAJ 6 juin 2026 23h00*
