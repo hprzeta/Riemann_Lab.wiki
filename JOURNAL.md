@@ -7,6 +7,26 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-06 — documentation : README complet + fix lien wiki — commits `3974a87` · `f564bd8` · `bfbd9fc` IA → main → 4 branches
+
+**Résultat :** session documentation sur `Riemann_Lab_IA`. Création du README racine,
+correction du lien wiki dans `docs/index.html`, puis restauration du README complet
+depuis le backup mai 2026 avec stats v4.1. Les 4 branches synchronisées sur `main`.
+
+| Action | Commit / Résultat |
+|---|---|
+| Création `README.md` minimaliste (6 lignes) | `3974a87` IA |
+| Fix lien wiki `docs/index.html` (ligne 573 : page spécifique → racine wiki) | `f564bd8` IA |
+| Restauration README complet backup mai 2026 + section "État actuel — juin 2026" | `bfbd9fc` IA |
+| Merge IA → `main` | `e586839` |
+| Merge `main` → `Riemann_Lab_C` | `790d641` |
+| Merge `main` → `Riemann_Lab_Test` | `c6f3c5a` |
+
+**README final :** 19 432 octets — SHA `9e5bf81` — identique sur les 4 branches.
+Section ajoutée : 10 142 zéros validés Turing-Backlund · v4.1 · Illinois_C (170 bits) + Newton · ~41 z/s · GPU CuPy.
+
+---
+
 ## 2026-06-06 — 18h45 — maintenance : instrumentation v4.1 + gitignore + pdf_to_md_voie_b5 — commits `d6541e5` · `0deda6c` · `b41b448` IA
 
 **Résultat :** session maintenance sur `Riemann_Lab_IA`. Vérification que les fichiers
