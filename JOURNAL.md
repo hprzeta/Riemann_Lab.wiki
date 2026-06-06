@@ -7,6 +7,22 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-06 — vérifications rendu GitHub (README · wiki · STACK)
+
+**Résultat :** rendu vérifié sur GitHub via WebFetch + curl HEAD. Toutes les pages sont correctes. Sidebar "Uh oh!" identifiée comme artefact JS WebFetch (inoffensif en navigateur réel).
+
+| Vérification | Résultat |
+|---|---|
+| PNG local (`docs/images/logo_riemann_lab.png`) | ✅ 500×235 px, RGBA, affiché |
+| HTTP HEAD `raw.githubusercontent.com/main/` logo | ✅ 200 · `image/png` · 11 Ko |
+| README GitHub main — balise `<img>` PNG ligne 1 | ✅ correct |
+| Wiki `Home.md` — logo PNG en tête (URL absolue) | ✅ affiché |
+| Wiki `STACK.md` — ligne Logo PNG + roadmap + date | ✅ cohérent |
+| Sidebar wiki "Uh oh!" | artefact JS WebFetch — inoffensif |
+| `Formules_zeta.md` — 22 sections, 929 lignes | ✅ intact |
+
+---
+
 ## 2026-06-06 — logo PNG statique + sync 4 branches + wiki — commits `196af4e` · `f178b03` · `f49fb74` · `71357e0` · `8090d5e`
 
 **Résultat :** remplacement du logo SVG animé par un PNG statique 500×235 px dans le README et le wiki. SVG bloqué par la CSP GitHub — PNG exporté via cairosvg, vérifié HTTP 200 sur `raw.githubusercontent.com`. Les 4 branches synchronisées.
