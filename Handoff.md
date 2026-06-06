@@ -1,16 +1,17 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **4 juin 2026** — 4 branches synchronisées sur main
+> Mis à jour : **6 juin 2026** — session animations (Riemann_Lab_IA)
 
 ---
 
 ## ⭐ REPRENDRE ICI
 
-**Branche active :** `Riemann_Lab_C`
+**Branche active :** `Riemann_Lab_IA` (docs/animations) · `Riemann_Lab_C` (calculs)
 
-**État :** Phase C complète — Option B `illinois_refine` validée sur T=10 000.
-Prochaine étape : **run T=100 000** (run de nuit, ~5 h estimées).
+**État :** Session animations terminée — 6 fichiers HTML créés/enrichis, vérifiés
+Playwright (0 erreur JS, 0 erreur KaTeX). Calculs : Phase C Option B validée T=10 000,
+run T=100 000 à lancer (run de nuit, ~5 h).
 
 ### Commandes de reprise
 
@@ -18,8 +19,12 @@ Prochaine étape : **run T=100 000** (run de nuit, ~5 h estimées).
 cd ~/projet_zeta
 source zeta_env/bin/activate
 export PYTHONPATH="${PYTHONPATH}:${HOME}/projet_zeta/src"
+
+# Pour les animations / docs :
+git checkout Riemann_Lab_IA
+
+# Pour les calculs (compute_zeros_v4_1.py) :
 git checkout Riemann_Lab_C
-# → compute_zeros_v4_1.py est la version production active
 ```
 
 ---
@@ -117,7 +122,31 @@ Voir §12 de `Bibliotheques.md` pour l'API.
 
 ---
 
-## Documentation enrichie (session 3–4 juin)
+## Animations interactives — session 6 juin 2026
+
+Six fichiers HTML dans `docs/`, dark theme KaTeX + canvas + sliders, vérifiés Playwright.
+
+| Fichier | Contenu pédagogique | Interactivité | Commits |
+|---|---|---|---|
+| `animation_theta.html` | Réécriture complète : def. exacte Γ, Stirling, eq. fonctionnelle, Backlund, table 10 zéros | Slider t → 3 vues simultanées (θ(t), Z(t), plan ℂ) | `411111d` IA |
+| `animation_series_dirichlet.html` | Convergence Σ1/nˢ, 3 régimes σ, frontière σ=1, série η alternée | Sliders σ + N termes | `7363241` IA |
+| `animation_produit_eulerien.html` | Π(1−p⁻ˢ)⁻¹, preuve ∞ premiers, Hadamard | Sliders σ + nb premiers (jusqu'à p=97) | `7363241` IA |
+| `animation_plan_complexe.html` | Heatmap \|ζ(σ+it)\| (grille 80×110), pôle s=1, bande critique, zéros | Sliders σ + t + coupes | `7363241` IA |
+| `animation_gamma.html` | Γ(x) réel (Lanczos), pôles, réflexion Euler, \|Γ(½+it)\|=√(π/cosh(πt)), lien ξ | Sliders x + t | `7363241` IA |
+| `animation_distribution_zeros.html` | N(T) von Mangoldt, espacements normalisés, GUE vs Poisson, table 20 spacings | Slider T | `7363241` IA |
+
+**Index mis à jour** (`11cfad0` IA → `6bc2fb2` main) :
+- Grille animations : 6 pavés `links-grid` (∑ ∏ ℂ Γ ⊞ θ)
+- Grille cours : 5 nouvelles cartes ANIMATION + theta enrichi
+- Chaque animation référencée 2 fois (pavé haut + carte cours bas)
+
+**Vérification Playwright** (6 juin 2026, headless Chromium) :
+- 6 animations sur 6 : 0 erreur JS, 0 erreur KaTeX, canvas non-vides, sliders réactifs
+- index.html : 48 KaTeX, 9 pavés animations, 15 cartes cours, 5 liens nouveaux ✅
+
+---
+
+## Documentation enrichie (sessions 3–4 juin)
 
 | Fichier | Sections ajoutées | Commit |
 |---|---|---|
@@ -145,16 +174,17 @@ Voir §12 de `Bibliotheques.md` pour l'API.
 
 ---
 
-## État des branches (4 juin 2026 — fin de session)
+## État des branches (6 juin 2026 — fin de session animations)
 
-Toutes les branches sont alignées sur `main` :
-
-| Branche | Dernier commit | Opération |
+| Branche | Dernier commit | Note |
 |---|---|---|
-| `main` | `4a891e0` | merge Riemann_Lab_C → main |
-| `Riemann_Lab_IA` | `3fecbba` | merge main → IA |
-| `Riemann_Lab_Test` | `61e2e16` | merge main → Test |
-| `Riemann_Lab_C` | `191d60a` | merge main → C |
+| `main` | `6bc2fb2` | merge IA → main (6 animations + index) ✅ |
+| `Riemann_Lab_IA` | `11cfad0` | feat(index): add all animation pavés and cards ✅ |
+| `Riemann_Lab_Test` | `61e2e16` | à synchroniser avec main si besoin |
+| `Riemann_Lab_C` | `191d60a` | calculs — Phase C Option B |
+
+> `Riemann_Lab_Test` en retard sur main (`4a891e0` → `6bc2fb2`). Synchroniser avant
+> tout test de régression des animations.
 
 ---
-*Handoff.md — Riemann_Lab — hprzeta — Créé le 4 juin 2026*
+*Handoff.md — Riemann_Lab — hprzeta — Créé le 4 juin 2026 — MAJ 6 juin 2026*
