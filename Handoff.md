@@ -166,11 +166,11 @@ Playwright (6 animations + index) : 0 erreur JS, 0 erreur KaTeX, sliders réacti
 |---|---|---|
 | `main` | `f178b03` | merge IA→main — logo PNG statique ✅ |
 | `Riemann_Lab_IA` | `196af4e` | fix(readme): logo PNG statique ✅ |
-| `Riemann_Lab_C` | `3b89500` | merge main→C — logo SVG animé (à sync) |
-| `Riemann_Lab_Test` | `2b0a000` | merge main→Test — logo SVG animé (à sync) |
-| wiki `master` | `f49fb74` | Home.md — logo PNG via URL absolue ✅ |
+| `Riemann_Lab_C` | `71357e0` | merge main→C — logo PNG statique ✅ |
+| `Riemann_Lab_Test` | `8090d5e` | merge main→Test — logo PNG statique ✅ |
+| wiki `master` | `fa77842` | Home.md — logo PNG via URL absolue ✅ |
 
-> `main` et `Riemann_Lab_IA` synchronisées sur le logo PNG. `docs/images/logo_riemann_lab.png` (500×235 px, 11 Ko). Branches C et Test à synchroniser si besoin.
+> Les 4 branches sont synchronisées sur le logo PNG (`docs/images/logo_riemann_lab.png`, 500×235 px, 11 Ko).
 
 ---
 *Handoff.md — Riemann_Lab — hprzeta — MAJ 6 juin 2026 (logo PNG)*
