@@ -1,7 +1,7 @@
 # Handoff — État courant Riemann_Lab
 > ⭐ **Fichier à lire en PREMIER à chaque reprise de session.**
 > Ne contient **que l'état courant**. L'historique daté est dans `JOURNAL.md`.
-> Mis à jour : **6 juin 2026** — logo PNG + vérifications rendu GitHub
+> Mis à jour : **9 juin 2026** — arb_wrapper ×27 + documentation session
 
 ---
 
@@ -9,12 +9,13 @@
 
 **Branche active :** `Riemann_Lab_IA` (docs/animations) · `Riemann_Lab_C` (calculs)
 
-**État :** Journée complète sur deux fronts.
-- *Calculs* : Phase C Option B validée T=10 000 (18.65 z/s, Turing COMPLET). Prochain run : T=100 000 (~5 h, run de nuit).
-- *Docs/animations* : 6 animations HTML + index.html 12 corrections, validées Playwright. Mergées dans `main` (`deee522`).
-- *Wiki* : `session_20260606.md` créé, `Formules_zeta.md` §22 (Vérif B), `Bibliotheques.md` §15 (chrono_phases) ajoutés. Commit `fb36c42` master.
-- *Documentation* : README complet restauré depuis backup mai 2026 (19 432 octets, SHA `9e5bf81`) + section "État actuel — juin 2026" ajoutée (10 142 zéros, v4.1). Fix lien wiki `docs/index.html` ligne 573. 4 branches synchronisées.
-- *Logo PNG* : `docs/images/logo_riemann_lab.png` généré via cairosvg (500×235 px, 11 Ko). README (`196af4e` IA → `f178b03` main), wiki `Home.md` (`f49fb74`), 4 branches sync (`71357e0` C · `8090d5e` Test). Rendus vérifiés : HTTP 200 ✅ · README GitHub ✅ · wiki Home ✅ · STACK.md ✅ · `Formules_zeta.md` 22 sections intact ✅. Sidebar "Uh oh!" = artefact JS WebFetch, inoffensif en navigateur.
+**État :** Session documentation 9 juin — arb_wrapper intégré + 6 tâches doc complètes.
+- *Calculs* : `arb_wrapper.py` intégré dans `compute_zeros_v4_1.py` (commit `b563db2`, C). Fallbacks `mpmath.siegelz` → `arb_hardy_z` (×27). `.gitignore` corrigé sur Riemann_Lab_C.
+- *Benchmark* : speedup Arb mesuré ×27 (0.77 ms vs 21.13 ms). `src/benchmark/affinage_arb.py` commité `074aef0`.
+- *Wiki* : §18 Formules (benchmark Arb), §12 Biblio (VALIDÉ ×27), STACK (progression v1→v5). Commit `f9e7061` master.
+- *Skill* : `phase-c-illinois/SKILL.md` — section "Mur de latence RÉSOLU" ajoutée. Commit `8358cdb` C.
+- *index.html* : section PROGRESSION V1→V5 (5 cartes + tableau + 3 métriques). Commit `89ad1c4` IA → `7932e15` main.
+- **Prochain run : T=100 000 (~5 h) — PAS encore lancé.**
 
 ### Commandes de reprise
 
@@ -32,7 +33,7 @@ git checkout Riemann_Lab_C
 
 ---
 
-## Situation actuelle — Phase C Option B
+## Situation actuelle — Phase C + Arb
 
 ### Derniers résultats validés
 
@@ -50,8 +51,9 @@ git checkout Riemann_Lab_C
 | Commit | Description |
 |---|---|
 | `581e34d` | feat(phase-C) : Option B — illinois_refine (fa/fb depuis Python) |
-| `d26ed12` | chrono_phases.py + compute_zeros_v4_1.py instrumenté |
-| `80da50a` | feat(skill) : phase-c-illinois SKILL.md v0.3.0 |
+| `074aef0` | feat(bench) : affinage_arb.py — speedup Arb ×27 mesuré |
+| `b563db2` | feat(arb) : arb_wrapper.py + compute_zeros_v4_1 fallbacks → arb_hardy_z |
+| `8358cdb` | docs(skill) : SKILL.md — Mur de latence RÉSOLU ×27 |
 
 ### Fichiers produits (non commités — dossiers de calculs)
 
@@ -62,9 +64,7 @@ src/calculs/optimisation/calculs/v4_1_T10000_20260603_225948/  ← 10 141 zéros
 
 ---
 
-## Goulots résiduels identifiés
-
-### 1. Goulot O(√t) — illinois_C à grand t
+## Goulot résiduel — illinois_C O(√t)
 
 | Plage t | ms/appel illinois_C |
 |---|---|
@@ -73,13 +73,9 @@ src/calculs/optimisation/calculs/v4_1_T10000_20260603_225948/  ← 10 141 zéros
 | [~20 000] | ~255 ms (extrapolé) |
 
 Extrapolation T=100 000 : ~540 ms/appel → **~5 h** avec 4 workers (~138 067 zéros).
-Inexorable sans changer de bibliothèque. Analyse complète : §20 de `Formules_zeta.md`.
-
-### 2. Déséquilibre workers (marginal à T=10 000)
-
-- Worker 0 `[14, 2502]` : concentre les 138 zéros t<300 (mpmath_petit_t)
-- Worker 3 `[7503, 10000]` : N_RS maximal → détermine la durée totale
-- Impact : marginal (1.4 % fallback à T=10 000). Pertinent pour T=100 000.
+Le goulot est `illinois_refine` C (chemin principal), **pas** les fallbacks Arb.
+Les fallbacks (1.4 % du total) sont maintenant ×27 plus rapides — impact marginal.
+Analyse complète : §20 de `Formules_zeta.md`.
 
 ---
 
@@ -88,27 +84,32 @@ Inexorable sans changer de bibliothèque. Analyse complète : §20 de `Formules_
 ### 1. ▶️ Run T=100 000 (run de nuit)
 
 ```bash
-# Estimation : ~5 h (4 workers, goulot O(√t))
+# Estimation : ~5 h (4 workers, goulot O(√t) sur illinois_C)
 cd ~/projet_zeta/src/calculs/optimisation
-python compute_zeros_v4_1.py --T_max 100000
+python compute_zeros_v4_1.py
+# Entrer T_MAX = 100000 au prompt
 ```
 
-**Avant de lancer :** échantillon de profil sur t ∈ [20 000, 21 000] pour
-vérifier la montée O(√t) (~255 ms/appel attendu).
+**Avant de lancer :** vérifier `arb_wrapper` actif au démarrage (`info_backend()` affiché).
 
-### 2. Envisager Arb pour T > 100 000
+### 2. Envisager compute_zeros_v5 avec Arb comme méthode principale
 
-Levier documenté : `acb_dirichlet_hardy_z` (Arb/FLINT) — ×10–20 vs mpmath.
-Benchmarker `affinage_arb.py` sur [300, 700] avant toute réécriture.
-Voir §12 de `Bibliotheques.md`.
+Arb validé ×27 sur les fallbacks. Levier suivant : remplacer `illinois_refine` C/libmpfr
+par `arb_fpwrap_cdouble_hardy_z` dans la **boucle principale** (pas seulement les fallbacks).
+Voir §12 de `Bibliotheques.md` + §18 de `Formules_zeta.md`.
+
+### 3. Aligner .gitignore sur Riemann_Lab_IA
+
+Sur `Riemann_Lab_C` : règle corrigée (`/calculs/` + `src/calculs/optimisation/calculs/`).
+Sur `Riemann_Lab_IA` : ancienne règle `calculs/` toujours présente → à merger.
 
 ---
 
-## Skills versionnés (4 branches synchronisées — 4 juin 2026)
+## Skills versionnés
 
 | Skill | Version | Branches |
 |---|---|---|
-| `phase-c-illinois` | v0.3.0 | C ✅ IA ✅ Test ✅ main ✅ |
+| `phase-c-illinois` | v0.3.0 + mur latence RÉSOLU | C ✅ IA ✅ Test ✅ main ✅ |
 | `riemann-code-review` | — | C ✅ IA ✅ Test ✅ main ✅ |
 | `riemann-lab` | — | C ✅ IA ✅ Test ✅ main ✅ |
 | `riemann-security-review` | — | C ✅ IA ✅ Test ✅ main ✅ |
@@ -128,21 +129,23 @@ Six fichiers HTML dans `docs/`, dark theme KaTeX + canvas + sliders, vérifiés 
 | `animation_gamma.html` | Γ(x) Lanczos, pôles, réflexion, lien ξ(s) | `7363241` IA |
 | `animation_distribution_zeros.html` | N(T) von Mangoldt, GUE (Wigner-Dyson) | `7363241` IA |
 
-**index.html** (`11cfad0` IA) : 6 pavés animations + 5 cartes cours + référencement croisé (×2).
-Playwright (6 animations + index) : 0 erreur JS, 0 erreur KaTeX, sliders réactifs ✅
+**index.html** : 6 pavés animations + 5 cartes cours + section PROGRESSION V1→V5 (`89ad1c4`).
 
 ---
 
-## Documentation enrichie (sessions 3–6 juin 2026)
+## Documentation enrichie (sessions 3–9 juin 2026)
 
 | Fichier | Sections ajoutées | Commit |
 |---|---|---|
-| `Formules_zeta.md` | §19 illinois_refine, §20 goulot O(√t), §21 déséquilibre workers | `11cc5b2` wiki |
-| `Formules_zeta.md` | **§22 Vérif B — synthèse** : formule \|γ_C − γ_réf\|, ~1e-3/~1e-2, <1e-10 avec polish | `fb36c42` wiki |
+| `Formules_zeta.md` | §19–21 illinois, goulot, workers | `11cc5b2` wiki |
+| `Formules_zeta.md` | §22 Vérif B — synthèse | `fb36c42` wiki |
+| `Formules_zeta.md` | **§18 Benchmark Arb ×27** (0.77 ms, erreur < 2.2e-16) | `f9e7061` wiki |
 | `Bibliotheques.md` | §13 workprec vs fp, §14 ctypes post-fork | `11cc5b2` wiki |
-| `Bibliotheques.md` | **§15 chrono_phases.py** — profileur 3+1 phases, résultats T=1000 et T=10 000 | `fb36c42` wiki |
-| `session_20260606.md` | Journal complet 6 juin (créé) | `fb36c42` wiki |
-| `docs/index.html` | Section performances v2→v4.1 (tableau ×138, 3 leviers) | `71a13fc` main |
+| `Bibliotheques.md` | §15 chrono_phases.py — profileur 3+1 phases | `fb36c42` wiki |
+| `Bibliotheques.md` | **§12 mis à jour — VALIDÉ ×27** (tableau paramètres + pattern) | `f9e7061` wiki |
+| `STACK.md` | **Progression v1→v5** (×1 260, ~1 min vs 21h) | `f9e7061` wiki |
+| `docs/index.html` | Section PROGRESSION V1→V5 HTML | `89ad1c4` IA |
+| `ia_prompts_riemann_lab_complet.md` | Session 2026-06-09 résultats + prompt consolidé | `89ad1c4` IA |
 
 ---
 
@@ -152,25 +155,26 @@ Playwright (6 animations + index) : 0 erreur JS, 0 erreur KaTeX, sliders réacti
 |---|---|
 | Post-fork obligatoire pour `illinois_mpfr.so` | §14 Bibliotheques.md |
 | `fa/fb` depuis Python, pas recalculés en C | §19 Formules_zeta.md |
-| `T_SEUIL_ILLINOIS_C = 300.0` — dessous : mpmath_petit_t | CLAUDE.md racine |
+| `T_SEUIL_ILLINOIS_C = 300.0` — dessous : arb_hardy_z + mpmath.findroot | CLAUDE.md racine |
 | `tol = 1e-12` à 35 dps — jamais `1e-20` | §6.2 Formules_zeta.md |
 | `plt.savefig()` + `plt.close()` — jamais `plt.show()` | CLAUDE.md global |
 | Valider tout changement de dps sur t ≈ 9900, pas T=1000 | §6.5.3 Formules_zeta.md |
 | Illinois_C pur : erreur position ~1e-4 à 1e-2 (pas LMFDB) | §22 Formules_zeta.md |
+| `arb_wrapper.py` ignoré par `.gitignore` → corrigé sur C, pas encore sur IA | session 9 juin |
 
 ---
 
-## État des branches (6 juin 2026 — 23h00)
+## État des branches (9 juin 2026)
 
 | Branche | Dernier commit | Note |
 |---|---|---|
-| `main` | `f178b03` | merge IA→main — logo PNG statique ✅ |
-| `Riemann_Lab_IA` | `196af4e` | fix(readme): logo PNG statique ✅ |
-| `Riemann_Lab_C` | `71357e0` | merge main→C — logo PNG statique ✅ |
-| `Riemann_Lab_Test` | `8090d5e` | merge main→Test — logo PNG statique ✅ |
-| wiki `master` | `fa77842` | Home.md — logo PNG via URL absolue ✅ |
+| `main` | `7932e15` | merge IA→main — PROGRESSION V1→V5 ✅ |
+| `Riemann_Lab_IA` | `89ad1c4` | feat(index): progression V1→V5 + prompts ✅ |
+| `Riemann_Lab_C` | `8358cdb` | docs(skill): mur de latence RÉSOLU ×27 ✅ |
+| `Riemann_Lab_Test` | `8090d5e` | merge main→Test — logo PNG (non mis à jour) |
+| wiki `master` | `f9e7061` | benchmark Arb ×27 — §18 Formules, §12 Biblio, STACK ✅ |
 
-> Les 4 branches sont synchronisées sur le logo PNG (`docs/images/logo_riemann_lab.png`, 500×235 px, 11 Ko).
+> ⚠️ `Riemann_Lab_Test` en retard (~1 mois). À synchroniser avant le prochain run T=100 000.
 
 ---
-*Handoff.md — Riemann_Lab — hprzeta — MAJ 6 juin 2026 (logo PNG)*
+*Handoff.md — Riemann_Lab — hprzeta — MAJ 9 juin 2026 (arb_wrapper ×27 + doc session)*
