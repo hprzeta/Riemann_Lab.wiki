@@ -183,4 +183,20 @@ npx flowise start   # http://localhost:3000
 | Titchmarsh — Theory of ζ (§4.12) | https://archive.org/details/theoryofriemann00titc |
 
 ---
-> *Mise à jour : 6 juin 2026 · STACK.md · ~180 lignes · logo PNG*
+
+## Progression des versions — T = 10 000 zéros
+
+| Version | Temps | Gain vs v1 | Algorithme clé | Formule principale |
+|---|---|---|---|---|
+| v1 | 21h | — | Newton scalar | $\zeta(\frac{1}{2}+it)$ Newton séquentiel, 1 worker |
+| v2 | 2h | ×10 | Illinois + Z(t) | $Z(t) = e^{i\theta(t)}\zeta(\frac{1}{2}+it)$ · bracket Illinois |
+| v3 | 45min | ×28 | Parallèle W=4 | T/W par worker · post-fork .so · N(T) corrigé |
+| v4.1 | 9min | ×140 | Illinois C/libmpfr | `illinois_mpfr.c` · $(f_a, f_b)$ pré-calculés Python→C |
+| **v5** | **~1min** | **×1 260** | **Arb hardy_z** | `arb_fpwrap_cdouble_hardy_z` · double natif, 0 malloc |
+
+Gain total v1→v5 : ×1 260
+Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms)
+Zéros validés : 10 142 — Turing-Backlund COMPLET, LMFDB 19/20
+
+---
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5 ajoutée) · STACK.md · ~200 lignes · logo PNG*

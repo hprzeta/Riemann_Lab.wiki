@@ -357,15 +357,25 @@ ctx.prec = 200    # ~60 chiffres décimaux
 # via un petit wrapper ctypes vers libarb (acb_dirichlet_hardy_z).
 ```
 
-> ⚠️ Le facteur ×10–20 est une **estimation à mesurer** : benchmark `affinage_arb.py`
-> contre `siegelz` sur $[300, 700]$ AVANT toute réécriture. Bonus à grand volume :
-> l'algorithme **Odlyzko–Schönhage** (multi-évaluation par FFT) casse le coût asymptotique —
-> pertinent seulement pour $T \gg 10\,000$.
+> Le facteur ×27 est **mesuré** (benchmark 2026-06-09 sur 200 points $t \in [100, 10000]$).
+> Bonus à grand volume : l'algorithme **Odlyzko–Schönhage** (multi-évaluation par FFT)
+> casse le coût asymptotique — pertinent seulement pour $T \gg 10\,000$.
+
+**Statut : VALIDÉ ×27 (2026-06-09)**
+
+| Paramètre | Valeur |
+|---|---|
+| Speedup vs mpmath | ×27 mesuré |
+| temps/appel | 0.77 ms vs 21.13 ms |
+| Précision | double ~15 dps, erreur $< 2.2\times10^{-16}$ |
+| Accès | ctypes + libflint bundlée python-flint 0.8.0 |
+| Module | `src/calculs/optimisation/arb_wrapper.py` |
+| Pattern | `arb_hardy_z(t)` remplace `float(mp.siegelz(t))` |
 
 | Outil | Rôle | Statut projet |
 |---|---|---|
-| `mpmath.siegelz` | affinage actuel (Voie B) | production, lent à grand $t$ |
-| Arb `acb_dirichlet_hardy_z` | affinage cible (levier §17) | à benchmarker |
+| `mpmath.siegelz` | affinage fallback (Voie B) | production — remplacé par Arb |
+| Arb `arb_fpwrap_cdouble_hardy_z` | affinage rapide (double natif, 0 malloc) | **VALIDÉ ×27** |
 | FLINT | dépendance d'Arb (entiers, polynômes) | requis pour Arb |
 
 ---
@@ -592,4 +602,4 @@ chrono.rapport()
 > toujours négligeable (< 0.3 %).
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27)*

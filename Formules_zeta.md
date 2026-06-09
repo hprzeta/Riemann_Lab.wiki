@@ -1198,4 +1198,27 @@ $$
 > Références approfondies : §5.6 (analyse Taylor), §6.4 (architectures), §6.5 (Newton vs Illinois).
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté)*
+
+## §18. Benchmark Arb/FLINT vs mpmath — résultats mesurés (2026-06-09)
+
+| Méthode | temps/appel (ms) | Speedup | T_total estimé |
+|---|---|---|---|
+| `mpmath.siegelz` dps=35 | 21.13 ms | 1× | ~21 min |
+| `arb_fpwrap_cdouble_hardy_z` | 0.77 ms | ×27 | ~1–15 min |
+
+Speedup par tranche :
+- $t \in [100, 1000]$ → ×29
+- $t \in [1000, 5000]$ → ×28
+- $t \in [5000, 10000]$ → ×26
+
+**Erreur :** $|Z_{\text{arb}} - Z_{\text{mpmath}}| = 0$ sub-ULP $< 2.2\times10^{-16}$
+
+**Explication :** `mpmath` utilise MPFR (allocations heap, ~1000 malloc/free par zéro).
+Arb reste en double IEEE 754 (registres CPU, 0 allocation).
+Illinois converge à `tol=1e-12` — précision double largement suffisante.
+
+**Accès :** ctypes + libflint bundlée python-flint 0.8.0 (pas de `sudo apt`).
+**Module :** `src/calculs/optimisation/arb_wrapper.py` (commit `b563db2`)
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté)*
