@@ -170,7 +170,7 @@ Six fichiers HTML dans `docs/`, dark theme KaTeX + canvas + sliders, vérifiés 
 |---|---|---|
 | `main` | `7932e15` | merge IA→main — PROGRESSION V1→V5 ✅ |
 | `Riemann_Lab_IA` | `89ad1c4` | feat(index): progression V1→V5 + prompts ✅ |
-| `Riemann_Lab_C` | `8358cdb` | docs(skill): mur de latence RÉSOLU ×27 ✅ |
+| `Riemann_Lab_C` | `ee3518a` | merge main→C — synchronisé 9 juin 2026 ✅ |
 | `Riemann_Lab_Test` | `3dc998e` | merge main→Test — synchronisé 9 juin 2026 ✅ |
 | wiki `master` | `e1abe58` | handoff session 9 juin ✅ |
 
