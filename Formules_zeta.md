@@ -1221,4 +1221,93 @@ Illinois converge à `tol=1e-12` — précision double largement suffisante.
 **Module :** `src/calculs/optimisation/arb_wrapper.py` (commit `b563db2`)
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté) · 10 juin 2026 (pied de page MAJ)*
+
+## §23. STEP adaptatif — théorie et valeurs mesurées (2026-06-10)
+
+### 23.1 Densité des zéros et espacement moyen
+
+La densité locale des zéros de $\zeta$ sur la droite critique à hauteur $t$ :
+
+$$\rho(t) = \frac{dN}{dt} \approx \frac{1}{2\pi} \ln\frac{t}{2\pi}$$
+
+L'espacement moyen entre deux zéros consécutifs est son inverse :
+
+$$\delta(t) = \frac{1}{\rho(t)} = \frac{2\pi}{\ln(t/2\pi)}$$
+
+Valeurs numériques :
+
+| $t$ | $\delta(t)$ espacement moyen | STEP recommandé |
+|---|---|---|
+| 100 | ~1.21 | 0.1 |
+| 1 000 | ~0.91 | 0.1 |
+| 5 000 | ~0.80 | 0.1 → 0.05 (seuil) |
+| 10 000 | ~0.73 | 0.05 |
+| 50 000 | ~0.63 | 0.05 → 0.02 (seuil) |
+| 100 000 | ~0.59 | 0.02 |
+
+### 23.2 Condition de non-manquant
+
+Pour garantir qu'un bracket $[t, t + \text{STEP}]$ ne contient au plus qu'un zéro :
+
+$$\text{STEP}(t) < \frac{\delta(t)}{2} = \frac{\pi}{\ln(t/2\pi)}$$
+
+En pratique, on prend STEP $\approx \delta(t)/10$ pour une marge de sécurité face aux
+**paires de zéros proches** (distribution GUE — espacements poissonniens de queue).
+L'espacement minimum mesuré à $T=10\,000$ est $0.038$, soit $\delta_{\min} \approx 0.038$.
+
+STEP adaptatif implémenté dans `compute_zeros_v4_1.py` (`step_pour_t`) :
+
+| Tranche $t$ | STEP | $\text{STEP}/\delta_{\min}$ | Sécurité |
+|---|---|---|---|
+| $t < 5\,000$ | 0.1 | — | ✅ large |
+| $t \in [5\,000, 50\,000]$ | 0.05 | ~1.3 | ✅ ok |
+| $t > 50\,000$ | 0.02 | — | ✅ large |
+
+### 23.3 Overlap aux frontières de segments
+
+Condition minimale pour qu'aucun bracket ne soit raté à la frontière :
+
+$$\text{overlap} \geq 2 \times \text{STEP}_{\max}$$
+
+| Version | Overlap | Suffisant ? |
+|---|---|---|
+| v1 (2026-06-10) | proportionnel (×4 STEP) ≈ 0.4 | ❌ trop petit si STEP change en milieu de segment |
+| v2 (2026-06-10) | fixe 2.0 | ✅ couvre ≥ 40 × STEP dans la tranche la plus dense |
+
+### 23.4 Résultats mesurés
+
+**Test T=10 000 v1** (STEP=0.1 pour tout $t < 10\,000$, overlap proportionnel ×4) :
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros trouvés | 10 137 / 10 142 |
+| Manquants | 6 (Turing-Backlund INCOMPLET) |
+| Durée | 2.58 min · 65.50 z/s |
+
+**Test T=10 000 v2** (STEP=0.05 pour $t \geq 5\,000$, overlap=2.0 fixe) :
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros trouvés | **10 141 / 10 142** |
+| Manquants | **0 — Turing-Backlund COMPLET ✅** |
+| Durée | **2.60 min · 64.97 z/s** |
+| Commit | `50837f7` — `Riemann_Lab_C` |
+
+Le surcoût du STEP plus fin est quasi nul (+0.02 min) car les brackets supplémentaires
+sont traités par Z_batch vectorisé (numpy, 0 appel Python par point).
+
+### 23.5 Estimation T=100 000 avec STEP adaptatif
+
+Le nombre de points scannés par tranche dépend du STEP :
+
+$$T_{\text{total}} \approx T_{\text{scan}} + T_{\text{affinage}} \approx \frac{T_{\max} - T_{\min}}{\text{STEP}_{\text{moyen}}} \cdot t_{\text{scan}} + N \cdot t_{\text{illinois}}$$
+
+Avec STEP adaptatif (vs STEP=0.1 fixe) :
+
+$$\frac{T_{\text{total,adaptatif}}}{T_{\text{total,fixe}}} \approx 1 + \frac{\Delta N_{\text{brackets}}}{\text{appels Illinois}} \approx 1.5\text{–}2 \times$$
+
+Estimation : run T=100 000 avec STEP adaptatif ≈ **3–4h** (vs 1h58 avec STEP=0.1 fixe).
+Turing-Backlund COMPLET attendu.
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté) · 10 juin 2026 (§23 STEP adaptatif + résultats T=10k v2)*

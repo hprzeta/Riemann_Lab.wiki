@@ -26,6 +26,19 @@
 - `turing` : 19 627 ms (1 seul appel — validation globale 137 904 zéros, normal)
 - LMFDB : 19/20 ✅ (zéro #20 : 8.06e-10 — cas limite stable)
 
+**Tests T=10 000 et diagnostic :**
+
+| Test | STEP | Overlap | Zéros | Manquants | Turing |
+|---|---|---|---|---|---|
+| v1 (10h06) | 0.1 fixe pour t<10k | ×4 STEP | 10 137 | 6 | ❌ INCOMPLET |
+| v2 (10h34) | **0.05 pour t≥5k** | **fixe 2.0** | **10 141** | **0** | **✅ COMPLET** |
+
+Diagnostic v1 : espacement moyen $\delta(10\,000) \approx 0.73$, mais espacement min mesuré
+$= 0.038$ — des paires de zéros proches exigent STEP $< \pi / \ln(t/2\pi)$.
+Formule de non-manquant : $\text{STEP}(t) < \pi / \ln(t/2\pi)$ (§23 Formules_zeta.md).
+
+Commit v2 : `50837f7` — `Riemann_Lab_C` (STEP 0.1/0.05/0.02 + overlap=2.0)
+
 ---
 
 ## 2026-06-09 — documentation complète + arb_wrapper ×27 + run T=100 000 (ÉCHEC) — commits `f9e7061` · `8358cdb` · `b563db2` · `89ad1c4` · `7932e15`

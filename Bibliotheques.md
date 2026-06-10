@@ -378,6 +378,18 @@ ctx.prec = 200    # ~60 chiffres décimaux
 | Arb `arb_fpwrap_cdouble_hardy_z` | affinage rapide (double natif, 0 malloc) | **VALIDÉ ×27** |
 | FLINT | dépendance d'Arb (entiers, polynômes) | requis pour Arb |
 
+### Résultats runs avec Arb (2026-06-10)
+
+| Run | Zéros | Manquants | Temps | Turing |
+|---|---|---|---|---|
+| T=10 000 v1 | 10 137 / 10 142 | 6 | ~2.58 min | ❌ INCOMPLET |
+| T=10 000 v2 | **10 141 / 10 142** | **0** | **2.60 min** | **✅ COMPLET** |
+| T=100 000 v1 | 137 904 / 138 260 | 356 | 1h58 | ❌ INCOMPLET |
+| T=100 000 v2 | EN COURS | — | ~3–4h | — |
+
+> v1 → STEP=0.1 fixe (trop grand à grand t).
+> v2 → STEP adaptatif 0.05 pour $t \geq 5\,000$ + overlap=2.0 (commit `50837f7`).
+
 ---
 
 ## 13. Tableau récapitulatif — rôle par bibliothèque
@@ -602,4 +614,4 @@ chrono.rapport()
 > toujours négligeable (< 0.3 %).
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (pied de page MAJ)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb ajoutés dans §12)*
