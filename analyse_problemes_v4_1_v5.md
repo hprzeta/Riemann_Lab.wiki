@@ -1,6 +1,9 @@
 # Analyse des problèmes v4.1 → v5
-> Auteur : hprzeta · Projet Riemann_Lab · Date : 2026-06-10
-> Branche : `Riemann_Lab_C` · Script : `compute_zeros_v4_1.py`
+
+> **Fichier :** analyse_problemes_v4_1_v5.md
+> **Dossier :** wiki racine
+> **Branche :** master (wiki)
+> **Auteur :** hprzeta · **MAJ :** 2026-06-10
 
 ---
 
@@ -77,15 +80,22 @@ Accumulation progressive au-delà, caractéristique d'un seuil de densité.
 
 ### Solution : STEP adaptatif
 
-Implémenté dans `step_pour_t(t)` — `compute_zeros_v4_1.py` (commit `50837f7`) :
+Évolution de `step_pour_t(t)` dans `compute_zeros_v4_1.py` :
 
-| Tranche $t$ | STEP | $\text{STEP}/\delta_{\min}$ mesuré |
-|---|---|---|
-| $t < 5\,000$ | 0.1 | — |
-| $t \in [5\,000, 50\,000]$ | 0.05 | $\approx 1.3$ |
-| $t > 50\,000$ | 0.02 | — |
+| Version | Formule | T=10k | T=100k |
+|---|---|---|---|
+| v1 (commit `7467731`) | paliers 0.1/0.05/0.02 | 6 manquants | 30 manquants |
+| v2 (commit `181fdd1`) | cap 0.010 pour $t \geq 5\,000$ | **0 manquant** ✅ | ×11 points de scan, ~0.5 z/s ❌ |
+| **v3 (commit `d2f62c1`)** | $\delta(t)/3$ continu, borné $[0.05;\, 0.5]$ | — | **EN COURS** ✅ |
 
-Résultat : T=10 000 v2 → **0 manquant, Turing-Backlund COMPLET**.
+La v3 retenue :
+
+$$\text{STEP}(t) = \max\!\left(0.05,\; \min\!\left(0.5,\; \frac{\delta(t)}{3}\right)\right)$$
+
+Valeurs : $\approx 0.41$ à $t=1\,000$ · $\approx 0.33$ à $t=10\,000$ · $\approx 0.22$ à $t=100\,000$.
+Nombre de points de scan : $\approx 460\,000$ pour T=100k (vs 5 000 000 avec cap 0.010 — ÷11).
+
+Résultat T=10 000 v2 (paliers 0.1/0.05/0.02) → **0 manquant, Turing-Backlund COMPLET**.
 
 ---
 
@@ -166,25 +176,38 @@ une segmentation par $N(T)$ serait parfaite mais plus coûteuse à calculer.
 
 ## 6. Résultats mesurés
 
-| Run | T | Zéros | Manquants | Durée | Turing |
-|---|---|---|---|---|---|
-| v4.1 STEP fixe | 10 000 | 10 137 | 6 | 2.58 min | INCOMPLET |
-| **v4.1 STEP adaptatif** | **10 000** | **10 141** | **0** | **2.60 min** | **COMPLET** |
-| v4.1 STEP fixe | 100 000 | 137 904 | 356 | 1h58 | INCOMPLET |
-| v4.1 STEP adaptatif | 100 000 | EN COURS | 0 attendu | ~3-4h | — |
+| Run | STEP | T | Zéros | Manquants | Durée | Turing |
+|---|---|---|---|---|---|---|
+| v4.1 STEP fixe | 0.1 | 10 000 | 10 137 | 6 | 2.58 min | INCOMPLET |
+| **v4.1+Arb STEP v1** | **0.05 (t≥5k)** | **10 000** | **10 141** | **0** | **2.60 min** | **COMPLET** ✅ |
+| v4.1 STEP fixe | 0.1 | 100 000 | 137 904 | 356 | 1h58 | INCOMPLET |
+| v4.1+Arb STEP v2 | 0.1/0.05/0.02 | 100 000 | 138 039 | 68 | 105 min | INCOMPLET |
+| **v4.1+Arb STEP v3** | **δ/3** | **100 000** | **EN COURS** | **0 attendu** | **~3–4h** | **—** |
 
-Gain v1 → v4.1+Arb : **x484** mesuré (21h → 2.60 min pour T=10 000).
+Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
 
 ---
 
 ## 7. Questions ouvertes
 
-1. **T=100 000 v2** : confirmer 0 manquant avec STEP adaptatif (run en cours).
-2. **Objectif v6** : 2-4 min pour T=100 000 — pistes :
-   - W=8 (8 cœurs via thread pool ou machine distante)
-   - Cache Z(t) vectorisé pour la détection
-   - STEP encore plus fin (0.01) avec détection par FFT locale
-3. **Odlyzko-Schönhage** : pertinent pour $T \gg 100\,000$ — réduit le coût asymptotique
+1. **STEP = δ/3 suffisant face aux paires très proches ?**
+   Gap min mesuré : 0.019 à $t = 66\,678$, soit $\delta(66678)/3 \approx 0.22$ (ratio ×11.6).
+   La condition $\text{STEP} < \delta/2$ porte sur l'espacement *moyen* ; la queue GUE peut
+   produire des gaps $\ll \delta$. **La validation Turing-Backlund du run v3 (EN COURS) tranchera.**
+
+2. **Déséquilibre workers à grand $t$.**
+   La segmentation 1/$\sqrt{t}$ équilibre le nombre de zéros mais pas le temps d'affinage
+   (Illinois croît en $O(\sqrt{t})$ par zéro). Worker 3 ($[56\,700,\; 100\,000]$) est ~4× plus lent.
+   **→ v6 : segmenter par temps estimé $N(T) \cdot \sqrt{t_{\text{moyen}}}$.**
+
+3. **Plancher de vitesse actuel : ~39 z/s cumulé (T=100k).**
+   Pistes v6 : `scan_arb.c` (détection en C pur, -context switch Python/C) · W=8 · cible ~27 min.
+
+4. **Odlyzko-Schönhage** : pertinent pour $T \gg 100\,000$ — réduit le coût asymptotique
    de $O(T^{1+\varepsilon})$ à $O(T^{1/2+\varepsilon})$ via FFT multi-évaluation.
-4. **Précision** : zéro #20 LMFDB à 8.06e-10 (cas limite stable depuis 3 runs). Investiguer
+
+5. **Précision** : zéro #20 LMFDB à 8.06e-10 (cas limite stable depuis 3 runs). Investiguer
    si c'est un zéro proche de $t = 77.14$ ou une limitation de `illinois_refine`.
+
+---
+*analyse_problemes_v4_1_v5.md · wiki racine · master · hprzeta · MAJ 2026-06-10 · 212 lignes*
