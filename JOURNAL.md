@@ -7,6 +7,35 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-09 — documentation complète + arb_wrapper ×27 + run T=100 000 (ÉCHEC) — commits `f9e7061` · `8358cdb` · `b563db2` · `89ad1c4` · `7932e15`
+
+**Résultat :** session documentation + intégration arb_wrapper sur `Riemann_Lab_C` + `Riemann_Lab_IA`. Benchmark Arb ×27 validé. Run T=100 000 lancé SANS nohup → process mort, 0 zéros produits.
+
+| Action | Commit / Résultat |
+|---|---|
+| Wiki `Formules_zeta.md` — §18 Benchmark Arb ×27 (0.77 ms vs 21.13 ms, erreur < 2.2e-16) | `f9e7061` wiki |
+| Wiki `Bibliotheques.md` — §12 mis à jour VALIDÉ ×27 (tableau paramètres + pattern arb_hardy_z) | `f9e7061` wiki |
+| Wiki `STACK.md` — Progression v1→v5 (×1 260, ~1 min vs 21h) | `f9e7061` wiki |
+| Skill `phase-c-illinois/SKILL.md` — section "Mur de latence RÉSOLU (2026-06-09)" | `8358cdb` Riemann_Lab_C |
+| `arb_wrapper.py` intégré `compute_zeros_v4_1.py` — fallbacks mpmath.siegelz → arb_hardy_z (×27) | `b563db2` Riemann_Lab_C |
+| `docs/index.html` — section PROGRESSION V1→V5 (5 cartes + tableau + 3 métriques) | `89ad1c4` Riemann_Lab_IA |
+| `scripts/ia_prompts/ia_prompts_riemann_lab_complet.md` — résultats session + prompt consolidé | `89ad1c4` Riemann_Lab_IA |
+| Merge `Riemann_Lab_IA` → `main` | `7932e15` main |
+| Sync `main` → `Riemann_Lab_C` + `Riemann_Lab_Test` | `ee3518a` C · `3dc998e` Test |
+| **Run T=100 000 lancé sans nohup** → **ÉCHEC : process mort, 0 zéros produits** | ⚠️ aucun fichier résultat |
+
+**Animations interactives (7 total) :**
+- `animation_theta.html` — 6 sections de cours (Stirling, Backlund…) — commit `411111d` IA
+- `animation_series_dirichlet.html`, `animation_produit_eulerien.html`, `animation_plan_complexe.html`, `animation_gamma.html`, `animation_distribution_zeros.html` — commit `7363241` IA
+- `animation_zeros_non_triviaux.html` — badge HR actif
+- Header SVG `header_riemann_lab.svg` déployé README + index
+
+**Benchmark Arb (speedup ×27) :** `affinage_arb.py` → 0.77 ms vs 21.13 ms mpmath.findroot — erreur < 2.2e-16 (flottant IEEE). Source : `src/benchmark/affinage_arb.py`, commit `074aef0`.
+
+**Leçon :** toujours lancer les runs longs avec `nohup … &`. Sans nohup, SIGHUP tue le process dès déconnexion du terminal.
+
+---
+
 ## 2026-06-06 — vérifications rendu GitHub (README · wiki · STACK)
 
 **Résultat :** rendu vérifié sur GitHub via WebFetch + curl HEAD. Toutes les pages sont correctes. Sidebar "Uh oh!" identifiée comme artefact JS WebFetch (inoffensif en navigateur réel).
