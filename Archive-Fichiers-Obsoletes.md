@@ -148,5 +148,13 @@ Inutile de les avoir aussi dans le projet Claude.
 
 ---
 
+## Archivage 2026-06-10
+
+| Fichier | Raison | Destination |
+|---|---|---|
+| `src/calculs/optimisation/compute_zeros_v4_1.py.bak` | Sauvegarde automatique avant patch STEP adaptatif — supersédée par commit `50837f7` | `docs/archive/` — local uniquement (`.bak` ignoré par `.gitignore`) |
+
+---
+
 *Fichiers supprimés du projet Claude uniquement — présents sur GitHub et Linux*  
-*29 mai 2026*
+*10 juin 2026*

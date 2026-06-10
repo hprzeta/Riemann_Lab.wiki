@@ -201,7 +201,7 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 
 **Runs T=100 000 :**
 - v1 (STEP=0.1 fixe) : 137 904 zéros · 1h58 · 356 manquants ❌
-- v2 (STEP adaptatif) : EN COURS · 0 manquant attendu ✅
+- v2 (STEP adaptatif) : 138 039 zéros · 105.1 min · 68 manquants ❌ — Turing INCOMPLET
 
 **Run T=10 000 v2 validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 

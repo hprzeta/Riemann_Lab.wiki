@@ -7,6 +7,25 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-10 (après-midi) — nettoyage + MAJ docs wiki + analyse run T=100 000 v2
+
+**Résultat :** Run T=100 000 v2 terminé (138 039 zéros, 68 manquants Turing). Wiki mis à jour (arbre, Home, archive, Étape-1, bonnes pratiques). Archive `compute_zeros_v4_1.py.bak`.
+
+| Action | Résultat |
+|---|---|
+| Run T=100 000 v2 (STEP adaptatif, 10h51) | 138 039 zéros · 105.1 min · 21.89 z/s |
+| Turing-Backlund T=100 000 v2 | ❌ INCOMPLET — 68 manquants (STEP 0.02 insuffisant à t ≥ 50 000) |
+| LMFDB 20 premiers | 19/20 ✅ (zéro #20 : 8.06e-10 ⚠️) |
+| Affinage illinois_C | 137 909 appels (99.9%) · 85.16 ms/appel |
+| MAJ wiki Arbre_dossiers_projet.md | Refonte complète (structure juin 2026) |
+| MAJ wiki Home.md | Stats run v2, logo header SVG |
+| MAJ wiki Archive-Fichiers-Obsoletes.md | Ajout `compute_zeros_v4_1.py.bak` |
+| MAJ wiki Étape-1 | Sections Phase C / v4.1 / v5 + tableau résultats ajoutés |
+| MAJ wiki Bonnes-Pratiques | Section "Gestion des sessions" ajoutée, note finale nettoyée |
+| Archive docs/archive/ | `compute_zeros_v4_1.py.bak` déplacé |
+
+---
+
 ## 2026-06-10 — run T=100 000 analysé + fix STEP adaptatif + test T=10 000
 
 **Résultat :** 137 904 zéros calculés (356 manquants — STEP=0.1 trop grand à grand t). Fix appliqué. GPU nvrtc error corrigé. Test T=10 000 lancé pour validation.

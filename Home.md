@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/docs/images/logo_riemann_lab.png" width="500"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/docs/images/header_riemann_lab.svg" width="600"/></p>
 
 # 🔬 Riemann_Lab — Wiki
 
@@ -65,9 +65,9 @@ Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.git
 ✅ Infrastructure   Ubuntu · Python 3.12 · mpmath · zeta_env · Phase C (libmpfr)
 ✅ Théorie          ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
 ✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
-✅ Étape 1          v4.1 — 10 141 zéros (T=10 000) en 9 min — 18.65 z/s — Turing OK
-                    Phase C Option B : Illinois C pur (98.6 % des appels à T=10 000)
-                    Run T=100 000 à lancer (~5 h, goulot O(√t))
+✅ Étape 1          v4.1 — 10 141 zéros (T=10 000) en 2.60 min — Turing COMPLET ✅
+                    Phase C Option B : illinois_C 99.9 % + Arb/FLINT ×27 vs mpmath
+                    Run T=100 000 v2 : 138 039 zéros · 105.1 min · 68 manquants ❌
 ✅ Animations       8 animations pédagogiques GitHub Pages (juin 2026, vérifiées Playwright)
 ✅ Logo SVG         Logo animé (ζ doré, ligne critique Re(s)=½, 6 zéros pulsants) — juin 2026
 ⚪ Étape 2          Visualisations avancées
@@ -101,23 +101,25 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 
 ---
 
-## 🔬 Derniers résultats — Étape 1
+## 🔬 Derniers résultats — Run T=100 000 v2 (10 juin 2026)
 
 | # | Partie imaginaire $t$ | Écart vs LMFDB |
 |---|----------------------|----------------|
-| 1 | 14.134725141734693 | 0.00e+00 ✅ |
-| 2 | 21.022039638771556 | 0.00e+00 ✅ |
-| 3 | 25.010857580145689 | 0.00e+00 ✅ |
-| 4 | 30.424876125859512 | 0.00e+00 ✅ |
-| 5 | 32.935061587739185 | 0.00e+00 ✅ |
-| 6 | 37.586178158825675 | 7.11e-15 ✅ |
-| … | V1 jusqu'à t≈432 | 206 zéros calculés. Arrêt crash overflow ❌ |
-| … | V2 totalité t=9998 | 10 142 zéros validés en 21h  ✅ |
-| … | V3 totalité t=9998 | Optimisation V2 en cours, Objectif ≈ 45 mn 🟡 |
+| 1 | 14.134725141735 | 7.46e-14 ✅ |
+| 2 | 21.022039638772 | 0.00e+00 ✅ |
+| 3 | 25.010857580145 | 2.13e-13 ✅ |
+| 4 | 30.424876125860 | 0.00e+00 ✅ |
+| 5 | 32.935061587739 | 0.00e+00 ✅ |
+| 6 | 37.586178158826 | 2.13e-14 ✅ |
+| 7 | 40.918719012148 | 8.53e-14 ✅ |
+| 8 | 43.327073280915 | 7.11e-15 ✅ |
+| 9 | 48.005150881167 | 0.00e+00 ✅ |
+| 10 | 49.773832477672 | 7.11e-15 ✅ |
+| … | T=10 000 | **10 141 zéros** — 2.60 min — Turing COMPLET ✅ |
+| … | T=100 000 v2 | **138 039 zéros** — 105.1 min — 68 manquants ❌ |
 
-> Méthode1 (V1 -> V2): Fonction Z de Hardy + affinage Illinois · `mpmath` 50 décimales. 
-
-> Méthode2 (V2 -> V3): Formule Riemann-Siegel .Parallelisation calculs .Vectorisation numpy batch · Benchmarks GPU Nvida.
+> **v4.1** : Z(t) vectorisé numpy + Illinois C/libmpfr (PREC=170) + Arb/FLINT ×27 · 4 workers · STEP adaptatif.
+> LMFDB : 19/20 à ≤ 10⁻¹⁰ · score standard Turing-Backlund.
 
 ---
 
@@ -141,4 +143,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 6 juin 2026 — cours niveaux 0→5 + 8 animations + logo SVG animé*
+*Dernière mise à jour : 10 juin 2026 — run T=100 000 v2 analysé · logo header SVG · stats mises à jour*

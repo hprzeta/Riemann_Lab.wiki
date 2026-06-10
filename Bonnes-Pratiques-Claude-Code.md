@@ -417,9 +417,9 @@ code ~/projet_zeta/claude-traitement-journalier/session_20260602_1600.md
 Si VS Code ouvre le `.log` directement → ferme-le, ouvre le `.md` à la place.
 Le `.log` n'est pas fait pour être lu dans un éditeur — c'est une archive brute.
 > **Fichier :** Bonnes-Pratiques-Claude-Code.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-03
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-10
 
-# Nouvelles sections à ajouter — session 3 juin 2026
+---
 
 ---
 
@@ -590,4 +590,32 @@ sur CPU numpy. Aucune perte de performance (Z_batch numpy est déjà très rapid
 
 ---
 
-*Sections à intégrer dans Bonnes-Pratiques-Claude-Code.md · wiki master · hprzeta · MAJ 2026-06-10*
+---
+
+## 🗂️ Gestion des sessions Claude Code
+
+### Un seul fichier session ou plusieurs ?
+
+- Un seul fichier `session_YYYYMMDD_HHMM.md` par session Claude Code (créé via `capture.sh`)
+- Ne pas créer plusieurs fichiers pour la même session
+- Ne pas confondre avec Handoff.md (état courant) et JOURNAL.md (historique)
+
+### Règle des 3 fichiers de suivi
+
+| Fichier | Rôle | Localisation |
+|---|---|---|
+| `Handoff.md` | État courant — "REPRENDRE ICI" | `handoff/` local, hors git |
+| `JOURNAL.md` | Historique daté append-only | wiki master |
+| `session_YYYYMMDD_HHMM.md` | Log automatique Claude Code | `claude-traitement-journalier/` local |
+
+### Règles de session
+
+- Toujours faire `/clear` entre deux sessions longues (évite l'auto-compact intempestif)
+- Vérifier quota `ccusage` avant session longue (5h glissantes)
+- Cache COLD = relancer depuis `~/projet_zeta/` avec `zeta` pour recharger les CLAUDE.md
+- Un `/clear` ne supprime PAS les CLAUDE.md — ils sont relus automatiquement
+- Ne pas lancer T > 300 si contexte > 40 % (règle `CLAUDE.md` racine)
+
+---
+
+*Auteur : hprzeta · Mise à jour : 10 juin 2026*

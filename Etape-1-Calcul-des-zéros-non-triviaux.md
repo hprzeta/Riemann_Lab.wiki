@@ -166,4 +166,57 @@ La v2 (21h pour T=10 000) a été intégralement optimisée en **10 corrections*
 **Statut :** ✅ Benchmarks GPU — reboot NVIDIA 
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 167 lignes*
+
+## Phase C — Optimisation v4.1 → v5
+
+### v4.1 — Illinois C/libmpfr
+
+| Propriété | Valeur |
+|---|---|
+| Fichier | `src/calculs/optimisation/compute_zeros_v4_1.py` |
+| Module C | `src/calculs/optimisation/c_modules/illinois_mpfr.c` |
+| Gain vs v2 | ×140 (9 min vs 21h pour T=10 000) |
+| Clé | $(f_a, f_b)$ pré-calculés Python → C, post-fork `.so`, PREC=170 bits |
+| Affinage | `illinois_mpfr.so` (t ≥ 300) · `mpmath.findroot` (t < 300) |
+
+**STEP adaptatif** (commit `50837f7` — 2026-06-10) :
+```python
+def step_pour_t(t):
+    if t < 5000:
+        return 0.1
+    elif t < 50000:
+        return 0.05
+    else:
+        return 0.02
+```
+
+### v5 — Arb/FLINT (arb_wrapper.py)
+
+| Propriété | Valeur |
+|---|---|
+| Fichier | `src/calculs/optimisation/arb_wrapper.py` |
+| Gain vs mpmath | ×27 (0.77 ms vs 21.13 ms — mesuré `benchmark_arb_vs_mpmath_20260609`) |
+| Clé | double natif IEEE 754, 0 allocation heap, libflint-24205715.so.21 |
+| Erreur max | < 2.2e-16 (limite machine float64) |
+
+Intégré dans `compute_zeros_v4_1.py` comme fallback Z(t) à la place de `mpmath.siegelz`.
+
+### Résultats mesurés — v4.1
+
+| Run | T | Zéros | Manquants | Temps | Turing |
+|---|---|---|---|---|---|
+| v4.1 (STEP=0.1) | 10 000 | 10 137 | 6 | 9 min | ❌ |
+| v4.1 v2 (STEP adaptatif) | 10 000 | **10 141** | **0** | **2.60 min** | ✅ |
+| v4.1 (STEP=0.1 fixe) | 100 000 | 137 904 | 356 | 1h58 | ❌ |
+| v4.1 v2 (STEP adaptatif) | 100 000 | 138 039 | 68 | 1h45 | ❌ |
+
+> T=10 000 : LMFDB 19/20 ✅ · Turing COMPLET avec STEP adaptatif
+> T=100 000 : LMFDB 19/20 ✅ · Turing INCOMPLET (68 manquants — STEP 0.02 insuffisant à grand t)
+
+**Liens :**
+- [[analyse_problemes_v4_1_v5]] — rapport détaillé v5 → v4.1
+- [[Formules_zeta]] §17 (Z(t)), §18 (benchmark Arb), §22 (STEP adaptatif)
+- [[Bibliotheques]] §12 Arb/FLINT
+
+---
+*Dernière mise à jour : 10 juin 2026 — Phase C v4.1/v5 ajoutée*

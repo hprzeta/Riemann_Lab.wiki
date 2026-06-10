@@ -1,322 +1,168 @@
+# Arbre des dossiers — Riemann_Lab
+> Structure du dépôt `~/projet_zeta/` — mise à jour : **10 juin 2026**
+
+```
 /home/riemann/projet_zeta
-├── config
-│   ├── zeros_config1.yaml
-│   └── zeros_config.yaml
-├── csv
-│   ├── T1000_V1
-│   │   ├── zeros_intermediaire.csv
-│   │   └── zeros_zeta_final.csv
-│   ├── T1000_V2
-│   │   ├── zeros_zeta_T10000_20260424_205325.csv
-│   │   └── zeros_zeta_T10000_intermediaire_20260424_205325.csv
-│   └── T10Demo
-│       └── resultats_zeta.csv
-├── docs
-│   ├── archive
-│   │   └── zeros_partiels_206.csv
-│   ├── csv
-│   │   ├── T1000_V1
-│   │   │   ├── resultats_zeta.csv
-│   │   │   └── zeros_intermediaire.csv
-│   │   └── T1000_V2
-│   │       ├── zeros_T10000_10142.csv
-│   │       └── zeros_zeta_T10000_20260424_205325.csv
-│   ├── images
-│   │   ├── T1000_V2
-│   │   │   ├── zeros_zeta_T10000_20260424_205325.png
-│   │   │   ├── zeros_zeta_T10000_etape1_Exc.png
-│   │   │   └── zeros_zeta_T10000_Exc_20260424_205325.png
-│   │   └── T10Demo
-│   │       └── zeta_demovisualisation.html
-│   ├── logs
-│   │   ├── T1000_V1
-│   │   │   └── zeros_zeta.log
-│   │   └── T1000_V2
-│   │       └── zeros_zeta_T10000_20260424_205325.log
-│   ├── animation_theta.html
-│   └── index.html
-├── images
-│   ├── T1000_V1
-│   │   └── zeros_zeta_T10000_etape1_Exc_bug-overflow.png
-│   ├── T1000_V2
-│   │   ├── zeros_zeta_T10000_20260424_205325.png
-│   │   ├── zeros_zeta_T10000_etape1_Exc.png
-│   │   └── zeros_zeta_T10000_Exc_20260424_205325.png
-│   └── T10Demo
-│       ├── zeta_demoExc.png
-│       ├── zeta_demoia1.png
-│       ├── zeta_demoia2.png
-│       ├── zeta_demomatplotRel.png
-│       ├── zeta_demoplotlyImg.png
-│       └── zeta_demoresultatsCal.png
-├── lean_projects
-├── logs
-│   ├── hwd
-│   │   └── gpu
-│   │       └── gpu_info.csv
-│   ├── T1000_V1
-│   │   └── zeros_zeta.log
-│   ├── T1000_V2
-│   │   └── zeros_zeta_T10000_20260424_205325.log
-│   └── T10Demo
-├── notebooks
-├── pdf
-│   └── optimisation
-│       └── analyse_problemes_v2_v3_phase0.pdf
-├── requirements
-│   ├── requirements_workspace.txt
-│   ├── requirements_zeta_global.txt
-│   ├── requirements_zeta_ia.txt
-│   └── requirements_zeta_system.txt
-├── Riemann_Lab.wiki
-│   ├── ✏️-exercices
-│   │   ├── 📚-cours
-│   │   │   ├── 🔢-niveau-0-prerequis.md
-│   │   │   ├── 📈-niveau-1-series.md
-│   │   │   ├── 🌀-niveau-2-analyse-complexe.md
-│   │   │   ├── 🎯-niveau-3-gamma-dirichlet.md
-│   │   │   ├── 🏆-niveau-5-expert.md
-│   │   │   └── ζ-niveau-4-zeta.md
-│   │   ├── 📝-exo-niveau-0.md
-│   │   └── 📝-exo-niveau-1.md
-│   ├── 📐-formules
-│   │   ├── 🎬-animations.md
-│   │   └── 📋-formulaire-zeta.md
-│   ├── arbre_dossiers_projet.md
-│   ├── Étape-1-–-Calcul-des-zéros-non-triviaux.md
-│   ├── 🧭-Guide-Git-GitHub.md
-│   ├── 🖥️-Guide-VSCode-Bonnes-Pratiques.md
-│   ├── handoff.md
-│   ├── Home.md
-│   ├── 🔬-Interprétation-des-résultats-de-tests.md
-│   ├── 📋-methode.md
-│   ├── 🗺️-parcours-complet.md
-│   ├── 📚-Partie-1-_-La-Théorie-Étape 1.md
-│   ├── Phase-Optimisation-_-compute_zeros_v3.md
-│   ├── 📐-Tableau-Symboles-Mathématiques.md
-│   └── 🧮-WIKI‐-Projet-Zêta.md
-├── scripts
-│   ├── install_zeta_complete.sh
-│   ├── monitor2.sh
-│   ├── requirements_zeta.sh
-│   ├── run_computation.sh
-│   └── setup_ollama_final.sh
-├── src
-│   ├── calculs
-│   │   ├── optimisation
-│   │   │   ├── calculs
-│   │   │   │   ├── benchmark_20260513_204249
-│   │   │   │   │   └── zeros_cpu_20260513_204249.csv
-│   │   │   │   ├── benchmark_20260513_204252
-│   │   │   │   │   └── zeros_batch_cpu_20260513_204252.csv
-│   │   │   │   ├── benchmark_20260513_204259
-│   │   │   │   │   └── zeros_batch_gpu_20260513_204259.csv
-│   │   │   │   ├── benchmark_20260513_210949
-│   │   │   │   │   └── zeros_cpu_20260513_210949.csv
-│   │   │   │   ├── benchmark_20260513_210951
-│   │   │   │   │   └── zeros_batch_cpu_20260513_210951.csv
-│   │   │   │   ├── benchmark_20260513_210956
-│   │   │   │   │   └── zeros_batch_gpu_20260513_210956.csv
-│   │   │   │   ├── benchmark_20260513_213332
-│   │   │   │   │   └── zeros_cpu_20260513_213332.csv
-│   │   │   │   ├── benchmark_20260513_214839
-│   │   │   │   │   └── zeros_batch_cpu_20260513_214839.csv
-│   │   │   │   ├── benchmark_20260516_143725
-│   │   │   │   │   └── zeros_batch_gpu_20260516_143725.csv
-│   │   │   │   ├── benchmark_20260516_143905
-│   │   │   │   │   └── zeros_batch_cpu_20260516_143905.csv
-│   │   │   │   ├── benchmark_20260516_160449
-│   │   │   │   │   └── zeros_batch_cpu_20260516_160449.csv
-│   │   │   │   ├── benchmark_20260516_173942
-│   │   │   │   │   └── zeros_batch_gpu_20260516_173942.csv
-│   │   │   │   ├── benchmark_20260516_180214
-│   │   │   │   │   └── zeros_batch_cpu_20260516_180214.csv
-│   │   │   │   ├── v3_T10000_20260510_210550
-│   │   │   │   │   ├── zeros_parallel_T10000_20260510_210550.csv
-│   │   │   │   │   ├── zeros_v3_T10000_20260510_210550.csv
-│   │   │   │   │   └── zeros_v3_T10000_20260510_210550.png
-│   │   │   │   ├── v3_T10000_20260516_230419
-│   │   │   │   │   ├── execution_v3_T10000_20260516_230419.log
-│   │   │   │   │   ├── zeros_parallel_T10000_20260516_230419.csv
-│   │   │   │   │   ├── zeros_v3_T10000_20260516_230419.csv
-│   │   │   │   │   └── zeros_v3_T10000_20260516_230419.png
-│   │   │   │   ├── v3_T10000_20260517_001316
-│   │   │   │   │   ├── execution_v3_T10000_20260517_001316.log
-│   │   │   │   │   ├── zeros_parallel_T10000_20260517_001316.csv
-│   │   │   │   │   ├── zeros_v3_T10000_20260517_001316.csv
-│   │   │   │   │   └── zeros_v3_T10000_20260517_001316.png
-│   │   │   │   ├── v3_T10000_20260517_023027
-│   │   │   │   │   ├── execution_v3_T10000_20260517_023027.log
-│   │   │   │   │   ├── zeros_parallel_T10000_20260517_023027.csv
-│   │   │   │   │   ├── zeros_v3_T10000_20260517_023027.csv
-│   │   │   │   │   └── zeros_v3_T10000_20260517_023027.png
-│   │   │   │   ├── v3_T1000_20260510_204344
-│   │   │   │   │   ├── zeros_parallel_T1000_20260510_204344.csv
-│   │   │   │   │   ├── zeros_v3_T1000_20260510_204344.csv
-│   │   │   │   │   └── zeros_v3_T1000_20260510_204344.png
-│   │   │   │   ├── v3_T1000_20260511_210552
-│   │   │   │   │   ├── execution_v3_T1000_20260511_210552.log
-│   │   │   │   │   ├── zeros_parallel_T1000_20260511_210552.csv
-│   │   │   │   │   ├── zeros_v3_T1000_20260511_210552.csv
-│   │   │   │   │   └── zeros_v3_T1000_20260511_210552.png
-│   │   │   │   └── v3_T1000_20260511_212709
-│   │   │   │       ├── execution_v3_T1000_20260511_212709.log
-│   │   │   │       ├── zeros_parallel_T1000_20260511_212709.csv
-│   │   │   │       ├── zeros_v3_T1000_20260511_212709.csv
-│   │   │   │       └── zeros_v3_T1000_20260511_212709.png
-│   │   │   ├── no batch_version
-│   │   │   │   ├── parallel_scanner.py
-│   │   │   │   └── riemann_siegel.py
-│   │   │   ├── __pycache__
-│   │   │   │   ├── parallel_scanner.cpython-312.pyc
-│   │   │   │   ├── riemann_siegel_batch.cpython-312.pyc
-│   │   │   │   ├── riemann_siegel.cpython-312.pyc
-│   │   │   │   ├── theta_rapide.cpython-312.pyc
-│   │   │   │   └── turing_validation.cpython-312.pyc
-│   │   │   ├── benchmark_15min.py
-│   │   │   ├── compute_zeros_v3.py
-│   │   │   ├── __init__.py
-│   │   │   ├── parallel_scanner.py
-│   │   │   ├── riemann_siegel_batch.py
-│   │   │   ├── theta_rapide.py
-│   │   │   └── turing_validation.py
-│   │   ├── __pycache__
-│   │   │   ├── __init__.cpython-312.pyc
-│   │   │   └── zeros_finder.cpython-312.pyc
-│   │   ├── calcul_zeta.py
-│   │   ├── compute_zeros_v1.py
-│   │   ├── compute_zeros_v2.py
-│   │   ├── demo_complete.py
-│   │   ├── __init__.py
-│   │   ├── verification.py
-│   │   └── zeros_finder.py
-│   ├── ia
-│   │   ├── ia_zeta.py
-│   │   └── __init__.py
-│   ├── monitoring
-│   │   ├── logger_config1.py
-│   │   └── logger_config.py
-│   ├── __pycache__
-│   │   ├── __init__.cpython-312.pyc
-│   │   └── main.cpython-312.pyc
-│   ├── tests
-│   │   ├── archive
-│   │   │   ├── interpreation_test_A
-│   │   │   │   └── T40zero
-│   │   │   │       ├── zeros_zeta_Exec_T40_20260421_190821.png
-│   │   │   │       ├── zeros_zeta_T40_20260421_190235.csv
-│   │   │   │       └── zeros_zeta_T40_20260421_190235.png
-│   │   │   ├── output_A
-│   │   │   │   ├── riemann_zeros.csv
-│   │   │   │   └── zeros_riemann.png
-│   │   │   ├── zeros_zeta.csv
-│   │   │   ├── zeros_zeta.png
-│   │   │   ├── zeros_zeta_T10000_20260419_054831.csv
-│   │   │   ├── zeros_zeta_T10000_20260419_054831.png
-│   │   │   ├── zeros_zeta_T10000_20260419_054845.csv
-│   │   │   ├── zeros_zeta_T10000_20260419_054845.png
-│   │   │   ├── zeros_zeta_T1000_20260422_004434.csv
-│   │   │   ├── zeros_zeta_T1000_20260422_004434.png
-│   │   │   ├── zeros_zeta_T1000_20260422_005133.csv
-│   │   │   ├── zeros_zeta_T1000_20260422_005133.png
-│   │   │   ├── zeros_zeta_T1000_20260422_005234.csv
-│   │   │   ├── zeros_zeta_T1000_20260422_005234.png
-│   │   │   ├── zeros_zeta_T1000_20260422_005308.csv
-│   │   │   ├── zeros_zeta_T1000_20260422_005308.png
-│   │   │   ├── zeros_zeta_T100_20260419_014945.csv
-│   │   │   ├── zeros_zeta_T100_20260419_014945.png
-│   │   │   ├── zeros_zeta_T20000_20260419_055346.csv
-│   │   │   ├── zeros_zeta_T20000_20260419_055346.png
-│   │   │   ├── zeros_zeta_T200_20260421_185331.csv
-│   │   │   ├── zeros_zeta_T200_20260421_185331.png
-│   │   │   ├── zeros_zeta_T20_20260419_014813.csv
-│   │   │   ├── zeros_zeta_T20_20260421_190155.csv
-│   │   │   ├── zeros_zeta_T40_20260421_190235.csv
-│   │   │   ├── zeros_zeta_T40_20260421_190235.png
-│   │   │   ├── zeros_zeta_T500_20260419_054055.csv
-│   │   │   ├── zeros_zeta_T500_20260419_054055.png
-│   │   │   ├── zeros_zeta_T500_20260422_000359.csv
-│   │   │   ├── zeros_zeta_T500_20260422_000359.png
-│   │   │   ├── zeros_zeta_T500_20260422_003253.csv
-│   │   │   └── zeros_zeta_T500_20260422_003253.png
-│   │   ├── cours
-│   │   │   ├── exo2_rotation_theta.png
-│   │   │   ├── n0_animation_cerle.py
-│   │   │   ├── n0_animation_eitheta_t_cerle.py
-│   │   │   ├── n0_complexe_exemple.py
-│   │   │   ├── n1_animation_approxim_taylor.py
-│   │   │   ├── n1_animation_convergence_zeta_2.py
-│   │   │   ├── n1_animation_ exploration_zeta.py
-│   │   │   ├── n1_animation_suite.py
-│   │   │   ├── n1_animation_vitesse_convergence_zeta_2.py
-│   │   │   ├── n2_animation_intégration_ numérique_contour .py
-│   │   │   ├── n2_animation_vérif_conditions_ Cauchy-Riemann.py
-│   │   │   ├── n2_animation_visualisation_gama.py
-│   │   │   ├── n2_ Prolongement_série.py
-│   │   │   ├── n2_visualisation du prolongement.py
-│   │   │   ├── n2_visualisation_zeta_sur_tout_C.py
-│   │   │   ├── n3_ Produit_eulériene.py
-│   │   │   ├── n3_ visualisation_produit_ eulérien_et_convergence.py
-│   │   │   ├── n3_ visualisation_transformée_Mellin.py
-│   │   │   ├── n3_ visualisation_vérification_equation_fonctionnelle.py
-│   │   │   ├── n4_visualisation_calcul _et_tracé_ de_ Z.py
-│   │   │   ├── n4_visualisation_densité_et _répartition_ zéros.py
-│   │   │   ├── n4_visualisation_formule de Riemann-Siegel_recherche_de_ zéros.py
-│   │   │   ├── n4_visualisation_visualisation_des_zéros.py
-│   │   │   ├── n5_visualisation_calcul_fonctions_L .py
-│   │   │   ├── n5_visualisation_formule _explicite_ reconstruction_de_Phy.py
-│   │   │   ├── n5_visualisation_PRNG_ test_uniformité.py
-│   │   │   ├── n5_visualisation_statistiques_ GUE_vs_ zéros_zeta.py
-│   │   │   ├── niveau0_cercle_unite.png
-│   │   │   ├── niveau1_suites.png
-│   │   │   ├── niveau1_taylor_euler.png
-│   │   │   ├── niveau1_zeta2_convergence.png
-│   │   │   ├── niveau1_zeta_exploration.png
-│   │   │   ├── niveau2_holomorphie.png
-│   │   │   ├── niveau2_prolongement.png
-│   │   │   ├── niveau2_zeta_bande_critique.png
-│   │   │   ├── niveau3_gamma.png
-│   │   │   ├── niveau3_xi.png
-│   │   │   ├── niveau4_hardy_Z.png
-│   │   │   ├── niveau4_riemann_siegel.png
-│   │   │   ├── niveau4_zeros.png
-│   │   │   └── niveau5_gue_montgomery.png
-│   │   ├── deep_dev
-│   │   ├── interpreation_test
-│   │   │   └── T40zero
-│   │   │       ├── zeros_zeta_Exec_T40_20260421_190821.png
-│   │   │       ├── zeros_zeta_T40_20260421_190235.csv
-│   │   │       └── zeros_zeta_T40_20260421_190235.png
-│   │   ├── kimi_dev
-│   │   │   └── src
-│   │   │       ├── parallel_scanner.py
-│   │   │       ├── riemann_siegel.py
-│   │   │       └── turing_validation.py
-│   │   ├── output
-│   │   │   ├── riemann_zeros.csv
-│   │   │   └── zeros_riemann.png
-│   │   ├── perplex_dev
-│   │   │   └── src
-│   │   ├── compute_zeros_test_error1_corr1.py
-│   │   ├── compute_zeros_test_error1.py
-│   │   ├── compute_zeros_test_error2.py
-│   │   ├── factorielle_ gamma_ zeta .py
-│   │   └── prng_zeta_aleatoire.py
-│   ├── utils
-│   │   ├── config_loader1.py
-│   │   ├── config_loader.py
-│   │   ├── cpu_temp_monitor.py
-│   │   ├── __init__.py
-│   │   ├── nohup.out
-│   │   └── transform_svg_to_png.py
-│   ├── visualisation
-│   │   ├── plots1.py
-│   │   └── plots.py
-│   ├── __init__.py
-│   └── main.py
-├── CLAUDE.md
+├── .claude/
+│   ├── settings.local.json
+│   └── skills/
+│       ├── phase-c-illinois/           ← skill Phase C (libmpfr, Illinois C)
+│       ├── riemann-code-review/        ← skill revue de code Python/C
+│       ├── riemann-lab/                ← skill principal (KaTeX, wiki, Python, Git)
+│       └── riemann-security-review/    ← skill audit sécurité
+│
+├── calculs/                            ← résultats de runs (csv, png, log)
+│   ├── v4_1_T100000_20260610_073115/   ← run T=100k v1 (137 904 zéros)
+│   ├── v4_1_T100000_20260610_105148/   ← run T=100k v2 (138 039 zéros)
+│   ├── v4_1_T10000_20260610_100617/    ← test T=10k v1 (10 137 zéros)
+│   ├── v4_1_T10000_20260610_103409/    ← test T=10k v2 (10 141 zéros ✅)
+│   ├── v4_1_T1000_20260602_163940/
+│   ├── v4_1_T1000_20260606_185648/
+│   ├── v4_1_T300_20260602_162919/
+│   └── v5_T650_*/                      (anciens runs v5 prototypage)
+│
+├── claude-traitement-journalier/       ← hors git (.gitignore)
+│   └── session_YYYYMMDD_HHMM.{log,md} ← logs sessions Claude Code
+│
+├── config/
+│   └── zeros_config.yaml
+│
+├── csv/                                ← anciens CSV (pré-v4)
+│   ├── T1000_V1/
+│   └── T1000_V2/
+│
+├── docs/                               ← GitHub Pages (branch Riemann_Lab_IA)
+│   ├── archive/
+│   │   ├── csv_anciens/
+│   │   ├── python_obsoletes/
+│   │   └── scripts_shell/
+│   ├── csv/
+│   │   ├── T1000_V1/
+│   │   └── T1000_V2/
+│   ├── images/
+│   │   ├── header_riemann_lab.svg      ← logo animé (GitHub Pages / wiki)
+│   │   ├── logo_riemann_lab.png        ← logo PNG statique (README)
+│   │   ├── logo_riemann_lab.svg
+│   │   ├── T1000_V2/
+│   │   └── T10Demo/
+│   ├── logs/
+│   │   └── T1000_V2/
+│   ├── animation_distribution_zeros.html
+│   ├── animation_gamma.html
+│   ├── animation_mur_latence.html
+│   ├── animation_plan_complexe.html
+│   ├── animation_produit_eulerien.html
+│   ├── animation_series_dirichlet.html
+│   ├── animation_theta.html
+│   ├── animation_zeros_non_triviaux.html
+│   └── index.html                      ← GitHub Pages principal
+│
+├── handoff/                            ← hors git (local uniquement)
+│   └── Handoff.md                      ← état courant ("REPRENDRE ICI")
+│
+├── logs/
+│   ├── archive/
+│   │   └── run_T100000_20260610_073009.log
+│   ├── benchmark_arb_latest.log
+│   ├── benchmark_arb_vs_mpmath_20260609_202356.log
+│   ├── run_T100000_20260610_073106.log
+│   ├── run_T100000_v2_20260610_105132.log
+│   ├── run_T10000_test_20260610_100553.log
+│   ├── run_T10000_v2_20260610_103348.log
+│   ├── T1000_V1/
+│   └── T1000_V2/
+│
+├── pdf/
+│   ├── cours/
+│   │   ├── niveau-0-prerequis.pdf … niveau-5-expert.pdf
+│   │   ├── Bibliotheques.pdf
+│   │   └── Formules_zeta.pdf
+│   └── optimisation/
+│       ├── analyse_problemes_v2_v3_phase0.pdf
+│       ├── analyse_problemes_v3_v4.pdf
+│       └── Riemann_Lab_Optimisation.pdf
+│
+├── requirements/
+│   ├── requirements_workspace.txt
+│   ├── requirements_zeta_global.txt
+│   ├── requirements_zeta_ia.txt
+│   └── requirements_zeta_system.txt
+│
+├── Riemann_Lab.wiki/                   ← wiki (dépôt séparé — master)
+│   └── [voir wiki GitHub — Handoff, JOURNAL, STACK, Étape-1…]
+│
+├── scripts/
+│   ├── ia_prompts/
+│   │   └── ia_prompts_riemann_lab_complet.md
+│   ├── zeta_run.sh                     ← run standard (turbo_on → calcul → turbo_off)
+│   ├── zeta_turbo_off.sh               ← restaure CPU governor + swappiness
+│   ├── zeta_turbo_on.sh                ← mode perf. (+15–30 % calcul)
+│   ├── capture.sh                      ← log sessions Claude Code → .md
+│   ├── build_pdf_riemann.sh
+│   ├── gen_arbre.sh
+│   └── [autres scripts utilitaires]
+│
+├── src/
+│   ├── benchmark/
+│   │   └── affinage_arb.py             ← benchmark Arb ×27 (2026-06-09)
+│   ├── calculs/
+│   │   ├── optimisation/
+│   │   │   ├── c_modules/
+│   │   │   │   ├── illinois_mpfr.c     ← affinage Illinois C/libmpfr PREC=170
+│   │   │   │   ├── illinois_mpfr.h
+│   │   │   │   ├── illinois_mpfr.so    ← .so compilé (post-fork, ctypes)
+│   │   │   │   ├── z_function.c
+│   │   │   │   ├── z_function.h
+│   │   │   │   ├── Makefile
+│   │   │   │   ├── CLAUDE.md           ← règles C/libmpfr
+│   │   │   │   └── test_illinois.py
+│   │   │   ├── arb_wrapper.py          ← Arb/FLINT ×27 vs mpmath
+│   │   │   ├── compute_zeros_v2.py     ← référence (21h) — NE PAS MODIFIER
+│   │   │   ├── compute_zeros_v3.py     ← orchestrateur Phase 0
+│   │   │   ├── compute_zeros_v4.py     ← Phase C hybride — NE PAS MODIFIER
+│   │   │   ├── compute_zeros_v4_1.py   ← ACTIF (STEP adaptatif + Arb + Illinois C)
+│   │   │   ├── compute_zeros_v5.py     ← Voie B pure — NE PAS MODIFIER
+│   │   │   ├── parallel_scanner.py
+│   │   │   ├── riemann_siegel_batch.py ← Z(t) vectorisé numpy + GPU fallback
+│   │   │   ├── riemann_siegel.py       (no batch_version/)
+│   │   │   ├── theta_rapide.py
+│   │   │   ├── turing_validation.py
+│   │   │   └── CLAUDE.md               ← règles Illinois, ctypes, précision
+│   │   └── calcul_zeta.py, compute_zeros_v1.py…
+│   ├── ia/
+│   │   └── prompts/
+│   ├── monitoring/
+│   │   └── logger_config1.py
+│   ├── tests/
+│   │   ├── archive/
+│   │   └── cours/                      ← scripts pédagogiques n0–n5
+│   └── utils/
+│
+├── zeta_env/                           ← venv Python 3.12 (ne pas committer)
+│
+├── CLAUDE.md                           ← règles permanentes projet ⭐
 ├── CONTRIBUTING.md
 └── README.md
+```
+
+## Notes
+
+| Symbole | Signification |
+|---|---|
+| `←` | Nouveau depuis mai/juin 2026 ou remarque importante |
+| `⭐` | Fichier clé à lire en priorité |
+| hors git | Présent sur Linux mais ignoré par `.gitignore` |
+
+## Fichiers hors git (.gitignore)
+
+| Fichier | Raison |
+|---|---|
+| `zeta_env/` | venv — trop lourd |
+| `claude-traitement-journalier/` | logs sessions (personnel) |
+| `handoff/` | état courant (local) |
+| `.mcp.json` | tokens secrets |
+| `__pycache__/` | bytecode Python |
+| `*.pyc` | bytecode compilé |
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 322 lignes*
+*Arbre_dossiers_projet.md · wiki master · hprzeta · MAJ 10 juin 2026*
