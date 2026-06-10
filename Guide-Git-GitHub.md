@@ -450,4 +450,42 @@ git log --oneline -2 -- Handoff.md      # le commit attendu touche-t-il bien ce 
 ```
 
 ---
-*Guide personnel — hprzeta / projet_zeta — mis à jour le 1ᵉʳ juin 2026*
+
+## 📋 Leçons sessions 09–10 juin 2026
+
+### Handoff.md — local uniquement
+
+`Handoff.md` est **local uniquement** (`~/projet_zeta/handoff/`), jamais dans le wiki,
+jamais dans `docs/`. Vérifier l'absence de doublon :
+
+```bash
+ls ~/projet_zeta/docs/handoff/Handoff.md 2>/dev/null  # ne doit PAS exister
+ls ~/projet_zeta/Riemann_Lab.wiki/Handoff.md 2>/dev/null  # ne doit PAS exister
+```
+
+### Lister fichiers modifiés par date
+
+```bash
+find . -name "*.md" -printf "%TY-%Tm-%Td %TH:%TM  %p\n" | sort -r | head -20
+```
+
+### Vérifier .gitignore sur CHAQUE branche
+
+```bash
+git check-ignore -v logs/*.log   # vérifier avant tout git add -A
+```
+
+Un fichier ignoré sur `main` peut ne pas l'être sur `Riemann_Lab_C`. Toujours vérifier
+sur la branche active.
+
+### Après un run : archiver immédiatement
+
+```bash
+# Créer dossier de résultat
+mkdir -p calculs/vX_TYYY_YYYYMMDD_HHMMSS/
+cp logs/run_T*.log calculs/vX_TYYY_YYYYMMDD_HHMMSS/
+cp calculs/vX_TYYY_YYYYMMDD_HHMMSS/*.csv .  # copie de sécurité
+```
+
+---
+*Guide personnel — hprzeta / projet_zeta — mis à jour le 1ᵉʳ juin 2026 · 10 juin 2026 (leçons sessions 09-10)*

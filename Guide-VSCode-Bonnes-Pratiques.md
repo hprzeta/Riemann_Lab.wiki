@@ -180,4 +180,46 @@ git push origin master
 ```
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 183 lignes*
+
+## 📋 Leçons sessions 09–10 juin 2026
+
+### Extension PDF
+
+```bash
+# Installer l'extension PDF si les PDF n'affichent rien
+code --install-extension tomoki1207.pdf
+# Puis : Ctrl+Shift+P → "Reload Window"
+```
+
+### PNG/images
+
+Les PNG s'affichent nativement dans VS Code. Si l'affichage est blanc : fichier corrompu
+(vérifier `file image.png` ou régénérer).
+
+### Raccourcis essentiels
+
+| Raccourci | Action |
+|---|---|
+| `F11` | Plein écran toggle |
+| `Ctrl+Shift+P` → "Reload Window" | Recharger VS Code après installation d'extension |
+| `Super+H` | Minimiser la fenêtre Ubuntu |
+| `F4` (dans htop) | Filtrer par nom de processus (ex: `compute_zeros`) |
+
+### tmux — raccourcis utiles
+
+| Raccourci | Action |
+|---|---|
+| `Ctrl+b d` | Détacher le panneau (run continue en arrière-plan) |
+| `Ctrl+b [` | Mode scroll — `q` pour quitter |
+| `Ctrl+b z` | Zoom sur le panneau actif |
+| `Ctrl+b [` → `Espace` → sélection → `Entrée` | Copier du texte dans tmux |
+| `Ctrl+b ]` | Coller le texte copié |
+
+```bash
+# Activer la souris dans tmux (scroll + clic)
+echo "set -g mouse on" >> ~/.tmux.conf
+tmux source-file ~/.tmux.conf
+```
+
+---
+*Dernière mise à jour : 22 mai 2026 · 10 juin 2026 (leçons sessions 09-10 — PDF, tmux, raccourcis) — ~220 lignes*

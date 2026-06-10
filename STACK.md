@@ -192,11 +192,14 @@ npx flowise start   # http://localhost:3000
 | v2 | 2h | ×10 | Illinois + Z(t) | $Z(t) = e^{i\theta(t)}\zeta(\frac{1}{2}+it)$ · bracket Illinois |
 | v3 | 45min | ×28 | Parallèle W=4 | T/W par worker · post-fork .so · N(T) corrigé |
 | v4.1 | 9min | ×140 | Illinois C/libmpfr | `illinois_mpfr.c` · $(f_a, f_b)$ pré-calculés Python→C |
-| **v5** | **~1min** | **×1 260** | **Arb hardy_z** | `arb_fpwrap_cdouble_hardy_z` · double natif, 0 malloc |
+| **v4.1+Arb** | **~15min** | **×84** | **Arb hardy_z** | `arb_fpwrap_cdouble_hardy_z` · double natif, 0 malloc |
 
-Gain total v1→v5 : ×1 260
-Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms)
-Zéros validés : 10 142 — Turing-Backlund COMPLET, LMFDB 19/20
+> ×84 mesuré sur le run T=100 000 (2026-06-10 · 99.35 min · 137 904 zéros).
+> Estimation v1 à T=100 000 ≈ 138h · gain mesuré = 138h / 99.35 min ≈ ×84.
+
+Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpmath_20260609`)
+Zéros validés : 137 904 (T=100 000, 356 manquants — STEP=0.1 trop grand, fix appliqué)
+Zéros validés (T=10 000) : 10 142 — Turing-Backlund COMPLET, LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5 ajoutée) · STACK.md · ~200 lignes · logo PNG*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5 ajoutée) · 10 juin 2026 (×84 mesuré T=100k, fix STEP) · STACK.md · ~205 lignes · logo PNG*

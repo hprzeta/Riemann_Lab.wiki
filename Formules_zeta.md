@@ -1221,4 +1221,4 @@ Illinois converge à `tol=1e-12` — précision double largement suffisante.
 **Module :** `src/calculs/optimisation/arb_wrapper.py` (commit `b563db2`)
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté) · 10 juin 2026 (pied de page MAJ)*

@@ -7,6 +7,27 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-10 — run T=100 000 analysé + fix STEP adaptatif + test T=10 000
+
+**Résultat :** 137 904 zéros calculés (356 manquants — STEP=0.1 trop grand à grand t). Fix appliqué. GPU nvrtc error corrigé. Test T=10 000 lancé pour validation.
+
+| Action | Résultat |
+|---|---|
+| Lecture logs `execution_v4_1_T100000_20260610_073115.log` | 99.35 min · 23.14 z/s · STEP=0.1 fixe |
+| Analyse Turing-Backlund | 356 manquants — tous à T > 29 126 (STEP trop grand) |
+| Fix `compute_zeros_v4_1.py` — `step_pour_t()` | STEP 0.1/0.05/0.02 selon tranche t |
+| Fix `compute_zeros_v4_1.py` — `_partitionner_adaptatif()` | Segmentation 1/√t — charge équilibrée entre workers |
+| Fix `riemann_siegel_batch.py` — GPU nvrtc | Détection CC < 6.0 → forcer CPU numpy (GTX 960M sm_50 déprécié CUDA 12.x) |
+| Création `scripts/zeta_turbo_on.sh` + `off.sh` + `zeta_run.sh` | Scripts absents retrouvés + recréés |
+| Test T=10 000 lancé avec `nohup` | PID 210280 · log `run_T10000_test_20260610_100553.log` |
+
+**Profil run T=100 000 :**
+- `illinois_C` : 76.3 % du temps — 137 770 appels à 132 ms/appel (coût O(√t) attendu)
+- `turing` : 19 627 ms (1 seul appel — validation globale 137 904 zéros, normal)
+- LMFDB : 19/20 ✅ (zéro #20 : 8.06e-10 — cas limite stable)
+
+---
+
 ## 2026-06-09 — documentation complète + arb_wrapper ×27 + run T=100 000 (ÉCHEC) — commits `f9e7061` · `8358cdb` · `b563db2` · `89ad1c4` · `7932e15`
 
 **Résultat :** session documentation + intégration arb_wrapper sur `Riemann_Lab_C` + `Riemann_Lab_IA`. Benchmark Arb ×27 validé. Run T=100 000 lancé SANS nohup → process mort, 0 zéros produits.

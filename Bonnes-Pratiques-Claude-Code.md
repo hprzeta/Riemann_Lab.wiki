@@ -536,4 +536,58 @@ git push origin Riemann_Lab_IA
 
 ---
 
-*Sections à intégrer dans Bonnes-Pratiques-Claude-Code.md · wiki master · hprzeta · MAJ 2026-06-03*
+---
+
+## 📋 Leçons sessions 09–10 juin 2026
+
+### Runs de calcul
+
+- **Toujours utiliser `nohup` + `printf "T\nO\n"`** pour les runs interactifs en arrière-plan.
+  Sans nohup, SIGHUP tue le process dès déconnexion du terminal → 0 résultats.
+  ```bash
+  printf "100000\nO\n" | nohup python src/calculs/optimisation/compute_zeros_v4_1.py \
+    > logs/run_T100000.log 2>&1 &
+  ```
+- **Ne jamais fermer VS Code** pendant un run sans nohup préalable.
+- **`zeta_turbo_on.sh` obligatoire** avant tout run (règle `CLAUDE.md`) → +15–30 % calcul.
+- **`zeta_turbo_off.sh` obligatoire** après tout run → restaure CPU governor + swappiness.
+
+### Gestion du contexte Claude
+
+- **`/clear`** quand le contexte > 50k tokens ou que le cache est COLD (ralentissement notable).
+- **Vérifier quota 7j** avant session longue : `ccusage` (coût/session, limite API).
+- Contexte > 40 % → ne pas lancer de runs T > 300.
+
+### STEP adaptatif — règle obligatoire depuis 2026-06-10
+
+Espacement moyen entre zéros ≈ $2\pi / \ln(t/2\pi)$ :
+
+| Tranche t | Espacement moyen | STEP imposé |
+|---|---|---|
+| t < 10 000 | ~0.39 | 0.1 |
+| 10 000 ≤ t < 50 000 | ~0.28 | 0.05 |
+| t ≥ 50 000 | ~0.21 | 0.02 |
+
+STEP=0.1 fixe à T=100 000 → 356 zéros manquants (0.26 %). Fix dans `step_pour_t()`.
+
+### Segmentation 1/√t
+
+Sans segmentation adaptative, Worker 3 ([75k, 100k]) traite ~2× plus de zéros que Worker 0
+([14, 25k]) → déséquilibre de charge. Solution : `_partitionner_adaptatif()` dans
+`compute_zeros_v4_1.py` (partition uniforme de l'axe √t).
+
+### GPU nvrtc (GTX 960M / CUDA 12.x)
+
+`nvrtc: error: invalid value for --gpu-architecture` → sm_50 déprécié dans CUDA 12.x.
+Fix dans `riemann_siegel_batch.py` : détecter `cc_major < 6` → basculer automatiquement
+sur CPU numpy. Aucune perte de performance (Z_batch numpy est déjà très rapide).
+
+### Suivi de progression
+
+- Log progression 1000 zéros par worker : `[Worker X] zéro #N à t=... — Xs`
+- `tail -f logs/run_T*.log` toutes les 5 min pour vérifier l'avancement.
+- `htop` → F4 + `compute_zeros` pour filtrer les processus.
+
+---
+
+*Sections à intégrer dans Bonnes-Pratiques-Claude-Code.md · wiki master · hprzeta · MAJ 2026-06-10*
