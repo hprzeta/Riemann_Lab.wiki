@@ -380,15 +380,17 @@ ctx.prec = 200    # ~60 chiffres décimaux
 
 ### Résultats runs avec Arb (2026-06-10)
 
-| Run | Zéros | Manquants | Temps | Turing |
-|---|---|---|---|---|
-| T=10 000 v1 | 10 137 / 10 142 | 6 | ~2.58 min | ❌ INCOMPLET |
-| T=10 000 v2 | **10 141 / 10 142** | **0** | **2.60 min** | **✅ COMPLET** |
-| T=100 000 v1 | 137 904 / 138 260 | 356 | 1h58 | ❌ INCOMPLET |
-| T=100 000 v2 | EN COURS | — | ~3–4h | — |
+| Run | STEP | Zéros | Manquants | Temps | Turing |
+|---|---|---|---|---|---|
+| T=10 000 v1 | 0.1 fixe | 10 137 / 10 142 | 6 | ~2.58 min | ❌ INCOMPLET |
+| T=10 000 v2 | 0.05 pour t≥5k | **10 141 / 10 142** | **0** | **2.60 min** | **✅ COMPLET** |
+| T=100 000 v1 | 0.1 fixe | 137 904 / 138 069 | 356 | 1h58 | ❌ INCOMPLET |
+| T=100 000 v2 | 0.1/0.05/0.02 adaptatif | 138 039 / 138 069 | 68 | 105.1 min | ❌ INCOMPLET |
+| **T=100 000 v3** | **0.05/0.010** | **EN COURS** | **—** | **~3–4h** | **attendu ✅** |
 
 > v1 → STEP=0.1 fixe (trop grand à grand t).
-> v2 → STEP adaptatif 0.05 pour $t \geq 5\,000$ + overlap=2.0 (commit `50837f7`).
+> v2 → STEP adaptatif 0.1/0.05/0.02 + overlap=2.0 (commit `50837f7`) — STEP=0.02 insuffisant à t≥50k.
+> v3 → STEP adaptatif 0.05/0.010 (commit `181fdd1`) — lancé 2026-06-10 16h42.
 
 ---
 
@@ -614,4 +616,4 @@ chrono.rapport()
 > toujours négligeable (< 0.3 %).
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb ajoutés dans §12)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12 : v2 terminé 68 manquants, v3 0.05/0.010 EN COURS)*

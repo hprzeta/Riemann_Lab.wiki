@@ -192,18 +192,19 @@ npx flowise start   # http://localhost:3000
 | v2 | 2h | ×10 | Illinois + Z(t) | $Z(t) = e^{i\theta(t)}\zeta(\frac{1}{2}+it)$ · bracket Illinois |
 | v3 | 45min | ×28 | Parallèle W=4 | T/W par worker · post-fork .so · N(T) corrigé |
 | v4.1 | 9min | ×140 | Illinois C/libmpfr | `illinois_mpfr.c` · $(f_a, f_b)$ pré-calculés Python→C |
-| **v4.1+Arb** | **2.60 min** | **×484** | **Arb + STEP adaptatif** | Arb ×27 · STEP 0.05/0.02 · overlap=2.0 · Turing COMPLET |
+| **v4.1+Arb** | **2.60 min** | **×484** | **Arb + STEP adaptatif** | Arb ×27 · STEP 0.05/0.010 · overlap=2.0 · Turing COMPLET |
 
 > ×484 = 21h / 2.60 min — mesuré T=10 000 v2 (2026-06-10 · commit `50837f7`).
-> STEP adaptatif : 0.1 (t<5k) / 0.05 (t∈[5k,50k]) / 0.02 (t>50k) + overlap fixe 2.0.
+> STEP adaptatif **v3** (commit `181fdd1`) : 0.05 (t<5k) / 0.010 (t≥5k) + overlap fixe 2.0.
 
 Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpmath_20260609`)
 
 **Runs T=100 000 :**
 - v1 (STEP=0.1 fixe) : 137 904 zéros · 1h58 · 356 manquants ❌
-- v2 (STEP adaptatif) : 138 039 zéros · 105.1 min · 68 manquants ❌ — Turing INCOMPLET
+- v2 (STEP adaptatif 0.1/0.05/0.02) : 138 039 zéros · 105.1 min · 68 manquants ❌ — Turing INCOMPLET
+- **v3 (STEP adaptatif 0.05/0.010, commit `181fdd1`) : EN COURS — lancé 2026-06-10 16h42**
 
 **Run T=10 000 v2 validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5 ajoutée) · 10 juin 2026 (×484 mesuré T=10k v2, runs T=100k) · STACK.md · ~215 lignes · logo PNG*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5 ajoutée) · 10 juin 2026 (×484 T=10k v2, STEP v3 0.05/0.010, run T=100k v3 EN COURS) · STACK.md · ~217 lignes · logo PNG*

@@ -7,6 +7,22 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-10 — 16h42 — STEP v3 0.05/0.010 + lancement run T=100 000 v3 — commit `181fdd1`
+
+**Résultat :** STEP adaptatif corrigé (0.05/0.010 au lieu de 0.1/0.05/0.02). Run T=100 000 v3 lancé en nohup. Wiki mis à jour (Formules_zeta §23, STACK, SKILL phase-c-illinois).
+
+| Action | Résultat |
+|---|---|
+| Analyse run T=100 000 v2 | 138 039 zéros · 105.1 min · 68 manquants ❌ — STEP=0.02 insuffisant à t≥50k |
+| Gap min mesuré | 0.01940 à t=66678 — preuve directe que STEP=0.02 trop grand |
+| Fix STEP v3 — commit `181fdd1` | `step_pour_t()` : 0.05 (t<5k) / 0.010 (t≥5k) |
+| Run T=100 000 v3 lancé | PID 311769 (nohup) · log `calculs/run_T100k_step_adaptatif_20260610_1642.log` |
+| MAJ wiki Formules_zeta.md §23 | Tableau STEP v3 + résultats T=100k v1/v2 ajoutés |
+| MAJ wiki STACK.md | Progression v4.1+Arb corrigée (0.05/0.010), run v3 EN COURS |
+| MAJ skill phase-c-illinois | STEP v3 + tableau résultats T=100k |
+
+---
+
 ## 2026-06-10 (après-midi) — nettoyage + MAJ docs wiki + analyse run T=100 000 v2
 
 **Résultat :** Run T=100 000 v2 terminé (138 039 zéros, 68 manquants Turing). Wiki mis à jour (arbre, Home, archive, Étape-1, bonnes pratiques). Archive `compute_zeros_v4_1.py.bak`.

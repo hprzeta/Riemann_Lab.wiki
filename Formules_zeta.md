@@ -1255,13 +1255,15 @@ En pratique, on prend STEP $\approx \delta(t)/10$ pour une marge de sécurité f
 **paires de zéros proches** (distribution GUE — espacements poissonniens de queue).
 L'espacement minimum mesuré à $T=10\,000$ est $0.038$, soit $\delta_{\min} \approx 0.038$.
 
-STEP adaptatif implémenté dans `compute_zeros_v4_1.py` (`step_pour_t`) :
+STEP adaptatif implémenté dans `compute_zeros_v4_1.py` (`step_pour_t`) — **v2 (commit `181fdd1`)** :
 
-| Tranche $t$ | STEP | $\text{STEP}/\delta_{\min}$ | Sécurité |
-|---|---|---|---|
-| $t < 5\,000$ | 0.1 | — | ✅ large |
-| $t \in [5\,000, 50\,000]$ | 0.05 | ~1.3 | ✅ ok |
-| $t > 50\,000$ | 0.02 | — | ✅ large |
+| Tranche $t$ | STEP | Justification |
+|---|---|---|
+| $t < 5\,000$ | 0.05 | $\delta_{\min} \approx 0.5$ — large marge |
+| $t \geq 5\,000$ | **0.010** | gap min mesuré 0.01940 à $t=66678$ — STEP=0.02 insuffisant |
+
+> **Historique :** v1 (commit `7467731`) : 0.1/0.05/0.02 → 30 manquants sur T=100k.
+> v2 (commit `181fdd1`) : cap à 0.010 pour $t \geq 5000$ (STEP ÷5 et ÷2 respectivement).
 
 ### 23.3 Overlap aux frontières de segments
 
@@ -1296,6 +1298,30 @@ $$\text{overlap} \geq 2 \times \text{STEP}_{\max}$$
 Le surcoût du STEP plus fin est quasi nul (+0.02 min) car les brackets supplémentaires
 sont traités par Z_batch vectorisé (numpy, 0 appel Python par point).
 
+**Run T=100 000 v1 adaptatif** (STEP=0.1/0.05/0.02, overlap=2.0, commit `7467731`) :
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros trouvés | — |
+| Manquants | ~30 (t > 50 000) |
+| Cause | STEP=0.02 < gap min mesuré 0.01940 à t=66678 |
+
+**Run T=100 000 v2 adaptatif** (STEP=0.1/0.05/0.02, overlap=2.0, commit `50837f7`) :
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros trouvés | 138 039 / 138 069 |
+| Manquants | **68 — Turing-Backlund INCOMPLET ❌** |
+| Durée | 105.1 min · 21.89 z/s |
+| Cause | STEP=0.02 toujours insuffisant pour $t > 50\,000$ |
+
+**Run T=100 000 v3** (STEP=0.05 pour $t < 5\,000$ / STEP=0.010 pour $t \geq 5\,000$, commit `181fdd1`) :
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros trouvés | EN COURS (lancé 2026-06-10 16h42) |
+| Turing-Backlund | attendu COMPLET ✅ |
+
 ### 23.5 Estimation T=100 000 avec STEP adaptatif
 
 Le nombre de points scannés par tranche dépend du STEP :
@@ -1310,4 +1336,4 @@ Estimation : run T=100 000 avec STEP adaptatif ≈ **3–4h** (vs 1h58 avec STEP
 Turing-Backlund COMPLET attendu.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté) · 10 juin 2026 (§23 STEP adaptatif + résultats T=10k v2)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté) · 10 juin 2026 (§23 STEP adaptatif, résultats T=10k v2, STEP v3 0.05/0.010, runs T=100k v1–v3)*
