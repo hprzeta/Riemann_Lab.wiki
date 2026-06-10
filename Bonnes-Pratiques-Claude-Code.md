@@ -616,6 +616,43 @@ sur CPU numpy. Aucune perte de performance (Z_batch numpy est déjà très rapid
 - Un `/clear` ne supprime PAS les CLAUDE.md — ils sont relus automatiquement
 - Ne pas lancer T > 300 si contexte > 40 % (règle `CLAUDE.md` racine)
 
+### Règle STEP adaptatif — formule canonique
+
+$$\text{STEP}(t) = \max\!\left(0.05,\; \min\!\left(0.5,\; \frac{2\pi}{3\ln(t/2\pi)}\right)\right)$$
+
+Valeurs repères : 0.5 à $t=100$ · 0.33 à $t=10\,000$ · 0.22 à $t=100\,000$.
+STEP fixe → zéros manquants dès que $\text{STEP} > \delta(t)/2$ (commit `d2f62c1`).
+Ne pas revenir à un STEP fixe sans raison documentée.
+
+### Règle estimation vitesse par tranche
+
+Avant de lancer un run long, estimer la durée par worker :
+
+$$T_{\text{worker}} \approx \frac{N(T_j) - N(T_{j-1})}{v_j} \quad \text{avec} \quad v_j \approx 40\,/\!\sqrt{T_j/10\,000} \;\text{z/s}$$
+
+Vérifier la vitesse à 5 min — si $< 10$ z/s → reporter immédiatement (régresssion STEP).
+
+### Surveiller un run long avec Monitor Claude Code
+
+Pour les runs > 30 min, lancer Monitor sur le fichier log pour être notifié :
+
+```bash
+# Dans Claude Code, lancer Monitor sur le log du run :
+# Monitor file = calculs/run_T100k_*.log
+# Pattern : "Turing-Backlund"
+# Timeout : 3600000 (1h max par tranche)
+```
+
+Si le Monitor se déclenche (pattern trouvé) → **stopper immédiatement toute autre tâche**
+et traiter le résultat du run en priorité.
+
+### /clear avant prompt v6
+
+Toujours lancer `/clear` avant de démarrer un prompt de développement majeur (v6, nouveau levier).
+Raison : les prompts v5/v4.1 génèrent ~200k tokens de contexte ; l'auto-compact à 80 %
+peut supprimer des contraintes critiques (seuil Illinois, formule N(T), règle STEP).
+Conséquence : erreurs silencieuses, pas de message d'erreur explicite.
+
 ---
 
-*Auteur : hprzeta · Mise à jour : 10 juin 2026*
+*Auteur : hprzeta · Mise à jour : 10 juin 2026 · ~645 lignes*

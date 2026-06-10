@@ -84,18 +84,28 @@ Accumulation progressive au-delà, caractéristique d'un seuil de densité.
 
 | Version | Formule | T=10k | T=100k |
 |---|---|---|---|
-| v1 (commit `7467731`) | paliers 0.1/0.05/0.02 | 6 manquants | 30 manquants |
-| v2 (commit `181fdd1`) | cap 0.010 pour $t \geq 5\,000$ | **0 manquant** ✅ | ×11 points de scan, ~0.5 z/s ❌ |
-| **v3 (commit `d2f62c1`)** | $\delta(t)/3$ continu, borné $[0.05;\, 0.5]$ | — | **EN COURS** ✅ |
+| v1 (commit `7467731`) | paliers 0.1/0.05/0.02 | 6 manquants | 356 manquants |
+| v2 (commit `181fdd1`) | cap 0.010 pour $t \geq 5\,000$ | 1 manquant | 68 manquants |
+| **v2b (T=10k)** | **0.05/0.010** | **0 manquant** ✅ | **—** |
+| v3 (commit `d2f62c1`) | $\delta(t)/3$ continu, borné $[0.05;\; 0.5]$ | — | **2 072 manquants** ❌ |
 
-La v3 retenue :
+**Leçon v3 :** STEP=δ/3 est largement insuffisant. À $t = 100\,000$, $\delta \approx 0.65$ donc
+STEP $\approx 0.22$ — soit **×11 le gap minimum mesuré** (0.019 à $t = 66\,678$). La distribution
+GUE produit des gaps $\ll \delta$ ; la formule δ/3 n'en tient pas compte. Résultat v3
+**pire que v1** (2072 vs 356 manquants).
 
-$$\text{STEP}(t) = \max\!\left(0.05,\; \min\!\left(0.5,\; \frac{\delta(t)}{3}\right)\right)$$
+$$\text{STEP}_{\delta/3}(t) = \max\!\left(0.05,\; \min\!\left(0.5,\; \frac{\delta(t)}{3}\right)\right)$$
 
 Valeurs : $\approx 0.41$ à $t=1\,000$ · $\approx 0.33$ à $t=10\,000$ · $\approx 0.22$ à $t=100\,000$.
-Nombre de points de scan : $\approx 460\,000$ pour T=100k (vs 5 000 000 avec cap 0.010 — ÷11).
 
-Résultat T=10 000 v2 (paliers 0.1/0.05/0.02) → **0 manquant, Turing-Backlund COMPLET**.
+**Condition de sécurité réelle :** STEP $\leq \delta_{\min}/2$ où $\delta_{\min}$ est le plus petit gap
+observé. Avec $\delta_{\min} \approx 0.019$, il faut STEP $\leq 0.009$, soit $\approx 0.014 \cdot \delta(100\,000)$.
+La formule δ/3 est 15× trop grande.
+
+**Seule voie vers 0 manquant :** STEP $\leq 0.010$ (fixe ou adaptatif mais très conservateur).
+L'accélération doit venir du scan en C (`scan_arb.c`, ×7.5), pas de la réduction des points.
+
+Résultat T=10 000 v2b (0.05/0.010) → **0 manquant, Turing-Backlund COMPLET** (2.60 min).
 
 ---
 
@@ -179,10 +189,12 @@ une segmentation par $N(T)$ serait parfaite mais plus coûteuse à calculer.
 | Run | STEP | T | Zéros | Manquants | Durée | Turing |
 |---|---|---|---|---|---|---|
 | v4.1 STEP fixe | 0.1 | 10 000 | 10 137 | 6 | 2.58 min | INCOMPLET |
-| **v4.1+Arb STEP v1** | **0.05 (t≥5k)** | **10 000** | **10 141** | **0** | **2.60 min** | **COMPLET** ✅ |
-| v4.1 STEP fixe | 0.1 | 100 000 | 137 904 | 356 | 1h58 | INCOMPLET |
-| v4.1+Arb STEP v2 | 0.1/0.05/0.02 | 100 000 | 138 039 | 68 | 105 min | INCOMPLET |
-| **v4.1+Arb STEP v3** | **δ/3** | **100 000** | **EN COURS** | **0 attendu** | **~3–4h** | **—** |
+| **v4.1+Arb STEP v2b** | **0.05/0.010** | **10 000** | **10 142** | **0** | **2.60 min** | **COMPLET ✅** |
+| v4.1 STEP fixe | 0.1 | 100 000 | 137 711 | 356 | 1h58 | INCOMPLET |
+| v4.1+Arb STEP v2 | 0.1/0.05/0.02 | 100 000 | 138 001 | 68 | 105 min | INCOMPLET |
+| v4.1+Arb STEP v3 | δ/3 (~0.22 à T=100k) | 100 000 | 135 997 | **2 072 ❌** | 113 min | INCOMPLET |
+
+**Note v3 :** pire que v1 et v2 — STEP=δ/3 ne protège pas contre les gaps GUE ($\delta_{\min} = 0.019 \ll $ STEP=0.22).
 
 Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
 
@@ -190,10 +202,12 @@ Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
 
 ## 7. Questions ouvertes
 
-1. **STEP = δ/3 suffisant face aux paires très proches ?**
-   Gap min mesuré : 0.019 à $t = 66\,678$, soit $\delta(66678)/3 \approx 0.22$ (ratio ×11.6).
-   La condition $\text{STEP} < \delta/2$ porte sur l'espacement *moyen* ; la queue GUE peut
-   produire des gaps $\ll \delta$. **La validation Turing-Backlund du run v3 (EN COURS) tranchera.**
+1. **STEP = δ/3 insuffisant — confirmé (10 juin 2026).**
+   Gap min mesuré : 0.019 à $t = 66\,678$, soit $\delta(66678) \approx 0.68$, ratio gap/δ = 0.028.
+   STEP=δ/3≈0.22 est **×11.6** le gap minimum — 2072 manquants confirmés.
+   La condition $\text{STEP} < \delta/2$ ne suffit pas ; il faut STEP $< \delta_{\min}/2 \approx 0.009$.
+   **Conclusion : la seule formule sûre est STEP $\leq 0.010$ fixe (v2b). L'accélération doit
+   venir du scan en C, pas de la réduction des points de scan.**
 
 2. **Déséquilibre workers à grand $t$.**
    La segmentation 1/$\sqrt{t}$ équilibre le nombre de zéros mais pas le temps d'affinage
@@ -210,4 +224,4 @@ Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
    si c'est un zéro proche de $t = 77.14$ ou une limitation de `illinois_refine`.
 
 ---
-*analyse_problemes_v4_1_v5.md · wiki racine · master · hprzeta · MAJ 2026-06-10 · 212 lignes*
+*analyse_problemes_v4_1_v5.md · wiki racine · master · hprzeta · MAJ 2026-06-10 (soir) · ~230 lignes*

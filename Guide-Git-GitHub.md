@@ -488,4 +488,35 @@ cp calculs/vX_TYYY_YYYYMMDD_HHMMSS/*.csv .  # copie de sécurité
 ```
 
 ---
-*Guide personnel — hprzeta / projet_zeta — mis à jour le 1ᵉʳ juin 2026 · 10 juin 2026 (leçons sessions 09-10)*
+
+### Surveiller un run long
+
+Pour un run > 30 min, surveiller le processus et estimer la durée avant de lancer :
+
+```bash
+# Vérifier que le run est actif (toutes les 5–10 min)
+ps aux | grep compute_zeros | grep -v grep
+
+# Suivre les logs en direct
+tail -f calculs/run_T100k_step_delta3_*.log | grep -E "Worker|Turing|zéros"
+
+# Estimation durée restante par worker j (formule approximée)
+# v_j ≈ 40 / √(T_j / 10000)  z/s
+# durée ≈ (N(T_j) - N(T_{j-1})) / v_j   secondes
+```
+
+**Règle vitesse :** vérifier à 5 min après lancement. Si vitesse < 10 z/s → régression
+STEP probable → tuer le run et diagnostiquer.
+
+**Monitor Claude Code :** lancer Monitor sur le fichier log avec pattern `"Turing-Backlund"`.
+Timeout max : 3 600 000 ms (1h). Si Monitor se déclenche → stopper toute tâche courante
+et traiter le résultat du run en priorité.
+
+```bash
+# Exemple : run actif PID 328675, log run_T100k_step_delta3_20260610_1717.log
+# Monitor déclenché → tail du log + validation Turing-Backlund :
+tail -50 calculs/run_T100k_step_delta3_20260610_1717.log
+```
+
+---
+*Guide personnel — hprzeta / projet_zeta — mis à jour le 1ᵉʳ juin 2026 · 10 juin 2026 (leçons sessions 09-10) · ~510 lignes*

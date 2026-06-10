@@ -1319,21 +1319,34 @@ sont traités par Z_batch vectorisé (numpy, 0 appel Python par point).
 
 | Indicateur | Valeur |
 |---|---|
-| Zéros trouvés | EN COURS (lancé 2026-06-10 16h42) |
-| Turing-Backlund | attendu COMPLET ✅ |
+| Zéros trouvés | TUÉ — régression ×11 (5M points scan, ~0.5 z/s) |
+| Turing-Backlund | non atteint — run interrompu |
 
-### 23.5 Estimation T=100 000 avec STEP adaptatif
+**Run T=100 000 v4** (STEP=δ(t)/3, continu, commit `d2f62c1`) :
 
-Le nombre de points scannés par tranche dépend du STEP :
+| Indicateur | Valeur |
+|---|---|
+| Zéros trouvés | 135 997 / 138 069 |
+| Manquants | **2 072 — Turing-Backlund INCOMPLET ❌** |
+| Durée | 113 min · 20.05 z/s |
+| LMFDB | 19/20 ✅ |
+| Cause | STEP≈0.22 à $t=100\,000$ — ×11 le gap min (0.019) — GUE non protégé |
 
-$$T_{\text{total}} \approx T_{\text{scan}} + T_{\text{affinage}} \approx \frac{T_{\max} - T_{\min}}{\text{STEP}_{\text{moyen}}} \cdot t_{\text{scan}} + N \cdot t_{\text{illinois}}$$
+**Leçon v4 :** STEP=δ/3 est **pire que v1** (2072 vs 356 manquants). La formule δ/3 est basée
+sur l'espacement moyen ; la queue GUE produit des gaps $\ll \delta$.
+Condition de sécurité réelle : STEP $\leq 0.014 \cdot \delta(t)$ (pour gap_min/δ ≈ 0.028 à T=100k).
+**Seule stratégie validée : STEP ≤ 0.010. L'accélération doit venir de `scan_arb.c` (×7.5 C pur).**
 
-Avec STEP adaptatif (vs STEP=0.1 fixe) :
+### 23.5 Tableau récapitulatif — runs T=100 000
 
-$$\frac{T_{\text{total,adaptatif}}}{T_{\text{total,fixe}}} \approx 1 + \frac{\Delta N_{\text{brackets}}}{\text{appels Illinois}} \approx 1.5\text{–}2 \times$$
+| Run | STEP | Zéros | Manquants | Durée | Turing |
+|---|---|---|---|---|---|
+| v1 (paliers) | 0.1/0.05/0.02 | 137 711 | 356 | 1h58 | ❌ |
+| v2 (paliers) | 0.1/0.05/0.02 | 138 001 | 68 | 105 min | ❌ |
+| v3 (cap 0.010) | 0.010 pour $t \geq 5k$ | TUÉ | — | — | — |
+| **v4 (δ/3)** | **~0.22 à T=100k** | **135 997** | **2 072 ❌** | **113 min** | **❌** |
 
-Estimation : run T=100 000 avec STEP adaptatif ≈ **3–4h** (vs 1h58 avec STEP=0.1 fixe).
-Turing-Backlund COMPLET attendu.
+**Prochaine étape (v6) :** scan_arb.c (×7.5) + STEP≤0.010 + W=8 → cible ~15 min, 0 manquant.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté) · 10 juin 2026 (§23 STEP adaptatif, résultats T=10k v2, STEP v3 0.05/0.010, runs T=100k v1–v3)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21 ajoutés) · 6 juin 2026 (§22 ajouté) · 9 juin 2026 (§18 ajouté) · 10 juin 2026 (§23 STEP adaptatif, résultats T=10k v2, STEP v3 0.05/0.010, runs T=100k v1–v4, leçon GUE) · ~1345 lignes*
