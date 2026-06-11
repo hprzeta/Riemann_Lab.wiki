@@ -7,6 +7,44 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-11 (soir) — v7 illinois_refine_adaptive — commits `49ed8b7` `8637098`
+
+**Résultat :** v7 implémentée, validée T=5k/T=10k, run T=100 000 terminé en 30.9 min (vs 113 min v6 → **×3.7**).
+
+| Action | Résultat |
+|---|---|
+| Rangement — commit `49ed8b7` | `pdf_to_md_voie_b5.sh` racine → `scripts/`, log run déplacé `logs/` |
+| Benchmark T=5000 v6 | illinois_C = 77.5%, 23.50 ms/appel, 136 z/s |
+| `Z_rs_mpfr_ntermes()` ajoutée | Z(t) RS avec N_termes imposé (pas ⌊√(t/2π)⌋) |
+| `illinois_refine_adaptive()` | 2 phases : prec_fast=64 bits (iter_switch=8) → prec_full=116 bits |
+| Décision N_full (pas N_fast) | N_fast=N_full/4 invalide les signes Z_rs → N_full conservé, gain vient de 64 bits (1 limb mpfr → SIMD ultra-rapide) |
+| Benchmark v7 T=5000 | **1808 z/s**, 1.47 ms/appel → ×16 vs v6 |
+| Validation T=10 000 | 10 142 zéros, 0 manquant, Turing COMPLET ✅, 408 z/s |
+| Run T=100 000 v7 | **138 069 zéros · 0 manquant · Turing COMPLET · 30.9 min · 74.49 z/s** |
+| Log T=100k | `logs/run_T100k_v7_20260611_1424.log` · dir `calculs/v4_1_T100000_20260611_142434/` |
+| Commit + push | `8637098` sur `Riemann_Lab_C` ✅ |
+
+**Profil phases T=100 000 v7 :**
+
+| Phase | Temps cumulé | ms/appel | % mur×W |
+|---|---|---|---|
+| illinois_C | 5799.66s | **42.05** | 78.2% |
+| detection | 37.80s | 9450 | 0.5% |
+| turing | 22.05s | 22046 | 0.3% |
+| mpmath_petit_t | 0.78s | 5.65 | 0.0% |
+
+**Comparaison v6 vs v7 T=100 000 :**
+
+| Métrique | v6 (170 bits) | v7 (64→116 bits) | Gain |
+|---|---|---|---|
+| Durée | ~113 min | **30.9 min** | **×3.7** |
+| Vitesse | ~20 z/s | **74.49 z/s** | **×3.6** |
+| illinois_C ms/appel | ~130 ms | **42.05 ms** | **×3.1** |
+
+**Insight technique :** le gain décroît avec t (×16 à T=5k → ×3.7 à T=100k) car la boucle `for n=1..N_full` est linéaire en $N \approx \sqrt{t/2\pi}$ et domine à grand t.
+
+---
+
 ## 2026-06-10 — 16h42 — STEP v3 0.05/0.010 + lancement run T=100 000 v3 — commit `181fdd1`
 
 **Résultat :** STEP adaptatif corrigé (0.05/0.010 au lieu de 0.1/0.05/0.02). Run T=100 000 v3 lancé en nohup. Wiki mis à jour (Formules_zeta §23, STACK, SKILL phase-c-illinois).
