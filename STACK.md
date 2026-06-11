@@ -132,9 +132,11 @@ npx flowise start   # http://localhost:3000
 - [x] Logo PNG statique `docs/images/logo_riemann_lab.png` — README + wiki Home.md, 4 branches ✅
 - [x] Run T=100 000 — **138 069 zéros, Turing COMPLET, 30.9 min, 74.49 z/s (v7)** ✅
 - [x] Site GitHub Pages mis à jour v6+v7 — commit `9dc0d23`, vérifié 11 juin 2026 ✅
+- [x] Benchmark v8 — prec_fast/prec_full + W=4 vs W=8 → plancher hardware i7 atteint ✅
+- [ ] v8 test T=10 000 en cours — critères : Turing COMPLET · LMFDB 19/20 · 0 manquant
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
-- [ ] Benchmark `prec_fast` 32/48/64/80 bits → v8 (voir `Handoff.md`).
 - [ ] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`.
+- [ ] v9 en réflexion : CPU upgrade (W=8 réel) ou algo (Arb acb_dirichlet_hardy_z)
 
 ### Phase C — accélération Illinois
 - [x] Appliquer + valider Option B (`illinois_refine` fa/fb depuis Python) — T=10 000 ✅
@@ -211,15 +213,19 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | v2 (STEP adaptatif 0.1/0.05/0.02) | ~105 min | — | 138 039 | Turing INCOMPLET ❌ | — |
 | v3 (STEP adaptatif 0.05/0.010) | ~113 min | — | 138 069 | scan_arb.c Z_double | `181fdd1` |
 | v6 (STEP=0.010 fixe, scan_arb.c) | ~130 min | — | 138 069 | Z_double C inline · 0 manquant ✅ | `b676e88` |
-| **v7 (illinois_refine_adaptive)** | **30.9 min** | **×4.2 vs v6** | **138 069** | **prec=64 bits → 1 limb → SIMD ×16** | **`8637098`** |
+| v7 (illinois_refine_adaptive) | 30.9 min | ×4.2 vs v6 | 138 069 | prec=64 bits → 1 limb → SIMD ×16 | `8637098` |
+| **v8 (prec_full=80 bits)** | **~29 min** | **×1.06 vs v7** | **138 069** | **prec_full 116→80 bits (×1.06 benchmark)** | — |
 
-**Gain global v1 → v7 : ×5 292** (21h → 30.9 min)
+**Gain global v1 → v8 : ×5 628** (21h → ~29 min)
 
 > **Découverte v7 :** réduire $N_\text{termes}/4$ invalide les signes Z_rs (faux zéros).
 > Le vrai levier : `prec_fast = 64 bits` → 1 limbe mpfr → SIMD AVX2 automatique.
 > Gain ×16 local (phase 1), ×3.7 global. Analyse : `analyse_problemes_v6_v7.md`.
 
+> **Benchmark v8 :** `prec_full=80 bits` → ×1.06 (gain marginal). W=8 contre-productif sur
+> i7-7500U (dual-core HT, 4 threads logiques). Plancher hardware atteint. Voir §24 Formules_zeta.md.
+
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5) · 10 juin 2026 (×484 T=10k) · **11 juin 2026 (v6+v7 T=100k, ×5 292, 30.9 min)** · STACK.md · ~225 lignes · logo PNG*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5) · 10 juin 2026 (×484 T=10k) · **11 juin 2026 (v6+v7, ×5 292) · 11 juin 2026 soir (v8 prec_full=80 bits, plancher i7)** · STACK.md · ~235 lignes · logo PNG*

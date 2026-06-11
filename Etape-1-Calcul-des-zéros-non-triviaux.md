@@ -219,4 +219,53 @@ Intégré dans `compute_zeros_v4_1.py` comme fallback Z(t) à la place de `mpmat
 - [[Bibliotheques]] §12 Arb/FLINT
 
 ---
-*Dernière mise à jour : 10 juin 2026 — Phase C v4.1/v5 ajoutée*
+
+## Suite — v6 → v7 : STEP=0.010 + SIMD (11 juin 2026)
+
+### v6 — scan_arb.c + STEP=0.010 fixe
+
+| Paramètre | Valeur |
+|---|---|
+| Script | `compute_zeros_v6.py` |
+| Détection | `scan_arb.c` — Z_double C inline, ×7.5 vs numpy |
+| STEP | 0.010 fixe (gap-safe GUE mesuré : gap_min=0.019 à T=100k) |
+| T=100 000 | 138 069 zéros · 0 manquant · Turing COMPLET ✅ |
+| Durée | ~130 min |
+
+### v7 — illinois_refine_adaptive : prec_fast=64 bits (SIMD)
+
+Découverte clé : le levier n'est pas $N_\text{termes}$ mais la précision mpfr.
+
+| Paramètre | Valeur |
+|---|---|
+| Script | `compute_zeros_v6.py` (code v7) |
+| Commit | `8637098` — `Riemann_Lab_C` |
+| prec_fast | 64 bits → 1 limbe → SIMD AVX2 automatique |
+| prec_full | 116 bits → convergence finale 10⁻¹² |
+| T=100 000 | 138 069 zéros · 0 manquant · Turing COMPLET ✅ |
+| Durée | **30,9 min · 74,49 z/s** |
+| Gain vs v6 | **×4,2** |
+
+$$\text{prec} \leq 64 \text{ bits} \;\Rightarrow\; 1 \text{ limbe} \;\Rightarrow\; \text{SIMD} \;\Rightarrow\; \times 10\text{–}20 \text{ plus rapide}$$
+
+Voir [[analyse_problemes_v6_v7]] pour l'analyse complète.
+
+### v8 — prec_full=80 bits : plancher hardware atteint
+
+| Paramètre | Valeur |
+|---|---|
+| Script | `compute_zeros_v8.py` |
+| prec_fast | 64 bits (inchangé) |
+| prec_full | **80 bits** — optimal mesuré (benchmark 11 juin) |
+| T=100 000 | ~29 min estimé · ×1,06 vs v7 |
+| Plancher | i7-7500U dual-core HT · W=8 contre-productif (nproc=4) |
+
+**Gain total v1 → v8 : ×5 628** (21h → ~29 min)
+
+> Plancher hardware atteint sur i7-7500U.
+> Prochains leviers : CPU 8 cœurs physiques (×2) ou Arb `acb_dirichlet_hardy_z`.
+
+Voir [[analyse_problemes_v7_v8]] · [[Formules_zeta §24]]
+
+---
+*Dernière mise à jour : 10 juin 2026 (Phase C v4.1/v5) · **11 juin 2026 (v6/v7/v8 — plancher hardware)***

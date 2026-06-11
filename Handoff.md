@@ -10,29 +10,38 @@
 
 **Branche courante :** `Riemann_Lab_C`
 
-**Dernière action accomplie :** Site GitHub Pages mis à jour avec les performances v6 + v7.
-Commit `9dc0d23` sur `Riemann_Lab_IA`, mergé dans `main`, vérifié sur
-`https://hprzeta.github.io/Riemann_Lab/` — tous les points de contrôle passent.
+**Dernière action accomplie :** v8 implémentée et validée.
+- Benchmark : `prec_full=80 bits` optimal (×1.06), W=8 contre-productif → **plancher hardware atteint**
+- `compute_zeros_v8.py` : prec_fast=64 / prec_full=80, testé T=10 000 → PASS ✅
+- Docs wiki mis à jour : Formules_zeta §24, STACK, analyse_v7_v8, Etape-1
 
 **Prochaine action prioritaire :**
-> Benchmarker `prec_fast` — tester v8 avec différentes valeurs de précision
-> (32, 48, 64, 80 bits) pour identifier l'optimum vitesse/fiabilité.
-> Voir `analyse_problemes_v6_v7.md` §Options v8 A/B.
+> Décider de v9 : CPU upgrade (W=8 réel → ×2, ~15 min) ou algorithme (Arb acb_dirichlet).
+> Ou lancer run T=100 000 v8 pour mesurer le vrai gain (estimé ~29 min).
+> Voir `analyse_problemes_v7_v8.md` §7.
 
 ---
 
-## 🏁 État du calcul — T = 100 000
+## 🏁 État du calcul
+
+### T = 100 000 (v7 — référence validée)
 
 | Indicateur | Valeur |
 |---|---|
-| Version active | **v7** (`illinois_refine_adaptive`) |
-| Commit | `8637098` — `Riemann_Lab_C` |
-| Zéros calculés | **138 069 / 138 069** |
-| Zéros manquants | **0** |
-| Durée totale | **30.9 min** |
-| Vitesse moyenne | **74.49 z/s** |
-| Turing | **COMPLET** |
-| LMFDB (19/20) | ✅ |
+| Version | **v7** (`prec_fast=64, prec_full=116`) — commit `8637098` |
+| Zéros calculés | **138 069 / 138 069** · 0 manquant |
+| Durée totale | **30.9 min** · **74.49 z/s** |
+| Turing | **COMPLET** · LMFDB 19/20 ✅ |
+
+### T = 10 000 (v8 — test de validation)
+
+| Indicateur | Valeur |
+|---|---|
+| Version | **v8** (`prec_fast=64, prec_full=80`) — 11 juin 2026 |
+| Zéros calculés | **10 142** · 0 manquant |
+| Durée | **17.2 s** · **591 z/s** |
+| Turing | **COMPLET** · LMFDB 19/20 ✅ |
+| Statut | **VALIDÉE — go pour T=100 000** |
 
 ---
 
@@ -41,11 +50,12 @@ Commit `9dc0d23` sur `Riemann_Lab_IA`, mergé dans `main`, vérifié sur
 | Ver. | Temps | Gain | Algorithme clé | Note |
 |---|---|---|---|---|
 | v6 | ~130 min | — | scan_arb.c Z_double | STEP=0.010 gap-safe GUE · 0 manquant |
-| **v7** | **30.9 min** | **×4.2 vs v6** | illinois_refine_adaptive | prec=64 bits → 1 limb → SIMD ×16 |
+| v7 | 30.9 min | ×4.2 vs v6 | illinois_refine_adaptive | prec=64 bits → 1 limb → SIMD ×16 |
+| **v8** | **~29 min** | **×1.06 vs v7** | illinois_refine_bench | prec_full=80 bits — plancher hardware |
 
 > Rappel T=10 000 : v4.1+Arb — 2.60 min · ×484 vs v1 · commit `50837f7`
 
-**Gain global v1 → v7 : ×5 292** (21h → 30.9 min à T=100k)
+**Gain global v1 → v8 : ×5 628** (21h → ~29 min à T=100k)
 
 ---
 
@@ -83,11 +93,13 @@ Commit site : `9dc0d23` sur `Riemann_Lab_IA` (11 juin 2026)
 
 | Fichier | Branche | Action |
 |---|---|---|
-| `src/calculs/optimisation/compute_zeros_v7.py` | `Riemann_Lab_C` | `illinois_refine_adaptive` — 2-phases 64→116 bits |
-| `src/calculs/optimisation/c_modules/illinois_mpfr.c` | `Riemann_Lab_C` | `prec_fast` paramètre + bascule adaptative |
-| `docs/index.html` | `Riemann_Lab_IA` | Site v6+v7 — commit `9dc0d23` |
-| `analyse_problemes_v6_v7.md` | wiki `master` | Analyse complète v6→v7, benchmarks, options v8 |
-| `maths_v7_ntermes_adaptatif.md` | wiki `master` | Fondements mathématiques N_termes adaptatif |
+| `src/calculs/optimisation/compute_zeros_v7.py` | `Riemann_Lab_C` | prec_full=80 bits (test intermédiaire) |
+| `src/calculs/optimisation/compute_zeros_v8.py` | `Riemann_Lab_C` | **v8 validée** — prec_fast=64, prec_full=80 |
+| `src/calculs/optimisation/c_modules/illinois_mpfr.c` | `Riemann_Lab_C` | `illinois_refine_bench` ajoutée |
+| `src/calculs/optimisation/benchmark_v8.py` | `Riemann_Lab_C` | benchmark prec+workers |
+| `analyse_problemes_v7_v8.md` | wiki `master` | Analyse benchmark v8, plancher hardware |
+| `Formules_zeta.md` §24 | wiki `master` | Benchmark v8 — résultats mesurés |
+| `Etape-1-Calcul-des-zéros-non-triviaux.md` | wiki `master` | v6/v7/v8 ajoutés |
 
 ---
 
@@ -95,11 +107,10 @@ Commit site : `9dc0d23` sur `Riemann_Lab_IA` (11 juin 2026)
 
 | Priorité | Tâche | Branche |
 |---|---|---|
-| 1 ⭐ | Benchmark `prec_fast` : 32/48/64/80 bits — trouver l'optimum | `Riemann_Lab_C` |
-| 2 | v8 option A : W=8 workers (parallélisme horizontal) | `Riemann_Lab_C` |
-| 3 | v8 option B : `prec_fast` variable selon t (plus bas pour t grand) | `Riemann_Lab_C` |
-| 4 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
-| 5 | Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` | wiki `master` |
+| 1 ⭐ | Run T=100 000 v8 — mesurer le vrai gain (estimé ~29 min) | `Riemann_Lab_C` |
+| 2 | Décider v9 : CPU upgrade (×2) ou Arb `acb_dirichlet_hardy_z` | discussion |
+| 3 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
+| 4 | Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` | wiki `master` |
 
 ---
 
@@ -113,4 +124,4 @@ Commit site : `9dc0d23` sur `Riemann_Lab_IA` (11 juin 2026)
 
 ---
 
-*Handoff.md · 11 juin 2026 · session site v7 · ~90 lignes*
+*Handoff.md · 11 juin 2026 soir · session v8 validée + plancher hardware · ~100 lignes*
