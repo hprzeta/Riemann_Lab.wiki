@@ -7,6 +7,22 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-11 (fin de soirée) — Documentation v7 complète + animation prec_mpfr — commits `0838e2a` `fc7914b`
+
+**Résultat :** Documentation exhaustive v7 poussée sur toutes les branches. Animation interactive créée.
+
+| Action | Résultat |
+|---|---|
+| `analyse_problemes_v6_v7.md` | Créé dans wiki — analyse complète LaTeX→MD |
+| `Bonnes-Pratiques-Claude-Code.md` | +2 sections : règle précision mpfr + règle benchmark |
+| `SKILL.md phase-c-illinois` | v0.4.0 — état Phase C 11 juin, v7 leçon, v8 options A/B |
+| `SKILL.md riemann-lab` | Section 9 état courant 11 juin ajoutée |
+| `animation_prec_mpfr.html` | Créé docs/ — dark theme, 3 sliders, KaTeX, barres animées |
+| Sync 4 branches | Riemann_Lab_C `0838e2a` · Riemann_Lab_IA `fc7914b` · main `8c06632` |
+| `handoff/Handoff.md` | Mis à jour — benchmark T=100k, PROCHAINE ACTION v8 |
+
+---
+
 ## 2026-06-11 (soir) — v7 illinois_refine_adaptive — commits `49ed8b7` `8637098`
 
 **Résultat :** v7 implémentée, validée T=5k/T=10k, run T=100 000 terminé en 30.9 min (vs 113 min v6 → **×3.7**).

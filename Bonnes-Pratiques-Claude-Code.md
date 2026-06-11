@@ -655,4 +655,54 @@ Conséquence : erreurs silencieuses, pas de message d'erreur explicite.
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 10 juin 2026 · ~645 lignes*
+## ⚡ Règle précision mpfr — leçon v7 (11 juin 2026)
+
+**Contre-intuition prouvée :** `prec=64 bits` (1 limb machine) est **×16 plus rapide** que
+`prec=116 bits` (2 limbs), parce qu'un seul limb active les routines SIMD spécialisées de
+libmpfr (AVX2 sur x86_64). Deux limbs cassent le SIMD et multiplient le coût par 10 à 20.
+
+| Précision | Limbs | SIMD | ms/appel t~5k |
+|---|---|---|---|
+| 32 bits | 1 | OUI — mais trop imprécis | ~0.7 ms |
+| **64 bits** | **1** | **OUI — AVX2** | **~1.5 ms** |
+| 116 bits | 2 | NON | ~23.5 ms |
+| 128 bits | 2 | NON | ~24 ms |
+| 170 bits | 3 | NON | ~35 ms |
+
+$$N_{\text{limbs}} = \left\lceil\frac{\text{prec}}{64}\right\rceil \qquad t_{\text{appel}} \approx 1.47 \times N_{\text{limbs}}^2 \text{ ms}$$
+
+**Règle :** ne jamais supposer que la précision « raisonnable » est optimale — **mesurer**.
+La théorie (nombre de termes RS) prédisait ×4.6 pour v7 ; la réalité (précision) a donné ×16.
+
+**Conséquence pour la v8 :** tester `prec_fast` ∈ {32, 48, 64, 80, 96} bits empiriquement
+avant toute décision d'architecture.
+
+---
+
+## 📐 Règle benchmark avant implémentation (leçon v7)
+
+**TÂCHE 0 obligatoire à chaque nouvelle version** : mesurer les paramètres clés sur T=5k
+(run court) AVANT de modifier l'architecture.
+
+```python
+# Benchmark minimal : 1 appel illinois_refine pour chaque prec candidate
+for prec in [32, 48, 64, 80, 96, 116, 128]:
+    t0 = time.time()
+    for _ in range(100):
+        illinois_refine_adaptive(a, b, fa, fb, prec_fast=prec, ...)
+    print(f"prec={prec:3d} bits : {(time.time()-t0)*10:.2f} ms/appel")
+```
+
+| Règle | Raison |
+|---|---|
+| Mesurer AVANT de modifier l'architecture | v7 : l'intuition théorique (termes RS) était fausse |
+| Calibrer `iter_switch` empiriquement | Pas a priori — valeur optimale dépend du hardware |
+| Séparer tests précision ET nombre de termes | Une seule variable à la fois |
+| Ne pas confier à la théorie le rôle du benchmark | La théorie confirme, le benchmark décide |
+
+**Leçon v7 chiffrée :** hypothèse = ×4.6 via N_termes, réalité = ×16 via prec_fast=64 bits.
+Sans benchmark, v7 n'aurait jamais trouvé le bon levier.
+
+---
+
+*Auteur : hprzeta · Mise à jour : 11 juin 2026 · ~680 lignes*
