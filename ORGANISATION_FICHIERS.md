@@ -55,6 +55,13 @@ Et une garde permanente : **secret → nulle part** (ni repo, ni wiki, ni chat, 
 | [[JOURNAL]] (historique daté, append-only) | wiki | mémoire long terme |
 | [[STACK]] (outils, roadmap, formation, matériel) | wiki | référence stable |
 | Rapports / analyses (`analyse_problemes_vN_vN+1`, validations) | wiki ou repo `docs/`/`pdf/` | livrables datés |
+| `analyse_problemes_v5_v6.md` | wiki | doc technique v5→v6 |
+| `analyse_problemes_v4_1_v6_synthese.md` | wiki | synthèse globale v4.1→v6 |
+| `compute_zeros_v6.py` | repo `src/calculs/optimisation/` | script actif v6 |
+| `scan_arb.c` | repo `src/calculs/optimisation/c_modules/` | détection C v6 (Z_double) |
+| `animation_gaps_gue.html` | repo `docs/` | site v6 — GUE vs STEP |
+| `animation_ntermes_rs.html` | repo `docs/` | site v6 — N_termes et bottleneck |
+| `recap_session_20260610_11.pdf` | local `claude-traitement-journalier/` | RAG BrainVault |
 | `Handoff.md` (état courant + prochaine action) | **local** (`~/riemann_handoff/`) | volatil, réécrit chaque session — **hors git** (`Handoff.md` est dans `.gitignore`) |
 | Logs de run `*.log` | local | bruit — ignoré par `.gitignore` (`*.log`) |
 | Gros CSV (T=10000…) | local `/mnt/data` ou Git LFS | ne pas gonfler git ; petits CSV → repo `data/` |
@@ -135,4 +142,4 @@ Workflow : `git checkout inbox-ia` → déposer les fichiers → `commit` + `pus
 - [[Bonnes-Pratiques-Claude-Code]] — gestion du contexte / tokens
 
 ---
-*ORGANISATION_FICHIERS.md · wiki racine · branche master · hprzeta · MAJ 2026-06-03 · 138 lignes*
+*ORGANISATION_FICHIERS.md · wiki racine · branche master · hprzeta · MAJ 2026-06-11 · 146 lignes*
