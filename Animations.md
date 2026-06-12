@@ -11,14 +11,14 @@
 
 | Animation | Concept central | Cours associé |
 |-----------|----------------|--------------|
-| [θ(t) de Riemann-Siegel](#-animationtheta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta\|Niveau 4]] |
+| [θ(t) de Riemann-Siegel](#-animationtheta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta]] |
 | [Séries de Dirichlet](#-animationseries_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[niveau-1-series]] |
 | [Produit eulérien](#-animationproduit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[niveau-1-series]] |
-| [Plan complexe](#-animationplan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe\|Niveau 2]] |
-| [Fonction Γ](#-animationgamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[niveau-3-gamma-dirichlet\|Niveau 3]] |
-| [Distribution des zéros](#-animationdistribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert\|Niveaux 4-5]] |
-| [Zéros non triviaux](#-animationzeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta\|Niveau 4]] |
-| [Mur de latence](#-animationmur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert\|Niveau 5]] |
+| [Plan complexe](#-animationplan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe]] |
+| [Fonction Γ](#-animationgamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[niveau-3-gamma-dirichlet]] |
+| [Distribution des zéros](#-animationdistribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert]] |
+| [Zéros non triviaux](#-animationzeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta]] |
+| [Mur de latence](#-animationmur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert]] |
 
 ---
 
