@@ -135,7 +135,7 @@ npx flowise start   # http://localhost:3000
 - [x] Benchmark v8 — prec_fast/prec_full + W=4 vs W=8 → plancher hardware i7 atteint ✅
 - [ ] v8 test T=10 000 en cours — critères : Turing COMPLET · LMFDB 19/20 · 0 manquant
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
-- [ ] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`.
+- [x] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`. ✅ corrigé (raw.githubusercontent.com)
 - [ ] v9 en réflexion : CPU upgrade (W=8 réel) ou algo (Arb acb_dirichlet_hardy_z)
 
 ### Phase C — accélération Illinois
