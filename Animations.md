@@ -150,7 +150,7 @@ Ces animations sont référencées dans chaque page de cours au niveau concerné
 | [[niveau-1-series]] | animation_series_dirichlet · animation_produit_eulerien |
 | [[niveau-2-analyse-complexe]] | animation_plan_complexe |
 | [[niveau-3-gamma-dirichlet]] | animation_gamma · animation_produit_eulerien |
-| [[niveau-4-zeta\|Niveau 4 — Zêta]] | animation_theta · animation_zeros_non_triviaux · animation_distribution_zeros |
+| [[niveau-4-zeta]] | animation_theta · animation_zeros_non_triviaux · animation_distribution_zeros |
 | [[niveau-5-expert]] | animation_distribution_zeros · animation_mur_latence |
 
 ---
