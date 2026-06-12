@@ -14,7 +14,7 @@ Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de �
 ## 🎯 État d'avancement
 
 - ✅ Infrastructure configurée (Ubuntu, Python, mpmath)
-- ✅  **Étape 1** : 10421 zéros calculés – [Voir détails](https://github.com/hprzeta/Riemann_Lab/wiki/Étape-1-–-Calcul-des-zéros-non-triviaux)
+- ✅  **Étape 1** : 10421 zéros calculés – [Voir détails](https://github.com/hprzeta/Riemann_Lab/wiki/Etape-1-Calcul-des-zéros-non-triviaux)
 - ⚪ Étape 2 : Non démarrée
 - ⚪ Étape 3 : Non démarrée
 - ⚪ Étape 4 : Non démarrée
@@ -24,7 +24,7 @@ Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de �
 - [README principal](https://github.com/hprzeta/Riemann_Lab)
 - [Issues](https://github.com/hprzeta/Riemann_Lab/issues)
 - [Code source](https://github.com/hprzeta/Riemann_Lab/tree/main/src)
-- [VsCode Guide](https://github.com/hprzeta/Riemann_Lab/wiki/%F0%9F%96%A5%EF%B8%8F-Guide-VSCode-Bonnes-Pratiques)
+- [VsCode Guide](https://github.com/hprzeta/Riemann_Lab/wiki/Guide-VSCode-Bonnes-Pratiques)
 
 ---
 *Dernière mise à jour : 22 mai 2026 — 30 lignes*
