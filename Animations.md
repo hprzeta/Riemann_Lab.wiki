@@ -147,11 +147,11 @@ Ces animations sont référencées dans chaque page de cours au niveau concerné
 
 | Page | Animations intégrées |
 |------|---------------------|
-| [[niveau-1-series\|Niveau 1 — Séries]] | animation_series_dirichlet · animation_produit_eulerien |
-| [[niveau-2-analyse-complexe\|Niveau 2 — Analyse complexe]] | animation_plan_complexe |
-| [[niveau-3-gamma-dirichlet\|Niveau 3 — Gamma & Dirichlet]] | animation_gamma · animation_produit_eulerien |
+| [[niveau-1-series]] | animation_series_dirichlet · animation_produit_eulerien |
+| [[niveau-2-analyse-complexe]] | animation_plan_complexe |
+| [[niveau-3-gamma-dirichlet]] | animation_gamma · animation_produit_eulerien |
 | [[niveau-4-zeta\|Niveau 4 — Zêta]] | animation_theta · animation_zeros_non_triviaux · animation_distribution_zeros |
-| [[niveau-5-expert\|Niveau 5 — Expert]] | animation_distribution_zeros · animation_mur_latence |
+| [[niveau-5-expert]] | animation_distribution_zeros · animation_mur_latence |
 
 ---
 *Animations.md · wiki racine · branche master · hprzeta · MAJ 6 juin 2026 · ~140 lignes*
