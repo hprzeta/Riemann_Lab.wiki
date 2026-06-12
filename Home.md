@@ -31,12 +31,12 @@
 | Niveau | Page | Thèmes |
 |--------|------|--------|
 | 📋 | [Méthode d'apprentissage](Methode) | Hiérarchie des prérequis · approche théorie → animation → code |
-| 🔢 0 | [Prérequis — Nombres complexes](🔢-niveau-0-prerequis) | $z = a+ib$ · $e^{i\theta}$ · cercle unité · module · argument |
-| 📈 1 | [Suites, séries et exponentielle complexe](📈-niveau-1-series) | Convergence · Taylor · $\zeta(s) = \sum 1/n^s$ · série harmonique |
-| 🌀 2 | [Analyse complexe](🌀-niveau-2-analyse-complexe) | Holomorphie · Cauchy · prolongement analytique de $\zeta$ |
-| 🎯 3 | [Fonction Γ, Dirichlet et équation fonctionnelle](🎯-niveau-3-gamma-dirichlet) | $\Gamma(s)$ · Mellin · produit eulérien · équation fonctionnelle |
-| ζ 4 | [Zéros, Hardy et Riemann-Siegel](ζ-niveau-4-zeta) | HR · $Z(t)$ · $\theta(t)$ · formule de Riemann-Siegel · détection numérique |
-| 🏆 5 | [Expert — TNP, GUE, fonctions L](🏆-niveau-5-expert) | TNP · formule explicite · matrices aléatoires · fonctions $L$ · cryptographie |
+| 🔢 0 | [Prérequis — Nombres complexes](niveau-0-prerequis) | $z = a+ib$ · $e^{i\theta}$ · cercle unité · module · argument |
+| 📈 1 | [Suites, séries et exponentielle complexe](niveau-1-series) | Convergence · Taylor · $\zeta(s) = \sum 1/n^s$ · série harmonique |
+| 🌀 2 | [Analyse complexe](niveau-2-analyse-complexe) | Holomorphie · Cauchy · prolongement analytique de $\zeta$ |
+| 🎯 3 | [Fonction Γ, Dirichlet et équation fonctionnelle](niveau-3-gamma-dirichlet) | $\Gamma(s)$ · Mellin · produit eulérien · équation fonctionnelle |
+| ζ 4 | [Zéros, Hardy et Riemann-Siegel](niveau-4-zeta) | HR · $Z(t)$ · $\theta(t)$ · formule de Riemann-Siegel · détection numérique |
+| 🏆 5 | [Expert — TNP, GUE, fonctions L](niveau-5-expert) | TNP · formule explicite · matrices aléatoires · fonctions $L$ · cryptographie |
 
 ---
 
