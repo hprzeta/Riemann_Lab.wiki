@@ -1,9 +1,9 @@
 # Phase Optimisation — `compute_zeros_v3.py`
 
 > **Lien parent :** [Étape 1 – Calcul des zéros non triviaux](Etape-1-Calcul-des-zéros-non-triviaux)  
-> **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)  
+> **Rapport PDF complet :** [`analyse_problemes_v2_v3_phase0.pdf`](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)  
 > **Date :** 11–22 mai 2026  
-> **Statut :** 🟠 En cours — `compute_zeros_v3` T=10 000 lancé 22 mai 23h04 · Phase C à venir
+> **Statut :** ✅ Terminée — référence historique · Phase C (v7→v9) active
 
 ---
 
@@ -228,7 +228,7 @@ Température GPU : 52–57°C — aucune surchauffe.
 - [`src/calculs/optimisation/benchmark_15min.py`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/src/calculs/optimisation/benchmark_15min.py)
 
 ### Rapport d'analyse
-- [`pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf) — 14 pages, formules LaTeX
+- [`pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf`](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf) — 14 pages, formules LaTeX
 
 ---
 
@@ -493,7 +493,7 @@ de sa capacité de calcul.
 
 ## Références
 
-- [Rapport complet PDF](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
+- [Rapport complet PDF](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
 - [LMFDB — Zeros of ζ(s)](https://lmfdb.org/zeros/zeta/)
 - [Titchmarsh (1986) PDF — Rutgers](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) |
 - [Turing (1953) PDF — UMN/Odlyzko](https://www-users.cse.umn.edu/~odlyzko/doc/turing.zeta.pdf) |
@@ -501,4 +501,4 @@ de sa capacité de calcul.
 
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 503 lignes*
+*Dernière mise à jour : 12 juin 2026 — liens PDF corrigés (raw), statut mis à jour · 503 lignes*
