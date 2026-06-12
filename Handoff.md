@@ -115,7 +115,7 @@ Analyse complète : `analyse_problemes_v8_v9.md`
 
 URL : `https://hprzeta.github.io/Riemann_Lab/`
 
-> **À faire :** mettre à jour `index.html` avec v9 (28.0 min, 82.15 z/s, ×1.80 vs v8).
+`index.html` mis à jour v10 : 23.7 min · 97.08 z/s · ×5 040 · ✅
 
 ---
 
@@ -139,11 +139,10 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 | Priorité | Tâche | Branche |
 |---|---|---|
-| 1 ⭐ | Update `index.html` avec v9 (28.0 min, 82.15 z/s) | `Riemann_Lab_IA` |
-| 2 | Fix sudoers + re-run v9 avec turbo pour mesure propre (~17 min attendu) | `Riemann_Lab_C` |
-| 3 | Décider v10 : Arb `acb_dirichlet_hardy_z` (×27 vs mpmath) ou autre | discussion |
-| 4 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
-| 5 | ~~Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md`~~ | ✅ commit `a628e7e` |
+| 1 ⭐ | v11 — cache (fa,fb) scan→Brent (×1.1–1.3 estimé) | `Riemann_Lab_C` |
+| 2 | v11 alt — Arb `acb_dirichlet_hardy_z` pour détection (×27 vs mpmath, mais 0.7% du temps) | discussion |
+| 3 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
+| 4 | ~~Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md`~~ | ✅ commit `a628e7e` |
 
 ---
 
@@ -151,10 +150,10 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 - Ne pas modifier `compute_zeros_v2.py` (référence 21h)
 - `mpc_zeta` absent de libmpc 1.3.1 — ne pas chercher à l'utiliser
-- `STEP = 0.010` fixe dans v6/v7/v8/v9 — ne pas augmenter
-- Sudoers zeta_turbo à reconfigurer (`/etc/sudoers.d/zeta_turbo` a été créé mais ne fonctionne pas encore)
+- `STEP = 0.010` fixe dans v6/v7/v8/v9/v10 — ne pas augmenter
+- Sudoers zeta_turbo ✅ fonctionnel depuis 12 juin 2026
 - Jamais `git add -A` sans `git status` + `grep mcp .gitignore` avant
 
 ---
 
-*Handoff.md · 12 juin 2026 après-midi · v9 T=100k validée — 28.0 min · 82.15 z/s · ×1.80 · ~110 lignes*
+*Handoff.md · 12 juin 2026 fin de soirée · v10 T=100k validée — 23.7 min · 97.08 z/s · ×5040 cumulé · ~112 lignes*

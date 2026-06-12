@@ -802,4 +802,15 @@ Base de référence vitesse : CPU scalaire 1.4 z/s solo.
 - Gain turbo v9 : ×1.05 (bottleneck MPFR/mémoire, pas CPU — projection 17 min invalidée)
 - Gain cumulé v1→v9 avec turbo : ×4 500
 - analyse_problemes_v8_v9.md → wiki ✅
-- Prochaine : v10 (W=8 + cache fa/fb scan→Brent, cible ~10 min)
+
+## 2026-06-12 fin de soirée — v10 W=8 forcé
+
+- `compute_zeros_v10.py` créé depuis v9 — seul changement : `N_WORKERS = 8` (forcé)
+- T=10k v10 validé : 10 142 zéros · 16.2s · 624 z/s · 0 manquant ✅
+- Run T=100k v10 + turbo : **138 069 zéros · 23.7 min · 97.08 z/s** · Turing COMPLET · LMFDB 19/20 ✅
+- Gain v10 vs v9 : **×1.12** (meilleur que benchmark v8 ×0.99 — Brent grand t dilue overhead HT)
+- Gain cumulé v1→v10 avec turbo : **×5 040** (21h → 23.7 min)
+- Explication W=8 > W=4 : chaque appel Brent à grand t coûte ~64 ms → context-switch HT négligeable
+- commit `c9fad76` sur Riemann_Lab_C
+- docs/index.html, STACK.md, JOURNAL.md mis à jour → v10 comme version courante
+- Prochaine : v11 — cache (fa,fb) scan→Brent (×1.1–1.3 estimé)

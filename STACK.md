@@ -215,12 +215,15 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | v6 (STEP=0.010 fixe, scan_arb.c) | ~130 min | — | 138 069 | Z_double C inline · 0 manquant ✅ | `b676e88` |
 | v7 (illinois_refine_adaptive) | 30.9 min | ×4.2 vs v6 | 138 069 | prec=64 bits → 1 limb → SIMD ×16 | `8637098` |
 | v8 (prec_full=80 bits) | 50.5 min* | ×1.06 vs v7 | 138 069 | prec_full 116→80 bits | — |
-| **v9 (Brent C/mpfr)** | **26.6 min (turbo) · 28.0 min (sans)** | **×1.80 vs v8** | **138 069** | **Brent IQI+sécante+bissection (ordre ~1.84)** | `1c8c0ab` |
+| v9 (Brent C/mpfr) | 26.6 min (turbo) · 28.0 min (sans) | ×1.80 vs v8 | 138 069 | Brent IQI+sécante+bissection (ordre ~1.84) | `1c8c0ab` |
+| **v10 (W=8 forcé)** | **23.7 min (turbo)** | **×1.12 vs v9** | **138 069** | **W=8 forcé — Brent grand t dilue overhead HT** | `c9fad76` |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*
+*v10 : W=8 forcé sur i7-7500U (2 cœurs physiques, 4 logiques). Gain ×1.12 > ×0.99 benchmark v8 — car Brent grand t (~64 ms/appel) dilue l'overhead HT du context-switch.*
 
 **Gain global v1 → v9 mesuré sans turbo : ×4 300** (21h → 28 min)
 **Gain global v1 → v9 avec turbo : ×4 500** (21h → 26.6 min)
+**Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
 
 ### Infrastructure — zeta_turbo
 
@@ -242,4 +245,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · **12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo)** · STACK.md · ~245 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · **12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040)** · STACK.md · ~248 lignes*
