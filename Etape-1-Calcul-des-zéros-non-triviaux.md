@@ -265,7 +265,7 @@ Voir [[analyse_problemes_v6_v7]] pour l'analyse complète.
 > Plancher hardware atteint sur i7-7500U.
 > Prochains leviers : CPU 8 cœurs physiques (×2) ou Arb `acb_dirichlet_hardy_z`.
 
-Voir [[analyse_problemes_v7_v8]] · [[Formules_zeta §24]]
+Voir [[analyse_problemes_v7_v8]] · [[Formules_zeta]] §24
 
 ---
 *Dernière mise à jour : 10 juin 2026 (Phase C v4.1/v5) · **11 juin 2026 (v6/v7/v8 — plancher hardware)***
