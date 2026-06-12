@@ -11,14 +11,14 @@
 
 | Animation | Concept central | Cours associé |
 |-----------|----------------|--------------|
-| [θ(t) de Riemann-Siegel](#-animationtheta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[ζ-niveau-4-zeta\|Niveau 4]] |
-| [Séries de Dirichlet](#-animationseries_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[📈-niveau-1-series\|Niveau 1]] |
-| [Produit eulérien](#-animationproduit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[📈-niveau-1-series\|Niveaux 1-3]] |
-| [Plan complexe](#-animationplan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[🌀-niveau-2-analyse-complexe\|Niveau 2]] |
-| [Fonction Γ](#-animationgamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[🎯-niveau-3-gamma-dirichlet\|Niveau 3]] |
-| [Distribution des zéros](#-animationdistribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[🏆-niveau-5-expert\|Niveaux 4-5]] |
-| [Zéros non triviaux](#-animationzeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[ζ-niveau-4-zeta\|Niveau 4]] |
-| [Mur de latence](#-animationmur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[🏆-niveau-5-expert\|Niveau 5]] |
+| [θ(t) de Riemann-Siegel](#-animationtheta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta\|Niveau 4]] |
+| [Séries de Dirichlet](#-animationseries_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[niveau-1-series\|Niveau 1]] |
+| [Produit eulérien](#-animationproduit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[niveau-1-series\|Niveaux 1-3]] |
+| [Plan complexe](#-animationplan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe\|Niveau 2]] |
+| [Fonction Γ](#-animationgamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[niveau-3-gamma-dirichlet\|Niveau 3]] |
+| [Distribution des zéros](#-animationdistribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert\|Niveaux 4-5]] |
+| [Zéros non triviaux](#-animationzeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta\|Niveau 4]] |
+| [Mur de latence](#-animationmur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert\|Niveau 5]] |
 
 ---
 
@@ -147,11 +147,11 @@ Ces animations sont référencées dans chaque page de cours au niveau concerné
 
 | Page | Animations intégrées |
 |------|---------------------|
-| [[📈-niveau-1-series\|Niveau 1 — Séries]] | animation_series_dirichlet · animation_produit_eulerien |
-| [[🌀-niveau-2-analyse-complexe\|Niveau 2 — Analyse complexe]] | animation_plan_complexe |
-| [[🎯-niveau-3-gamma-dirichlet\|Niveau 3 — Gamma & Dirichlet]] | animation_gamma · animation_produit_eulerien |
-| [[ζ-niveau-4-zeta\|Niveau 4 — Zêta]] | animation_theta · animation_zeros_non_triviaux · animation_distribution_zeros |
-| [[🏆-niveau-5-expert\|Niveau 5 — Expert]] | animation_distribution_zeros · animation_mur_latence |
+| [[niveau-1-series\|Niveau 1 — Séries]] | animation_series_dirichlet · animation_produit_eulerien |
+| [[niveau-2-analyse-complexe\|Niveau 2 — Analyse complexe]] | animation_plan_complexe |
+| [[niveau-3-gamma-dirichlet\|Niveau 3 — Gamma & Dirichlet]] | animation_gamma · animation_produit_eulerien |
+| [[niveau-4-zeta\|Niveau 4 — Zêta]] | animation_theta · animation_zeros_non_triviaux · animation_distribution_zeros |
+| [[niveau-5-expert\|Niveau 5 — Expert]] | animation_distribution_zeros · animation_mur_latence |
 
 ---
 *Animations.md · wiki racine · branche master · hprzeta · MAJ 6 juin 2026 · ~140 lignes*
