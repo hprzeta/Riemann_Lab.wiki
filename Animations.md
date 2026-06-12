@@ -11,7 +11,7 @@
 
 | Animation | Concept central | Cours associé |
 |-----------|----------------|--------------|
-| [θ(t) de Riemann-Siegel](#-animationtheta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta]] |
+| [θ(t) de Riemann-Siegel](#-animation_theta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta]] |
 | [Séries de Dirichlet](#-animationseries_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[niveau-1-series]] |
 | [Produit eulérien](#-animationproduit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[niveau-1-series]] |
 | [Plan complexe](#-animationplan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe]] |
