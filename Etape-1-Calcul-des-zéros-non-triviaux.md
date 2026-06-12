@@ -268,4 +268,77 @@ Voir [[analyse_problemes_v6_v7]] pour l'analyse complète.
 Voir [[analyse_problemes_v7_v8]] · [[Formules_zeta]] §24
 
 ---
-*Dernière mise à jour : 10 juin 2026 (Phase C v4.1/v5) · **11 juin 2026 (v6/v7/v8 — plancher hardware)***
+
+## v9 — Brent C/mpfr : convergence ×1.78 (12 juin 2026)
+
+Levier : **réduire le nombre d'itérations d'affinage** en remplaçant Illinois par Brent (Van Wijngaarden-Dekker-Brent).
+
+| Paramètre | v8 (Illinois) | v9 (Brent) |
+|---|---|---|
+| Script | `compute_zeros_v8.py` | `compute_zeros_v9.py` |
+| Fichier C | `illinois_mpfr.c` | `brent_mpfr.c` |
+| Ordre de convergence | ~1.44 | **~1.84** |
+| `ITER_SWITCH` | 8 | **3** |
+| `prec_fast` | 64 bits | 64 bits (inchangé) |
+| `prec_full` | 80 bits | 80 bits (inchangé) |
+| `MAX_ITER` | 50 | 50 (inchangé) |
+| Iter moy (benchmark) | 47.7 | **27.2** |
+
+Brent garantit `|f(b)| ≤ |f(a)|` à chaque itération (swap systématique) et alterne IQI / sécante / bissection selon 5 conditions de sécurité — même coût par itération qu'Illinois (1 seul appel `Z_rs_mpfr_ntermes`).
+
+### Résultats v9
+
+| Run | T | Zéros | Manquants | Durée | Vitesse | Turing |
+|---|---|---|---|---|---|---|
+| v9 sans turbo | 100 000 | 138 069 | 0 | **28.0 min** | 82.15 z/s | ✅ |
+| v9 avec turbo | 100 000 | 138 069 | 0 | **26.6 min** | 86.5 z/s | ✅ |
+| v9 T=10k | 10 000 | 10 142 | 0 | 16.6 s | 609 z/s | ✅ |
+
+| Métrique | v8 | v9 (turbo) | Gain |
+|---|---|---|---|
+| Durée T=100k | ~50.5 min | **26.6 min** | **×1.89** |
+| Vitesse | ~45.6 z/s | 86.5 z/s | **×1.89** |
+| brent_C % | — | 99.9% | — |
+| Gain cumulé v1→v9 | ×4 500 | — | — |
+
+> Gain turbo v9 = ×1.05 (vs ×1.63 en v7) : Brent est limité par bande passante mémoire MPFR, pas par fréquence CPU.
+
+Voir [[analyse_problemes_v8_v9]]
+
+---
+
+## v10 — W=8 workers forcés (12 juin 2026)
+
+Levier : **augmenter la parallélisation** en forçant W=8 sur un i7-7500U (4 threads logiques HT), ignorant `cpu_count()=4`.
+
+| Paramètre | v9 | v10 |
+|---|---|---|
+| Script | `compute_zeros_v9.py` | `compute_zeros_v10.py` |
+| Workers | W=4 (`min(8, cpu_count)`) | **W=8 (forcé)** |
+| Méthode | Brent C/mpfr | Brent C/mpfr (inchangé) |
+| `prec_fast` / `prec_full` | 64 / 80 bits | 64 / 80 bits (inchangé) |
+
+Hypothèse : à grand t, Brent coûte ~64 ms/appel → le worker titulaire est souvent en attente → 8 workers saturent mieux le pipeline HT que 4.
+
+### Résultats v10
+
+| Run | T | Zéros | Manquants | Durée | Vitesse | Turing |
+|---|---|---|---|---|---|---|
+| v10 W=8 + turbo | 100 000 | **138 069** | **0** | **23.7 min** | **97.08 z/s** | ✅ |
+| v10 T=10k | 10 000 | 10 142 | 0 | 16.2 s | 624 z/s | ✅ |
+
+| Métrique | v9 turbo | v10 turbo | Gain |
+|---|---|---|---|
+| Durée T=100k | 26.6 min | **23.7 min** | **×1.12** |
+| Vitesse | 86.5 z/s | **97.08 z/s** | **×1.12** |
+| brent_C ms/appel | — | 64.09 ms | — |
+| Gain cumulé v1→v10 | ×4 500 | — | **×5 040** |
+
+> W=8 bénéfique (×1.12) malgré l'hyperthreading : le coût élevé de Brent à grand t dilue l'overhead de context-switch. Benchmark v8 prédisait ×0.99 pour W=8 avec Illinois (coût faible/iter) — la différence est cohérente.
+
+**Gain total v1 → v10 : ×5 040** (21h → 23.7 min, T=100 000, Turing COMPLET)
+
+> Prochains leviers (v11) : cache (fa,fb) scan→Brent (×1.1–1.3 estimé) · `acb_dirichlet_hardy_z` Arb pour la détection.
+
+---
+*Dernière mise à jour : 12 juin 2026 — v9 Brent C/mpfr (×1.89 vs v8) + v10 W=8 forcé (×1.12 vs v9) — gain cumulé ×5 040*
