@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **11 juin 2026**
+> Mis à jour : **12 juin 2026**
 
 ---
 
@@ -10,38 +10,64 @@
 
 **Branche courante :** `Riemann_Lab_C`
 
-**Dernière action accomplie :** v8 implémentée et validée.
-- Benchmark : `prec_full=80 bits` optimal (×1.06), W=8 contre-productif → **plancher hardware atteint**
-- `compute_zeros_v8.py` : prec_fast=64 / prec_full=80, testé T=10 000 → PASS ✅
-- Docs wiki mis à jour : Formules_zeta §24, STACK, analyse_v7_v8, Etape-1
+**Dernière action accomplie :** v9 implémentée, validée T=10k, run T=100k en cours.
+- `brent_mpfr.c` : Brent IQI+sécante+bissection, ordre ~1.84, 2-phases 64→80 bits
+- Benchmark : ×1.78 ms/appel vs Illinois (100 zéros [1000,50000])
+- T=10k v9 : 10 142 zéros, 16.6 s, 609 z/s, Turing COMPLET, LMFDB 19/20 ✅
+- Commit `1c8c0ab` sur Riemann_Lab_C · wiki `778588e`
+
+**Run T=100k v9 en cours :**
+```
+PID : 43732
+Log : logs/run_T100000_v9_20260612_114119.log
+Lancé : 12 juin 2026, 11h41
+Estimé fin : ~12h45 (sans turbo, ~60 min)
+```
 
 **Prochaine action prioritaire :**
-> Décider de v9 : CPU upgrade (W=8 réel → ×2, ~15 min) ou algorithme (Arb acb_dirichlet).
-> Ou lancer run T=100 000 v8 pour mesurer le vrai gain (estimé ~29 min).
-> Voir `analyse_problemes_v7_v8.md` §7.
+> Attendre fin run T=100k v9 — lire résultats (0 manquant, Turing COMPLET).
+> Mettre à jour Handoff.md + STACK.md avec la durée réelle.
+> Décider v10 selon le gain mesuré.
 
 ---
 
 ## 🏁 État du calcul
 
-### T = 100 000 (v7 — référence validée)
+### T = 100 000 (v7 — référence avec turbo)
 
 | Indicateur | Valeur |
 |---|---|
-| Version | **v7** (`prec_fast=64, prec_full=116`) — commit `8637098` |
-| Zéros calculés | **138 069 / 138 069** · 0 manquant |
-| Durée totale | **30.9 min** · **74.49 z/s** |
+| Version | **v7** — commit `8637098` |
+| Zéros | **138 069 / 138 069** · 0 manquant |
+| Durée | **30.9 min** · **74.49 z/s** (avec turbo) |
 | Turing | **COMPLET** · LMFDB 19/20 ✅ |
 
-### T = 10 000 (v8 — test de validation)
+### T = 100 000 (v8 — sans turbo, 12 juin 2026)
 
 | Indicateur | Valeur |
 |---|---|
-| Version | **v8** (`prec_fast=64, prec_full=80`) — 11 juin 2026 |
-| Zéros calculés | **10 142** · 0 manquant |
-| Durée | **17.2 s** · **591 z/s** |
+| Version | **v8** (`prec_fast=64, prec_full=80`) |
+| Zéros | **138 069** · 0 manquant |
+| Durée | **50.5 min** · **45.6 z/s** (sans turbo) |
+| Turing | **COMPLET** · Validé ✅ |
+
+### T = 10 000 (v9 — validée 12 juin 2026)
+
+| Indicateur | Valeur |
+|---|---|
+| Version | **v9** (`brent_refine_adaptive`, ITER_SWITCH=3) |
+| Zéros | **10 142** · 0 manquant |
+| Durée | **16.6 s** · **609 z/s** |
 | Turing | **COMPLET** · LMFDB 19/20 ✅ |
-| Statut | **VALIDÉE — go pour T=100 000** |
+| brent_C % | 98.6% |
+
+### T = 100 000 (v9 — en cours)
+
+| Indicateur | Valeur |
+|---|---|
+| PID | 43732 |
+| Log | `logs/run_T100000_v9_20260612_114119.log` |
+| Statut | **EN COURS** |
 
 ---
 
@@ -49,43 +75,36 @@
 
 | Ver. | Temps | Gain | Algorithme clé | Note |
 |---|---|---|---|---|
-| v6 | ~130 min | — | scan_arb.c Z_double | STEP=0.010 gap-safe GUE · 0 manquant |
-| v7 | 30.9 min | ×4.2 vs v6 | illinois_refine_adaptive | prec=64 bits → 1 limb → SIMD ×16 |
-| **v8** | **~29 min** | **×1.06 vs v7** | illinois_refine_bench | prec_full=80 bits — plancher hardware |
+| v7 | 30.9 min | ×4.2 vs v6 | illinois_refine_adaptive | prec=64 bits → SIMD ×16 · avec turbo |
+| v8 | 50.5 min | — | illinois_refine_bench (64→80) | sans turbo (sudo issue) |
+| **v9** | **en cours** | **×1.78 bench** | **brent_refine_adaptive** | **ordre ~1.84 · sans turbo** |
 
-> Rappel T=10 000 : v4.1+Arb — 2.60 min · ×484 vs v1 · commit `50837f7`
+> Comparaison v8↔v9 valide uniquement avec les mêmes conditions (turbo identique).
 
-**Gain global v1 → v8 : ×5 628** (21h → ~29 min à T=100k)
+**Gain global v1 → v9 estimé : ×6 300**
 
 ---
 
-## 🔬 Découverte clé v7
+## 🔬 Découverte v9
 
-L'hypothèse "réduire N_termes/4 → ×4.6" était **fausse** (invalide les signes Z_rs).
-Le vrai levier : **prec_fast = 64 bits** → 1 limbe mpfr → SIMD AVX2 automatique.
+1. **Benchmark_v8.py était biaisé** : mesurait t ∈ [1000, 3000] → 0.416 ms/appel.
+   Mesure correcte [1000, 100000] : **128.9 ms/appel** (croît avec N_full = ⌊√(t/2π)⌋).
 
-```
-prec ≤ 64 bits → 1 limb → SIMD → ×10–20 plus rapide (phase 1 illinois_refine_adaptive)
-prec = 116 bits → convergence finale (phase 2) → précision 10⁻¹²
-```
+2. **Brent ×1.78 sur benchmark** mais +3% seulement sur T=10k — car à petit T, N_full est
+   petit et le coût par itération est faible. Le gain sera plus visible à T=100k (grands t).
 
-Analyse complète : `analyse_problemes_v6_v7.md`
+3. **Précision RS** : erreur intrinsèque O(t^{-3/4}) — limite la convergence de Brent et Illinois
+   de la même façon. Pour t < 300 : mpmath fallback (1.4% des zéros).
+
+Analyse complète : `analyse_problemes_v8_v9.md`
 
 ---
 
 ## 📄 Site GitHub Pages — état
 
 URL : `https://hprzeta.github.io/Riemann_Lab/`
-Commit site : `9dc0d23` sur `Riemann_Lab_IA` (11 juin 2026)
 
-| Section | Contenu |
-|---|---|
-| Badge haut | 138 069 zéros validés |
-| Tableau progression | V1 → V7 (grille 7 colonnes) |
-| Stats footer | ×5 292 · 30.9 min · 74.49 z/s |
-| Pavé COMMIT | 8637098 |
-| Section Découverte v7 | hypothèse N_termes ✗ / prec 64 bits ✓ |
-| Animations v7 | `animation_prec_mpfr.html` · `animation_illinois_adaptatif.html` |
+> **À faire après run T=100k v9 :** mettre à jour `index.html` avec les nouveaux chiffres v9.
 
 ---
 
@@ -93,13 +112,15 @@ Commit site : `9dc0d23` sur `Riemann_Lab_IA` (11 juin 2026)
 
 | Fichier | Branche | Action |
 |---|---|---|
-| `src/calculs/optimisation/compute_zeros_v7.py` | `Riemann_Lab_C` | prec_full=80 bits (test intermédiaire) |
-| `src/calculs/optimisation/compute_zeros_v8.py` | `Riemann_Lab_C` | **v8 validée** — prec_fast=64, prec_full=80 |
-| `src/calculs/optimisation/c_modules/illinois_mpfr.c` | `Riemann_Lab_C` | `illinois_refine_bench` ajoutée |
-| `src/calculs/optimisation/benchmark_v8.py` | `Riemann_Lab_C` | benchmark prec+workers |
-| `analyse_problemes_v7_v8.md` | wiki `master` | Analyse benchmark v8, plancher hardware |
-| `Formules_zeta.md` §24 | wiki `master` | Benchmark v8 — résultats mesurés |
-| `Etape-1-Calcul-des-zéros-non-triviaux.md` | wiki `master` | v6/v7/v8 ajoutés |
+| `src/calculs/optimisation/c_modules/brent_mpfr.c` | `Riemann_Lab_C` | **NOUVEAU** — Brent 2-phases |
+| `src/calculs/optimisation/c_modules/Makefile` | `Riemann_Lab_C` | brent_mpfr.c ajouté |
+| `src/calculs/optimisation/c_modules/illinois_mpfr.so` | `Riemann_Lab_C` | Recompilé avec brent |
+| `src/calculs/optimisation/compute_zeros_v9.py` | `Riemann_Lab_C` | **NOUVEAU** — v9 Brent |
+| `src/calculs/optimisation/benchmark_methodes.py` | `Riemann_Lab_C` | **NOUVEAU** — benchmark complet |
+| `src/calculs/optimisation/test_brent.py` | `Riemann_Lab_C` | **NOUVEAU** — tests unitaires |
+| `analyse_problemes_v8_v9.md` | wiki `master` | Analyse benchmark + go/no-go |
+| `STACK.md` | wiki `master` | Ligne v9 ajoutée |
+| `JOURNAL.md` | wiki `master` | Entrée 12 juin |
 
 ---
 
@@ -107,10 +128,11 @@ Commit site : `9dc0d23` sur `Riemann_Lab_IA` (11 juin 2026)
 
 | Priorité | Tâche | Branche |
 |---|---|---|
-| 1 ⭐ | Run T=100 000 v8 — mesurer le vrai gain (estimé ~29 min) | `Riemann_Lab_C` |
-| 2 | Décider v9 : CPU upgrade (×2) ou Arb `acb_dirichlet_hardy_z` | discussion |
-| 3 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
-| 4 | Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` | wiki `master` |
+| 1 ⭐ | Lire résultats run T=100k v9 (zéros, durée, z/s) + update Handoff | `Riemann_Lab_C` |
+| 2 | Update STACK.md + index.html avec durée réelle v9 | `Riemann_Lab_IA` |
+| 3 | Décider v10 : fix sudoers + turbo + re-bench v9 OU Arb acb_dirichlet | discussion |
+| 4 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
+| 5 | Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` | wiki `master` |
 
 ---
 
@@ -118,10 +140,10 @@ Commit site : `9dc0d23` sur `Riemann_Lab_IA` (11 juin 2026)
 
 - Ne pas modifier `compute_zeros_v2.py` (référence 21h)
 - `mpc_zeta` absent de libmpc 1.3.1 — ne pas chercher à l'utiliser
-- `STEP = 0.010` fixe dans v6/v7 — ne pas augmenter (risque zéros manquants GUE)
-- Runs longs : utiliser `zeta-run` (turbo on/off) — jamais `python compute_zeros_*.py` direct
+- `STEP = 0.010` fixe dans v6/v7/v8/v9 — ne pas augmenter
+- Sudoers zeta_turbo à reconfigurer (`/etc/sudoers.d/zeta_turbo` a été créé mais ne fonctionne pas encore)
 - Jamais `git add -A` sans `git status` + `grep mcp .gitignore` avant
 
 ---
 
-*Handoff.md · 11 juin 2026 soir · session v8 validée + plancher hardware · ~100 lignes*
+*Handoff.md · 12 juin 2026 matin · session v9 Brent — run T=100k en cours · ~100 lignes*
