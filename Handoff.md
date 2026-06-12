@@ -120,7 +120,7 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 | 2 | Fix sudoers + re-run v9 avec turbo pour mesure propre (~17 min attendu) | `Riemann_Lab_C` |
 | 3 | Décider v10 : Arb `acb_dirichlet_hardy_z` (×27 vs mpmath) ou autre | discussion |
 | 4 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
-| 5 | Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` | wiki `master` |
+| 5 | ~~Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md`~~ | ✅ commit `a628e7e` |
 
 ---
 
