@@ -215,7 +215,7 @@ Intégré dans `compute_zeros_v4_1.py` comme fallback Z(t) à la place de `mpmat
 
 **Liens :**
 - [[analyse_problemes_v4_1_v5]] — rapport détaillé v5 → v4.1
-- [[Formules_zeta]] §17 (Z(t)), §18 (benchmark Arb), §22 (STEP adaptatif)
+- [[Formules_zeta]] §17 (Z(t)), §25 (benchmark Arb), §22 (STEP adaptatif)
 - [[Bibliotheques]] §12 Arb/FLINT
 
 ---

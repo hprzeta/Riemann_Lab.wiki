@@ -1199,7 +1199,7 @@ $$
 
 ---
 
-## §18. Benchmark Arb/FLINT vs mpmath — résultats mesurés (2026-06-09)
+## §25. Benchmark Arb/FLINT vs mpmath — résultats mesurés (2026-06-09)
 
 | Méthode | temps/appel (ms) | Speedup | T_total estimé |
 |---|---|---|---|
@@ -1393,11 +1393,11 @@ $$\left\lceil \frac{32}{64} \right\rceil = \left\lceil \frac{64}{64} \right\rcei
 | GPU CUDA détection Z_double | ~×100 détection | mais détection = 0.2% du temps |
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§18) · 10 juin 2026 (§23 STEP adaptatif) · **11 juin 2026 (§24 benchmark v8 plancher i7)** · ~1385 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · **11 juin 2026 (§24 benchmark v8 plancher i7)** · ~1385 lignes*
 
 ---
 
-## §26 — Brent C/mpfr deux phases (v9, 2026-06-12)
+## §27 — Brent C/mpfr deux phases (v9, 2026-06-12)
 
 ### Algorithme — priorités d'interpolation
 1. Interpolation inverse quadratique (si 3 points distincts)
@@ -1436,4 +1436,4 @@ double brent_refine_adaptive(
 - Gain cumulé v1→v9 turbo : ×4 500
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§18) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · **12 juin 2026 (§26 Brent C/mpfr v9)** · ~1420 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · **12 juin 2026 (§27 Brent C/mpfr v9)** · ~1420 lignes*
