@@ -620,7 +620,7 @@ chrono.rapport()
 
 ---
 
-## §13 — brent_mpfr.c + zeta_turbo sudoers (v9, 2026-06-12)
+## §16 — brent_mpfr.c + zeta_turbo sudoers (v9, 2026-06-12)
 
 ### brent_mpfr.c
 
@@ -650,4 +650,4 @@ Commandes NOPASSWD :
 Gain turbo mesuré : 26.6 min T=100k (vs 28.0 min sans turbo — gain ×1.05 seulement)
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · **12 juin 2026 (§13 brent_mpfr.c + sudoers)***
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · **12 juin 2026 (§16 brent_mpfr.c + sudoers)***
