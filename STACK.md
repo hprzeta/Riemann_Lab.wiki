@@ -136,7 +136,9 @@ npx flowise start   # http://localhost:3000
 - [ ] v8 test T=10 000 en cours — critères : Turing COMPLET · LMFDB 19/20 · 0 manquant
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
 - [x] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`. ✅ corrigé (raw.githubusercontent.com)
-- [ ] v9 en réflexion : CPU upgrade (W=8 réel) ou algo (Arb acb_dirichlet_hardy_z)
+- [x] v9 Brent C/mpfr : 26.6 min (turbo) · ×1.80 vs v8 ✅
+- [x] v10 W=8 forcé : 23.7 min · ×5040 vs v1 ✅
+- [ ] v12 : Illinois C full Arb (arb_fpwrap_cdouble_hardy_z) — objectif 3–5 min T=100k
 
 ### Phase C — accélération Illinois
 - [x] Appliquer + valider Option B (`illinois_refine` fa/fb depuis Python) — T=10 000 ✅
@@ -217,6 +219,7 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | v8 (prec_full=80 bits) | 50.5 min* | ×1.06 vs v7 | 138 069 | prec_full 116→80 bits | — |
 | v9 (Brent C/mpfr) | 26.6 min (turbo) · 28.0 min (sans) | ×1.80 vs v8 | 138 069 | Brent IQI+sécante+bissection (ordre ~1.84) | `1c8c0ab` |
 | **v10 (W=8 forcé)** | **23.7 min (turbo)** | **×1.12 vs v9** | **138 069** | **W=8 forcé — Brent grand t dilue overhead HT** | `c9fad76` |
+| v12 (Arb full) | 3–5 min (objectif) | ×5–8 vs v10 | — | arb_fpwrap_cdouble_hardy_z + cache fa/fb | — |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*
 *v10 : W=8 forcé sur i7-7500U (2 cœurs physiques, 4 logiques). Gain ×1.12 > ×0.99 benchmark v8 — car Brent grand t (~64 ms/appel) dilue l'overhead HT du context-switch.*
@@ -245,4 +248,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · **12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040)** · STACK.md · ~248 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · **12 juin 2026 — v12 planifiée (Illinois C full Arb, objectif 3–5 min)** · STACK.md · ~252 lignes*

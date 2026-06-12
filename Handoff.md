@@ -18,7 +18,7 @@
 - commit `c9fad76` sur Riemann_Lab_C
 
 **Prochaine action prioritaire :**
-> v11 : cache (fa,fb) scan→Brent (×1.1–1.3 estimé) OU Arb `acb_dirichlet_hardy_z` pour la détection.
+> v12 — Illinois C full Arb (`arb_fpwrap_cdouble_hardy_z`) — objectif 3–5 min T=100k (×5–8 vs v10). V11 abandonnée (gain ×1.2 trop marginal, cache fa/fb intégré dans v12).
 
 ---
 
@@ -140,14 +140,21 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-## 🔜 Prochaines étapes
+## Prochaine priorité : v12 — Illinois C full Arb
 
-| Priorité | Tâche | Branche |
-|---|---|---|
-| 1 ⭐ | v11 — cache (fa,fb) scan→Brent (×1.1–1.3 estimé) | `Riemann_Lab_C` |
-| 2 | v11 alt — Arb `acb_dirichlet_hardy_z` pour détection (×27 vs mpmath, mais 0.7% du temps) | discussion |
-| 3 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
-| 4 | ~~Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md`~~ | ✅ commit `a628e7e` |
+**Objectif** : remplacer Z_rs_mpfr_ntermes par arb_fpwrap_cdouble_hardy_z dans illinois_mpfr.c
+**Gain estimé** : ×8–10 → plancher 3–5 min pour T=100k (vs 23.7 min v10)
+**Hardware** : i7-7500U dual-core 2 threads/cœur = 4 threads, W=4 optimal
+
+**Plan 3 phases** :
+- Phase 1 : benchmark Arb sur 1000 points T=50k–100k (valider 0.77ms/appel)
+  → trouver chemin libflint.so : `find /usr -name "libflint*"`
+- Phase 2 : réécriture illinois_mpfr.c avec arb_fpwrap_cdouble_hardy_z + cache fa/fb
+  signature : illinois_refine_arb(a, b, fa, fb, tol, max_iter)
+- Phase 3 : validation Turing-Backlund + LMFDB + rapport analyse_problemes_v10_v12.md
+
+**Risque** : précision double (~15 décimales) — prévoir fallback mpmath pour zéros proches.
+**V11 abandonnée** : gain ×1.2 trop marginal, cache fa/fb intégré dans v12 directement.
 
 ---
 
@@ -161,4 +168,4 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-*Handoff.md · 12 juin 2026 fin de soirée · v10 T=100k validée — 23.7 min · 97.08 z/s · ×5040 cumulé · docs/pdf ajoutés + 4 branches sync · ~117 lignes*
+*Handoff.md · 12 juin 2026 fin de soirée · v12 planifiée (Illinois C full Arb, objectif 3–5 min) · v10 T=100k — 23.7 min · 97.08 z/s · ×5040 cumulé · ~127 lignes*
