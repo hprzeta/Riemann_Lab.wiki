@@ -134,6 +134,9 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 | `pdf/optimisation/analyse_v8_v9.pdf` | local | Généré depuis wiki md |
 | `docs/pdf/analyse_v6_v7.pdf` | `Riemann_Lab_IA` | **NOUVEAU** — commit `f547001` |
 | `docs/pdf/analyse_v8_v9.pdf` | `Riemann_Lab_IA` | **NOUVEAU** — commit `f547001` |
+| sync `IA → main` | `main` | merge commit `29d3ecb` |
+| sync `IA → C` | `Riemann_Lab_C` | merge commit `002f57b` |
+| sync `IA → Test` | `Riemann_Lab_Test` | merge commit `deb3b33` |
 
 ---
 
@@ -158,4 +161,4 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-*Handoff.md · 12 juin 2026 fin de soirée · v10 T=100k validée — 23.7 min · 97.08 z/s · ×5040 cumulé · docs/pdf ajoutés commit f547001 · ~114 lignes*
+*Handoff.md · 12 juin 2026 fin de soirée · v10 T=100k validée — 23.7 min · 97.08 z/s · ×5040 cumulé · docs/pdf ajoutés + 4 branches sync · ~117 lignes*
