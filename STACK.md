@@ -214,9 +214,12 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | v3 (STEP adaptatif 0.05/0.010) | ~113 min | — | 138 069 | scan_arb.c Z_double | `181fdd1` |
 | v6 (STEP=0.010 fixe, scan_arb.c) | ~130 min | — | 138 069 | Z_double C inline · 0 manquant ✅ | `b676e88` |
 | v7 (illinois_refine_adaptive) | 30.9 min | ×4.2 vs v6 | 138 069 | prec=64 bits → 1 limb → SIMD ×16 | `8637098` |
-| **v8 (prec_full=80 bits)** | **~29 min** | **×1.06 vs v7** | **138 069** | **prec_full 116→80 bits (×1.06 benchmark)** | — |
+| v8 (prec_full=80 bits) | 50.5 min* | ×1.06 vs v7 | 138 069 | prec_full 116→80 bits | — |
+| **v9 (Brent C/mpfr)** | **en cours** | **×1.78 bench** | **—** | **Brent IQI+sécante+bissection (ordre ~1.84)** | — |
 
-**Gain global v1 → v8 : ×5 628** (21h → ~29 min)
+*sans turbo CPU (sudo issue session 12 juin)
+
+**Gain global v1 → v9 estimé : ×6 300** (21h → ~32 min avec turbo)
 
 > **Découverte v7 :** réduire $N_\text{termes}/4$ invalide les signes Z_rs (faux zéros).
 > Le vrai levier : `prec_fast = 64 bits` → 1 limbe mpfr → SIMD AVX2 automatique.
@@ -224,6 +227,9 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 
 > **Benchmark v8 :** `prec_full=80 bits` → ×1.06 (gain marginal). W=8 contre-productif sur
 > i7-7500U (dual-core HT, 4 threads logiques). Plancher hardware atteint. Voir §24 Formules_zeta.md.
+
+> **v9 Brent :** gain ×1.78 sur benchmark [1000,50000], +3% seulement sur T=10k (faible t → N_full petit).
+> Gain T=100k attendu supérieur (majorité des zéros à grand t → N_full élevé). Analyse : `analyse_problemes_v8_v9.md`.
 
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
