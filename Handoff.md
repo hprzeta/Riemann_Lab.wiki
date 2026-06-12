@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **12 juin 2026 soir**
+> Mis à jour : **12 juin 2026 fin de soirée**
 
 ---
 
@@ -10,16 +10,15 @@
 
 **Branche courante :** `Riemann_Lab_C`
 
-**Dernière action accomplie :** run T=100k v9 **avec turbo** terminé et validé.
-- **138 069 zéros · 26.6 min · Turing COMPLET · LMFDB 19/20**
-- Gain turbo v9 mesuré : **×1.05** (28.0 → 26.6 min) — bien inférieur à la projection ×1.63 de v7
-- Explication : swappiness était déjà à 10 lors du run "sans turbo", bottleneck MPFR/mémoire pas CPU
-- Sudoers `/etc/sudoers.d/zeta_turbo` installé et fonctionnel ✅
-- index.html mis à jour (chiffres v9 : 138 069, 82.15 z/s, ×4 300) ✅
+**Dernière action accomplie :** run T=100k v10 (W=8) terminé et validé.
+- **138 069 zéros · 23.7 min · 97.08 z/s · Turing COMPLET · LMFDB 19/20**
+- Gain v10 vs v9 : **×1.12** (W=8 vs W=4, même turbo) — meilleur que benchmark v8 (×0.99)
+- Explication gain : Brent grand t coûteux (~64 ms/appel) dilue l'overhead HT du context-switch
+- T=10k v10 validé : 10 142 zéros · 16.2s · 624 z/s ✅
+- commit `c9fad76` sur Riemann_Lab_C
 
 **Prochaine action prioritaire :**
-> Décider v10 : Arb `acb_dirichlet_hardy_z` (×27 vs mpmath projeté) — remplace la détection Z(t)
-> OU autre optimisation (SIMD, parallélisme GPU, etc.).
+> v11 : cache (fa,fb) scan→Brent (×1.1–1.3 estimé) OU Arb `acb_dirichlet_hardy_z` pour la détection.
 
 ---
 
@@ -61,12 +60,22 @@
 |---|---|
 | Version | **v9** (`brent_refine_adaptive`) + turbo ✅ |
 | Zéros | **138 069 / 138 069** · 0 manquant |
-| Durée | **26.6 min** (1 597 s) |
+| Durée | **26.6 min** (1 597 s) · 86.5 z/s |
 | Turing | **COMPLET** · LMFDB 19/20 ✅ |
-| Surplus | +4 (normal) |
-| Gain turbo v9 | **×1.05** (28.0 → 26.6 min) |
-| Note | Swappiness déjà à 10 avant run — gain CPU seul |
+| Gain turbo v9 | ×1.05 (swappiness déjà à 10 → gain CPU seul) |
 | Log | `logs/run_T100k_v9_turbo_20260612_144428.log` |
+
+### T = 100 000 (v10 — W=8 + turbo, 12 juin 2026 fin de soirée)
+
+| Indicateur | Valeur |
+|---|---|
+| Version | **v10** (W=8 forcé) + turbo ✅ |
+| Zéros | **138 069 / 138 069** · 0 manquant |
+| Durée | **23.7 min** (1 422 s) · **97.08 z/s** |
+| Turing | **COMPLET** · LMFDB 19/20 ✅ |
+| Gain v10 vs v9 | **×1.12** (26.6 → 23.7 min) |
+| brent_C ms/appel | 64.09 ms (cumulé 8W) |
+| Log | `logs/run_T100k_v10_*.log` |
 
 ---
 
@@ -75,15 +84,15 @@
 | Ver. | Temps | Gain | Algorithme clé | Note |
 |---|---|---|---|---|
 | v7 | 30.9 min | ×4.2 vs v6 | illinois_refine_adaptive | prec=64 bits → SIMD ×16 · avec turbo |
-| v8 | 50.5 min | — | illinois_refine_bench (64→80) | sans turbo (sudo issue) |
-| v9 | 28.0 min | ×1.80 vs v8 | brent_refine_adaptive | sans turbo · ordre ~1.84 |
-| **v9+turbo** | **26.6 min** | **×1.05 vs v9** | **brent_refine_adaptive + turbo** | **gain turbo faible — bottleneck MPFR** |
+| v8 | 50.5 min | — | illinois_refine_bench (64→80) | sans turbo |
+| v9 | 28.0 min | ×1.80 vs v8 | brent_refine_adaptive | sans turbo |
+| v9+turbo | 26.6 min | ×1.05 vs v9 | brent + turbo | gain turbo faible |
+| **v10+turbo** | **23.7 min** | **×1.12 vs v9** | **W=8 forcé + turbo** | **Brent grand t dilue overhead HT** |
 
-> Gain turbo v9 : ×1.05 (vs ×1.63 pour v7). Brent C limité par bande passante mémoire MPFR, pas CPU.
-> Projection 17 min invalidée — le run "sans turbo" avait déjà swappiness=10.
+> Gain W=8 : ×1.12 (vs ×0.99 benchmark v8 Illinois). Brent grand t (~64 ms/appel) dilue l'overhead HT.
 
 **Gain global v1 → v9 mesuré (sans turbo) : ×4 300** (21h → 28 min)
-**Gain global v1 → v9 avec turbo : ×4 500** (21h → 26.6 min)
+**Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
 
 ---
 
