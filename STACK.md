@@ -215,9 +215,9 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | v6 (STEP=0.010 fixe, scan_arb.c) | ~130 min | — | 138 069 | Z_double C inline · 0 manquant ✅ | `b676e88` |
 | v7 (illinois_refine_adaptive) | 30.9 min | ×4.2 vs v6 | 138 069 | prec=64 bits → 1 limb → SIMD ×16 | `8637098` |
 | v8 (prec_full=80 bits) | 50.5 min* | ×1.06 vs v7 | 138 069 | prec_full 116→80 bits | — |
-| **v9 (Brent C/mpfr)** | **en cours** | **×1.78 bench** | **—** | **Brent IQI+sécante+bissection (ordre ~1.84)** | — |
+| **v9 (Brent C/mpfr)** | **28.0 min*** | **×1.80 vs v8** | **138 069** | **Brent IQI+sécante+bissection (ordre ~1.84)** | `1c8c0ab` |
 
-*sans turbo CPU (sudo issue session 12 juin)
+*sans turbo CPU (sudo issue session 12 juin) — v9 avec turbo estimé ~17 min
 
 **Gain global v1 → v9 estimé : ×6 300** (21h → ~32 min avec turbo)
 

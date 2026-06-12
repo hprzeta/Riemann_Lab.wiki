@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **12 juin 2026**
+> Mis à jour : **12 juin 2026 après-midi**
 
 ---
 
@@ -10,24 +10,15 @@
 
 **Branche courante :** `Riemann_Lab_C`
 
-**Dernière action accomplie :** v9 implémentée, validée T=10k, run T=100k en cours.
-- `brent_mpfr.c` : Brent IQI+sécante+bissection, ordre ~1.84, 2-phases 64→80 bits
-- Benchmark : ×1.78 ms/appel vs Illinois (100 zéros [1000,50000])
-- T=10k v9 : 10 142 zéros, 16.6 s, 609 z/s, Turing COMPLET, LMFDB 19/20 ✅
-- Commit `1c8c0ab` sur Riemann_Lab_C · wiki `778588e`
-
-**Run T=100k v9 en cours :**
-```
-PID : 43732
-Log : logs/run_T100000_v9_20260612_114119.log
-Lancé : 12 juin 2026, 11h41
-Estimé fin : ~12h45 (sans turbo, ~60 min)
-```
+**Dernière action accomplie :** run T=100k v9 terminé et validé.
+- **138 069 zéros · 28.0 min · 82.15 z/s · Turing COMPLET · LMFDB 19/20**
+- Gain v8 → v9 mesuré : **×1.80** (sans turbo dans les deux cas)
+- brent_C : 99.9% des affinages (37.84 ms/appel cumulé)
+- PDFs générés : `pdf/optimisation/analyse_v6_v7.pdf` + `analyse_v8_v9.pdf`
 
 **Prochaine action prioritaire :**
-> Attendre fin run T=100k v9 — lire résultats (0 manquant, Turing COMPLET).
-> Mettre à jour Handoff.md + STACK.md avec la durée réelle.
-> Décider v10 selon le gain mesuré.
+> Mettre à jour `index.html` (GitHub Pages) avec les chiffres v9 (28.0 min, 82.15 z/s, ×1.80).
+> Décider v10 : fix sudoers + re-run v9 avec turbo pour mesure propre, OU Arb acb_dirichlet_hardy_z.
 
 ---
 
@@ -51,23 +42,18 @@ Estimé fin : ~12h45 (sans turbo, ~60 min)
 | Durée | **50.5 min** · **45.6 z/s** (sans turbo) |
 | Turing | **COMPLET** · Validé ✅ |
 
-### T = 10 000 (v9 — validée 12 juin 2026)
+### T = 100 000 (v9 — validée 12 juin 2026)
 
 | Indicateur | Valeur |
 |---|---|
 | Version | **v9** (`brent_refine_adaptive`, ITER_SWITCH=3) |
-| Zéros | **10 142** · 0 manquant |
-| Durée | **16.6 s** · **609 z/s** |
+| Zéros | **138 069 / 138 069** · 0 manquant |
+| Durée | **28.0 min** · **82.15 z/s** (sans turbo) |
 | Turing | **COMPLET** · LMFDB 19/20 ✅ |
-| brent_C % | 98.6% |
-
-### T = 100 000 (v9 — en cours)
-
-| Indicateur | Valeur |
-|---|---|
-| PID | 43732 |
+| brent_C % | 99.9% (137 934/138 069) |
+| ms/appel Brent | 37.84 ms (cumulé 4 workers) |
+| Gain vs v8 | **×1.80** (conditions identiques — sans turbo) |
 | Log | `logs/run_T100000_v9_20260612_114119.log` |
-| Statut | **EN COURS** |
 
 ---
 
@@ -77,11 +63,13 @@ Estimé fin : ~12h45 (sans turbo, ~60 min)
 |---|---|---|---|---|
 | v7 | 30.9 min | ×4.2 vs v6 | illinois_refine_adaptive | prec=64 bits → SIMD ×16 · avec turbo |
 | v8 | 50.5 min | — | illinois_refine_bench (64→80) | sans turbo (sudo issue) |
-| **v9** | **en cours** | **×1.78 bench** | **brent_refine_adaptive** | **ordre ~1.84 · sans turbo** |
+| **v9** | **28.0 min** | **×1.80 vs v8** | **brent_refine_adaptive** | **ordre ~1.84 · sans turbo** |
 
-> Comparaison v8↔v9 valide uniquement avec les mêmes conditions (turbo identique).
+> Comparaison v8↔v9 valide (mêmes conditions — sans turbo dans les deux cas).
+> v9 avec turbo estimé : ~28.0 × (30.9/50.5) ≈ **17.1 min** (projection).
 
-**Gain global v1 → v9 estimé : ×6 300**
+**Gain global v1 → v9 mesuré (sans turbo) : ×4 300** (21h → 28 min)
+**Gain global v1 → v9 estimé (avec turbo) : ×7 400** (21h → 17 min)
 
 ---
 
@@ -90,11 +78,11 @@ Estimé fin : ~12h45 (sans turbo, ~60 min)
 1. **Benchmark_v8.py était biaisé** : mesurait t ∈ [1000, 3000] → 0.416 ms/appel.
    Mesure correcte [1000, 100000] : **128.9 ms/appel** (croît avec N_full = ⌊√(t/2π)⌋).
 
-2. **Brent ×1.78 sur benchmark** mais +3% seulement sur T=10k — car à petit T, N_full est
-   petit et le coût par itération est faible. Le gain sera plus visible à T=100k (grands t).
+2. **Brent ×1.80 sur T=100k** (×1.78 benchmark) — gain plus marqué à grand T car N_full élevé
+   → plus d'itérations économisées par la convergence d'ordre ~1.84 de Brent vs 1.44 d'Illinois.
 
 3. **Précision RS** : erreur intrinsèque O(t^{-3/4}) — limite la convergence de Brent et Illinois
-   de la même façon. Pour t < 300 : mpmath fallback (1.4% des zéros).
+   de la même façon. Pour t < 300 : mpmath fallback (0.1% des zéros).
 
 Analyse complète : `analyse_problemes_v8_v9.md`
 
@@ -104,7 +92,7 @@ Analyse complète : `analyse_problemes_v8_v9.md`
 
 URL : `https://hprzeta.github.io/Riemann_Lab/`
 
-> **À faire après run T=100k v9 :** mettre à jour `index.html` avec les nouveaux chiffres v9.
+> **À faire :** mettre à jour `index.html` avec v9 (28.0 min, 82.15 z/s, ×1.80 vs v8).
 
 ---
 
@@ -119,8 +107,8 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 | `src/calculs/optimisation/benchmark_methodes.py` | `Riemann_Lab_C` | **NOUVEAU** — benchmark complet |
 | `src/calculs/optimisation/test_brent.py` | `Riemann_Lab_C` | **NOUVEAU** — tests unitaires |
 | `analyse_problemes_v8_v9.md` | wiki `master` | Analyse benchmark + go/no-go |
-| `STACK.md` | wiki `master` | Ligne v9 ajoutée |
-| `JOURNAL.md` | wiki `master` | Entrée 12 juin |
+| `pdf/optimisation/analyse_v6_v7.pdf` | local | Recompilé lualatex |
+| `pdf/optimisation/analyse_v8_v9.pdf` | local | Généré depuis wiki md |
 
 ---
 
@@ -128,9 +116,9 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 | Priorité | Tâche | Branche |
 |---|---|---|
-| 1 ⭐ | Lire résultats run T=100k v9 (zéros, durée, z/s) + update Handoff | `Riemann_Lab_C` |
-| 2 | Update STACK.md + index.html avec durée réelle v9 | `Riemann_Lab_IA` |
-| 3 | Décider v10 : fix sudoers + turbo + re-bench v9 OU Arb acb_dirichlet | discussion |
+| 1 ⭐ | Update `index.html` avec v9 (28.0 min, 82.15 z/s) | `Riemann_Lab_IA` |
+| 2 | Fix sudoers + re-run v9 avec turbo pour mesure propre (~17 min attendu) | `Riemann_Lab_C` |
+| 3 | Décider v10 : Arb `acb_dirichlet_hardy_z` (×27 vs mpmath) ou autre | discussion |
 | 4 | Wiki — Partie 2 (Z(t), zéros non-triviaux) | `Riemann_Lab_IA` |
 | 5 | Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` | wiki `master` |
 
@@ -146,4 +134,4 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-*Handoff.md · 12 juin 2026 matin · session v9 Brent — run T=100k en cours · ~100 lignes*
+*Handoff.md · 12 juin 2026 après-midi · v9 T=100k validée — 28.0 min · 82.15 z/s · ×1.80 · ~110 lignes*

@@ -7,18 +7,36 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
-## 2026-06-12 — v9 Brent C/mpfr — benchmark + validation T=10k + run T=100k lancé
+## 2026-06-12 (après-midi) — v9 T=100k validée — 28.0 min · ×1.80 vs v8
 
-**Résultat :** Brent implémenté, validé T=10k, run T=100k en cours. Gain ×1.78 sur benchmark.
+**Résultat :** 138 069 zéros · 28.0 min · 82.15 z/s · Turing COMPLET · LMFDB 19/20 · Gain ×1.80 vs v8.
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros | **138 069 / 138 069** · 0 manquant |
+| Durée | **28.0 min** (1 680.7 s) — sans turbo |
+| Débit | **82.15 z/s** |
+| Brent_C | 99.9% (137 934/138 069) · 37.84 ms/appel |
+| Gain vs v8 | **×1.80** (conditions identiques — sans turbo) |
+| v9 + turbo (projection) | ~17 min · ~135 z/s |
+| PDFs | `analyse_v6_v7.pdf` recompilé · `analyse_v8_v9.pdf` généré |
+
+**Cohérence benchmark :** gain mesuré ×1.80 vs benchmark prédictif ×1.78 — excellent accord.
+
+---
+
+## 2026-06-12 (matin) — v9 Brent C/mpfr — benchmark + validation T=10k + run T=100k lancé
+
+**Résultat :** Brent implémenté, validé T=10k, run T=100k lancé. Gain ×1.78 sur benchmark.
 
 | Action | Résultat |
 |---|---|
-| `benchmark_methodes.py` | 500 zéros [1000,100000] — 128.9 ms/appel Illinois (new mesure complète) |
+| `benchmark_methodes.py` | 500 zéros [1000,100000] — 128.9 ms/appel Illinois (mesure complète) |
 | `brent_mpfr.c` | Implémentation Brent 2-phases (64→80 bits), compilé dans illinois_mpfr.so |
 | `compute_zeros_v9.py` | ITER_SWITCH=3, MAX_ITER=50, brent_refine_adaptive + fallback illinois |
 | `test_brent.py` | Tous tests PASS — ×1.78 gain confirmé — GO pour T=100k |
 | T=10k v9 | 10 142 zéros, 16.6 s, 609 z/s, 0 manquant, Turing COMPLET, LMFDB 19/20 |
-| T=100k v9 | En cours (PID 43732) — résultats attendus ~12h45 |
+| T=100k v9 | Lancé PID 43732 — 28.0 min (résultat ci-dessus) |
 | `analyse_problemes_v8_v9.md` | Wiki créé — benchmark complet, décision go/no-go |
 
 **Découverte :** `benchmark_v8.py` sous-estimait le coût Illinois (mesurait t ∈ [1000,3000] → 0.416 ms). Mesure correcte sur [1000,100000] : **128.9 ms/appel** (coût croît avec N_full = ⌊√(t/2π)⌋).
