@@ -215,11 +215,19 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | v6 (STEP=0.010 fixe, scan_arb.c) | ~130 min | — | 138 069 | Z_double C inline · 0 manquant ✅ | `b676e88` |
 | v7 (illinois_refine_adaptive) | 30.9 min | ×4.2 vs v6 | 138 069 | prec=64 bits → 1 limb → SIMD ×16 | `8637098` |
 | v8 (prec_full=80 bits) | 50.5 min* | ×1.06 vs v7 | 138 069 | prec_full 116→80 bits | — |
-| **v9 (Brent C/mpfr)** | **28.0 min*** | **×1.80 vs v8** | **138 069** | **Brent IQI+sécante+bissection (ordre ~1.84)** | `1c8c0ab` |
+| **v9 (Brent C/mpfr)** | **26.6 min (turbo) · 28.0 min (sans)** | **×1.80 vs v8** | **138 069** | **Brent IQI+sécante+bissection (ordre ~1.84)** | `1c8c0ab` |
 
-*sans turbo CPU (sudo issue session 12 juin) — v9 avec turbo estimé ~17 min
+*v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*
 
-**Gain global v1 → v9 estimé : ×6 300** (21h → ~32 min avec turbo)
+**Gain global v1 → v9 mesuré sans turbo : ×4 300** (21h → 28 min)
+**Gain global v1 → v9 avec turbo : ×4 500** (21h → 26.6 min)
+
+### Infrastructure — zeta_turbo
+
+| Script | État | Note |
+|---|---|---|
+| `zeta_turbo_on.sh` | ✅ fonctionnel | sudoers `/etc/sudoers.d/zeta_turbo` installé 2026-06-12 · gain mesuré : 26.6 min T=100k |
+| `zeta_turbo_off.sh` | ✅ fonctionnel | restauration CPU governor + swappiness + services |
 
 > **Découverte v7 :** réduire $N_\text{termes}/4$ invalide les signes Z_rs (faux zéros).
 > Le vrai levier : `prec_fast = 64 bits` → 1 limbe mpfr → SIMD AVX2 automatique.
@@ -234,4 +242,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 (Progression v1→v5) · 10 juin 2026 (×484 T=10k) · **11 juin 2026 (v6+v7, ×5 292) · 11 juin 2026 soir (v8 prec_full=80 bits, plancher i7)** · STACK.md · ~235 lignes · logo PNG*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · **12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo)** · STACK.md · ~245 lignes*

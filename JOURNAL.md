@@ -792,3 +792,14 @@ Base de référence vitesse : CPU scalaire 1.4 z/s solo.
 
 ---
 > *Mise à jour : 31 mai 2026 — 02h00 · JOURNAL.md (1 fichier MD modifié) · ~205 lignes · append-only*
+
+## 2026-06-12 — Session v9 turbo + fix sudoers
+
+- v9 validée sans turbo : 138 069 zéros, 28.0 min, 82.15 z/s, ×1.80 vs v8
+- MAJ index.html chiffres v9 : commit be893d1 ✅
+- Fix sudoers zeta_turbo : /etc/sudoers.d/zeta_turbo installé ✅
+- Run v9 avec turbo : 26.6 min · 86.5 z/s · 138 069 zéros · Turing COMPLET ✅
+- Gain turbo v9 : ×1.05 (bottleneck MPFR/mémoire, pas CPU — projection 17 min invalidée)
+- Gain cumulé v1→v9 avec turbo : ×4 500
+- analyse_problemes_v8_v9.md → wiki ✅
+- Prochaine : v10 (W=8 + cache fa/fb scan→Brent, cible ~10 min)

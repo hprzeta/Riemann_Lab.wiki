@@ -136,3 +136,39 @@ Pour t < 300 : N_full < 7 termes → erreur RS ~1e-2 → imprécis.
 ---
 
 *analyse_problemes_v8_v9.md · Riemann_Lab.wiki/master · 2026-06-12 · ~120 lignes*
+
+---
+
+## 8. Résultats réels T=100k (mesurés 2026-06-12)
+
+| Indicateur | v8 | v9 sans turbo | v9 avec turbo |
+|---|---|---|---|
+| Algorithme | Illinois C/mpfr | **Brent C/mpfr** | **Brent C/mpfr** |
+| Durée T=100k | ~50.5 min | **28.0 min** | **26.6 min** |
+| Vitesse | ~45.6 z/s | **82.15 z/s** | **86.5 z/s** |
+| Gain vs v8 | — | **×1.80** | **×1.89** |
+| Gain turbo v9 | — | — | **×1.05** |
+| Zéros / manquants | 138 069 / 0 | 138 069 / 0 | 138 069 / 0 |
+| Turing | COMPLET | COMPLET | COMPLET |
+| LMFDB | 19/20 | 19/20 | 19/20 |
+| Gain cumulé v1→v9 | — | ×4 300 | **×4 500** |
+
+### Gain turbo ×1.05 — explication
+
+Le gain turbo v9 (×1.05) est bien inférieur au gain turbo v7 (×1.63) :
+- Brent C est limité par **bande passante mémoire** (opérations MPFR 64→80 bits), pas par fréquence CPU
+- Le governor `performance` accélère le calcul ALU mais pas les accès mémoire/cache MPFR
+- Note : swappiness était déjà à 10 lors du run "sans turbo" → comparaison légèrement biaisée
+
+## 9. Fix sudoers (2026-06-12)
+
+`/etc/sudoers.d/zeta_turbo` installé — `zeta_turbo_on.sh` fonctionnel sans mot de passe.
+⚠️ Ubuntu 24.04 : sysctl = `/usr/sbin/sysctl` (pas `/sbin/sysctl`).
+
+## 10. Prochaines étapes — v10
+
+- W=8 workers → ×1.6–1.9 (CPU i7 dual-core HT, 4 threads logiques → W=8 peut aider si idle threads)
+- Cache (fa,fb) scan→Brent → ×1.1–1.3 (évite 2 évals Z de setup)
+- Cible : ~10 min T=100k
+
+*analyse_problemes_v8_v9.md · Riemann_Lab.wiki/master · MAJ 2026-06-12 soir · résultats réels run turbo*

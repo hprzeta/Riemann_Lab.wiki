@@ -617,3 +617,37 @@ chrono.rapport()
 
 ---
 *Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12 : v2 terminé 68 manquants, v3 0.05/0.010 EN COURS)*
+
+---
+
+## §13 — brent_mpfr.c + zeta_turbo sudoers (v9, 2026-06-12)
+
+### brent_mpfr.c
+
+| Attribut | Valeur |
+|---|---|
+| Fichier | `src/calculs/optimisation/c_modules/brent_mpfr.c` |
+| Dépendances | `libmpfr-dev`, `libgmp-dev` |
+| Compilation | `gcc -O3 -march=native -shared -fPIC -o brent_mpfr.so brent_mpfr.c -lmpfr -lgmp` |
+| Chargement | POST-FORK uniquement (segfault sinon) |
+| Phase 1 | prec_fast=64 bits → 1 limb mpfr → SIMD AVX2 → ×16 local |
+| Phase 2 | prec_full=80 bits → validation finale < 1e-11 |
+
+### zeta_turbo — sudoers (installé 2026-06-12)
+
+Fichier : `/etc/sudoers.d/zeta_turbo`
+
+Commandes NOPASSWD :
+- `/usr/bin/cpupower frequency-set -g performance`
+- `/usr/bin/cpupower frequency-set -g powersave`
+- `/usr/sbin/sysctl -w vm.swappiness=10`  ← `/usr/sbin/` sur Ubuntu 24.04
+- `/usr/sbin/sysctl -w vm.swappiness=60`
+- `/usr/bin/systemctl stop NetworkManager`
+- `/usr/bin/systemctl start NetworkManager`
+
+⚠️ Sur Ubuntu 24.04 : `sysctl` est à `/usr/sbin/sysctl`, pas `/sbin/sysctl`.
+
+Gain turbo mesuré : 26.6 min T=100k (vs 28.0 min sans turbo — gain ×1.05 seulement)
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · **12 juin 2026 (§13 brent_mpfr.c + sudoers)***

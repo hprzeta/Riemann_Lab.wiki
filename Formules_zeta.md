@@ -1394,3 +1394,46 @@ $$\left\lceil \frac{32}{64} \right\rceil = \left\lceil \frac{64}{64} \right\rcei
 
 ---
 *Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§18) · 10 juin 2026 (§23 STEP adaptatif) · **11 juin 2026 (§24 benchmark v8 plancher i7)** · ~1385 lignes*
+
+---
+
+## §26 — Brent C/mpfr deux phases (v9, 2026-06-12)
+
+### Algorithme — priorités d'interpolation
+1. Interpolation inverse quadratique (si 3 points distincts)
+2. Méthode de la sécante (si 2 points)
+3. Bisection (fallback garanti — convergence assurée)
+
+### Ordre de convergence comparé
+
+| Méthode | Ordre φ | Évals Z/iter | Iter typique | Verdict |
+|---|---|---|---|---|
+| Illinois | ~1.44 | 1 | ~6 | v7/v8 |
+| **Brent** | **~1.84** | **1** | **~4** | **✅ v9** |
+| Newton | 2.0 | 2 | ~3 | neutre |
+
+Nombre d'itérations (tol=1e-11, δ₀=0.01) :
+$$n_{\text{Brent}} \approx \frac{\ln(10^9)}{\ln 1.84} \approx 4 \quad \text{vs} \quad n_{\text{Illinois}} \approx \frac{\ln(10^9)}{\ln 1.44} \approx 6$$
+
+### Signature C
+```c
+double brent_refine_adaptive(
+    double a, double b,
+    double fa, double fb,
+    int prec_fast,    // = 64 bits (phase 1, 1 limb SIMD AVX2)
+    int prec_full,    // = 80 bits (phase 2, validation finale)
+    double tol,       // = 1e-11
+    int max_iter      // = 50
+);
+```
+
+### Résultats v9 mesurés
+- T=100 000 : 138 069 / 138 069 zéros (0 manquant)
+- Sans turbo : 28.0 min · 82.15 z/s · ×1.80 vs v8
+- Avec turbo : 26.6 min · 86.5 z/s · gain turbo ×1.05 (bottleneck MPFR/mémoire)
+- Turing-Backlund : COMPLET ✅ · LMFDB : 19/20 ✅
+- Brent C utilisé : 99.9% · fallback mpmath : 0.1% (t < 300)
+- Gain cumulé v1→v9 turbo : ×4 500
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§18) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · **12 juin 2026 (§26 Brent C/mpfr v9)** · ~1420 lignes*
