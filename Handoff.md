@@ -2,23 +2,23 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **12 juin 2026 fin de soirée**
+> Mis à jour : **13 juin 2026 — v12 hybride validée**
 
 ---
 
 ## 📍 REPRENDRE ICI
 
-**Branche courante :** `Riemann_Lab_C`
+**Branche courante :** `Riemann_Lab_IA`
 
-**Dernière action accomplie :** run T=100k v10 (W=8) terminé et validé.
-- **138 069 zéros · 23.7 min · 97.08 z/s · Turing COMPLET · LMFDB 19/20**
-- Gain v10 vs v9 : **×1.12** (W=8 vs W=4, même turbo) — meilleur que benchmark v8 (×0.99)
-- Explication gain : Brent grand t coûteux (~64 ms/appel) dilue l'overhead HT du context-switch
-- T=10k v10 validé : 10 142 zéros · 16.2s · 624 z/s ✅
-- commit `c9fad76` sur Riemann_Lab_C
+**Dernière action accomplie :** v12 hybride Illinois Z_rs+Newton-Arb validée — ×16.9 vs v12 pure-Arb.
+- **T=10k : 10 142 zéros · 25.8 s · 392 z/s · LMFDB 20/20 · Turing COMPLET** ✅
+- commit `956fba5` sur Riemann_Lab_IA (illinois_arb.c + compute_zeros_v12.py)
+- Diagnostic clé : `arb_fpwrap_cdouble_hardy_z` est adaptatif → 3.5 ms à t=10k (pas 0.038 ms)
+- Solution : Illinois Z_rs_double_arb (phase 1, 0.015 ms) + 2 Newton Z_arb (phase 2, 7 ms) = 14 ms/zéro
 
 **Prochaine action prioritaire :**
-> v12 — Illinois C full Arb (`arb_fpwrap_cdouble_hardy_z`) — objectif 3–5 min T=100k (×5–8 vs v10). V11 abandonnée (gain ×1.2 trop marginal, cache fa/fb intégré dans v12).
+> Lancer T=100k avec turbo (via `zeta-run 100000`) pour valider la vitesse cible 3–5 min.
+> Objectif ×5–8 vs v10 (23.7 min) → estimé 3–6 min.
 
 ---
 
@@ -88,11 +88,14 @@
 | v9 | 28.0 min | ×1.80 vs v8 | brent_refine_adaptive | sans turbo |
 | v9+turbo | 26.6 min | ×1.05 vs v9 | brent + turbo | gain turbo faible |
 | **v10+turbo** | **23.7 min** | **×1.12 vs v9** | **W=8 forcé + turbo** | **Brent grand t dilue overhead HT** |
+| **v12 hybride** | **estimé 3–6 min** | **estimé ×4–8** | **Illinois Z_rs + 2 Newton Arb** | **T=10k : 392 z/s validé** |
 
 > Gain W=8 : ×1.12 (vs ×0.99 benchmark v8 Illinois). Brent grand t (~64 ms/appel) dilue l'overhead HT.
+> v12 hybride : arb_fpwrap adaptatif → Z_rs (rapide) + Newton (précis). À confirmer sur T=100k.
 
 **Gain global v1 → v9 mesuré (sans turbo) : ×4 300** (21h → 28 min)
 **Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
+**Gain global v1 → v12 estimé : ×20 000+** (à confirmer T=100k)
 
 ---
 
@@ -123,9 +126,11 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 | Fichier | Branche | Action |
 |---|---|---|
+| `src/calculs/optimisation/c_modules/illinois_arb.c` | `Riemann_Lab_IA` | **MODIFIÉ** — hybride Z_rs+Newton |
+| `src/calculs/optimisation/c_modules/illinois_arb.so` | `Riemann_Lab_IA` | Recompilé hybride |
+| `src/calculs/optimisation/compute_zeros_v12.py` | `Riemann_Lab_IA` | chemin mpmath_petit_t (t<200) |
 | `src/calculs/optimisation/c_modules/brent_mpfr.c` | `Riemann_Lab_C` | **NOUVEAU** — Brent 2-phases |
 | `src/calculs/optimisation/c_modules/Makefile` | `Riemann_Lab_C` | brent_mpfr.c ajouté |
-| `src/calculs/optimisation/c_modules/illinois_mpfr.so` | `Riemann_Lab_C` | Recompilé avec brent |
 | `src/calculs/optimisation/compute_zeros_v9.py` | `Riemann_Lab_C` | **NOUVEAU** — v9 Brent |
 | `src/calculs/optimisation/benchmark_methodes.py` | `Riemann_Lab_C` | **NOUVEAU** — benchmark complet |
 | `src/calculs/optimisation/test_brent.py` | `Riemann_Lab_C` | **NOUVEAU** — tests unitaires |
@@ -140,21 +145,44 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-## Prochaine priorité : v12 — Illinois C full Arb
+## 🔬 Analyse v12 — diagnostic et solution (13 juin 2026)
 
-**Objectif** : remplacer Z_rs_mpfr_ntermes par arb_fpwrap_cdouble_hardy_z dans illinois_mpfr.c
-**Gain estimé** : ×8–10 → plancher 3–5 min pour T=100k (vs 23.7 min v10)
-**Hardware** : i7-7500U dual-core 2 threads/cœur = 4 threads, W=4 optimal
+### Diagnostic du biais arb_fpwrap
 
-**Plan 3 phases** :
-- Phase 1 : benchmark Arb sur 1000 points T=50k–100k (valider 0.77ms/appel)
-  → trouver chemin libflint.so : `find /usr -name "libflint*"`
-- Phase 2 : réécriture illinois_mpfr.c avec arb_fpwrap_cdouble_hardy_z + cache fa/fb
-  signature : illinois_refine_arb(a, b, fa, fb, tol, max_iter)
-- Phase 3 : validation Turing-Backlund + LMFDB + rapport analyse_problemes_v10_v12.md
+`arb_fpwrap_cdouble_hardy_z` est **adaptatif** : Arb augmente automatiquement sa précision interne
+quand t croît (certificat d'erreur plus coûteux). Benchmark mesuré :
 
-**Risque** : précision double (~15 décimales) — prévoir fallback mpmath pour zéros proches.
-**V11 abandonnée** : gain ×1.2 trop marginal, cache fa/fb intégré dans v12 directement.
+| t | arb_hardy_z | Z_rs_double | ratio |
+|---|---|---|---|
+| 100 | 0.21 ms | 0.006 ms | ×36 |
+| 10 000 | 3.6 ms | 0.015 ms | ×236 |
+| 100 000 | 3.7 ms | 0.038 ms | ×97 |
+
+→ Le 0.038 ms/appel du commit était mesuré à t ≈ 14 uniquement.
+
+### Solution hybride (commit 956fba5)
+
+Illinois pur Z_arb : 272 ms/zéro cumulé (34 ms mur) → 23 z/s.
+
+Stratégie retenue dans `illinois_refine_arb` (illinois_arb.c) :
+1. **Phase 1 — Illinois Z_rs_double_arb** (C0+C1, 0.015 ms/appel) → bracket à 1e-6
+   - Biais RS = O(t^{-5/4}) ~ 1e-5 à t=10000 → pseudo-zéro décalé du vrai de ~1e-5
+2. **Phase 2 — 2 Newton steps avec Z_arb** (3.5 ms/appel)
+   - Dérivée Z' via Z_rs_double_arb (biais RS s'annule dans la différence numérique)
+   - Erreur résiduelle < 2e-11 pour t ≥ 200 (validé sur 50 brackets)
+3. **Fallback** Illinois Z_arb (15 iter) si Za·Zb ≥ 0 avec Z_rs (rare, t < 200)
+
+Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
+
+### Résultats T=10k
+
+| Indicateur | v12 pure-Arb | v12 hybride | gain |
+|---|---|---|---|
+| Durée | 436 s (7.3 min) | **25.8 s (0.4 min)** | **×16.9** |
+| Vitesse | 23 z/s | **392 z/s** | **×16.9** |
+| arb_C ms/appel | 272 ms | 14 ms | ×19 |
+| LMFDB | 20/20 ✅ | 20/20 ✅ | = |
+| Turing | COMPLET ✅ | COMPLET ✅ | = |
 
 ---
 
@@ -168,4 +196,4 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-*Handoff.md · 12 juin 2026 fin de soirée · v12 planifiée (Illinois C full Arb, objectif 3–5 min) · v10 T=100k — 23.7 min · 97.08 z/s · ×5040 cumulé · ~127 lignes*
+*Handoff.md · 13 juin 2026 · v12 hybride validée T=10k (392 z/s ×16.9) · prochain : run T=100k avec turbo · ~150 lignes*
