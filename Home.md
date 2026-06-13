@@ -23,6 +23,8 @@
 | [Étape 2 — Visualisations avancées](Étape-2-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
 | [Étape 3 — Intelligence artificielle](Étape-3-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
 | [Étape 4 — Preuves formelles Lean](Étape-4-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
+| [🏗️ Architecture hardware & mur de latence](Plancher-Hardware-Architecture) | ✅ | i7 schéma ASCII · mur de latence · tableau v1→v12 · planchers absolus |
+| [🗂️ Structure projet complète](Structure-Projet-Complet) | ✅ | Arbre des dossiers · rôles fichiers clés · liens wiki · branches |
 
 ---
 

@@ -3,14 +3,14 @@
 
 # 🗂️ Structure Complète du Projet — Riemann_Lab
 
-> Version wiki enrichie de la structure générale — rôles détaillés, liens wiki, arbre complet.
-> Source : `README.md` (branche `Riemann_Lab_IA`) + `Arbre_dossiers_projet.md` (mise à jour juin 2026).
+> Version wiki enrichie — reprend le README.md depuis "Structure générale projet"
+> jusqu'à "Fichiers générés", enrichie de rôles détaillés et de liens wiki.
 
 ---
 
 ## 1. Les 6 lieux du projet
 
-Avant l'arbre, comprendre la géographie du projet (voir [[ORGANISATION_FICHIERS]]) :
+Avant l'arbre, comprendre la géographie complète (voir [[ORGANISATION_FICHIERS]]) :
 
 | # | Lieu | Versionné | Description |
 |---|------|-----------|-------------|
@@ -23,39 +23,60 @@ Avant l'arbre, comprendre la géographie du projet (voir [[ORGANISATION_FICHIERS
 
 ---
 
-## 2. Arbre des dossiers — `~/projet_zeta/`
+## 2. Structure générale du projet
 
 ```
 ~/projet_zeta/
 │
-├── .claude/                            ← config Claude Code (local + versionné .claude/skills/)
-│   ├── settings.local.json             ← config locale (gitignorée)
-│   └── skills/                         ← skills versionnés (branche Riemann_Lab_IA)
-│       ├── phase-c-illinois/           ← skill Phase C (libmpfr, Illinois C)
-│       │   └── SKILL.md
-│       ├── riemann-code-review/        ← skill revue de code Python/C
-│       │   └── SKILL.md
-│       ├── riemann-lab/                ← skill principal (KaTeX, wiki, Python, Git)
-│       │   └── SKILL.md
-│       ├── riemann-security-review/    ← skill audit sécurité
-│       │   └── SKILL.md
-│       └── riemann-statusbar/          ← monitoring tokens Claude Code
-│           └── SKILL.md
+├── zeta_env/                            # Environnement virtuel Python (gitignorée)
 │
-├── calculs/                            ← résultats de runs (hors git si gros CSV)
-│   ├── v4_1_T100000_20260610_073115/   ← run T=100k v1 (137 904 zéros)
-│   ├── v4_1_T100000_20260610_105148/   ← run T=100k v2 (138 039 zéros · 68 manquants)
-│   ├── v4_1_T10000_20260610_103409/    ← run T=10k v2 (10 141 zéros ✅ Turing complet)
-│   └── v5_T650_*/                      ← anciens runs v5 prototypage
+├── src/                                 # Code source principal
+│   ├── calculs/                         # Algorithmes ζ(s) — recherche des zéros
+│   │   ├── optimisation/
+│   │   │   ├── c_modules/
+│   │   │   │   ├── illinois_mpfr.c      # ⭐ Illinois C/libmpfr PREC=170
+│   │   │   │   ├── illinois_mpfr.h
+│   │   │   │   ├── illinois_mpfr.so     # .so compilé (chargé post-fork)
+│   │   │   │   ├── z_function.c         # Z(t) en C
+│   │   │   │   ├── Makefile
+│   │   │   │   └── CLAUDE.md            # règles C/libmpfr pour Claude Code
+│   │   │   ├── arb_wrapper.py           # Arb/FLINT ×27 vs mpmath.siegelz
+│   │   │   ├── compute_zeros_v2.py      # référence v2 — NE PAS MODIFIER
+│   │   │   ├── compute_zeros_v3.py      # Phase 0 orchestrateur
+│   │   │   ├── compute_zeros_v4.py      # Phase C hybride — NE PAS MODIFIER
+│   │   │   ├── compute_zeros_v4_1.py    # ⭐ ACTIF (STEP adaptatif + Arb + Illinois C)
+│   │   │   ├── compute_zeros_v5.py      # Voie B pure — NE PAS MODIFIER
+│   │   │   ├── parallel_scanner.py      # segmentation + multiprocessing
+│   │   │   ├── riemann_siegel_batch.py  # Z(t) vectorisé numpy
+│   │   │   └── turing_validation.py     # Turing-Backlund post-calcul
+│   │   └── demo_complete.py             # Démonstration complète
+│   ├── ia/                              # Modèles IA locaux (Objectif 2)
+│   ├── visualisation/                   # Graphiques statiques et interactifs
+│   ├── monitoring/                      # Logs, CPU/RAM/GPU, benchmarking
+│   ├── utils/                           # Configuration, I/O, décorateurs
+│   └── tests/
+│       └── cours/                       # Scripts pédagogiques n0–n5
+│
+├── scripts/
+│   ├── zeta_turbo_on.sh                 # ⭐ OBLIGATOIRE avant tout run
+│   ├── zeta_turbo_off.sh                # Restaure CPU governor + swappiness
+│   ├── zeta_run.sh                      # Run standard enchaîné
+│   ├── capture.sh                       # Log sessions Claude Code → .md
+│   ├── install_zeta_complete.sh         # Installation auto étapes 1–10
+│   └── setup_ollama_final.sh            # Installation Ollama + modèles
+│
+├── calculs/                             # Résultats de runs (CSV, logs)
+│   ├── v4_1_T100000_20260610_105148/    # Run T=100k v2 (138 039 zéros · 68 manquants)
+│   └── v4_1_T10000_20260610_103409/     # Run T=10k v2 (10 141 zéros ✅ Turing complet)
 │
 ├── config/
-│   └── zeros_config.yaml               ← paramètres T, STEP, workers, précision
+│   └── zeros_config.yaml                # Paramètres T, STEP, workers, PREC
 │
-├── docs/                               ← GitHub Pages (branch Riemann_Lab_IA)
+├── docs/                                # GitHub Pages (branche Riemann_Lab_IA)
 │   ├── images/
-│   │   ├── header_riemann_lab.svg      ← logo animé (wiki + GitHub Pages) ⭐
+│   │   ├── header_riemann_lab.svg       # ⭐ Logo animé (wiki + GitHub Pages)
 │   │   └── logo_riemann_lab.png
-│   ├── animation_theta.html            ← θ(t), Z(t), Backlund
+│   ├── animation_theta.html             # θ(t), Z(t), Backlund — 3 vues
 │   ├── animation_distribution_zeros.html
 │   ├── animation_gamma.html
 │   ├── animation_mur_latence.html
@@ -63,84 +84,73 @@ Avant l'arbre, comprendre la géographie du projet (voir [[ORGANISATION_FICHIERS
 │   ├── animation_produit_eulerien.html
 │   ├── animation_series_dirichlet.html
 │   ├── animation_zeros_non_triviaux.html
-│   └── index.html                      ← page principale GitHub Pages ⭐
+│   └── index.html                       # ⭐ Page principale GitHub Pages
 │
-├── handoff/                            ← hors git (local uniquement)
-│   └── Handoff.md                      ← état courant session ("REPRENDRE ICI") ⭐
-│
-├── logs/                               ← logs de run (*.log gitignorés)
-│   └── run_T100000_*.log
+├── handoff/                             # hors git (local uniquement)
+│   └── Handoff.md                       # ⭐ État courant session ("REPRENDRE ICI")
 │
 ├── pdf/
-│   ├── cours/                          ← PDF des cours niveaux 0–5
-│   │   ├── niveau-0-prerequis.pdf … niveau-5-expert.pdf
-│   │   ├── Bibliotheques.pdf
-│   │   └── Formules_zeta.pdf
-│   └── optimisation/                   ← rapports d'analyse des versions
-│       ├── analyse_problemes_v2_v3_phase0.pdf
-│       ├── analyse_problemes_v3_v4.pdf
-│       └── Riemann_Lab_Optimisation.pdf
+│   ├── cours/                           # PDF niveaux 0–5 + Bibliothèques + Formules
+│   └── optimisation/                    # Rapports d'analyse des versions
 │
-├── Riemann_Lab.wiki/                   ← wiki (dépôt séparé — master)
-│   └── [voir §4 ci-dessous]
+├── Riemann_Lab.wiki/                    # Wiki (dépôt séparé — master)
 │
-├── scripts/
-│   ├── ia_prompts/
-│   │   └── ia_prompts_riemann_lab_complet.md   ← archive prompts Claude Code
-│   ├── zeta_turbo_on.sh                ← ⭐ OBLIGATOIRE avant tout run
-│   ├── zeta_turbo_off.sh               ← restaure CPU governor + swappiness
-│   ├── zeta_run.sh                     ← run standard (turbo → calcul → turbo_off)
-│   └── capture.sh                      ← log sessions Claude Code → .md
+├── .claude/
+│   └── skills/                          # Skills versionnés (5 skills actifs)
 │
-├── src/
-│   ├── calcul_zeta.py                  ← calcul de base (pédagogique)
-│   ├── compute_zeros_v1.py             ← v1 référence (mpmath pur, 1 worker)
-│   ├── compute_zeros_v2.py             ← v2 référence — NE PAS MODIFIER
-│   ├── compute_zeros_v3.py             ← v3 Phase 0 orchestrateur
-│   ├── compute_zeros_v4.py             ← v4 Phase C hybride — NE PAS MODIFIER
-│   ├── compute_zeros_v4_1.py           ← ⭐ ACTIF (STEP adaptatif + Arb + Illinois C)
-│   ├── compute_zeros_v5.py             ← Voie B pure — NE PAS MODIFIER
-│   ├── optimisation/
-│   │   ├── c_modules/
-│   │   │   ├── illinois_mpfr.c         ← ⭐ Illinois C/libmpfr PREC=170
-│   │   │   ├── illinois_mpfr.h
-│   │   │   ├── illinois_mpfr.so        ← .so compilé (chargé post-fork)
-│   │   │   ├── z_function.c            ← Z(t) en C
-│   │   │   ├── Makefile
-│   │   │   └── CLAUDE.md               ← règles C/libmpfr pour Claude Code
-│   │   ├── arb_wrapper.py              ← Arb/FLINT ×27 vs mpmath.siegelz
-│   │   ├── parallel_scanner.py         ← segmentation + multiprocessing
-│   │   ├── riemann_siegel_batch.py     ← Z(t) vectorisé numpy
-│   │   └── turing_validation.py        ← Turing-Backlund post-calcul
-│   ├── ia/                             ← Objectif 2 (à venir)
-│   └── tests/
-│       └── cours/                      ← scripts pédagogiques n0–n5
-│
-├── zeta_env/                           ← venv Python 3.12 (gitignorée)
-│
-├── CLAUDE.md                           ← ⭐ règles permanentes projet (4 branches sync)
+├── CLAUDE.md                            # ⭐ Règles permanentes (4 branches sync)
 ├── CONTRIBUTING.md
 └── README.md
 ```
 
+Et sur `/mnt/data/` (données volumineuses, hors git) :
+
+```
+/mnt/data/
+├── datasets/calculs/                    # Fichiers d'entrée
+├── exports/csv/                         # Résultats CSV
+├── exports/figures/                     # Graphiques PNG/HTML
+├── logs/                                # Journaux d'exécution
+└── models_ia/ollama/                    # Modèles LLM locaux
+    ├── mathstral                        # Spécialisé maths
+    ├── deepseek-coder:6.7b
+    └── phi3:mini
+```
+
 ---
 
-## 3. Rôle des fichiers clés
+## 3. Organisation du code source (`src/`)
+
+| Module | Rôle | Wiki associé |
+|--------|------|-------------|
+| `src/calculs/` | Algorithmes sur ζ(s), recherche des zéros | [[Etape-1-Calcul-des-zéros-non-triviaux]] |
+| `src/calculs/optimisation/` | Pipeline v4.1 — Arb + Illinois C | [[Phase-C-compute_zeros_v4]] |
+| `src/calculs/optimisation/c_modules/` | Illinois C/libmpfr PREC=170 | [[Bibliotheques]] |
+| `src/visualisation/` | Graphiques statiques et interactifs | [[Étape-2-Visualisations-avancées]] |
+| `src/ia/` | Interface Ollama, génération conjectures | [[Étape-3-Intelligence-artificielle]] |
+| `src/monitoring/` | Logs, CPU/RAM/GPU, benchmarking | [[STACK]] |
+| `src/utils/` | Configuration, I/O fichiers, décorateurs | — |
+| `src/tests/cours/` | Scripts pédagogiques niveaux 0–5 | [[Parcours-complet]] |
+
+---
+
+## 4. Rôle des fichiers clés
 
 ### Scripts de calcul
 
-| Fichier | Statut | Rôle | Doc wiki |
-|---------|--------|------|----------|
-| `compute_zeros_v4_1.py` | ⭐ ACTIF | Pipeline principal (Z vectorisé + Arb + Illinois C) | [[Etape-1-Calcul-des-zéros-non-triviaux]] |
-| `arb_wrapper.py` | ⭐ actif | Interface Python → Arb/FLINT `arb_cdouble_hardy_z` | [[Bibliotheques]] |
-| `illinois_mpfr.c` + `.so` | ⭐ actif | Raffinement C/libmpfr PREC=170 (chargé post-fork) | [[Phase-C-compute_zeros_v4]] |
-| `turing_validation.py` | actif | Validation Turing-Backlund N(T) | [[Etape-1-Calcul-des-zéros-non-triviaux]] |
-| `compute_zeros_v2.py` | archivé | Référence v2 — NE PAS MODIFIER | [[Phase-Optimisation-compute_zeros_v3]] |
+| Fichier | Statut | Rôle |
+|---------|--------|------|
+| `compute_zeros_v4_1.py` | ⭐ ACTIF | Pipeline principal — Z vectorisé + Arb + Illinois C |
+| `arb_wrapper.py` | ⭐ actif | Interface Python → `arb_fpwrap_cdouble_hardy_z` (×27) |
+| `illinois_mpfr.c` + `.so` | ⭐ actif | Raffinement C/libmpfr PREC=170 (chargé post-fork) |
+| `turing_validation.py` | actif | Validation Turing-Backlund N(T) |
+| `parallel_scanner.py` | actif | Segmentation $1/\sqrt{t}$ + multiprocessing 4 workers |
+| `compute_zeros_v2.py` | archivé | Référence v2 — NE PAS MODIFIER |
 
 ### Scripts système
 
-| Script | Rôle | Quand l'utiliser |
-|--------|------|-----------------|
+| Script | Rôle | Quand |
+|--------|------|-------|
 | `zeta_turbo_on.sh` | Arrête 7 services · CPU perf · swappiness=10 | **Avant tout run** |
 | `zeta_turbo_off.sh` | Restaure l'état normal | **Après tout run** |
 | `zeta_run.sh` | Enchaîne turbo_on → calcul → turbo_off | Run standard |
@@ -149,69 +159,25 @@ Avant l'arbre, comprendre la géographie du projet (voir [[ORGANISATION_FICHIERS
 
 | Fichier | Rôle |
 |---------|------|
-| `CLAUDE.md` (racine) | Règles permanentes pour Claude Code — synchronisé 4 branches |
+| `CLAUDE.md` (racine) | Règles permanentes Claude Code — sync 4 branches |
 | `zeros_config.yaml` | Paramètres T, STEP, workers, PREC |
-| `.mcp.json` | ⚠️ Secret — JAMAIS committer (gitignorée, tokens MCP GitHub) |
-
----
-
-## 4. Structure du wiki (`Riemann_Lab.wiki/`)
-
-Le wiki est un **dépôt séparé** (`master`). **Toutes les pages sont à la racine** (pas de sous-dossiers — limitation GitHub Wiki).
-
-### Pages de référence
-
-| Page wiki | Rôle | Type |
-|-----------|------|------|
-| [[Home]] | Accueil, navigation, état d'avancement | Navigation |
-| [[ORGANISATION_FICHIERS]] | Carte des 6 lieux du projet | Référence |
-| [[STACK]] | Outils, roadmap, matériel, formation | Référence stable |
-| [[JOURNAL]] | Historique daté append-only | Mémoire long terme |
-| [[Formules_zeta]] | Référence mathématique canonique (§1–§19+) | Maths |
-| [[Bibliotheques]] | Arb/FLINT, mpmath, libmpfr, libgmp | Technique |
-| [[Arbre_dossiers_projet]] | Arbre des dossiers (version courte) | Structure |
-
-### Pages de cours
-
-| Page wiki | Niveau | Thèmes |
-|-----------|--------|--------|
-| [[niveau-0-prerequis]] | 0 | Nombres complexes, module, argument |
-| [[niveau-1-series]] | 1 | Séries, convergence, ζ(s) = Σ 1/nˢ |
-| [[niveau-2-analyse-complexe]] | 2 | Holomorphie, Cauchy, prolongement analytique |
-| [[niveau-3-gamma-dirichlet]] | 3 | Γ(s), produit eulérien, équation fonctionnelle |
-| [[niveau-4-zeta]] | 4 | Z(t), θ(t), Riemann-Siegel, détection numérique |
-| [[niveau-5-expert]] | 5 | TNP, GUE, fonctions L, cryptographie |
-
-### Pages de résultats et rapports
-
-| Page wiki | Contenu |
-|-----------|---------|
-| [[Etape-1-Calcul-des-zéros-non-triviaux]] | Pipeline v4.1 · 10 141 zéros · Turing complet |
-| [[Rapport_validation_T10000]] | Validation formelle T=10 000 |
-| [[analyse_problemes_v4_1_v5]] | Rapport de transition v4.1 → v5 |
-| [[Plancher-Hardware-Architecture]] | Limites hardware · mur de latence · projections |
-
-### Guides opérationnels
-
-| Page wiki | Contenu |
-|-----------|---------|
-| [[Guide-Git-GitHub]] | Workflow git détaillé, branches, commits, wiki |
-| [[Guide-VSCode-Bonnes-Pratiques]] | VS Code, espace de travail, extensions |
-| [[Bonnes-Pratiques-Claude-Code]] | Gestion tokens, `/clear`, cache, skills |
-| [[Prompts-Claude-Code]] | Archive des prompts Claude Code efficaces |
+| `.mcp.json` | ⚠️ Secret — JAMAIS committer (gitignorée) |
 
 ---
 
 ## 5. Fichiers générés (non versionnés)
 
-| Type | Localisation | Description |
-|------|-------------|-------------|
-| `*.log` | `~/projet_zeta/logs/` | Logs de run — gitignorés |
-| `calculs/v*/zeros_*.csv` | `~/projet_zeta/calculs/` | CSV des zéros calculés |
-| `Handoff.md` | `~/projet_zeta/handoff/` | État courant session (local uniquement) |
-| `*.pyc`, `__pycache__/` | partout | Bytecode Python — gitignorés |
-| `zeta_env/` | `~/projet_zeta/` | Venv Python 3.12 — gitignorée |
-| PDFs cours | `~/projet_zeta/pdf/cours/` | Générés via `build_pdf_riemann.sh` (pandoc+xelatex) |
+| Type | Chemin | Description |
+|------|--------|-------------|
+| CSV résultats | `/mnt/data/exports/csv/resultats_zeta.csv` | Zéros calculés par run |
+| CSV runs | `~/projet_zeta/calculs/v*/zeros_*.csv` | Résultats détaillés par version |
+| LOG exécution | `/mnt/data/logs/demo_zeta.log` | Journal d'exécution |
+| LOG runs | `~/projet_zeta/logs/run_T*.log` | Logs de run (gitignorés) |
+| PNG graphiques | `/mnt/data/exports/figures/*.png` | Visualisations matplotlib |
+| HTML interactif | `/mnt/data/exports/figures/*.html` | Visualisations plotly |
+| `Handoff.md` | `~/projet_zeta/handoff/` | État courant session (local) |
+| `*.pyc`, `__pycache__/` | partout | Bytecode Python (gitignorés) |
+| `zeta_env/` | `~/projet_zeta/` | Venv Python 3.12 (gitignorée) |
 
 ---
 
@@ -228,14 +194,28 @@ Le wiki est un **dépôt séparé** (`master`). **Toutes les pages sont à la ra
 
 ---
 
-## Voir aussi
+## 7. Structure du wiki (`Riemann_Lab.wiki/`)
 
-- [[ORGANISATION_FICHIERS]] — règles de décision "où va quoi"
-- [[Arbre_dossiers_projet]] — arbre complet mis à jour
-- [[STACK]] — roadmap, outils, matériel
-- [[Guide-Git-GitHub]] — workflow git complet
-- [[Plancher-Hardware-Architecture]] — limites hardware et projections
+Le wiki est un **dépôt séparé** (`master`). Toutes les pages sont à la racine.
+
+| Catégorie | Pages principales |
+|-----------|------------------|
+| Navigation | [[Home]], [[ORGANISATION_FICHIERS]], [[STACK]], [[JOURNAL]] |
+| Maths | [[Formules_zeta]], [[Bibliotheques]], [[Tableau-Symboles-Mathématiques]] |
+| Cours | [[niveau-0-prerequis]] → [[niveau-5-expert]], [[Parcours-complet]] |
+| Résultats | [[Etape-1-Calcul-des-zéros-non-triviaux]], [[Rapport_validation_T10000]] |
+| Hardware | [[Plancher-Hardware-Architecture]], [[Optimisation-Pourquoi-le-calcul-va-vite]] |
+| Guides | [[Guide-Git-GitHub]], [[Guide-VSCode-Bonnes-Pratiques]], [[Bonnes-Pratiques-Claude-Code]] |
 
 ---
 
-*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 160 lignes*
+## Voir aussi
+
+- [[ORGANISATION_FICHIERS]] — règles "où va quoi"
+- [[Plancher-Hardware-Architecture]] — limites hardware et projections v1→v12
+- [[STACK]] — roadmap, outils, matériel
+- [[Arbre_dossiers_projet]] — arbre condensé (version courte)
+
+---
+
+*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 170 lignes*
