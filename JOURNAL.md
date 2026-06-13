@@ -7,6 +7,36 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-13 — Infrastructure cluster & backup automatique
+
+### Pipeline backup nocturne
+
+| Étape | Machine | Heure | Commande |
+|---|---|---|---|
+| 1 — rsync local→Acer | `zeta-icor7` | 01h50 (cron) | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/ pjexosql@[IP_PC3]:~/backup/` |
+| 2 — rclone Acer→ProtonDrive | `zeta-livermore8` | 02h00 (cron) | `/usr/bin/rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/` |
+
+- Clé SSH `id_acer` (ed25519) sans passphrase — connexion automatique `zeta-icor7 → zeta-livermore8`
+- Répertoires sauvegardés : `logs/` · `wiki/` · `pdf/`
+- Destination cloud : ProtonDrive `hprzeta/Riemann_Lab/backup/`
+
+### Renommage hostnames (préfixe `zeta-` uniforme)
+
+| Ancien nom | Nouveau nom | Matériel | IP | Réseau |
+|---|---|---|---|---|
+| `hp3647h` | `zeta-hp3647h` | HP Compaq 8000 Elite CMT · Core2Duo E8400 3GHz · 4 GB DDR3 · Carte mère HP 3647h | [IP_LAN] | Gigabit ETH |
+| `pcfix2` | `zeta-livermore8` | Compaq-Presario SG3210FR · Pentium E2140 1.6 GHz · 3 GB DDR2 · Carte mère ECS Livermore8 | [IP_PC3] | 100 Mbit ETH |
+| `zeta-icor7` | `zeta-icor7` *(inchangé)* | Machine principale de calcul | [IP_PC1] | WiFi |
+
+### Diagrammes SVG générés
+
+- `scripts/backup_cluster_map.sh` — script qui génère les 2 SVGs suivants :
+  - `backup_cluster_map.svg` — pipeline backup (flux rsync + rclone)
+  - `topo_machines_zeta.svg` — topologie matérielle du cluster
+- SVGs déplacés dans `docs/images/` (branche `Riemann_Lab_IA`)
+
+---
+
 ## 2026-06-13 — Run v12 T=100 000 : COMPLET ✅
 
 - **Version :** v12 `illinois_refine_arb` (Illinois hybride 2-phases : Z_rs_double Phase 1 + 2 Newton Z_arb Phase 2)

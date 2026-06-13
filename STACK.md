@@ -50,8 +50,11 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 ## 🖥️ Matériel
 
+### Machine principale — `zeta-icor7`
+
 | Composant | Valeur |
 |---|---|
+| IP | [IP_PC1] · WiFi |
 | CPU | Intel i7, 4 cœurs |
 | RAM | 8 GB + 16 GB swap |
 | GPU affichage | Intel HD Graphics 620 |
@@ -63,6 +66,39 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 > par processus (bursts ~50 ms invisibles à l'échantillonnage 2 s).
 > `OLLAMA_MODELS=/mnt/data/models_ia/ollama` · `OLLAMA_CUDA=1` (`.bashrc`).
 > 1 seul modèle LLM à la fois (4 GB VRAM).
+
+### Cluster Zeta — toutes les machines
+
+| Hostname | Matériel | CPU | RAM | IP | Réseau | Rôle |
+|---|---|---|---|---|---|---|
+| `zeta-icor7` | Machine principale | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | WiFi | Calcul + orchestration |
+| `zeta-hp3647h` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | Gigabit ETH | Nœud calcul auxiliaire |
+| `zeta-livermore8` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | 100 Mbit ETH | Relais backup → ProtonDrive |
+
+> Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
+> Préfixe `zeta-` uniforme sur tout le cluster.
+
+---
+
+## 🔧 Infrastructure backup
+
+### Pipeline nocturne (automatique)
+
+| Étape | Machine source | Heure | Destination | Commande |
+|---|---|---|---|---|
+| 1 — rsync local→Acer | `zeta-icor7` (cron 01h50) | 01h50 | `pjexosql@[IP_PC3]:~/backup/` | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/` |
+| 2 — rclone Acer→cloud | `zeta-livermore8` (cron 02h00) | 02h00 | `protondrive:hprzeta/Riemann_Lab/backup/` | `/usr/bin/rclone copy ~/backup/` |
+
+- Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique `zeta-icor7 → zeta-livermore8`
+- Répertoires sauvegardés : `logs/` · `wiki/` · `pdf/`
+
+### Scripts & diagrammes
+
+| Fichier | Rôle |
+|---|---|
+| `scripts/backup_cluster_map.sh` | Génère les 2 SVGs ci-dessous |
+| `docs/images/backup_cluster_map.svg` | Diagramme du pipeline backup (rsync + rclone) |
+| `docs/images/topo_machines_zeta.svg` | Topologie matérielle du cluster Zeta |
 
 ---
 
@@ -248,4 +284,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · **13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅)** · STACK.md · ~253 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · **13 juin 2026 — infrastructure cluster : zeta-hp3647h, zeta-livermore8, pipeline backup nocturne rsync+rclone+ProtonDrive** · STACK.md · ~295 lignes*
