@@ -827,3 +827,36 @@ Base de référence vitesse : CPU scalaire 1.4 z/s solo.
 - commit `c9fad76` sur Riemann_Lab_C
 - docs/index.html, STACK.md, JOURNAL.md mis à jour → v10 comme version courante
 - Prochaine : v11 — cache (fa,fb) scan→Brent (×1.1–1.3 estimé)
+
+---
+
+## Session 2026-06-13 — Infrastructure cluster & backup automatique
+
+### Actions réalisées
+
+**Pipeline backup automatique**
+- Cron zeta-livermore8 (02h00) : rclone copy ~/backup/ → protondrive:hprzeta/Riemann_Lab/backup/
+- Cron zeta-icor7 (01h50) : rsync -aq -e 'ssh -i ~/.ssh/id_acer' → logs + wiki + pdf vers Acer
+- Cle SSH id_acer (ed25519) sans mot de passe : icor7 → Acer operationnelle
+- Test : OK backup logs — pipeline 100% automatique
+
+**Renommage hostnames**
+- hp3647h → zeta-hp3647h (carte mere HP 3647h · HP Compaq 8000 Elite CMT)
+- pcfix2 → zeta-livermore8 (carte mere ECS Livermore8 · Compaq-Presario SG3210FR)
+- /etc/hosts mis a jour HP et Acer
+
+**IPs reseau local**
+- zeta-icor7 : [IP_PC1] (wifi wlp2s0)
+- zeta-hp3647h : [IP_LAN] (ethernet Gigabit Intel)
+- zeta-livermore8 : [IP_PC3] (ethernet 100Mbit Realtek)
+
+**Documentation produite**
+- Architecture-Cluster-Zeta.md mis a jour (commit 69d30c6)
+- backup_cluster_map.sh dans scripts/ → genere 2 SVGs fond blanc
+- backup_cluster_map.svg + topo_machines_zeta.svg dans docs/
+
+**Notes**
+- crontab -e casse sur Acer (Python 3.5) → workaround (echo ...) | crontab -
+- /etc/hosts AVANT hostnamectl sinon erreur resolution hostname
+- Wiki vit sur icor7 uniquement, pas sur HP ni Acer
+
