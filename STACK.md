@@ -94,11 +94,13 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 ### Scripts & diagrammes
 
-| Fichier | Rôle |
-|---|---|
-| `scripts/backup_cluster_map.sh` | Génère les 2 SVGs ci-dessous |
-| `docs/images/backup_cluster_map.svg` | Diagramme du pipeline backup (rsync + rclone) |
-| `docs/images/topo_machines_zeta.svg` | Topologie matérielle du cluster Zeta |
+| Fichier | Commit | Rôle |
+|---|---|---|
+| `scripts/backup_cluster_map.sh` | `cd11a5f` | Génère les 2 SVGs ci-dessous |
+| `docs/images/backup_cluster_map.svg` | `cd11a5f` | Diagramme du pipeline backup (rsync + rclone) |
+| `docs/images/topo_machines_zeta.svg` | `cd11a5f` | Topologie matérielle du cluster Zeta |
+| `docs/backup_cluster_map.svg` | `c33fb3a` | Copie racine docs/ |
+| `docs/topo_machines_zeta.svg` | `c33fb3a` | Copie racine docs/ |
 
 ---
 
@@ -266,10 +268,11 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 
 ### Infrastructure — zeta_turbo
 
-| Script | État | Note |
-|---|---|---|
-| `zeta_turbo_on.sh` | ✅ fonctionnel | sudoers `/etc/sudoers.d/zeta_turbo` installé 2026-06-12 · gain mesuré : 26.6 min T=100k |
-| `zeta_turbo_off.sh` | ✅ fonctionnel | restauration CPU governor + swappiness + services |
+| Script | Commit | État | Note |
+|---|---|---|---|
+| `zeta_turbo_on.sh` | — | ✅ fonctionnel | sudoers `/etc/sudoers.d/zeta_turbo` installé 2026-06-12 · gain mesuré : 26.6 min T=100k |
+| `zeta_turbo_off.sh` | — | ✅ fonctionnel | restauration CPU governor + swappiness + services |
+| `zeta_run.sh` | `33205f2` | ✅ mis à jour | pointe sur `compute_zeros_v12.py` depuis 2026-06-13 (était v4_1) |
 
 > **Découverte v7 :** réduire $N_\text{termes}/4$ invalide les signes Z_rs (faux zéros).
 > Le vrai levier : `prec_fast = 64 bits` → 1 limbe mpfr → SIMD AVX2 automatique.
@@ -284,4 +287,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · **13 juin 2026 — infrastructure cluster : zeta-hp3647h, zeta-livermore8, pipeline backup nocturne rsync+rclone+ProtonDrive** · STACK.md · ~295 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · **13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync** · STACK.md · ~302 lignes*
