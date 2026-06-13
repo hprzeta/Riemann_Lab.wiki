@@ -7,6 +7,15 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-13 — zeta_run.sh → compute_zeros_v12.py — commit `33205f2`
+
+- `scripts/zeta_run.sh` mis à jour : lance désormais `compute_zeros_v12.py` (était `v4_1`)
+- v12 = Illinois hybride Z_rs+Newton-Arb — validée T=100k (8.8 min, 0 manquant, Turing COMPLET)
+- `zeta-run 100000` est maintenant le point d'entrée officiel pour v12
+- 4 branches synchronisées : `Riemann_Lab_IA` · `main` · `Riemann_Lab_Test` · `Riemann_Lab_C`
+
+---
+
 ## 2026-06-13 — Infrastructure cluster & backup automatique
 
 ### Pipeline backup nocturne
