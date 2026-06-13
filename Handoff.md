@@ -152,6 +152,10 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 | `STACK.md` | wiki `master` | Section Matériel (3 machines) + Infrastructure backup · commit `2af4acf` |
 | sync `IA → main` | `main` | merge commit `98a6b46` (infra cluster) |
 | sync `IA → Test` | `Riemann_Lab_Test` | merge commit `b38b5a6` (infra cluster) |
+| `scripts/zeta_run.sh` | `Riemann_Lab_IA` | **MODIFIÉ** — pointe sur `compute_zeros_v12.py` · commit `33205f2` |
+| sync `IA → main` | `main` | merge commit `e398a37` (zeta_run v12) |
+| sync `IA → Test` | `Riemann_Lab_Test` | merge commit `8d2b657` (zeta_run v12) |
+| sync `IA → C` | `Riemann_Lab_C` | merge commit `723c625` (zeta_run v12) |
 
 ---
 
@@ -230,4 +234,4 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ---
 
-*Handoff.md · 13 juin 2026 · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · ~185 lignes*
+*Handoff.md · 13 juin 2026 · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · zeta_run.sh → v12 · 4 branches sync · ~190 lignes*
