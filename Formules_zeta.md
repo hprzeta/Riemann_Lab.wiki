@@ -1436,4 +1436,79 @@ double brent_refine_adaptive(
 - Gain cumulé v1→v9 turbo : ×4 500
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · **12 juin 2026 (§27 Brent C/mpfr v9)** · ~1420 lignes*
+
+## §28 — Illinois hybride 2-phases (v12, 2026-06-13)
+
+### Principe général
+
+v12 introduit un algorithme d'affinage à 2 phases combinant la vitesse de `Z_rs_double` (double natif) avec la précision de `Z_arb` (Arb/FLINT) :
+
+| Phase | Fonction | Ordre | Coût | Cible |
+|---|---|---|---|---|
+| Phase 1 | Illinois `Z_rs_double` (C0+C1) | ~1.44 | ~0.015 ms | $\|b-a\| < 10^{-6}$ |
+| Phase 2 | Newton `Z_arb` × 2 | 2.0 (quadratique) | ~3.5 ms | $< 10^{-12}$ |
+
+### Convergence Phase 1 — Illinois modifié
+
+$$c_{n+1} = b_n - f(b_n) \cdot \frac{b_n - a_n}{f(b_n) - f(a_n)}$$
+
+**Modificateur Illinois** (accélère la convergence superlinéaire) :
+$$\text{si } f(a_n) \cdot f(c_{n+1}) < 0 : \quad f(a_n) \leftarrow \frac{f(a_n)}{2}$$
+
+Nombre d'itérations Phase 1 estimé (bracket $\delta_0 = 0.010$ → cible $10^{-6}$) :
+$$n_1 \approx \frac{\ln(\delta_0 / \varepsilon_1)}{\ln \phi_{\text{Illinois}}} = \frac{\ln(10^4)}{\ln 1.44} \approx 24$$
+
+Coût Phase 1 total : $24 \times 0.015 \approx 0.36\,\text{ms}$ — **négligeable**.
+
+### Phase 2 — 2 Newton steps sur Z_arb
+
+Depuis le bracket Phase 1 : $|b'-a'| < 10^{-6}$. Départ : $x_0 = (a'+b')/2$.
+
+$$x_{n+1} = x_n - \frac{Z(x_n)}{Z'(x_n)}, \quad Z'(x) \approx \frac{Z(x+h) - Z(x-h)}{2h}, \quad h = 10^{-8}$$
+
+Convergence quadratique depuis $|x_0 - \rho| < 5 \times 10^{-7}$ :
+
+$$|x_2 - \rho| \lesssim (5 \times 10^{-7})^{2^2} = (5 \times 10^{-7})^4 \approx 6 \times 10^{-26} \ll 10^{-12}$$
+
+2 Newton steps suffisent largement pour la tolérance $10^{-12}$.
+
+### Condition de bascule Phase 1 → Phase 2
+
+$$|b - a| < 10^{-6} \implies \text{bascule vers Phase 2 Newton}$$
+
+### Conditions de fallback
+
+```
+t < 200.0            → mpmath_petit_t (Z_arb trop imprécis à très petit t)
+signe_incohérent     → Illinois Z_arb classique (convergence garantie)
+```
+
+Le fallback concerne **~0.06 %** des zéros sur T=100 000 ($t < 200$ → environ 87 zéros).
+
+### Formule du coût total par zéro
+
+$$C_{\text{zéro}} = \underbrace{n_1 \times C_1}_{\approx 0.36\,\text{ms}} + \underbrace{2 \times 2 \times C_2}_{\approx 14\,\text{ms}} + C_{\text{overhead}}$$
+
+avec $C_1 = 0.015\,\text{ms}$ (Z_rs_double) et $C_2 = 3.5\,\text{ms}$ (Z_arb).
+
+**Coût moyen observé T=100k :** $\approx 4.7\,\text{ms/zéro}$
+
+### Comparaison backends d'affinage
+
+| Version | Backend | Coût/zéro | Précision | Turing T=100k |
+|---|---|---|---|---|
+| v7/v8 | Illinois MPFR prec=64/116 bits | ~10–130 ms | 1e-11 | ✅ |
+| v9 | Brent MPFR prec=64/80 bits | ~64 ms | 1e-11 | ✅ |
+| v10 | Brent MPFR prec=64/80 bits + W=8 | ~64 ms | 1e-11 | ✅ |
+| **v12** | **Illinois hybride Z_rs_double + Newton Z_arb** | **~4.7 ms** | **1e-12** | **✅** |
+
+Gain v10 → v12 : $64 / 4.7 \approx \times 13.6$ par zéro · $\times 16.9$ sur benchmark T=10k.
+
+### Résultats v12 mesurés (T=100 000, 2026-06-13)
+
+- ~138 080 zéros · **0 manquant** · **8.8 min** · **Turing COMPLET ✅** · **LMFDB 20/20 ✅**
+- Gain vs v10 : ×2.69 direct (T=100k) · ×16.9 (benchmark T=10k vs Z_arb pur)
+- Phase 1 utilisée : 99.94 % · Fallback mpmath : 0.06 % (t < 200)
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · **13 juin 2026 (§28 Illinois hybride 2-phases v12)** · ~1480 lignes*

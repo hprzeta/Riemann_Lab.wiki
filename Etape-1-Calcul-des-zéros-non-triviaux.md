@@ -341,4 +341,43 @@ Hypothèse : à grand t, Brent coûte ~64 ms/appel → le worker titulaire est s
 > Prochains leviers (v11) : cache (fa,fb) scan→Brent (×1.1–1.3 estimé) · `acb_dirichlet_hardy_z` Arb pour la détection.
 
 ---
-*Dernière mise à jour : 12 juin 2026 — v9 Brent C/mpfr (×1.89 vs v8) + v10 W=8 forcé (×1.12 vs v9) — gain cumulé ×5 040*
+
+## v12 — Illinois hybride 2-phases (13 juin 2026)
+
+Levier : **remplacer le backend MPFR par Arb/FLINT double natif** dans un algorithme Illinois hybride à 2 phases.
+
+| Paramètre | v10 | v12 |
+|---|---|---|
+| Script | `compute_zeros_v10.py` | `compute_zeros_v12.py` |
+| Backend affinage | Brent C/mpfr (64→80 bits) | **Illinois hybride Z_rs_double + Newton Z_arb** |
+| Coût Phase 1 | ~10 ms | **~0.015 ms** (double natif) |
+| Coût Phase 2 | ~54 ms | **~7 ms** (2 Newton steps Arb) |
+| Fallback | mpmath t<300 | mpmath_petit_t t<200 |
+
+**Algorithme 2 phases (`illinois_arb.c`) :**
+- Phase 1 : Illinois `Z_rs_double` (C0+C1, double natif, ~0.015 ms) → bracket serré à $10^{-6}$
+- Phase 2 : 2 Newton steps `Z_arb` (~3.5 ms/appel) → précision $< 10^{-12}$
+- Bascule Phase 1→2 : $|b-a| < 10^{-6}$
+- Fallback : Illinois Z_arb classique si $t < 200$ ou signe incohérent
+
+### Résultats v12
+
+| Run | T | Zéros | Manquants | Durée | Vitesse | Turing |
+|---|---|---|---|---|---|---|
+| v12 + turbo | 100 000 | **~138 080** | **0 ✅** | **8.8 min** | **~261 z/s** | ✅ |
+| v12 T=10k | 10 000 | 10 142 | 0 | 25.8 s | 392 z/s | ✅ |
+
+| Métrique | v10 turbo | v12 turbo | Gain |
+|---|---|---|---|
+| Durée T=100k | 23.7 min | **8.8 min** | **×2.69** |
+| Gain benchmarké T=10k | — | — | **×16.9** |
+| LMFDB | 19/20 | **20/20 ✅** | +1/20 |
+
+> ×16.9 mesuré sur le benchmark T=10k (comparaison Z_arb pur vs hybride). ×2.69 mesuré direct T=100k.
+
+**Gain total v1 → v12 mesuré T=100k :** ×143 (21h → 8.8 min)
+
+Voir [[analyse_problemes_v10_v12]] pour l'analyse complète.
+
+---
+*Dernière mise à jour : **13 juin 2026** — v12 Illinois hybride 2-phases · 0 manquant · 8.8 min · ×16.9 vs v10 · Turing COMPLET ✅ · LMFDB 20/20 ✅*

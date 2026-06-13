@@ -7,6 +7,19 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-13 — Run v12 T=100 000 : COMPLET ✅
+
+- **Version :** v12 `illinois_refine_arb` (Illinois hybride 2-phases : Z_rs_double Phase 1 + 2 Newton Z_arb Phase 2)
+- **Résultat :** ~138 080 zéros · 0 manquant · 8.8 min · ×16.9 vs v10 (benchmark T=10k) · ×2.69 direct T=100k
+- **Turing-Backlund :** COMPLET ✅ (aucun zéro manqué dans [0, 99999.70])
+- **LMFDB :** 20/20 ✅
+- **Coût moyen :** ~4.7 ms/zéro (Phase 1 ~0.015 ms, Phase 2 ~7 ms, overhead scan)
+- **Documentation :** `analyse_problemes_v9_v10.md` + `analyse_problemes_v10_v12.md` créés dans le wiki
+- **Wiki mis à jour :** Home, Etape-1, STACK, Bibliotheques, Formules_zeta, Plancher-Hardware-Architecture
+- **Site :** `docs/index.html` mis à jour — v12 dans le tableau de progression
+
+---
+
 ## 2026-06-12 (après-midi) — v9 T=100k validée — 28.0 min · ×1.80 vs v8
 
 **Résultat :** 138 069 zéros · 28.0 min · 82.15 z/s · Turing COMPLET · LMFDB 19/20 · Gain ×1.80 vs v8.

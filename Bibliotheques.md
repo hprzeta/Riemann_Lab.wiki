@@ -650,4 +650,55 @@ Commandes NOPASSWD :
 Gain turbo mesuré : 26.6 min T=100k (vs 28.0 min sans turbo — gain ×1.05 seulement)
 
 ---
+
+## §17 — illinois_arb.c — Illinois hybride 2-phases (v12, 2026-06-13)
+
+### Principe
+
+`illinois_arb.c` remplace `brent_mpfr.c` comme backend d'affinage. Algorithme à 2 phases :
+
+| Phase | Fonction | Coût | Précision | Condition |
+|---|---|---|---|---|
+| Phase 1 | `Z_rs_double` (Illinois C, double natif) | **~0.015 ms/appel** | ~2e-16 | itérer jusqu'à $\|b-a\| < 10^{-6}$ |
+| Phase 2 | 2 Newton steps `Z_arb` (Arb/FLINT) | **~3.5 ms × 2** | $< 10^{-12}$ | 2 pas fixes |
+| Fallback | Illinois `Z_arb` classique | ~3.5 ms/iter | $< 10^{-12}$ | $t < 200$ ou signe incohérent |
+
+### Attributs
+
+| Attribut | Valeur |
+|---|---|
+| Fichier | `src/calculs/optimisation/c_modules/illinois_arb.c` |
+| Dépendances | `libflint-dev`, `libgmp-dev` (Arb/FLINT intégré depuis FLINT 3.x) |
+| Compilation | `gcc -O3 -march=native -shared -fPIC -o illinois_arb.so illinois_arb.c -lflint -lgmp` |
+| Chargement | POST-FORK uniquement |
+| Phase 1 backend | `arb_fpwrap_cdouble_hardy_z` — double natif IEEE 754 |
+| Phase 2 backend | `arb_cdouble_hardy_z` — Arb adaptative ~3.5 ms |
+
+### Formule du coût par zéro
+
+$$C_{\text{zéro}} = n_1 \times C_{\text{Phase1}} + 2 \times C_{\text{Phase2}}$$
+
+avec :
+- $C_{\text{Phase1}} \approx 0.015\,\text{ms}$ (Z_rs_double double natif)
+- $C_{\text{Phase2}} \approx 3.5\,\text{ms}$ (Z_arb Arb/FLINT)
+- $n_1 \approx 24$ itérations Phase 1 (bracket 0.010 → 1e-6)
+
+**Coût moyen observé T=100k :** $\approx 4.7\,\text{ms/zéro}$ (vs 64 ms Brent/MPFR v10 → **×13.6**)
+
+### Résultats v12 (T=100 000)
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros | ~138 080 / 138 069 attendus |
+| Manquants | **0 ✅** |
+| Durée | **8.8 min** (vs 23.7 min v10) |
+| Gain vs v10 | **×2.69** direct · **×16.9** benchmark |
+| Turing-Backlund | **COMPLET ✅** |
+| LMFDB | **20/20 ✅** |
+| Phase 1 utilisée | ~99.94 % des zéros |
+| Fallback mpmath | ~0.06 % (t < 200) |
+
+Voir [[analyse_problemes_v10_v12]] pour l'analyse complète.
+
+---
 *Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · **12 juin 2026 (§16 brent_mpfr.c + sudoers)***

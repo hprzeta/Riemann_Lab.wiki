@@ -67,9 +67,9 @@ Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.git
 ✅ Infrastructure   Ubuntu · Python 3.12 · mpmath · zeta_env · Phase C (libmpfr)
 ✅ Théorie          ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
 ✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
-✅ Étape 1          v4.1 — 10 141 zéros (T=10 000) en 2.60 min — Turing COMPLET ✅
-                    Phase C Option B : illinois_C 99.9 % + Arb/FLINT ×27 vs mpmath
-                    Run T=100 000 v2 : 138 039 zéros · 105.1 min · 68 manquants ❌
+✅ Étape 1          v12 — ~138 080 zéros (T=100 000) · 8.8 min · 0 manquant ✅
+                    Illinois hybride 2-phases (Z_rs_double + 2 Newton Z_arb) · ×16.9 vs v10
+                    Turing COMPLET ✅ · LMFDB 20/20 ✅
 ✅ Animations       8 animations pédagogiques GitHub Pages (juin 2026, vérifiées Playwright)
 ✅ Logo SVG         Logo animé (ζ doré, ligne critique Re(s)=½, 6 zéros pulsants) — juin 2026
 ⚪ Étape 2          Visualisations avancées
@@ -126,6 +126,7 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 | 10 | 49.773832477672 | 7.11e-15 ✅ |
 | … | T=10 000 | **10 141 zéros** — 2.60 min — Turing COMPLET ✅ |
 | … | T=100 000 v2 | **138 039 zéros** — 105.1 min — 68 manquants ❌ |
+| … | T=100 000 **v12** | **~138 080 zéros** — **8.8 min** — **0 manquant ✅** · ×16.9 vs v10 · Turing COMPLET ✅ |
 
 > **v4.1** : Z(t) vectorisé numpy + Illinois C/libmpfr (PREC=170) + Arb/FLINT ×27 · 4 workers · STEP adaptatif.
 > LMFDB : 19/20 à ≤ 10⁻¹⁰ · score standard Turing-Backlund.
@@ -152,4 +153,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 10 juin 2026 — run T=100 000 v2 analysé · logo header SVG · stats mises à jour*
+*Dernière mise à jour : 13 juin 2026 — v12 terminée · 0 manquant · 8.8 min · Turing COMPLET ✅ · LMFDB 20/20 ✅*

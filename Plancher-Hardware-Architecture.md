@@ -90,10 +90,11 @@ $$
 | v8 | Suppression mpmath.siegelz → Arb seul | ~30–40 min | ×72–96 | Zéro appel Python |
 | v9 | 4 vrais cœurs (machine 4C/8T) | ~15–20 min | ×144–192 | Hardware |
 | v10 | Compilation LLVM + AVX2 manuelle | ~10–15 min | ×192–288 | Vectorisation SIMD |
-| v11 | Cloud 16 vCPU (AWS/GCP c2-standard-16) | ~5–8 min | ×360–576 | Scale horizontal |
-| v12 | Cloud 32 vCPU + Arb + C pur | ~2–3 min | ×960–1440 | Combinaison totale |
+| v11 | Cache fa/fb scan→Brent | ~22 min (estimé) | ×3.3 (estimé) | Évals redondantes supprimées |
+| **v12** | **Illinois hybride 2-phases + Arb + W=8** | **8.8 min ✅ mesuré** | **×8.2 vs v7** | **Z_rs_double Phase 1 (×4000) + Newton Arb Phase 2** |
 
-> ⚠️ Les versions v6–v12 sont des **projections** basées sur les gains mesurés v1–v5.
+> ⚠️ Les versions v3–v11 antérieures à v12 sont des estimations ou des mesures partielles.
+> v12 est **entièrement mesurée** : 8.8 min · 0 manquant · Turing COMPLET ✅ · LMFDB 20/20 ✅.
 
 ---
 

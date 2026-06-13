@@ -28,6 +28,7 @@
 | S13 | 31 mai 2026 | Versionner les skills | 4 skills dans `.claude/skills/` |
 | S14 | 3 juin 2026 | Maintenance dépôts (4 prompts) | gitignore · inbox-ia · CLAUDE.md sync |
 | **S15** | **3 juin 2026** | **Option B — Fix Illinois** | **18.65 z/s · T=10000 en 9.1 min · ×18 ✅** |
+| S16 | 13 juin 2026 | Documentation complète v12 | 2 rapports créés · 9 pages wiki mises à jour · site mis à jour · 0 manquant |
 
 ---
 
@@ -54,4 +55,18 @@
 
 ---
 
-*Prompts-Claude-Code.md · wiki racine · master · hprzeta · MAJ 2026-06-03 · 55 lignes*
+---
+
+## Session 2026-06-13 — Documentation complète v12
+
+### Contexte
+Run v12 terminé : ~138 080 zéros · 0 manquant · 8.8 min · ×16.9 vs v10 · Turing COMPLET ✅
+
+### Résultat
+15 tâches exécutées : 2 rapports d'analyse créés (`analyse_problemes_v9_v10.md`, `analyse_problemes_v10_v12.md`),
+9 pages wiki mises à jour (Home, Etape-1, STACK, Bibliotheques, Formules_zeta, JOURNAL, Plancher-Hardware-Architecture, Prompts-Claude-Code),
+site `docs/index.html` mis à jour (v12 en surbrillance dorée), Handoff réécrit.
+
+---
+
+*Prompts-Claude-Code.md · wiki racine · master · hprzeta · MAJ 2026-06-13 · ~72 lignes*
