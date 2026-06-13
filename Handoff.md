@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **13 juin 2026 — v12 hybride validée**
+> Mis à jour : **13 juin 2026 — v12 T=100k COMPLET + infrastructure cluster**
 
 ---
 
@@ -10,15 +10,16 @@
 
 **Branche courante :** `Riemann_Lab_IA`
 
-**Dernière action accomplie :** v12 hybride Illinois Z_rs+Newton-Arb validée — ×16.9 vs v12 pure-Arb.
-- **T=10k : 10 142 zéros · 25.8 s · 392 z/s · LMFDB 20/20 · Turing COMPLET** ✅
+**Dernière action accomplie :** v12 hybride validée T=100k ✅ + infrastructure cluster mise en place.
+
+- **T=100k : ~138 080 zéros · 8.8 min · ×2.69 vs v10 · LMFDB 20/20 · Turing COMPLET** ✅
 - commit `956fba5` sur Riemann_Lab_IA (illinois_arb.c + compute_zeros_v12.py)
-- Diagnostic clé : `arb_fpwrap_cdouble_hardy_z` est adaptatif → 3.5 ms à t=10k (pas 0.038 ms)
-- Solution : Illinois Z_rs_double_arb (phase 1, 0.015 ms) + 2 Newton Z_arb (phase 2, 7 ms) = 14 ms/zéro
+- Pipeline backup nocturne opérationnel : `zeta-icor7` → `zeta-livermore8` → ProtonDrive (cron 01h50 + 02h00)
+- Renommage hostnames : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`
+- SVGs cluster commités dans `docs/images/` (commits `cd11a5f` + `c33fb3a`) · 4 branches synchronisées
 
 **Prochaine action prioritaire :**
-> Lancer T=100k avec turbo (via `zeta-run 100000`) pour valider la vitesse cible 3–5 min.
-> Objectif ×5–8 vs v10 (23.7 min) → estimé 3–6 min.
+> À définir — v12 T=100k est COMPLET. Envisager : wiki Partie 2 (Z(t), zéros non-triviaux) ou benchmark v13.
 
 ---
 
@@ -88,10 +89,10 @@
 | v9 | 28.0 min | ×1.80 vs v8 | brent_refine_adaptive | sans turbo |
 | v9+turbo | 26.6 min | ×1.05 vs v9 | brent + turbo | gain turbo faible |
 | **v10+turbo** | **23.7 min** | **×1.12 vs v9** | **W=8 forcé + turbo** | **Brent grand t dilue overhead HT** |
-| **v12 hybride** | **estimé 3–6 min** | **estimé ×4–8** | **Illinois Z_rs + 2 Newton Arb** | **T=10k : 392 z/s validé** |
+| **v12 hybride** | **8.8 min ✅ mesuré** | **×2.69 vs v10 · ×16.9 benchmark** | **Illinois Z_rs + 2 Newton Arb** | **~138 080 zéros · 0 manquant · Turing COMPLET · LMFDB 20/20** |
 
 > Gain W=8 : ×1.12 (vs ×0.99 benchmark v8 Illinois). Brent grand t (~64 ms/appel) dilue l'overhead HT.
-> v12 hybride : arb_fpwrap adaptatif → Z_rs (rapide) + Newton (précis). À confirmer sur T=100k.
+> v12 hybride : arb_fpwrap adaptatif → Z_rs (rapide) + Newton (précis). **T=100k confirmé : 8.8 min ✅**
 
 **Gain global v1 → v9 mesuré (sans turbo) : ×4 300** (21h → 28 min)
 **Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
@@ -142,6 +143,15 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 | sync `IA → main` | `main` | merge commit `29d3ecb` |
 | sync `IA → C` | `Riemann_Lab_C` | merge commit `002f57b` |
 | sync `IA → Test` | `Riemann_Lab_Test` | merge commit `deb3b33` |
+| `docs/images/backup_cluster_map.svg` | `Riemann_Lab_IA` | **NOUVEAU** — pipeline backup rsync+rclone · commit `cd11a5f` |
+| `docs/images/topo_machines_zeta.svg` | `Riemann_Lab_IA` | **NOUVEAU** — topologie cluster 3 machines · commit `cd11a5f` |
+| `docs/backup_cluster_map.svg` | `Riemann_Lab_IA` | **NOUVEAU** — copie racine docs/ · commit `c33fb3a` |
+| `docs/topo_machines_zeta.svg` | `Riemann_Lab_IA` | **NOUVEAU** — copie racine docs/ · commit `c33fb3a` |
+| `scripts/backup_cluster_map.sh` | `Riemann_Lab_IA` | **NOUVEAU** — script générateur SVGs cluster |
+| `JOURNAL.md` | wiki `master` | Entrée infrastructure cluster ajoutée · commit `2af4acf` |
+| `STACK.md` | wiki `master` | Section Matériel (3 machines) + Infrastructure backup · commit `2af4acf` |
+| sync `IA → main` | `main` | merge commit `98a6b46` (infra cluster) |
+| sync `IA → Test` | `Riemann_Lab_Test` | merge commit `b38b5a6` (infra cluster) |
 
 ---
 
@@ -186,6 +196,30 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ---
 
+## 🖧 Infrastructure cluster Zeta
+
+### Machines
+
+| Hostname | Matériel | CPU | RAM | IP | Réseau |
+|---|---|---|---|---|---|
+| `zeta-icor7` | Machine principale de calcul | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | WiFi |
+| `zeta-hp3647h` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | Gigabit ETH |
+| `zeta-livermore8` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | 100 Mbit ETH |
+
+> Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
+
+### Pipeline backup nocturne (automatique)
+
+| Étape | Machine | Heure (cron) | Action |
+|---|---|---|---|
+| 1 | `zeta-icor7` | 01h50 | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/ → pjexosql@[IP_PC3]:~/backup/` |
+| 2 | `zeta-livermore8` | 02h00 | `rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/` |
+
+- Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique entre les machines
+- Script générateur des diagrammes : `scripts/backup_cluster_map.sh`
+
+---
+
 ## ⚠️ Contraintes actives
 
 - Ne pas modifier `compute_zeros_v2.py` (référence 21h)
@@ -196,4 +230,4 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ---
 
-*Handoff.md · 13 juin 2026 · v12 hybride validée T=10k (392 z/s ×16.9) · prochain : run T=100k avec turbo · ~150 lignes*
+*Handoff.md · 13 juin 2026 · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · ~185 lignes*
