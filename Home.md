@@ -75,6 +75,13 @@ Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.git
 ⚪ Étape 4          Preuves formelles Lean 4
 ```
 
+### 📄 Pages de référence
+
+| Page | Lien wiki |
+|------|-----------|
+| 🏗️ Architecture hardware & mur de latence | [[Plancher-Hardware-Architecture]] |
+| 🗂️ Structure projet complète | [[Structure-Projet-Complet]] |
+
 ---
 
 ## 📐 Rappel des formules clés
