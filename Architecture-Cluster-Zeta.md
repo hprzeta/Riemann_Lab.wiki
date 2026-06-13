@@ -24,7 +24,7 @@ Réseau local [LAN]
    └─────────┘ └─────────┘ └─────────┘
   [IP_PC1] [IP_LAN] [IP_PC3]
     riemann     emmabuntus    pjexosql
-    zeta-lab    hp3647h       pcfix2
+    zeta-lab    zeta-hp3647h       zeta-livermore8
     zeta-lab    zeta-hp       zeta-acer
        ✅           ✅            ✅
 ```
@@ -60,7 +60,7 @@ Réseau local [LAN]
 | Réseau | Intel 82567H-3 · **1 Gbit/s** filaire · `enp0s25` |
 | IP locale | **[IP_LAN]** ✅ |
 | User | `emmabuntus` |
-| Hostname | `hp3647h` |
+| Hostname | `zeta-hp3647h` |
 | Alias SSH | `zeta-hp` |
 | Rôle | Calcul secondaire · 4 vrais cœurs FPU |
 | Statut SSH | ✅ Connecté depuis i7 |
@@ -76,7 +76,7 @@ Réseau local [LAN]
 | Réseau | Marvell Yukon 88E8071 · **1 Gbit/s** filaire · `enp2s0` |
 | IP locale | **[IP_PC3]** ✅ |
 | User | `pjexosql` |
-| Hostname | `pcfix2` |
+| Hostname | `zeta-livermore8` |
 | Alias SSH | `zeta-acer` |
 | Rôle | Stockage CSV · backup Proton Drive · monitoring |
 | Statut SSH | ✅ Connecté depuis i7 |
@@ -242,8 +242,8 @@ EOF
 ### Connexion
 
 ```bash
-ssh zeta-acer          # → pjexosql@pcfix2
-ssh zeta-hp            # → emmabuntus@hp3647h
+ssh zeta-acer          # → pjexosql@zeta-livermore8
+ssh zeta-hp            # → emmabuntus@zeta-hp3647h
 exit                   # Quitter la session SSH
 ```
 
