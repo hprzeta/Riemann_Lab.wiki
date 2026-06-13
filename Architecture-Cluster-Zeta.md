@@ -191,6 +191,52 @@ sudo systemctl start ssh
 
 ---
 
+## 4b. Connexion bidirectionnelle — HP et Acer → i7
+
+### Clés générées sur chaque node fixe
+
+```bash
+# Sur HP et sur Acer (même commande) :
+ssh-keygen -t ed25519 -C "zeta-hp"   -f ~/.ssh/id_ed25519  # sur HP
+ssh-keygen -t ed25519 -C "zeta-acer" -f ~/.ssh/id_ed25519  # sur Acer
+# Enter 2 fois — pas de passphrase
+```
+
+### Clés publiques des nodes (à ajouter sur i7)
+
+```bash
+# Sur le i7 — autoriser HP et Acer à se connecter :
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBD9slNvgHnVlcbEzgJV+guBcwVAM14XQnJhZOd7UnhN zeta-hp" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE2UfOjfgkRGJAGxOLxAMdHumveEbXOn3uLMBKT8CrNO zeta-acer" >> ~/.ssh/authorized_keys
+```
+
+### Alias SSH `zeta-icor7` sur HP et Acer
+
+```bash
+# Sur HP ET sur Acer (même config) :
+cat >> ~/.ssh/config << 'EOF'
+Host zeta-icor7
+    HostName [IP_PC1]
+    User riemann
+    IdentityFile ~/.ssh/id_ed25519
+EOF
+```
+
+### Tableau complet des connexions SSH ✅
+
+| De → Vers | Commande | Statut |
+|-----------|----------|--------|
+| i7 → Acer | `ssh zeta-acer` | ✅ |
+| i7 → HP | `ssh zeta-hp` | ✅ |
+| HP → i7 | `ssh zeta-icor7` | ✅ |
+| Acer → i7 | `ssh zeta-icor7` | ✅ |
+| HP → Acer | `ssh pjexosql@[IP_PC3]` | *(non configuré)* |
+| Acer → HP | `ssh emmabuntus@[IP_LAN]` | *(non configuré)* |
+
+> ⚠️ `zeta-icor7` est un alias SSH — toujours taper `ssh zeta-icor7`, pas juste `zeta-icor7`.
+
+---
+
 ## 5. Commandes utiles depuis i7
 
 ### Connexion
