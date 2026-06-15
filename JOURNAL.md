@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-15
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-16
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,34 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-06-16 — Renommage hostnames architecture officielle
+
+### Nouveaux noms (alias SSH `zeta-hp`/`zeta-acer`/`zeta-del` inchangés)
+
+| Machine | Ancien hostname | Nouveau hostname | Rôle | Statut |
+|---|---|---|---|---|
+| PC2 | `zeta-hp3647h` | `zeta-calc-second` | Nœud calcul secondaire | ⚠️ sudo interactif requis — commande ci-dessous |
+| PC3 | `zeta-livermore8` | `zeta-backup` | Backup/monitoring | ✅ Renommé en session |
+| PC4 | `zeta-del.local` | `zeta-secure` | Bastion VPN/pare-feu OpenBSD | ⚠️ doas interactif requis — commande ci-dessous |
+
+### Commandes à exécuter manuellement
+
+```bash
+# PC2 — se connecter physiquement ou via TTY interactif :
+ssh -t zeta-hp 'sudo sed -i "s/zeta-hp3647h/zeta-calc-second/g" /etc/hosts && sudo hostnamectl set-hostname zeta-calc-second && hostname'
+
+# PC4 (OpenBSD) — doas requiert authentification initiale :
+ssh -t zeta-del 'echo zeta-secure | doas tee /etc/myname && doas hostname zeta-secure'
+```
+
+### Documentation mise à jour
+
+- `Handoff.md` · `Architecture-Cluster-Zeta.md` · `STACK.md` · `JOURNAL.md` : noms mis à jour
+- `docs/images/topo_machines_zeta.svg` · `docs/images/backup_cluster_map.svg` : labels SVG mis à jour
+- Historique 13/06 (`zeta-hp3647h`, `zeta-livermore8`) conservé dans les notes de bas de page
+
 ---
 
 ## 2026-06-13 — zeta_run.sh → compute_zeros_v12.py — commit `33205f2`

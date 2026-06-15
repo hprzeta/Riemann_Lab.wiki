@@ -218,19 +218,20 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 | Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau |
 |---|---|---|---|---|---|---|
 | `zeta-icor7` | Machine principale de calcul | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi |
-| `zeta-hp3647h` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | — | Gigabit ETH |
-| `zeta-livermore8` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH |
+| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | — | Gigabit ETH |
+| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH |
 | **`zeta-secure`** | **PC4 — bastion VPN/pare-feu** | **x86 i386** | — | **[IP_PC4]** | **[WG_PC4]** (concentrateur) | **ETH · OpenBSD 7.9** |
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
 > PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard, périmètre réseau.
+> Renommage 2026-06-16 : `zeta-hp3647h` → `zeta-calc-second` · `zeta-livermore8` → `zeta-backup` · `zeta-del.local` → `zeta-secure` (PC4 — hostname système à appliquer manuellement sur PC2 et PC4).
 
 ### Pipeline backup nocturne (automatique)
 
 | Étape | Machine | Heure (cron) | Action |
 |---|---|---|---|
 | 1 | `zeta-icor7` | 01h50 | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/ → pjexosql@[IP_PC3]:~/backup/` |
-| 2 | `zeta-livermore8` | 02h00 | `rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/` |
+| 2 | `zeta-backup` | 02h00 | `rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/` |
 
 - Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique entre les machines
 - Script générateur des diagrammes : `scripts/backup_cluster_map.sh`
@@ -260,4 +261,4 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ---
 
-*Handoff.md · 15 juin 2026 · zeta-secure PC4 VPN IPv6 ✅ · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · 253 lignes*
+*Handoff.md · 16 juin 2026 · hostnames renommés (zeta-calc-second, zeta-backup, zeta-secure) · zeta-secure PC4 VPN IPv6 ✅ · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · ~265 lignes*
