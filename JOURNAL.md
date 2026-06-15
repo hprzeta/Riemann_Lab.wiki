@@ -1013,13 +1013,18 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
 **Compléments session 2026-06-15 (Claude Code) :**
 - SVG harmonisés intégrés dans le repo (`docs/images/`, `docs/`, `scripts/`) ✅
   commit sur `Riemann_Lab_IA` (Tâche 1 ✅).
-- DDNS PC4 — **SSH bloqué** : "Too many authentication failures" puis
-  "Permission denied publickey". Causes probables : agent SSH saturé (trop de clés
-  offertes) ou clé `~/.ssh/zeta_cluster` non rechargée côté OpenBSD post-reconf.
-  → Validation DDNS **reportée**. Corriger avec :
-  `ssh -o IdentitiesOnly=yes -i ~/.ssh/zeta_cluster hprzeta@[IP_PC4]`
-  → Note : l'adresse `autoconf` non-temporary est dérivée EUI-64 (MAC stable),
-  elle ne "tourne" pas — seul le bail se renouvelle. Observer passivement.
+- DDNS PC4 — **SSH corrigé et DDNS validé** ✅ (session 16/06 00h50) :
+  - Cause du blocage SSH : agent présentant 3 clés avant `zeta_cluster` → OpenBSD
+    atteint MaxAuthTries. Fix : `IdentitiesOnly yes` ajouté dans `~/.ssh/config`
+    pour l'alias `zeta-del`.
+  - Vérification : `host -t AAAA [DDNS_PC4]` → `c10d:e4a1:c992:9918`
+    = adresse `autoconf` non-`temporary` courante de `re0` ✅
+  - `/var/log/duckdns.log` : contenu `OK` (2 octets), timestamp `Jun 16 00:50` ✅
+  - L'adresse a changé depuis la session initiale (`ad39:...` → `c10d:...`) — DuckDNS
+    a suivi, ce qui prouve que le cron `*/5` fonctionne en conditions réelles.
+  - Note : sous OpenBSD `inet6 autoconf`, l'adresse stable n'est PAS EUI-64 mais
+    générée (RFC 7217). Elle change sur reboot ou changement de préfixe `/56`.
+    Observer passivement en cas de renumbering box SFR.
 - PC3 `zeta-log-dns-moni` — **bloqué** : `pjexosql` sans `sudo` NOPASSWD.
   `sudo` via SSH sans TTY échoue (`pas de tty présent`).
   → Prérequis : `echo 'pjexosql ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/pjexosql`
@@ -1030,5 +1035,5 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-15 · 1 034 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · 1 039 lignes*
 

@@ -16,16 +16,19 @@
   - `Formules_zeta.md` §29 : découpage par fenêtres T (distribution multi-machines v13+)
   - `Bonnes-Pratiques-Claude-Code.md` : section OpenBSD/pf pièges réseau
   - `JOURNAL.md` : entrée manquante 14/06 + compléments 15/06
-- ⚠️ **SSH PC4 (`zeta-del`) bloqué** : "Too many authentication failures" / "Permission denied publickey"
-  → Corriger : `ssh -o IdentitiesOnly=yes -i ~/.ssh/zeta_cluster hprzeta@[IP_PC4]`
-  → Ou vérifier dans `~/.ssh/config` que l'alias `zeta-del` pointe sur la bonne clé
+- ✅ **SSH PC4 (`zeta-del`) corrigé** : ajout de `IdentitiesOnly yes` dans `~/.ssh/config`
+  (l'agent SSH présentait 3 clés, OpenBSD atteignait MaxAuthTries)
+- ✅ **DDNS monitoring validé** : `[DDNS_PC4]` AAAA = adresse `autoconf` re0
+  (`c10d:e4a1:c992:9918`) — dernière mise à jour 16/06 00:50, log `OK`
+  L'adresse a changé depuis la session initiale (preuve que le cron `*/5` suit les changements)
+  → À observer passivement (renumbering possible si SFR renouvelle le préfixe `/56`)
 - ⚠️ **PC3 `zeta-log-dns-moni` bloqué** : `pjexosql` sans NOPASSWD sudo
   → Prérequis (session physique ou accès direct) :
   `echo 'pjexosql ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/pjexosql`
   Ensuite relancer la session Claude Code pour installer chrony + rsyslog + dnsmasq
 
 **Prochaine action prioritaire :**
-> 1. **SSH PC4** : corriger auth (`IdentitiesOnly yes`) puis valider DDNS (`tail duckdns.log`, `host -t AAAA`).
+> 1. **SSH PC4 + DDNS** ✅ validés (session 16/06 00h53).
 > 2. **PC3 `sudo`** : ajouter NOPASSWD, puis déployer rôle `zeta-log-dns-moni` (chrony/rsyslog/dnsmasq/glances).
 > 3. **Calcul v13/T** : implémenter le découpage fenêtres T (§29 Formules_zeta.md) pour distribuer sur PC1+PC2.
 > 4. **Réseau** : test ping LAN depuis téléphone via tunnel WireGuard élargi (`[LAN]`).
