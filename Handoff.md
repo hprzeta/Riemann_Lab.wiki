@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **13 juin 2026 — v12 T=100k COMPLET + infrastructure cluster**
+> Mis à jour : **15 juin 2026 — zeta-secure (PC4) VPN WireGuard IPv6 opérationnel**
 
 ---
 
@@ -10,16 +10,17 @@
 
 **Branche courante :** `Riemann_Lab_IA`
 
-**Dernière action accomplie :** v12 hybride validée T=100k ✅ + infrastructure cluster mise en place.
+**Dernière action accomplie :** PC4 `zeta-secure` (OpenBSD 7.9/i386) opérationnel comme bastion VPN WireGuard via IPv6 ✅ — accès externe depuis 4G confirmé le 15 juin 2026.
 
-- **T=100k : ~138 080 zéros · 8.8 min · ×2.69 vs v10 · LMFDB 20/20 · Turing COMPLET** ✅
+- **T=100k : ~138 080 zéros · 8.8 min · ×2.69 vs v10 · LMFDB 20/20 · Turing COMPLET** ✅ (13 juin)
 - commit `956fba5` sur Riemann_Lab_IA (illinois_arb.c + compute_zeros_v12.py)
 - Pipeline backup nocturne opérationnel : `zeta-icor7` → `zeta-livermore8` → ProtonDrive (cron 01h50 + 02h00)
-- Renommage hostnames : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`
-- SVGs cluster commités dans `docs/images/` (commits `cd11a5f` + `c33fb3a`) · 4 branches synchronisées
+- **PC4 zeta-secure** : tunnel WireGuard IPv6 testé 4G ✅ · DDNS `[DDNS_PC4]` (AAAA) · commit wiki `8a22b87`
 
 **Prochaine action prioritaire :**
-> À définir — v12 T=100k est COMPLET. Envisager : wiki Partie 2 (Z(t), zéros non-triviaux) ou benchmark v13.
+> **Réseau :** test ping LAN depuis téléphone via tunnel élargi (`[LAN]`) + vérifier rotation IPv6 SLAAC → duck.sh.
+> **Calcul :** wiki Partie 2 (Z(t), zéros non-triviaux) ou benchmark v13.
+> **PC3 :** rôle `zeta-log-dns-moni` (en attente).
 
 ---
 
@@ -204,13 +205,15 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ### Machines
 
-| Hostname | Matériel | CPU | RAM | IP | Réseau |
-|---|---|---|---|---|---|
-| `zeta-icor7` | Machine principale de calcul | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | WiFi |
-| `zeta-hp3647h` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | Gigabit ETH |
-| `zeta-livermore8` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | 100 Mbit ETH |
+| Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau |
+|---|---|---|---|---|---|---|
+| `zeta-icor7` | Machine principale de calcul | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi |
+| `zeta-hp3647h` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | — | Gigabit ETH |
+| `zeta-livermore8` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH |
+| **`zeta-secure`** | **PC4 — bastion VPN/pare-feu** | **x86 i386** | — | **[IP_PC4]** | **[WG_PC4]** (concentrateur) | **ETH · OpenBSD 7.9** |
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
+> PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard, périmètre réseau.
 
 ### Pipeline backup nocturne (automatique)
 
@@ -221,6 +224,19 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 - Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique entre les machines
 - Script générateur des diagrammes : `scripts/backup_cluster_map.sh`
+
+### Accès VPN externe (PC4 — zeta-secure) ✅
+
+| Élément | Valeur |
+|---|---|
+| Endpoint public | `[DDNS_PC4]:51820` (AAAA IPv6) |
+| Adresse IPv6 SLAAC | `[IPV6]` (se renouvelle, duck.sh suit) |
+| DDNS refresh | cron `*/5 * * * *` → `/etc/duckdns/duck.sh` (AAAA uniquement — CGNAT IPv4) |
+| Pair téléphone | `[WG_TEL]/32` · allowed-ips `[RESEAU_WG], [LAN]` |
+| OS pare-feu | OpenBSD pf : `pass in ... icmp6-type {routeradv,...}` requis pour SLAAC |
+| Box SFR | Règle "Réseau v6" activée : UDP 51820 → PC4 (section distincte du NAT IPv4) |
+| Test 4G | ✅ Handshake établi · rx/tx non nuls · 2026-06-15 |
+| Doc complète | `Architecture-Cluster-Zeta.md` §10-15 (commit wiki `8a22b87`) |
 
 ---
 
@@ -234,4 +250,4 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ---
 
-*Handoff.md · 13 juin 2026 · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · zeta_run.sh → v12 · 4 branches sync · ~190 lignes*
+*Handoff.md · 15 juin 2026 · zeta-secure PC4 VPN IPv6 ✅ · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · 253 lignes*
