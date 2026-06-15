@@ -1,3 +1,6 @@
+> **Fichier :** JOURNAL.md · **Dossier :** wiki racine
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-15
+
 # Riemann_Lab — Journal de bord
 
 > 📓 **Fichier append-only.** On n'allège jamais ce fichier : on **ajoute** un pavé daté
@@ -898,4 +901,95 @@ Base de référence vitesse : CPU scalaire 1.4 z/s solo.
 - crontab -e casse sur Acer (Python 3.5) → workaround (echo ...) | crontab -
 - /etc/hosts AVANT hostnamectl sinon erreur resolution hostname
 - Wiki vit sur icor7 uniquement, pas sur HP ni Acer
+
+---
+
+## 2026-06-15 — Accès distant fonctionnel : zeta-secure (PC4) opérationnel via IPv6
+
+**Contexte** : finalisation de la configuration WireGuard de PC4 (`zeta-secure`,
+OpenBSD 7.9/i386, bastion VPN/pare-feu) comme point d'entrée VPN du cluster
+depuis l'extérieur (4G/téléphone).
+
+**Travaux réalisés** :
+
+1. **Tunnel local PC1 ↔ PC4** (`wg0`) validé précédemment — handshake OK,
+   `[WG_PC1]` (PC1) ↔ `[WG_PC4]` (PC4).
+
+2. **Diagnostic CGNAT IPv4** : l'IP WAN de la box (`[IP_WAN_BOX]`) est en
+   plage RFC1918 — la box SFR est elle-même derrière du CGNAT côté IPv4.
+   La règle de port forwarding UDP/51820 → [IP_PC4] était correctement
+   configurée mais structurellement inopérante (pas d'IPv4 publique
+   dédiée). → Bascule de stratégie vers IPv6.
+
+3. **IPv6 globale sur PC4** :
+   - La box délègue un préfixe `/56` (`[IPV6]/56`) avec SLAAC
+     actif sur le LAN (`[IPV6]/64`).
+   - PC4 (`re0`) ne recevait aucune adresse IPv6, même locale-lien : il
+     manquait `inet6 autoconf` dans `/etc/hostname.re0`.
+   - Après ajout de `inet6 autoconf` + `netstart re0` : adresse locale-lien
+     obtenue (`fe80::240:f4ff:fecc:36a0`), mais toujours pas d'adresse
+     globale → RA (Router Advertisement, ICMPv6 type 134) bloquées par
+     `pf` (`block in` par défaut, aucune règle ICMPv6).
+   - **Fix pf** : ajout de
+     `pass in on $ext_if inet6 proto icmp6 icmp6-type {routeradv, neighbradv, neighbrsol, redir}`
+     (note : le type correct est `neighbrsol`, pas `neighbrsolicit`).
+   - Après `ifconfig re0 down/up` : adresse globale SLAAC obtenue —
+     `[IPV6]` (stable, `pltime/vltime≈745s`,
+     se renouvelle périodiquement) + une adresse `temporary` (à ignorer pour
+     un usage serveur).
+
+4. **DuckDNS AAAA** :
+   - Ajout de l'enregistrement AAAA sur `[DDNS_PC4]` →
+     `[IPV6]`.
+   - `/etc/duckdns/duck.sh` réécrit pour pousser A et AAAA à chaque
+     exécution cron (`*/5 * * * *`), en extrayant l'adresse IPv6 globale
+     non-temporary via :
+```sh
+     IP6=$(ifconfig re0 | awk '/inet6/ && !/fe80/ && !/temporary/ {print $2; exit}')
+```
+   - Test manuel : `OK` reçu, `host -t AAAA [DDNS_PC4]` confirme.
+
+5. **Pare-feu IPv6 de la box SFR (GR140IG)** — cause racine du blocage final :
+   - Découverte d'une section "Réseau v6" dans Sécurité → Accès, distincte
+     du NAT/redirection de ports IPv4. Vide par défaut = tout trafic entrant
+     IPv6 non sollicité bloqué, indépendamment du pf de PC4.
+   - Création d'une règle : `WireGuard-IPv6 / UDP / [IPV6]
+     ad39:37b9:a638:126c / ports 51820-51820 / source: toute / activée`.
+
+6. **Test bout-en-bout réussi** (téléphone Android, 4G, WiFi off) :
+   - Tunnel `zeta-vpn` (clé pub `[CLE_PUB_TEL]`,
+     `[WG_TEL]/24`) → Endpoint `[DDNS_PC4]:51820` (puis testé
+     aussi en IPv6 littérale, même résultat positif).
+   - Handshake établi, `rx`/`tx` non nuls et croissants — premier accès
+     VPN externe fonctionnel.
+   - `allowed-ips` du pair téléphone élargi côté PC4 à
+     `[RESEAU_WG], [LAN]` pour accès complet au LAN (test ping
+     LAN reporté à la prochaine session).
+
+**Leçons clés** :
+- IPv4 "publique" affichée par un service externe (`curl ifconfig.me`) ne
+  prouve PAS l'absence de CGNAT si elle est testée depuis l'intérieur du
+  même réseau — il faut comparer avec l'IP WAN vue par la box elle-même.
+- Un `/56` IPv6 délégué + SLAAC fonctionnel en interne ne garantit PAS
+  l'accessibilité externe : un pare-feu IPv6 séparé du NAT IPv4 peut
+  bloquer silencieusement tout trafic entrant.
+- Sous OpenBSD/pf, SLAAC nécessite explicitement `pass in ... icmp6-type
+  {routeradv,...}` — sans ça, `inet6 autoconf` reste sans effet malgré
+  les bons flags `ifconfig`.
+- WireGuard Android : `rx=0` persistant + `tx` croissant = le paquet part
+  mais n'arrive jamais → chercher du côté des pare-feu intermédiaires
+  (box), pas du client.
+
+**État final** : zeta-secure (PC4) est un bastion VPN WireGuard pleinement
+opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
+
+**Prochaines étapes** :
+- Test ping LAN complet depuis le téléphone (via tunnel élargi).
+- Vérifier rotation de l'adresse IPv6 SLAAC (~12 min) → confirmer que
+  `duck.sh` suit bien le changement au prochain cycle cron.
+- PC3 → rôle `zeta-log-dns-moni` (en attente).
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-15 · 995 lignes*
 

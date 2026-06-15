@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-13
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-15
 
 # 🖥️ Architecture Cluster Zêta — 3 machines en réseau local
 
@@ -355,12 +355,172 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 
 ---
 
+---
+
+## 10. PC4 — zeta-secure (bastion VPN / pare-feu OpenBSD)
+
+> Ajouté le 2026-06-15 — PC4 n'est pas un nœud de calcul mais le gardien du périmètre réseau.
+
+| Composant | Détail |
+|-----------|--------|
+| Modèle | PC générique i386 |
+| OS | OpenBSD 7.9 / i386 |
+| CPU | x86 32 bits |
+| IP locale | **[IP_PC4]** (`re0`) ✅ |
+| IP VPN | **[WG_PC4]** (concentrateur WireGuard `wg0`) |
+| Hostname | `zeta-secure` |
+| DDNS | `[DDNS_PC4]` (AAAA mis à jour toutes les 5 min) |
+| Rôle | Bastion VPN · pare-feu pf · point d'entrée externe |
+| Statut | ✅ Opérationnel depuis 2026-06-15 |
+
+---
+
+## 11. Accès VPN externe — Architecture et chemin réseau
+
+### Schéma — téléphone 4G → cluster via IPv6
+
+```
+                         Internet (4G)
+                              │
+                    [Téléphone Android]
+                    WireGuard "zeta-vpn"
+                    [WG_TEL]/32
+                    Endpoint: [DDNS_PC4]:51820
+                              │
+                              │ IPv6 ([IPV6]/51820 UDP)
+                              │
+                    [Box SFR GR140IG]
+                    Préfixe délégué /56 : [IPV6]/56
+                    LAN : [IPV6]/64
+                    Règle "Réseau v6" : UDP 51820 → PC4 activée
+                              │
+                    [PC4 — zeta-secure [IP_PC4]]
+                    OpenBSD 7.9 · re0 (IPv6 SLAAC global)
+                    WireGuard wg0 · [WG_PC4]/24
+                    pf : block in / pass WireGuard + ICMPv6
+                              │
+                       ┌──────┴──────┐
+                       │  LAN local  │  [LAN]
+              ┌────────▼────┐   ┌────▼───────┐   ┌────▼───────┐
+              │PC1 zeta-lab │   │PC2 zeta-hp │   │PC3 zeta-acer│
+              │[IP_PC1] │   │[IP_LAN]│   │[IP_PC3] │
+              │[WG_PC1]/24 │   │ (futur pair│   │ (futur pair │
+              └─────────────┘   │  WireGuard)│   │  WireGuard) │
+                                └────────────┘   └─────────────┘
+```
+
+### Adresse IPv6 de PC4
+
+| Type | Adresse | Usage |
+|------|---------|-------|
+| Locale-lien | `fe80::240:f4ff:fecc:36a0` | Interne uniquement |
+| Globale SLAAC | `[IPV6]` | Endpoint public ✅ |
+| Temporary | (ignorée) | Ignorer pour un usage serveur |
+
+> L'adresse globale SLAAC se renouvelle périodiquement (~12 min `pltime`, ~2 h `vltime`).
+> `duck.sh` extrait en temps réel l'adresse non-temporary et met à jour le DDNS toutes les 5 min.
+
+---
+
+## 12. Peers WireGuard — table de référence (PC4 concentrateur)
+
+| Pair | IP VPN | Clé publique (tronquée) | allowed-ips | Statut |
+|------|--------|------------------------|-------------|--------|
+| PC4 (serveur) | `[WG_PC4]/24` | — | — | ✅ concentrateur |
+| PC1 zeta-lab | `[WG_PC1]/24` | `...` (i7) | `[RESEAU_WG]` | ✅ handshake OK |
+| Téléphone Android | `[WG_TEL]/24` | `[CLE_PUB_TEL]` | `[RESEAU_WG], [LAN]` | ✅ testé 2026-06-15 |
+
+> `allowed-ips` du téléphone inclut `[LAN]` pour accès complet au LAN via le tunnel.
+> Test ping LAN depuis téléphone → reporté à la prochaine session.
+
+### Extrait configuration `/etc/wireguard/wg0.conf` (PC4, OpenBSD)
+
+```ini
+[Interface]
+Address = [WG_PC4]/24
+ListenPort = 51820
+PrivateKey = <clé privée PC4>
+
+[Peer]
+# PC1 — zeta-lab (i7)
+PublicKey = <clé publique PC1>
+AllowedIPs = [WG_PC1]/32
+
+[Peer]
+# Téléphone Android
+PublicKey = [CLE_PUB_TEL]
+AllowedIPs = [WG_TEL]/32
+```
+
+---
+
+## 13. Configuration pf (PC4) — règles critiques IPv6
+
+```pf
+# Variables
+ext_if = "re0"
+
+# Politique par défaut
+block in all
+pass out all
+
+# WireGuard — entrant IPv4 et IPv6
+pass in on $ext_if proto udp from any to any port 51820
+pass in on wg0 all
+
+# ICMPv6 — INDISPENSABLE pour SLAAC (RA, NDP)
+pass in on $ext_if inet6 proto icmp6 icmp6-type {routeradv, neighbradv, neighbrsol, redir}
+pass out on $ext_if inet6 proto icmp6 all
+```
+
+> ⚠️ **Sans la règle `icmp6-type {routeradv,...}`**, `inet6 autoconf` dans `/etc/hostname.re0`
+> reste sans effet : les Router Advertisements sont bloqués avant que la pile TCP/IP les traite.
+> Le type correct sous OpenBSD est `neighbrsol` (pas `neighbrsolicit`).
+
+### `/etc/hostname.re0` — ligne ajoutée
+
+```
+inet6 autoconf
+```
+
+---
+
+## 14. DuckDNS — `duck.sh` (mise à jour AAAA automatique)
+
+```sh
+#!/bin/sh
+# Extraire l'adresse IPv6 globale non-temporary de re0
+IP6=$(ifconfig re0 | awk '/inet6/ && !/fe80/ && !/temporary/ {print $2; exit}')
+TOKEN="<token_duckdns>"
+DOMAIN="[DDNS_NOM]"
+
+# Pousser A (IPv4 vide si CGNAT) et AAAA
+curl -s "https://www.duckdns.org/update?domains=${DOMAIN}&token=${TOKEN}&ip=&ipv6=${IP6}" >> /var/log/duck.log 2>&1
+```
+
+Cron : `*/5 * * * * /etc/duckdns/duck.sh` — vérifié avec `crontab -l`.
+
+---
+
+## 15. Leçons apprises — IPv6, pf, box SFR, WireGuard
+
+| Piège | Symptôme | Solution |
+|-------|----------|----------|
+| CGNAT IPv4 | `curl ifconfig.me` renvoie une IP "publique" mais la box en affiche une RFC1918 | Comparer avec l'IP WAN dans l'interface box, pas depuis l'intérieur du réseau |
+| Pare-feu IPv6 box SFR distinct du NAT | Règle UDP 51820 en NAT/redirection créée, mais trafic IPv6 entrant quand même bloqué | Ouvrir la section "Réseau v6 → Sécurité → Accès" de l'interface box |
+| SLAAC OpenBSD bloqué par pf | `inet6 autoconf` dans `/etc/hostname.re0` mais aucune adresse globale | Ajouter `pass in ... icmp6-type {routeradv,...}` dans `pf.conf` |
+| `rx=0` persistant WireGuard Android | Le paquet part (tx croissant) mais n'arrive jamais | Chercher du côté des pare-feu intermédiaires (box), pas du client |
+| Adresse SLAAC temporary | DDNS pointe sur une adresse qui change toutes les quelques minutes | Filtrer avec `awk '!/temporary/'` dans `duck.sh` |
+
+---
+
 ## Voir aussi
 
 - [[Plancher-Hardware-Architecture]] — limites hardware, mur de latence
 - [[Etape-1-Calcul-des-zéros-non-triviaux]] — pipeline v12
 - [[STACK]] — roadmap, outils, matériel
+- [[JOURNAL]] — entrée 2026-06-15 : session configuration VPN PC4
 
 ---
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 220 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-15 · 526 lignes*
