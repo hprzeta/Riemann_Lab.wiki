@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **15 juin 2026 — session harmonisation SVG + doc wiki (suite PC4)**
+> Mis à jour : **16 juin 2026 — renommage hostnames cluster (zeta-calc-second, zeta-backup, zeta-secure)**
 
 ---
 
@@ -10,27 +10,20 @@
 
 **Branche courante :** `Riemann_Lab_IA`
 
-**Dernière session accomplie (15 juin 2026 — Claude Code) :**
-- ✅ SVG harmonisés v2 intégrés — commit `a2893e9` sur `Riemann_Lab_IA`, merge `main` (`8cebc42`)
-- ✅ Wiki enrichi — commit `7aa9d2c` master :
-  - `Formules_zeta.md` §29 : découpage par fenêtres T (distribution multi-machines v13+)
-  - `Bonnes-Pratiques-Claude-Code.md` : section OpenBSD/pf pièges réseau
-  - `JOURNAL.md` : entrée manquante 14/06 + compléments 15/06
-- ✅ **SSH PC4 (`zeta-del`) corrigé** : ajout de `IdentitiesOnly yes` dans `~/.ssh/config`
-  (l'agent SSH présentait 3 clés, OpenBSD atteignait MaxAuthTries)
-- ✅ **DDNS monitoring validé** : `[DDNS_PC4]` AAAA = adresse `autoconf` re0
-  (`c10d:e4a1:c992:9918`) — dernière mise à jour 16/06 00:50, log `OK`
-  L'adresse a changé depuis la session initiale (preuve que le cron `*/5` suit les changements)
-  → À observer passivement (renumbering possible si SFR renouvelle le préfixe `/56`)
-- ✅ **PC3 `zeta-log-dns-moni` déployé** :
-  chrony (stratum 3 ✅) · rsyslog UDP 514 ✅ · dnsmasq `.lan` ✅ · zeta_monitor.sh cron/5min ✅
-  (glances non installable sur Python 3.5 → fallback vmstat/free)
+**Dernière session accomplie (16 juin 2026 — Claude Code) :**
+- ✅ **Renommage hostnames** — 3/3 confirmés par `ssh {alias} hostname` :
+  - PC2 `zeta-hp3647h` → `zeta-calc-second` · PC3 `zeta-livermore8` → `zeta-backup` · PC4 `zeta-del.local` → `zeta-secure`
+  - Doc mise à jour : Handoff, Architecture, STACK, JOURNAL, 4 SVGs
+  - Commits : `4015367` + `4d5c39a` wiki master · `b05cbdf` IA → `f63f92f` main
+
+**Sessions précédentes (15-16 juin) — pour mémoire :**
+- ✅ SSH PC4 + DDNS `[DDNS_PC4]` validés
+- ✅ PC3 `zeta-backup` : chrony · rsyslog · dnsmasq `.lan` · zeta_monitor.sh déployés
+- ✅ SVG harmonisés v2 · wiki enrichi (§29 Formules_zeta, Bonnes-Pratiques OpenBSD/pf)
 
 **Prochaine action prioritaire :**
-> 1. **SSH PC4 + DDNS** ✅ validés (session 16/06 00h53).
-> 2. **PC3 `zeta-log-dns-moni`** ✅ déployé (session 16/06).
-> 3. **Calcul v13/T** : implémenter le découpage fenêtres T (§29 Formules_zeta.md) pour distribuer sur PC1+PC2.
-> 4. **Réseau** : test ping LAN depuis téléphone via tunnel WireGuard élargi (`[LAN]`).
+> 1. **Calcul v13/T** : implémenter le découpage par fenêtres T (§29 `Formules_zeta.md`) pour distribuer sur `zeta-icor7` + `zeta-calc-second`.
+> 2. **Réseau** : test ping LAN depuis téléphone via tunnel WireGuard (`[LAN]` dans allowed-ips).
 
 ---
 
