@@ -16,19 +16,11 @@
 
 | Machine | Ancien hostname | Nouveau hostname | Rôle | Statut |
 |---|---|---|---|---|
-| PC2 | `zeta-hp3647h` | `zeta-calc-second` | Nœud calcul secondaire | ⚠️ sudo interactif requis — commande ci-dessous |
-| PC3 | `zeta-livermore8` | `zeta-backup` | Backup/monitoring | ✅ Renommé en session |
-| PC4 | `zeta-del.local` | `zeta-secure` | Bastion VPN/pare-feu OpenBSD | ⚠️ doas interactif requis — commande ci-dessous |
+| PC2 | `zeta-hp3647h` | `zeta-calc-second` | Nœud calcul secondaire | ✅ Appliqué |
+| PC3 | `zeta-livermore8` | `zeta-backup` | Backup/monitoring | ✅ Appliqué |
+| PC4 | `zeta-del.local` | `zeta-secure` | Bastion VPN/pare-feu OpenBSD | ✅ Appliqué |
 
-### Commandes à exécuter manuellement
-
-```bash
-# PC2 — se connecter physiquement ou via TTY interactif :
-ssh -t zeta-hp 'sudo sed -i "s/zeta-hp3647h/zeta-calc-second/g" /etc/hosts && sudo hostnamectl set-hostname zeta-calc-second && hostname'
-
-# PC4 (OpenBSD) — doas requiert authentification initiale :
-ssh -t zeta-del 'echo zeta-secure | doas tee /etc/myname && doas hostname zeta-secure'
-```
+Vérifié par `ssh {alias} hostname` — 3/3 confirmés.
 
 ### Documentation mise à jour
 

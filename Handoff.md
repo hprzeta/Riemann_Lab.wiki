@@ -224,7 +224,7 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
 > PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard, périmètre réseau.
-> Renommage 2026-06-16 : `zeta-hp3647h` → `zeta-calc-second` · `zeta-livermore8` → `zeta-backup` · `zeta-del.local` → `zeta-secure` (PC4 — hostname système à appliquer manuellement sur PC2 et PC4).
+> Renommage 2026-06-16 : `zeta-hp3647h` → `zeta-calc-second` · `zeta-livermore8` → `zeta-backup` · `zeta-del.local` → `zeta-secure` (PC4) — **3/3 confirmés ✅**.
 
 ### Pipeline backup nocturne (automatique)
 
