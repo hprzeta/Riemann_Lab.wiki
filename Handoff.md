@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **15 juin 2026 — zeta-secure (PC4) VPN WireGuard IPv6 opérationnel**
+> Mis à jour : **15 juin 2026 — session harmonisation SVG + doc wiki (suite PC4)**
 
 ---
 
@@ -10,17 +10,25 @@
 
 **Branche courante :** `Riemann_Lab_IA`
 
-**Dernière action accomplie :** PC4 `zeta-secure` (OpenBSD 7.9/i386) opérationnel comme bastion VPN WireGuard via IPv6 ✅ — accès externe depuis 4G confirmé le 15 juin 2026.
-
-- **T=100k : ~138 080 zéros · 8.8 min · ×2.69 vs v10 · LMFDB 20/20 · Turing COMPLET** ✅ (13 juin)
-- commit `956fba5` sur Riemann_Lab_IA (illinois_arb.c + compute_zeros_v12.py)
-- Pipeline backup nocturne opérationnel : `zeta-icor7` → `zeta-livermore8` → ProtonDrive (cron 01h50 + 02h00)
-- **PC4 zeta-secure** : tunnel WireGuard IPv6 testé 4G ✅ · DDNS `[DDNS_PC4]` (AAAA) · commit wiki `8a22b87`
+**Dernière session accomplie (15 juin 2026 — Claude Code) :**
+- ✅ SVG harmonisés v2 intégrés — commit `a2893e9` sur `Riemann_Lab_IA`, merge `main` (`8cebc42`)
+- ✅ Wiki enrichi — commit `7aa9d2c` master :
+  - `Formules_zeta.md` §29 : découpage par fenêtres T (distribution multi-machines v13+)
+  - `Bonnes-Pratiques-Claude-Code.md` : section OpenBSD/pf pièges réseau
+  - `JOURNAL.md` : entrée manquante 14/06 + compléments 15/06
+- ⚠️ **SSH PC4 (`zeta-del`) bloqué** : "Too many authentication failures" / "Permission denied publickey"
+  → Corriger : `ssh -o IdentitiesOnly=yes -i ~/.ssh/zeta_cluster hprzeta@[IP_PC4]`
+  → Ou vérifier dans `~/.ssh/config` que l'alias `zeta-del` pointe sur la bonne clé
+- ⚠️ **PC3 `zeta-log-dns-moni` bloqué** : `pjexosql` sans NOPASSWD sudo
+  → Prérequis (session physique ou accès direct) :
+  `echo 'pjexosql ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/pjexosql`
+  Ensuite relancer la session Claude Code pour installer chrony + rsyslog + dnsmasq
 
 **Prochaine action prioritaire :**
-> **Réseau :** test ping LAN depuis téléphone via tunnel élargi (`[LAN]`) + vérifier rotation IPv6 SLAAC → duck.sh.
-> **Calcul :** wiki Partie 2 (Z(t), zéros non-triviaux) ou benchmark v13.
-> **PC3 :** rôle `zeta-log-dns-moni` (en attente).
+> 1. **SSH PC4** : corriger auth (`IdentitiesOnly yes`) puis valider DDNS (`tail duckdns.log`, `host -t AAAA`).
+> 2. **PC3 `sudo`** : ajouter NOPASSWD, puis déployer rôle `zeta-log-dns-moni` (chrony/rsyslog/dnsmasq/glances).
+> 3. **Calcul v13/T** : implémenter le découpage fenêtres T (§29 Formules_zeta.md) pour distribuer sur PC1+PC2.
+> 4. **Réseau** : test ping LAN depuis téléphone via tunnel WireGuard élargi (`[LAN]`).
 
 ---
 
