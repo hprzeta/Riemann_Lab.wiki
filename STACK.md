@@ -69,14 +69,18 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 ### Cluster Zeta — toutes les machines
 
-| Hostname | Matériel | CPU | RAM | IP | Réseau | Rôle |
-|---|---|---|---|---|---|---|
-| `zeta-icor7` | Machine principale | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | WiFi | Calcul + orchestration |
-| `zeta-hp3647h` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | Gigabit ETH | Nœud calcul auxiliaire |
-| `zeta-livermore8` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | 100 Mbit ETH | Relais backup → ProtonDrive |
+| Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau | Rôle |
+|---|---|---|---|---|---|---|---|
+| `zeta-icor7` | Machine principale | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Calcul + orchestration |
+| `zeta-hp3647h` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | — | Gigabit ETH | Nœud calcul auxiliaire |
+| `zeta-livermore8` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH | Relais backup → ProtonDrive |
+| **`zeta-secure`** | **PC4 — bastion VPN/pare-feu** | **x86 i386** | — | **[IP_PC4]** | **[WG_PC4]** | **ETH · OpenBSD 7.9** | **Point d'entrée VPN externe ✅** |
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
+> PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard IPv6, accessible depuis 4G.
 > Préfixe `zeta-` uniforme sur tout le cluster.
+> Accès externe : `[DDNS_PC4]:51820` (AAAA — CGNAT IPv4 sur la box SFR).
+> Doc complète : `Architecture-Cluster-Zeta.md` §10-15.
 
 ---
 
@@ -287,4 +291,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · **13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync** · STACK.md · ~302 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · STACK.md · 294 lignes*
