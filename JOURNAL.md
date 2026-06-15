@@ -1025,15 +1025,20 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
   - Note : sous OpenBSD `inet6 autoconf`, l'adresse stable n'est PAS EUI-64 mais
     générée (RFC 7217). Elle change sur reboot ou changement de préfixe `/56`.
     Observer passivement en cas de renumbering box SFR.
-- PC3 `zeta-log-dns-moni` — **bloqué** : `pjexosql` sans `sudo` NOPASSWD.
-  `sudo` via SSH sans TTY échoue (`pas de tty présent`).
-  → Prérequis : `echo 'pjexosql ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/pjexosql`
-  à lancer depuis une session physique ou avec accès direct.
+- PC3 `zeta-log-dns-moni` — **déployé** ✅ (16/06 ~23h20) :
+  - Prérequis manuels (hprzeta) : groupe `sudo` + clé SSH + NOPASSWD (`/etc/sudoers.d/hprzeta_nopasswd`).
+  - **chrony** : pool NTP iburst, `allow [LAN]`, `local stratum 10`.
+    Synchronisé sur `ntp.viarouge.net` stratum 3, err < 0.1 ms ✅
+  - **rsyslog** 8.16.0 : `/etc/rsyslog.d/10-udp-receive.conf`, UDP 514 ouvert,
+    logs LAN → `/var/log/remote/<hostname>/` ✅
+  - **dnsmasq** 2.75 : `/etc/dnsmasq.d/zeta-cluster.conf`, 4 nœuds `.lan` ✅
+  - **glances** : pip3 irrécupérable (Python 3.5 / pip trop récent).
+    → Fallback : `/usr/local/bin/zeta_monitor.sh` (vmstat/free/df) + cron `*/5` ✅
 - §29 ajouté dans `Formules_zeta.md` : découpage par fenêtres T pour
   distribution multi-machines (v13+).
 - Bonnes-Pratiques enrichi : section OpenBSD/pf pièges réseau.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · 1 039 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · 1 044 lignes*
 

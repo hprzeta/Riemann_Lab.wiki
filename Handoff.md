@@ -22,14 +22,13 @@
   (`c10d:e4a1:c992:9918`) — dernière mise à jour 16/06 00:50, log `OK`
   L'adresse a changé depuis la session initiale (preuve que le cron `*/5` suit les changements)
   → À observer passivement (renumbering possible si SFR renouvelle le préfixe `/56`)
-- ⚠️ **PC3 `zeta-log-dns-moni` bloqué** : `pjexosql` sans NOPASSWD sudo
-  → Prérequis (session physique ou accès direct) :
-  `echo 'pjexosql ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/pjexosql`
-  Ensuite relancer la session Claude Code pour installer chrony + rsyslog + dnsmasq
+- ✅ **PC3 `zeta-log-dns-moni` déployé** :
+  chrony (stratum 3 ✅) · rsyslog UDP 514 ✅ · dnsmasq `.lan` ✅ · zeta_monitor.sh cron/5min ✅
+  (glances non installable sur Python 3.5 → fallback vmstat/free)
 
 **Prochaine action prioritaire :**
 > 1. **SSH PC4 + DDNS** ✅ validés (session 16/06 00h53).
-> 2. **PC3 `sudo`** : ajouter NOPASSWD, puis déployer rôle `zeta-log-dns-moni` (chrony/rsyslog/dnsmasq/glances).
+> 2. **PC3 `zeta-log-dns-moni`** ✅ déployé (session 16/06).
 > 3. **Calcul v13/T** : implémenter le découpage fenêtres T (§29 Formules_zeta.md) pour distribuer sur PC1+PC2.
 > 4. **Réseau** : test ping LAN depuis téléphone via tunnel WireGuard élargi (`[LAN]`).
 
