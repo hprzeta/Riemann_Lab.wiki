@@ -705,4 +705,67 @@ Sans benchmark, v7 n'aurait jamais trouvé le bon levier.
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 11 juin 2026 · ~680 lignes*
+## ⚙️ OpenBSD/pf et réseau — Pièges et leçons (2026-06-15)
+
+> Leçons tirées de la configuration du bastion VPN PC4 (`zeta-secure`, OpenBSD 7.9/i386).
+
+### SLAAC IPv6 sous OpenBSD — ne pas confondre avec Linux
+
+**`net.inet6.ip6.accept_rtadv` n'existe pas sous OpenBSD** (sysctl Linux uniquement).
+Sous OpenBSD, SLAAC s'active dans `/etc/hostname.<interface>` :
+```
+inet6 autoconf
+```
+Relancer avec `sh /etc/netstart <interface>` (il n'y a pas d'`ifup` sous OpenBSD).
+
+### Règle pf — types ICMPv6 corrects
+
+```pf
+pass in on $ext_if inet6 proto icmp6 icmp6-type {routeradv, neighbradv, neighbrsol, redir}
+```
+
+⚠️ Le type correct est **`neighbrsol`**, pas `neighbrsolicit` (nom long Linux, invalide sous pf).
+Sans cette règle, `block in` par défaut bloque les Router Advertisements → aucune adresse
+globale SLAAC ne s'obtient malgré `inet6 autoconf` dans `/etc/hostname.re0`.
+
+### Diagnostic CGNAT — piège classique
+
+**Ne pas tester depuis l'intérieur du réseau** avec `curl ifconfig.me` ou `curl ip6.me` :
+le résultat peut être trafiqué par le routeur. Pour savoir si l'IP est derrière CGNAT :
+→ Comparer avec l'**IP WAN affichée par la box** (interface admin `[IP_BOX]`).
+Si l'IP WAN de la box est en `10.x.x.x`, `100.64-127.x.x.x` ou autre RFC1918 : CGNAT.
+
+### WireGuard mobile — config via QR code
+
+```bash
+# Générer un QR code lisible par l'app Android/iOS WireGuard
+qrencode -t ansiutf8 < /etc/wireguard/peer_telephone.conf
+```
+Import direct dans l'app sans saisie manuelle. `qrencode` : `apt install qrencode` (Linux)
+ou `pkg_add qrencode` (OpenBSD).
+
+### WireGuard — diagnostic `rx=0` persistant côté client
+
+`rx=0` persistant + `tx` croissant = les paquets partent du client mais n'arrivent pas.
+Ne pas chercher du côté du client — le pare-feu intermédiaire bloque.
+→ Vérifier **à la fois** :
+1. Règles `pf` sur PC4 (port UDP 51820 en `pass in`).
+2. Section **"Réseau v6"** de la box SFR (Sécurité → Accès → Réseau v6) : distincte
+   du NAT/redirection IPv4, vide par défaut = tout trafic IPv6 entrant bloqué.
+
+### SSH via agent — "Too many authentication failures"
+
+Si `ssh` échoue avec "Too many authentication failures" : l'agent SSH propose trop de
+clés au serveur avant la bonne. Forcer la clé correcte :
+```bash
+ssh -o IdentitiesOnly=yes -i ~/.ssh/zeta_cluster user@host
+```
+Ajouter dans `~/.ssh/config` pour l'alias concerné :
+```
+IdentityFile ~/.ssh/zeta_cluster
+IdentitiesOnly yes
+```
+
+---
+
+*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · ~750 lignes*

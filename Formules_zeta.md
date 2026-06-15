@@ -1511,4 +1511,70 @@ Gain v10 → v12 : $64 / 4.7 \approx \times 13.6$ par zéro · $\times 16.9$ sur
 - Phase 1 utilisée : 99.94 % · Fallback mpmath : 0.06 % (t < 200)
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · **13 juin 2026 (§28 Illinois hybride 2-phases v12)** · ~1480 lignes*
+
+## §29 — Découpage par fenêtres T — distribution multi-machines (15 juin 2026)
+
+> Méthode validée mathématiquement (Claude.ai web, 14 juin 2026).
+> Applicable à v13+ pour distribuer le scan sur plusieurs machines sans re-scanner
+> depuis $T = 0$.
+
+### Principe : $N(T)$ comme index de zéros
+
+La formule de Riemann-von Mangoldt :
+
+$$N(T) = \frac{\theta(T)}{\pi} + 1 + S(T)$$
+
+avec l'approximation de Stirling (valide pour $T \geq 20$) :
+
+$$\theta(T) \approx \frac{T}{2}\ln\!\left(\frac{T}{2\pi e}\right) - \frac{\pi}{8}$$
+
+permet à un worker de **démarrer son scan à l'indice $N(T_{\text{start}})$** pour une
+borne $T_{\text{start}}$ arbitraire — sans repartir de $t = 14{,}134...$
+
+**Conséquence pratique** : pour scanner $[100\,000, 200\,000]$, le worker commence à
+l'indice $N(100\,000) = 138\,069$ et ne calcule que sa tranche.
+
+### Condition STEP — certification locale
+
+La condition de pas adaptatif :
+
+$$\text{STEP}(t) < \frac{\pi}{\ln(t / 2\pi)}$$
+
+est **locale** (dépend uniquement de $t$, pas de l'historique). Un worker peut donc
+**s'auto-certifier** "0 manquant" sur sa fenêtre $[T_{\text{start}}, T_{\text{end}}]$
+via Turing/Backlund local, sans connaître les zéros des autres fenêtres.
+
+### Recouvrement de fenêtres
+
+Pour éviter de manquer un zéro tombant sur une frontière, chaque worker scanne avec un
+recouvrement de $\pm 5 \times \text{STEP}(t) \approx \pm 0{,}05$ :
+
+$$\tilde{T}_{\text{start}} = T_{\text{start}} - 0{,}05, \quad
+  \tilde{T}_{\text{end}}   = T_{\text{end}}   + 0{,}05$$
+
+Fusion des résultats : dédupliquer les doublons de la zone de recouvrement par :
+$$|t_i - t_j| < 10^{-8}$$
+
+### Validation globale = somme des validations locales
+
+Si chaque worker valide « $N_k$ zéros trouvés dans $[T_k, T_{k+1}]$, 0 manquant »,
+la validation globale est $\sum_k N_k$ — sans re-scanner depuis 0.
+
+**Vérification d'intégrité** : comparer $\sum_k N_k$ avec $N(T_{\max})$ Riemann-von
+Mangoldt (tolérance $|\Delta N| \leq 1$).
+
+### Valeurs de référence $N(T)$
+
+| $T$ | $N(T)$ exact | $N(T)$ Stirling sans $S(T)$ |
+|---|---|---|
+| 10 000 | 10 142 | ≈ 10 140 |
+| 100 000 | 138 069 | ≈ 138 069 |
+| 200 000 | 303 372 | ≈ 303 300 |
+| 1 000 000 | 1 747 146 | ≈ 1 746 900 |
+
+L'approximation Stirling peut être à $\pm 5$ zéros près pour les grandes hauteurs —
+suffisant pour indexer un démarrage de worker, insuffisant pour une validation exacte
+(utiliser la valeur LMFDB ou un calcul $N(T)$ rigoureux pour la validation finale).
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · **15 juin 2026 (§29 découpage fenêtres T)** · ~1 570 lignes*

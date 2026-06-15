@@ -904,6 +904,27 @@ Base de référence vitesse : CPU scalaire 1.4 z/s solo.
 
 ---
 
+## 2026-06-14 — Arbitrage architecture cluster : 5 → 4 nœuds
+
+**Décision (session Claude.ai web) :**
+- Architecture révisée : **4 nœuds** (PC4 = bastion uniquement, hors périmètre calcul).
+- PC4 (`zeta-secure`, OpenBSD 7.9/i386, [IP_PC4]) : rôle **VPN/pare-feu uniquement**,
+  pas de worker Python (OpenBSD/i386 non viable pour calcul mpmath).
+- Rôle `zeta-log-dns-moni` réaffecté à **PC3** (`zeta-livermore8`, alias `zeta-acer`,
+  Linux Lite 3.8/i686, [IP_PC3]) : chrony (NTP LAN), rsyslog (logs centralisés UDP 514),
+  dnsmasq (résolution `.lan`), glances ou fallback script `vmstat`/`free` si Python 3.5
+  incompatible.
+- 3 SVG harmonisés produits sur Claude.ai (déposés dans `~/Téléchargements/`) :
+  - `topo_machines_zeta.svg` — canevas étendu 720 → 780 px, encart PC4 ajouté, date 15/06
+  - `backup_cluster_map.svg` — checklist étendue, encart PC4, date 15/06
+  - `workflow_post_version_riemann_lab.svg` — mise à jour date
+
+**Motivation** :
+- Séparation nette : réseau/sécurité (PC4) vs supervision légère (PC3 qui fait déjà backup).
+- PC3 à 5,7 Go RAM libre → largement suffisant pour chrony + rsyslog + dnsmasq.
+
+---
+
 ## 2026-06-15 — Accès distant fonctionnel : zeta-secure (PC4) opérationnel via IPv6
 
 **Contexte** : finalisation de la configuration WireGuard de PC4 (`zeta-secure`,
@@ -989,7 +1010,25 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
   `duck.sh` suit bien le changement au prochain cycle cron.
 - PC3 → rôle `zeta-log-dns-moni` (en attente).
 
+**Compléments session 2026-06-15 (Claude Code) :**
+- SVG harmonisés intégrés dans le repo (`docs/images/`, `docs/`, `scripts/`) ✅
+  commit sur `Riemann_Lab_IA` (Tâche 1 ✅).
+- DDNS PC4 — **SSH bloqué** : "Too many authentication failures" puis
+  "Permission denied publickey". Causes probables : agent SSH saturé (trop de clés
+  offertes) ou clé `~/.ssh/zeta_cluster` non rechargée côté OpenBSD post-reconf.
+  → Validation DDNS **reportée**. Corriger avec :
+  `ssh -o IdentitiesOnly=yes -i ~/.ssh/zeta_cluster hprzeta@[IP_PC4]`
+  → Note : l'adresse `autoconf` non-temporary est dérivée EUI-64 (MAC stable),
+  elle ne "tourne" pas — seul le bail se renouvelle. Observer passivement.
+- PC3 `zeta-log-dns-moni` — **bloqué** : `pjexosql` sans `sudo` NOPASSWD.
+  `sudo` via SSH sans TTY échoue (`pas de tty présent`).
+  → Prérequis : `echo 'pjexosql ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/pjexosql`
+  à lancer depuis une session physique ou avec accès direct.
+- §29 ajouté dans `Formules_zeta.md` : découpage par fenêtres T pour
+  distribution multi-machines (v13+).
+- Bonnes-Pratiques enrichi : section OpenBSD/pf pièges réseau.
+
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-15 · 995 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-15 · 1 034 lignes*
 
