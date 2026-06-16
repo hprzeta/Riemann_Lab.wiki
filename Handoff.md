@@ -2,63 +2,71 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **16 juin 2026 — session monitor 4/4 + zeta_tmux.sh**
+> Mis à jour : **17 juin 2026 — v13 opérationnel, T=10000 en cours**
 
 ---
 
 ## 📍 REPRENDRE ICI
 
-**Branche courante :** `Riemann_Lab_C`
+**Branche courante :** `Riemann_Lab_C` — commit `4f54333`
 
 **Commande de reprise (PC1) :**
 ```bash
 cd ~/projet_zeta
 source zeta_env/bin/activate
-zeta-cluster    # ouvre tmux session 4 panneaux colorés + monitor
+# Vérifier run T=10000 en cours (PID 228602)
+tail -f logs/run_v13_T10000_*.log
 ```
 
 ---
 
-## ✅ Session du 16 juin 2026 — travail accompli
+## ✅ Session du 17 juin 2026 — travail accompli
 
-### Monitor cluster 4/4 opérationnel
+### compute_zeros_v13.py — commit `77efd10` + `4f54333`
 
-| Machine | Fix | Résultat |
+**Diagnostic scan_arb.so PC2 :** signature ctypes incorrecte (2 POINTER → 4) + fallback
+mpmath.siegelz pour [14, 200] = bottleneck Worker 0 = 101s sur PC2.
+
+**Benchmark v12 T=1000 :** PC1 3.3s (195 z/s) · PC2 101.3s (6.4 z/s).
+
+**v13 fix :** `T_SEUIL_PETIT_T` 200→65 · `TOL_ARB` 1e-9→1e-12.
+
+**Benchmark v13 T=1000 validé :**
+
+| Machine | Durée | Vitesse | LMFDB | Turing |
+|---|---|---|---|---|
+| PC1 (turbo, python-flint) | 1.0 s | **624 z/s** | 20/20 ✅ | COMPLET ✅ |
+| PC2 (sans turbo) | 12.5 s | **52 z/s** | 20/20 ✅ | COMPLET ✅ |
+
+**Gains v13 vs v12 :** PC1 ×3.2 · PC2 **×8.1**.
+
+### Commits poussés
+| Commit | Branche | Contenu |
 |---|---|---|
-| PC1 `zeta-lab` | — | ✅ OK (référence) |
-| PC2 `zeta-calc-second` | — | ✅ OK |
-| PC3 `zeta-backup` | Python 3.5 : f-strings → `.format()` + `PYTHONNOUSERSITE=1` | ✅ OK |
-| PC4 `zeta-secure` | CPU via `top -b -n 1` (pas `/proc/stat`) + `len(p) >= 5` | ✅ OK |
+| `77efd10` | `Riemann_Lab_C` | feat: v13 T_SEUIL=200→65 |
+| `4f54333` | `Riemann_Lab_C` | fix + skill riemann-lab v13 |
+| `37a191b` | wiki master | docs: journal + guides nm/ldd/dpkg + Bonnes-Pratiques |
 
-**Fichiers modifiés :**
-- `scripts/zeta_monitor.py` — fixes PC3 Python 3.5 + PC4 OpenBSD CPU
-- `scripts/zeta_tmux.sh` — **NOUVEAU** session tmux `zeta-cluster` 4 panneaux colorés
-- `~/.bashrc` PC1 — alias `zeta-cluster` ajouté
-- **Push Riemann_Lab_C** — commit `3d1561d`
-
-### Documentation wiki mise à jour
-- `Guide-Linux-Commandes.md` — §12 tmux enrichi (split-window, send-keys, select-pane -P, alias) · §15 Python 3.5 compat (NOUVEAU)
-- `Architecture-Cluster-Zeta.md` — statuts PC3/PC4 monitor + §17 zeta_monitor.py + zeta_tmux.sh
+### Backups effectués
+- rsync PC2 : logs/ + pdf/ + wiki/ → `~/backup/` ✅
+- rclone Proton Drive : pdf/ + wiki/ → en cours (background) ✅
 
 ---
 
 ## 🚀 Prochaine action prioritaire
 
-> **v13 — Distribution PC1 + PC2**
-> Implémenter le découpage par fenêtres T pour distribuer le calcul sur `zeta-lab` (8W) + `zeta-calc-second` (2W).
+> **Vérifier log T=10000 puis distribution PC1+PC2**
 
-**Étapes :**
-1. Préparer PC2 : copier `compute_zeros_v12.py` + venv Python + mpmath/numpy
+1. **Vérifier run T=10000** (PID 228602, lancé 17/06 ~01h20) :
    ```bash
-   rsync -avz ~/projet_zeta/src/ zeta-calc-second:~/projet_zeta/src/
-   ssh zeta-calc-second "python3 -m venv ~/projet_zeta/zeta_env && \
-     ~/projet_zeta/zeta_env/bin/pip install mpmath numpy"
+   tail -50 ~/projet_zeta/logs/run_v13_T10000_*.log
+   # Critère : ~4 516 zéros, Turing COMPLET, > 500 z/s
    ```
-2. Implémenter `compute_zeros_v13.py` — orchestrateur distribué :
-   - PC1 : segments `[14, T/2]`
-   - PC2 : segments `[T/2, T]` via SSH + nohup
-   - Agrégation résultats → CSV unique → Turing validation
-3. Tester d'abord T=10 000 (référence : 10 137 zéros en 2.58 min sur PC1 seul)
+2. Si OK → implémenter distribution PC1+PC2 (segmentation par T, agrégation Turing)
+3. Installer `python-flint` sur PC2 → `ARB_DISPONIBLE=True` → vitesse ×35 pour [14, 65]
+   ```bash
+   ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2] "pip3 install python-flint"
+   ```
 
 ---
 
@@ -71,15 +79,24 @@ zeta-cluster    # ouvre tmux session 4 panneaux colorés + monitor
 | v7 | 30.9 min | 74.5 z/s | COMPLET ✅ | 19/20 | avec turbo |
 | v9 | 26.6 min | 86.5 z/s | COMPLET ✅ | 19/20 | avec turbo |
 | v10 | 23.7 min | 97.1 z/s | COMPLET ✅ | 19/20 | W=8 + turbo |
-| **v12 hybride** | **8.8 min ✅** | **261 z/s** | **COMPLET ✅** | **20/20 ✅** | Illinois Z_rs + 2 Newton Arb |
+| v12 | 8.8 min | 261 z/s | COMPLET ✅ | 20/20 ✅ | Illinois Arb hybride |
+| **v13** | **⏳ en cours** | **~624 z/s attendu** | — | — | T_SEUIL=65 · PID 228602 |
 
-**Gain global v1 → v12 : ×20 000+** (21h → 8.8 min)
+**Gain global v1 → v13 : ×20 000+** (21h → ~5 min prévu)
+
+### Référence T = 1 000
+
+| Version | PC1 | PC2 | LMFDB |
+|---|---|---|---|
+| v12 | 3.3 s · 195 z/s | 101.3 s · 6.4 z/s | 20/20 ✅ |
+| **v13** | **1.0 s · 624 z/s** | **12.5 s · 52 z/s** | **20/20 ✅** |
 
 ### Référence T = 10 000
 
 | Version | Temps | Zéros | Note |
 |---|---|---|---|
-| v12 hybride | 2.58 min | 10 137 | sur PC1 seul |
+| v12 | 2.58 min | 10 137 | sur PC1 seul |
+| **v13** | **⏳ en cours** | ~4 516 attendus | PID 228602 — PC1 turbo |
 
 ---
 
