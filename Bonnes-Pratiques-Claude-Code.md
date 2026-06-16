@@ -768,4 +768,65 @@ IdentitiesOnly yes
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · ~750 lignes*
+### Diagnostic cross-machine — bibliothèques partagées (.so)
+
+Quand un `.so` se comporte différemment sur PC1 et PC2, utiliser ce protocole en 4 commandes :
+
+```bash
+# 1. Sources identiques ?
+diff <(cat local/scan_arb.c) <(ssh pc2 "cat ~/projet_zeta/.../scan_arb.c")
+
+# 2. Symboles exportés
+nm -D scan_arb.so | grep " T "          # fonctions publiques uniquement
+
+# 3. Dépendances réelles (bibliothèques liées)
+ldd scan_arb.so | grep -E 'arb|flint|not found'
+
+# 4. Paquets installés
+dpkg -l | grep -E 'flint|arb'           # Debian/Ubuntu
+# ou sur OpenBSD : pkg_info | grep flint
+```
+
+**Pièges courants :**
+- `ldd | grep arb` retourne exit 1 si aucune correspondance → pas forcément une erreur, peut vouloir dire que la lib n'utilise pas arb (normal pour `scan_arb.so` qui est C pur).
+- `nm -D` n'exporte pas `scan_arb_hardy_z` : normal si la fonction n'est pas dans le source.
+- `python-flint` (pip) ≠ `libflint-arb2` (apt) : le wrapper Python cherche `python_flint.libs/libflint-*.so*` dans site-packages. Même si `libflint-arb2` est installé système, `ARB_DISPONIBLE=False` si python-flint est absent.
+
+### Diagnostic ctypes — signature incorrecte silencieuse
+
+En Python ctypes, passer trop peu d'arguments ne lève **pas** d'exception — comportement indéfini C (valeurs parasites sur la pile), résultat souvent 0 ou crash aléatoire.
+
+```python
+# ❌ Bug silencieux : 2 POINTER au lieu de 4 → retourne 0
+lib.scan_zeros_arb.argtypes = [ctypes.c_double]*3 + [ctypes.POINTER(ctypes.c_double)]*2 + [ctypes.c_int]
+n = lib.scan_zeros_arb(100.0, 200.0, 0.3, a, b, 200)  # fa, fb manquants !
+
+# ✅ Correct : vérifier la signature dans le .c avant d'écrire argtypes
+lib.scan_zeros_arb.argtypes = (
+    [ctypes.c_double] * 3 +
+    [ctypes.POINTER(ctypes.c_double)] * 4 +  # brackets_a, brackets_b, fa, fb
+    [ctypes.c_int]
+)
+```
+
+**Règle :** toujours compter les arguments dans le `.c` source et les comparer au `argtypes` Python avant tout test.
+
+### Seuil T_SEUIL_PETIT_T — calibrage par N_RS
+
+`scan_arb` (Z_double RS + C0+C1) est fiable seulement si N_RS ≥ 3. En-dessous, les brackets peuvent être décalés de 0.01-0.05 et provoquer des erreurs de convergence Illinois.
+
+| Range t | N_RS | Comportement |
+|---|---|---|
+| [14, 20) | 1 | θ(t) asymptotique invalide → mpmath obligatoire |
+| [20, 57) | 2 | Brackets scan_arb potentiellement décalés → mpmath |
+| [57, 100) | 3 | Fiable à t ≥ 65 (confirmé empiriquement LMFDB T=1000) |
+| [100, 157) | 3-4 | Fiable |
+| ≥ 157 | ≥ 5 | Très fiable |
+
+**v13 : `T_SEUIL_PETIT_T = 65`** — compromis validé : 20/20 LMFDB, 52 z/s sur PC2 (×8.1 vs v12).
+
+**Piège re-évaluation fa/fb :** filtrer les brackets spurieux avec `if fa*fb >= 0: continue` élimine aussi les vrais zéros dont scan_arb a placé le bracket au mauvais endroit — le vrai bracket adjacent est lui aussi manqué. Ne pas re-évaluer après coup ; utiliser arb_hardy_z dès la détection (chemin mpmath_petit_t).
+
+---
+
+*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · ~820 lignes*

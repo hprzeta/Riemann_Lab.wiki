@@ -1086,5 +1086,52 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · 1 090 lignes*
+## Session 2026-06-17 (nuit — Claude Code) — v13 : fix bottleneck PC2 + benchmark cross-machine
+
+**Objectif :** diagnostiquer scan_arb.so sur PC2, corriger la signature ctypes, créer v13.
+
+**Diagnostic scan_arb.c PC1 vs PC2 :**
+- Sources **identiques** (diff = 0) ✅
+- `ldd scan_arb.so` → `libm` uniquement — **correct par conception** (Z_double C pur, pas libarb)
+- `illinois_arb.so` → lie `libflint-arb.so.2` présent sur PC2 ✅
+- `libflint-arb2` v2.23.0 installé sur PC2, mais **python-flint absent** → `arb_hardy_z` fallback mpmath.siegelz
+- Test initial (diagnostic) : **signature ctypes incorrecte** — 2 POINTER au lieu de 4 (brackets_a, brackets_b, fa, fb) → retourne 0 silencieusement (UB C, pas d'exception Python)
+
+**Benchmark v12 T=1000 :**
+| Machine | Durée | Vitesse | Bottleneck |
+|---|---|---|---|
+| PC1 (turbo, python-flint) | 3.3 s | 195 z/s | Worker 0 : 2.9 s (arb_hardy_z) |
+| PC2 (sans turbo, sans flint) | 101.3 s | 6.4 z/s | **Worker 0 : 101.2 s** (mpmath.siegelz ×18 600 évals) |
+
+Cause : `T_SEUIL_PETIT_T = 200` dans v12 forçait arb_hardy_z (= mpmath.siegelz sur PC2) pour 18 600 évaluations dans [14, 200].
+
+**compute_zeros_v13.py — commit `77efd10` :**
+- `T_SEUIL_PETIT_T` : 200 → **65** (N_RS=2 fiable dès t=65, confirmé empiriquement)
+- `TOL_ARB` : 1e-9 → **1e-12** (marge LMFDB, sans coût en double précision)
+- Itérations de correction :
+  - T_SEUIL=20 → LMFDB 16/20 (Z_double N_RS=2 brackets décalés à t<60)
+  - Re-éval fa/fb + `continue` → 9 vrais zéros perdus (brackets scan_arb hors-zéro = skip + vrai bracket aussi manqué)
+  - **T_SEUIL=65** ← solution finale : couvre tous N_RS=2 (t<57) + marge
+
+**Benchmark v13 T=1000 :**
+| Machine | Durée | Vitesse | LMFDB | Turing |
+|---|---|---|---|---|
+| PC1 | **1.0 s** | **624 z/s** | 20/20 ✅ | COMPLET ✅ |
+| PC2 | **12.5 s** | **52 z/s** | 20/20 ✅ | COMPLET ✅ |
+
+**Gains v13 vs v12 :** PC1 ×3.2 · PC2 **×8.1**.
+
+**Leçon scan_arb signature ctypes :** 8 arguments obligatoires :
+```python
+lib.scan_zeros_arb.argtypes = (
+    [ctypes.c_double] * 3 +               # t_min, t_max, step
+    [ctypes.POINTER(ctypes.c_double)] * 4 +  # brackets_a, brackets_b, fa, fb
+    [ctypes.c_int]                          # max_brackets
+)
+```
+Passer 2 POINTER au lieu de 4 → comportement indéfini C, retour 0 silencieux.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-17 · ~1 140 lignes*
 

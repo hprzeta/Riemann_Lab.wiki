@@ -638,3 +638,78 @@ if len(p) >= 5:
 | `PYTHONNOUSERSITE` absent | PC3 Ubuntu 14.04 : `distutils-precedence.pth` corrompt le path | Préfixer : `PYTHONNOUSERSITE=1 python3 ...` |
 | CPU OpenBSD via `/proc/stat` | `/proc` n'existe pas sous OpenBSD → `FileNotFoundError` | Utiliser `top -b -n 1` + awk, `len(p) >= 5` pour parser |
 | `len(p) >= 7` pour parser `top` OpenBSD | OpenBSD `top -b -n 1` produit ~10 champs (moins que Linux) | Utiliser `len(p) >= 5` ; idle = dernier champ (`p[-1]`) |
+
+---
+
+## 16. nm / ldd / dpkg — Diagnostic bibliothèques partagées (.so)
+
+Protocole de diagnostic quand un `.so` ne fonctionne pas ou produit des résultats suspects entre deux machines.
+
+### nm — Symboles exportés par un .so
+
+```bash
+# Lister toutes les fonctions publiques (T = text, symbole global)
+nm -D scan_arb.so | grep " T "
+
+# Exemples de sortie :
+# 00000000000014c0 T scan_zeros_arb    ← fonction exportée ✅
+# (rien)                               ← fonction introuvable → .so mal compilé ou mauvais fichier
+
+# Comparer les exports entre deux machines
+nm -D local/scan_arb.so | grep " T "
+ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2] "nm -D ~/projet_zeta/.../scan_arb.so | grep ' T '"
+```
+
+### ldd — Dépendances d'un .so (bibliothèques liées)
+
+```bash
+# Voir toutes les dépendances
+ldd scan_arb.so
+
+# Chercher une lib spécifique ou les libs manquantes
+ldd illinois_arb.so | grep -E 'arb|flint|not found'
+
+# Sortie typique :
+# libflint-arb.so.2 => /lib/x86_64-linux-gnu/libflint-arb.so.2  ← trouvé ✅
+# libflint-arb.so.2 => not found                                 ← manquant ❌
+
+# Sur une machine distante
+ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2] "ldd ~/projet_zeta/.../illinois_arb.so"
+```
+
+**Note :** `ldd | grep arb` retourne exit code 1 si aucune correspondance (comportement grep normal). Ce n'est pas une erreur si la lib utilise volontairement libm uniquement (ex: `scan_arb.so` = C pur sans arb).
+
+### dpkg — Paquets installés (Debian/Ubuntu)
+
+```bash
+# Chercher un paquet par nom
+dpkg -l | grep -E 'flint|arb'
+
+# Sortie typique :
+# ii  libflint-arb2:amd64  1:2.23.0-1+b1  amd64  C library for arbitrary-precision ball arithmetic
+# ii  libflint-arb-dev     1:2.23.0-1+b1  amd64  development files
+
+# Installer si manquant
+sudo apt install libflint-arb-dev libflint-arb2
+
+# OpenBSD (PC4) — équivalent
+pkg_info | grep flint
+pkg_add flint
+```
+
+### Distinction python-flint vs libflint-arb2
+
+| Paquet | Source | Usage |
+|---|---|---|
+| `libflint-arb2` (apt) | Bibliothèque système | Liée par les `.so` C (illinois_arb.so) |
+| `python-flint` (pip) | Package Python | `arb_wrapper.py` → `arb_hardy_z()` en Python |
+
+`libflint-arb2` présent + `python-flint` absent → `illinois_arb.so` fonctionne (C) mais `ARB_DISPONIBLE=False` en Python → fallback `mpmath.siegelz`. Installer séparément :
+
+```bash
+# Sur PC2 (système Python3) — si pip3 disponible
+pip3 install python-flint
+
+# Vérifier
+python3 -c "from arb_wrapper import ARB_DISPONIBLE; print(ARB_DISPONIBLE)"
+```
