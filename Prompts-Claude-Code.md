@@ -78,7 +78,7 @@ Sessions de nuit (14/06 ~22h → 15/06 ~02h45). Objectif : finaliser les hostnam
 déployer PC4 comme bastion WireGuard sous OpenBSD, rendre le cluster accessible de l'extérieur
 (téléphone en 4G). Renommage définitif des machines :
 - PC2 → `zeta-calc-second` (Debian 6.1 amd64, Core2Duo E8400)
-- PC3 → `zeta-backup` (Ubuntu 18.04 LTS, Pentium E2140)
+- PC3 → `zeta-backup` (Ubuntu 14.04 LTS — kernel 4.4.0-210 i686 32-bit, Pentium E2140)
 - PC4 → `zeta-secure` (OpenBSD 7.9 i386, Pentium 4, bastion VPN)
 
 ### Prompts clés utilisés
