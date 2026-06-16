@@ -5,7 +5,7 @@
 
 > Réseau local domestique · 4 machines Ubuntu/Debian/OpenBSD
 > Interconnexion SSH sans mot de passe · PC4 = bastion WireGuard accès externe IPv6
-> **Statut : CLUSTER COMPLET ✅ — 15 juin 2026**
+> **Statut : MONITOR 4/4 ✅ + TMUX CLUSTER ✅ — 16 juin 2026**
 
 ---
 
@@ -84,8 +84,10 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 ──▶ tout le LAN
 | User | `hprzeta` |
 | Hostname | `zeta-backup` |
 | Alias SSH | `zeta-backup` |
-| Rôle | Backup nocturne (rsync+rclone) · futur log-dns-moni |
+| Rôle | Backup nocturne (rsync+rclone) · monitor cluster |
 | Statut SSH | ✅ Connecté depuis PC1 |
+| Python | **3.5.2** (Ubuntu 14.04 LTS) — f-strings interdits, `.format()` obligatoire |
+| Monitor | ✅ `zeta_monitor.py` opérationnel (PYTHONNOUSERSITE=1 dans CMD_LINUX) |
 
 ---
 
@@ -591,16 +593,79 @@ bash ~/projet_zeta/scripts/zeta_turbo_off.sh
 
 ---
 
+## 17. Monitoring cluster — zeta_monitor.py + zeta_tmux.sh
+
+> Ajouté le 2026-06-16 — monitor 4/4 opérationnel, session tmux colorée opérationnelle.
+
+### zeta_monitor.py — état global 4/4
+
+Script Python sur PC1 (`scripts/zeta_monitor.py`) qui interroge les 4 machines en parallèle via SSH.
+
+| Machine | OS | Méthode CPU | Fix appliqué | Statut |
+|---|---|---|---|---|
+| PC1 `zeta-lab` | Ubuntu 24.04 | `/proc/stat` natif | — | ✅ |
+| PC2 `zeta-calc-second` | Debian 12 | `/proc/stat` natif | — | ✅ |
+| PC3 `zeta-backup` | Ubuntu 14.04 (Python 3.5.2) | `/proc/stat` via `top` batch | `PYTHONNOUSERSITE=1` + `.format()` | ✅ |
+| PC4 `zeta-secure` | OpenBSD 7.9 i386 | `top -b -n 1` (awk NF-1) | `len(p) >= 5`, idle=`p[-1]` | ✅ |
+
+**Fixes appliqués dans `zeta_monitor.py` (session 2026-06-16) :**
+- PC3 : f-strings remplacés par `.format()` (Python 3.5 ne supporte pas f-strings)
+- PC3 : `PYTHONNOUSERSITE=1` préfixé dans `CMD_LINUX` (contourne `distutils-precedence.pth`)
+- PC4 : CPU extrait via `top -b -n 1` (pas `/proc/stat` — absent sous OpenBSD)
+- PC4 : `len(p) >= 5` au lieu de `>= 7` (OpenBSD top produit moins de colonnes)
+
+```python
+# Extrait zeta_monitor.py — commande SSH pour PC3 (Python 3.5)
+CMD_LINUX = "PYTHONNOUSERSITE=1 python3 /home/hprzeta/proj/monitor_agent.py"
+
+# Extrait — parsing CPU OpenBSD (top -b -n 1)
+# Ligne : "CPU:  2.3% user, ... 96.2% idle"
+p = line.split()
+if len(p) >= 5 and p[0] == 'CPU:':
+    idle = float(p[-1].replace('%', ''))
+    cpu  = 100.0 - idle
+```
+
+### zeta_tmux.sh — session cluster 4 panneaux
+
+Script `scripts/zeta_tmux.sh` — crée (ou reprend) la session tmux `zeta-cluster` :
+
+```bash
+# Lancer la session cluster
+zeta-cluster       # alias ~/.bashrc PC1
+
+# Disposition des panneaux :
+# ┌─────────────────────┬─────────────────────┐
+# │ PC2 zeta-calc-second│ PC4 zeta-secure      │
+# │ fond JAUNE (colour3)│ fond NOIR (colour0)  │
+# ├─────────────────────┼─────────────────────┤
+# │ PC3 zeta-backup     │ PC1 local + monitor  │
+# │ fond CYAN (colour6) │ fond MAGENTA (colour5│
+# └─────────────────────┴─────────────────────┘
+```
+
+Les couleurs utilisent `tmux select-pane -P 'bg=colourX,fg=colourY'` — chaque panneau SSH
+change de couleur dès l'ouverture de la connexion, permettant d'identifier la machine au premier coup d'œil.
+
+### Alias ~/.bashrc sur PC1
+
+```bash
+alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
+```
+
+---
+
 ## Voir aussi
 
 - [[Plancher-Hardware-Architecture]] — limites hardware, mur de latence
 - [[Etape-1-Calcul-des-zéros-non-triviaux]] — pipeline v12
 - [[STACK]] — roadmap, outils, matériel
-- [[JOURNAL]] — entrée 2026-06-15 : session configuration VPN PC4
+- [[Guide-Linux-Commandes]] — §12 tmux, §15 Python 3.5 compat
+- [[JOURNAL]] — entrée 2026-06-16 : monitor 4/4 + zeta_tmux.sh
 
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-16
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-16 (monitor 4/4 + tmux cluster)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · ~590 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · ~640 lignes*
