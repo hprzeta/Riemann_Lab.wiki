@@ -26,7 +26,7 @@ Internet (4G / WiFi externe)
    │           │               │                  │
 PC1 .24      PC2 .94        PC3 .22           [box SFR]
 zeta-lab   zeta-calc-     zeta-backup         GR140IG
-Ubuntu i7  second Debian  Ubuntu 18.04        CGNAT IPv4
+Ubuntu i7  second Debian  Ubuntu 14.04 i686   CGNAT IPv4
 Orchestr.  Core2Duo       backup+log          WAN=10.153.x
 WG:[WG_PC1]              (log pending)
 
@@ -63,7 +63,7 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 ──▶ tout le LAN
 | RAM | DDR3 1333 MHz · jusqu'à **16 Go** (4 slots) |
 | DD | SATA 80 Go + IDE 500 Go |
 | Réseau | Intel 82567LM-3 · **1 Gbit/s** filaire · `enp0s25` |
-| IP locale | **[IP_LAN]** ✅ |
+| IP locale | **[IP_PC2]** ✅ |
 | User | `hprzeta` |
 | Hostname | `zeta-calc-second` |
 | Alias SSH | `zeta-calc-second` |
@@ -75,7 +75,7 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 ──▶ tout le LAN
 | Composant | Détail |
 |-----------|--------|
 | Modèle | Compaq Presario SG3210FR · carte mère ECS Livermore8 |
-| OS | Ubuntu 18.04 LTS |
+| OS | Ubuntu 14.04 LTS — kernel 4.4.0-210 i686 32-bit |
 | CPU | Intel Pentium E2140 · 2C · 1.6 GHz · 64 bits |
 | RAM | 3 Go DDR2 667 MHz · 2 slots pleins · pas d'upgrade |
 | DD | 250 Go Hitachi |
@@ -103,7 +103,7 @@ ssh-keygen -t ed25519 -C "hprzeta-zeta-cluster" -f ~/.ssh/zeta_cluster
 
 ```
 Host zeta-calc-second
-    HostName [IP_LAN]
+    HostName [IP_PC2]
     User hprzeta
     IdentityFile ~/.ssh/zeta_cluster
 
@@ -244,7 +244,7 @@ EOF
 | PC2 → PC1 | `ssh zeta-lab` | ✅ |
 | PC3 → PC1 | `ssh zeta-lab` | ✅ |
 | PC2 → PC3 | `ssh hprzeta@[IP_PC3]` | *(non configuré)* |
-| PC3 → PC2 | `ssh hprzeta@[IP_LAN]` | *(non configuré)* |
+| PC3 → PC2 | `ssh hprzeta@[IP_PC2]` | *(non configuré)* |
 
 ---
 
@@ -345,7 +345,7 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 │  ├── Segments [14, 500k]     → calcul local (8W)     │
 │  └── Segments [500k, 1000k] → ssh zeta-calc-second   │
 │                                                       │
-│  zeta-calc-second [IP_LAN] — worker              │
+│  zeta-calc-second [IP_PC2] — worker              │
 │  ├── 2 workers Illinois/Arb                          │
 │  └── Résultats → rsync → zeta-backup                 │
 │                                                       │
@@ -420,7 +420,7 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
                        │  LAN local  │  [LAN]
               ┌────────▼────┐   ┌────────────────────┐   ┌────▼───────────┐
               │PC1 zeta-lab │   │PC2 zeta-calc-second│   │PC3 zeta-backup │
-              │[IP_PC1] │   │[IP_LAN]        │   │[IP_PC3]    │
+              │[IP_PC1] │   │[IP_PC2]        │   │[IP_PC3]    │
               │[WG_PC1]/24 │   │ (futur pair        │   │ (futur pair    │
               └─────────────┘   │  WireGuard)        │   │  WireGuard)    │
                                 └────────────────────┘   └────────────────┘
@@ -540,8 +540,8 @@ Cron : `*/5 * * * * /etc/duckdns/duck.sh` — vérifié avec `crontab -l`.
 ### Connexions directes (LAN)
 
 ```bash
-ssh zeta-calc-second   # → hprzeta@[IP_LAN] (PC2 Debian)
-ssh zeta-backup        # → hprzeta@[IP_PC3] (PC3 Ubuntu 18.04)
+ssh zeta-calc-second   # → hprzeta@[IP_PC2] (PC2 Debian)
+ssh zeta-backup        # → hprzeta@[IP_PC3] (PC3 Ubuntu 14.04 i686)
 ssh zeta-secure        # → hprzeta@[IP_PC4] (PC4 OpenBSD)
 ```
 
@@ -554,7 +554,7 @@ ssh zeta-secure        # → hprzeta@[IP_PC4] (PC4 OpenBSD)
 #    Endpoint : [DDNS_PC4]:51820 (IPv6 AAAA)
 # 2. Depuis le device, accès direct au LAN :
 ssh riemann@[IP_PC1]    # PC1 zeta-lab
-ssh hprzeta@[IP_LAN]    # PC2 zeta-calc-second
+ssh hprzeta@[IP_PC2]    # PC2 zeta-calc-second
 ssh hprzeta@[IP_PC3]    # PC3 zeta-backup
 ```
 
@@ -563,7 +563,7 @@ ssh hprzeta@[IP_PC3]    # PC3 zeta-backup
 Les scripts SSH changent la couleur de la barre tmux pour identifier visuellement la machine :
 - **Cyan/vert clair** → PC1 zeta-lab (Ubuntu, machine principale)
 - **Jaune/orange** → PC2 zeta-calc-second (Debian)
-- **Cyan clair** → PC3 zeta-backup (Ubuntu 18.04)
+- **Cyan clair** → PC3 zeta-backup (Ubuntu 14.04 i686)
 - **Noir** → PC4 zeta-secure (OpenBSD — sobre, bastion)
 
 Exemple de wrapper SSH avec changement de couleur :
@@ -571,7 +571,7 @@ Exemple de wrapper SSH avec changement de couleur :
 ```bash
 # Changer couleur barre tmux à la connexion
 tmux set-option -g status-bg colour214   # jaune → PC2
-ssh hprzeta@[IP_LAN]
+ssh hprzeta@[IP_PC2]
 tmux set-option -g status-bg colour28    # restaurer vert foncé par défaut
 ```
 
