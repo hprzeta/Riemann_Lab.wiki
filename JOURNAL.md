@@ -1060,5 +1060,31 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · 1 044 lignes*
+## Session 2026-06-16 (après-midi — Claude Code) — Guide-Linux-Commandes
+
+**Objectif :** créer un guide vivant des commandes Linux/BSD utilisées dans le projet.
+
+**Réalisations :**
+- **`Guide-Linux-Commandes.md`** créé dans le wiki (500 lignes, 14 sections) :
+  réseau (`ip`, `ifconfig`), SSH/SCP, WireGuard (Linux + OpenBSD), OpenBSD
+  (`doas`, `pf`, `syspatch`, `pkg_add`), DuckDNS, cron, rsync, rclone, tmux,
+  sed, divers (`nc`, `journalctl`, `qrencode`). Commit `4c39ca6` wiki master.
+- **PDF** `pdf/cours/Guide-Linux-Commandes.pdf` généré (84 Ko, lualatex) et
+  uploadé sur Proton Drive (`protondrive:hprzeta/Riemann_Lab/cours/`).
+- **`Handoff.md`** mis à jour : lien `[[Guide-Linux-Commandes]]` ajouté dans
+  la session du jour et dans la table des fichiers modifiés. Commit `1946c94`.
+
+**Table des pièges documentés** (leçons apprises en production) :
+- `net.inet6.ip6.accept_rtadv` n'existe pas sous OpenBSD (FreeBSD/NetBSD uniquement)
+- `neighbrsolicit` invalide dans pf → utiliser `neighbrsol`
+- NBSP (`\xc2\xa0`) dans config WireGuard depuis copier-coller mobile
+- `curl -4 ifconfig.me` trompeur pour détecter CGNAT depuis l'intérieur
+- `crontab -e` cassé sur Python 3.5 → workaround `(crontab -l; echo ...) | crontab -`
+- SVG → `docs/images/` uniquement, pas `scripts/`
+- DuckDNS : champ A ≠ champ AAAA (remplir séparément)
+- pf bloque SLAAC sans règle ICMPv6 explicite (`routeradv`, `neighbrsol`, etc.)
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · 1 090 lignes*
 
