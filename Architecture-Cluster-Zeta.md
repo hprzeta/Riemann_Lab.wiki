@@ -1,32 +1,37 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-15
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-16
 
-# 🖥️ Architecture Cluster Zêta — 3 machines en réseau local
+# 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
-> Réseau local domestique · 3 machines Ubuntu/Debian/Linux Lite
-> Interconnexion SSH sans mot de passe · 1 Gbit/s · Rôles complémentaires
-> **Statut : CLUSTER COMPLET ✅ — 13 juin 2026**
+> Réseau local domestique · 4 machines Ubuntu/Debian/OpenBSD
+> Interconnexion SSH sans mot de passe · PC4 = bastion WireGuard accès externe IPv6
+> **Statut : CLUSTER COMPLET ✅ — 15 juin 2026**
 
 ---
 
 ## 1. Vue d'ensemble
 
 ```
-Réseau local [LAN]
-                    │
-        ┌───────────┼───────────┐
-        │           │           │
-   ┌────▼────┐ ┌────▼────┐ ┌───▼─────┐
-   │  i7     │ │  HP     │ │  Acer   │
-   │PORTABLE │ │ FIXE    │ │ FIXE    │
-   │ CALCUL  │ │ CALCUL  │ │STOCKAGE │
-   │principal│ │secondair│ │ backup  │
-   └─────────┘ └─────────┘ └─────────┘
-  [IP_PC1] [IP_LAN] [IP_PC3]
-    riemann     emmabuntus    pjexosql
-    zeta-lab    zeta-calc-second   zeta-backup
-    zeta-lab    zeta-hp       zeta-acer
-       ✅           ✅            ✅
+Internet (4G / WiFi externe)
+      │
+      ▼ UDP 51820 IPv6 — [DDNS_PC4]
+┌─────────────────────────────────────┐
+│  PC4 — zeta-secure ([IP_PC4])  │
+│  OpenBSD 7.9 i386 — Bastion VPN    │
+│  WireGuard wg0 : [WG_PC4]/24      │
+└──────────────┬──────────────────────┘
+               │ LAN [LAN]
+               │ + VPN [RESEAU_WG]
+   ┌───────────┼───────────────┬──────────────────┐
+   │           │               │                  │
+PC1 .24      PC2 .94        PC3 .22           [box SFR]
+zeta-lab   zeta-calc-     zeta-backup         GR140IG
+Ubuntu i7  second Debian  Ubuntu 18.04        CGNAT IPv4
+Orchestr.  Core2Duo       backup+log          WAN=10.153.x
+WG:[WG_PC1]              (log pending)
+
+Téléphone ([WG_TEL]) ──WireGuard IPv6──▶ PC4 ──▶ tout le LAN
+PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 ──▶ tout le LAN
 ```
 
 ---
@@ -52,34 +57,35 @@ Réseau local [LAN]
 
 | Composant | Détail |
 |-----------|--------|
-| Modèle | HP Compaq 8000 Elite |
+| Modèle | HP Compaq 8000 Elite · carte mère HP 3647h |
 | OS | Debian 6.1 (Bookworm) · kernel 6.1.158-1 amd64 |
-| CPU | Intel Core 2 Quad Q9400 · **4C/4T** · 3.0 GHz · 2009 |
+| CPU | Intel Core2Duo E8400 · **2C/2T** · 3.0 GHz · 64 bits |
 | RAM | DDR3 1333 MHz · jusqu'à **16 Go** (4 slots) |
 | DD | SATA 80 Go + IDE 500 Go |
-| Réseau | Intel 82567H-3 · **1 Gbit/s** filaire · `enp0s25` |
+| Réseau | Intel 82567LM-3 · **1 Gbit/s** filaire · `enp0s25` |
 | IP locale | **[IP_LAN]** ✅ |
-| User | `emmabuntus` |
+| User | `hprzeta` |
 | Hostname | `zeta-calc-second` |
-| Alias SSH | `zeta-hp` |
-| Rôle | Calcul secondaire · 4 vrais cœurs FPU |
-| Statut SSH | ✅ Connecté depuis i7 |
+| Alias SSH | `zeta-calc-second` |
+| Rôle | Calcul secondaire · Gigabit ethernet stable |
+| Statut SSH | ✅ Connecté depuis PC1 |
 
-### 🟡 Node 3 — Acer Linux Lite (stockage/backup)
+### 🟡 Node 3 — Compaq Presario SG3210FR (backup)
 
 | Composant | Détail |
 |-----------|--------|
-| Modèle | Acer · Linux Lite 3.8 (base Ubuntu) |
-| CPU | AMD Athlon II x2 215 · 2C · 2.7 GHz · 64 bit |
-| RAM | 4 Go DDR2 (extensible 8 Go) |
-| DD | 1 To Hitachi HDT72101 |
-| Réseau | Marvell Yukon 88E8071 · **1 Gbit/s** filaire · `enp2s0` |
+| Modèle | Compaq Presario SG3210FR · carte mère ECS Livermore8 |
+| OS | Ubuntu 18.04 LTS |
+| CPU | Intel Pentium E2140 · 2C · 1.6 GHz · 64 bits |
+| RAM | 3 Go DDR2 667 MHz · 2 slots pleins · pas d'upgrade |
+| DD | 250 Go Hitachi |
+| Réseau | Realtek RTL810xE · **100 Mbit/s** · `enp1s0` |
 | IP locale | **[IP_PC3]** ✅ |
-| User | `pjexosql` |
+| User | `hprzeta` |
 | Hostname | `zeta-backup` |
-| Alias SSH | `zeta-acer` |
-| Rôle | Stockage CSV · backup Proton Drive · monitoring |
-| Statut SSH | ✅ Connecté depuis i7 |
+| Alias SSH | `zeta-backup` |
+| Rôle | Backup nocturne (rsync+rclone) · futur log-dns-moni |
+| Statut SSH | ✅ Connecté depuis PC1 |
 
 ---
 
@@ -93,17 +99,22 @@ ssh-keygen -t ed25519 -C "hprzeta-zeta-cluster" -f ~/.ssh/zeta_cluster
 # ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFxG2BALVzYBqNDbcCgBSYeeeC//EKe5Q9+tt2wqwk26 hprzeta-zeta-cluster
 ```
 
-### Config `~/.ssh/config` sur i7 (opérationnelle)
+### Config `~/.ssh/config` sur PC1 (opérationnelle)
 
 ```
-Host zeta-acer
-    HostName [IP_PC3]
-    User pjexosql
+Host zeta-calc-second
+    HostName [IP_LAN]
+    User hprzeta
     IdentityFile ~/.ssh/zeta_cluster
 
-Host zeta-hp
-    HostName [IP_LAN]
-    User emmabuntus
+Host zeta-backup
+    HostName [IP_PC3]
+    User hprzeta
+    IdentityFile ~/.ssh/zeta_cluster
+
+Host zeta-secure
+    HostName [IP_PC4]
+    User hprzeta
     IdentityFile ~/.ssh/zeta_cluster
 ```
 
@@ -111,8 +122,9 @@ Host zeta-hp
 
 | Connexion | Commande | Statut |
 |-----------|----------|--------|
-| i7 → Acer | `ssh zeta-acer` | ✅ Opérationnel |
-| i7 → HP | `ssh zeta-hp` | ✅ Opérationnel |
+| PC1 → PC2 | `ssh zeta-calc-second` | ✅ Opérationnel |
+| PC1 → PC3 | `ssh zeta-backup` | ✅ Opérationnel |
+| PC1 → PC4 | `ssh zeta-secure` | ✅ Opérationnel |
 
 ---
 
@@ -191,31 +203,31 @@ sudo systemctl start ssh
 
 ---
 
-## 4b. Connexion bidirectionnelle — HP et Acer → i7
+## 4b. Connexion bidirectionnelle — PC2/PC3 → PC1 (zeta-lab)
 
 ### Clés générées sur chaque node fixe
 
 ```bash
-# Sur HP et sur Acer (même commande) :
-ssh-keygen -t ed25519 -C "zeta-hp"   -f ~/.ssh/id_ed25519  # sur HP
-ssh-keygen -t ed25519 -C "zeta-acer" -f ~/.ssh/id_ed25519  # sur Acer
+# Sur PC2 et sur PC3 (même commande) :
+ssh-keygen -t ed25519 -C "zeta-calc-second" -f ~/.ssh/id_ed25519  # sur PC2
+ssh-keygen -t ed25519 -C "zeta-backup"      -f ~/.ssh/id_ed25519  # sur PC3
 # Enter 2 fois — pas de passphrase
 ```
 
-### Clés publiques des nodes (à ajouter sur i7)
+### Clés publiques des nodes (à ajouter sur PC1)
 
 ```bash
-# Sur le i7 — autoriser HP et Acer à se connecter :
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBD9slNvgHnVlcbEzgJV+guBcwVAM14XQnJhZOd7UnhN zeta-hp" >> ~/.ssh/authorized_keys
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE2UfOjfgkRGJAGxOLxAMdHumveEbXOn3uLMBKT8CrNO zeta-acer" >> ~/.ssh/authorized_keys
+# Sur PC1 — autoriser PC2 et PC3 à se connecter :
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBD9slNvgHnVlcbEzgJV+guBcwVAM14XQnJhZOd7UnhN zeta-calc-second" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE2UfOjfgkRGJAGxOLxAMdHumveEbXOn3uLMBKT8CrNO zeta-backup" >> ~/.ssh/authorized_keys
 ```
 
-### Alias SSH `zeta-icor7` sur HP et Acer
+### Alias SSH `zeta-lab` sur PC2 et PC3
 
 ```bash
-# Sur HP ET sur Acer (même config) :
+# Sur PC2 ET sur PC3 (même config) :
 cat >> ~/.ssh/config << 'EOF'
-Host zeta-icor7
+Host zeta-lab
     HostName [IP_PC1]
     User riemann
     IdentityFile ~/.ssh/id_ed25519
@@ -226,66 +238,66 @@ EOF
 
 | De → Vers | Commande | Statut |
 |-----------|----------|--------|
-| i7 → Acer | `ssh zeta-acer` | ✅ |
-| i7 → HP | `ssh zeta-hp` | ✅ |
-| HP → i7 | `ssh zeta-icor7` | ✅ |
-| Acer → i7 | `ssh zeta-icor7` | ✅ |
-| HP → Acer | `ssh pjexosql@[IP_PC3]` | *(non configuré)* |
-| Acer → HP | `ssh emmabuntus@[IP_LAN]` | *(non configuré)* |
-
-> ⚠️ `zeta-icor7` est un alias SSH — toujours taper `ssh zeta-icor7`, pas juste `zeta-icor7`.
+| PC1 → PC2 | `ssh zeta-calc-second` | ✅ |
+| PC1 → PC3 | `ssh zeta-backup` | ✅ |
+| PC1 → PC4 | `ssh zeta-secure` | ✅ |
+| PC2 → PC1 | `ssh zeta-lab` | ✅ |
+| PC3 → PC1 | `ssh zeta-lab` | ✅ |
+| PC2 → PC3 | `ssh hprzeta@[IP_PC3]` | *(non configuré)* |
+| PC3 → PC2 | `ssh hprzeta@[IP_LAN]` | *(non configuré)* |
 
 ---
 
-## 5. Commandes utiles depuis i7
+## 5. Commandes utiles depuis PC1 (zeta-lab)
 
 ### Connexion
 
 ```bash
-ssh zeta-acer          # → pjexosql@zeta-backup
-ssh zeta-hp            # → hprzeta@zeta-calc-second
+ssh zeta-calc-second   # → hprzeta@zeta-calc-second (PC2)
+ssh zeta-backup        # → hprzeta@zeta-backup (PC3)
+ssh zeta-secure        # → hprzeta@zeta-secure (PC4 OpenBSD)
 exit                   # Quitter la session SSH
 ```
 
 ### Transfert de fichiers
 
 ```bash
-# Envoyer code vers HP
+# Envoyer code vers PC2
 scp ~/projet_zeta/src/calculs/optimisation/compute_zeros_v12.py \
-    zeta-hp:~/projet_zeta/src/
+    zeta-calc-second:~/projet_zeta/src/
 
-# Récupérer résultats du HP
-scp zeta-hp:~/projet_zeta/calculs/zeros_*.csv ~/projet_zeta/calculs/
+# Récupérer résultats de PC2
+scp zeta-calc-second:~/projet_zeta/calculs/zeros_*.csv ~/projet_zeta/calculs/
 
-# Backup calculs vers Acer
-rsync -avz ~/projet_zeta/calculs/ zeta-acer:~/backup/calculs/
-rsync -avz ~/projet_zeta/logs/    zeta-acer:~/backup/logs/
-rsync -avz ~/projet_zeta/pdf/     zeta-acer:~/backup/pdf/
+# Backup calculs vers PC3 (zeta-backup)
+rsync -avz ~/projet_zeta/calculs/ zeta-backup:~/backup/calculs/
+rsync -avz ~/projet_zeta/logs/    zeta-backup:~/backup/logs/
+rsync -avz ~/projet_zeta/pdf/     zeta-backup:~/backup/pdf/
 ```
 
 ### Monitoring à distance
 
 ```bash
-# Suivre un run sur le HP
-ssh zeta-hp "tail -f ~/projet_zeta/logs/run_current.log"
+# Suivre un run sur PC2
+ssh zeta-calc-second "tail -f ~/projet_zeta/logs/run_current.log"
 
 # Charge CPU sur chaque node
-ssh zeta-hp   "uptime && free -h"
-ssh zeta-acer "uptime && df -h"
+ssh zeta-calc-second "uptime && free -h"
+ssh zeta-backup      "uptime && df -h"
 
-# Lancer un calcul sur le HP en arrière-plan
-ssh zeta-hp "cd ~/projet_zeta && source zeta_env/bin/activate && \
+# Lancer un calcul sur PC2 en arrière-plan
+ssh zeta-calc-second "cd ~/projet_zeta && source zeta_env/bin/activate && \
   nohup python src/calculs/optimisation/compute_zeros_v12.py \
-  2>&1 | tee logs/run_hp_\$(date +%Y%m%d_%H%M%S).log &"
+  2>&1 | tee logs/run_pc2_\$(date +%Y%m%d_%H%M%S).log &"
 ```
 
 ---
 
-## 6. Prochaines étapes — HP (installation calcul)
+## 6. Prochaines étapes — PC2 zeta-calc-second (installation calcul)
 
 ```bash
-# Depuis i7 via SSH :
-ssh zeta-hp
+# Depuis PC1 via SSH :
+ssh zeta-calc-second
 
 # Installer Python + libs calcul
 sudo apt install -y python3 python3-pip python3-venv \
@@ -297,18 +309,21 @@ python3 -m venv zeta_env
 source zeta_env/bin/activate
 pip install mpmath numpy
 
-# Copier le code depuis i7 (depuis le i7) :
-rsync -avz ~/projet_zeta/src/     zeta-hp:~/projet_zeta/src/
-rsync -avz ~/projet_zeta/scripts/ zeta-hp:~/projet_zeta/scripts/
-rsync -avz ~/projet_zeta/config/  zeta-hp:~/projet_zeta/config/
+# Copier le code depuis PC1 :
+rsync -avz ~/projet_zeta/src/     zeta-calc-second:~/projet_zeta/src/
+rsync -avz ~/projet_zeta/scripts/ zeta-calc-second:~/projet_zeta/scripts/
+rsync -avz ~/projet_zeta/config/  zeta-calc-second:~/projet_zeta/config/
 ```
 
 ---
 
-## 7. Prochaines étapes — Acer (backup)
+## 7. Prochaines étapes — PC3 zeta-backup (log-dns-moni)
 
 ```bash
-# Installer rclone
+# Services déjà déployés sur zeta-backup (session 15/06) :
+# chrony (NTP), rsyslog, dnsmasq (.lan), zeta_monitor.sh
+
+# Installer rclone (si pas encore fait)
 curl https://rclone.org/install.sh | sudo bash
 
 # Configurer Proton Drive
@@ -326,20 +341,20 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 ┌──────────────────────────────────────────────────────┐
 │           Pipeline distribué T=1 000 000              │
 ├──────────────────────────────────────────────────────┤
-│  i7 [IP_PC1] — orchestrateur                     │
+│  zeta-lab [IP_PC1] — orchestrateur               │
 │  ├── Segments [14, 500k]     → calcul local (8W)     │
-│  └── Segments [500k, 1000k] → ssh zeta-hp (4W)      │
+│  └── Segments [500k, 1000k] → ssh zeta-calc-second   │
 │                                                       │
-│  HP [IP_LAN] — worker                            │
-│  ├── 4 workers Illinois/Arb                          │
-│  └── Résultats → rsync → zeta-acer                   │
+│  zeta-calc-second [IP_LAN] — worker              │
+│  ├── 2 workers Illinois/Arb                          │
+│  └── Résultats → rsync → zeta-backup                 │
 │                                                       │
-│  Acer [IP_PC3] — collecteur                      │
+│  zeta-backup [IP_PC3] — collecteur               │
 │  ├── Agrège les CSV des 2 nodes                      │
 │  └── rclone → Proton Drive (backup auto)             │
 │                                                       │
-│  Total : 8W (i7) + 4W (HP) = 12 workers             │
-│  T=100k : ~6 min · T=1M v12 : ~25h · T=1M OS : ~2h  │
+│  Total : 8W (zeta-lab) + 2W (zeta-calc-second)       │
+│  T=100k : ~7 min · T=1M v12 : ~30h · T=1M OS : ~3h  │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -349,9 +364,9 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 
 | Config | Workers | T=100k | T=1M v12 | T=1M OS |
 |--------|---------|--------|---------|--------|
-| i7 seul | 8 HT | **8.8 min** ✅ | ~37–47 h | ~2–4 h |
-| i7 + HP | 8+4=12 | ~6 min | ~25–30 h | ~1.5–2.5 h |
-| + Acer stockage | — | — | — | — |
+| zeta-lab seul | 8 HT | **8.8 min** ✅ | ~37–47 h | ~2–4 h |
+| zeta-lab + zeta-calc-second | 8+2=10 | ~7 min | ~30–35 h | ~2–3 h |
+| + zeta-backup stockage | — | — | — | — |
 
 ---
 
@@ -363,12 +378,14 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 
 | Composant | Détail |
 |-----------|--------|
-| Modèle | PC générique i386 |
+| Modèle | Dell Dimension 4500 · i386 |
 | OS | OpenBSD 7.9 / i386 |
-| CPU | x86 32 bits |
+| CPU | Intel Pentium 4 @2.4GHz · 32 bits |
 | IP locale | **[IP_PC4]** (`re0`) ✅ |
 | IP VPN | **[WG_PC4]** (concentrateur WireGuard `wg0`) |
+| User | `hprzeta` |
 | Hostname | `zeta-secure` |
+| Alias SSH | `zeta-secure` |
 | DDNS | `[DDNS_PC4]` (AAAA mis à jour toutes les 5 min) |
 | Rôle | Bastion VPN · pare-feu pf · point d'entrée externe |
 | Statut | ✅ Opérationnel depuis 2026-06-15 |
@@ -401,12 +418,12 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
                               │
                        ┌──────┴──────┐
                        │  LAN local  │  [LAN]
-              ┌────────▼────┐   ┌────▼───────┐   ┌────▼───────┐
-              │PC1 zeta-lab │   │PC2 zeta-hp │   │PC3 zeta-acer│
-              │[IP_PC1] │   │[IP_LAN]│   │[IP_PC3] │
-              │[WG_PC1]/24 │   │ (futur pair│   │ (futur pair │
-              └─────────────┘   │  WireGuard)│   │  WireGuard) │
-                                └────────────┘   └─────────────┘
+              ┌────────▼────┐   ┌────────────────────┐   ┌────▼───────────┐
+              │PC1 zeta-lab │   │PC2 zeta-calc-second│   │PC3 zeta-backup │
+              │[IP_PC1] │   │[IP_LAN]        │   │[IP_PC3]    │
+              │[WG_PC1]/24 │   │ (futur pair        │   │ (futur pair    │
+              └─────────────┘   │  WireGuard)        │   │  WireGuard)    │
+                                └────────────────────┘   └────────────────┘
 ```
 
 ### Adresse IPv6 de PC4
@@ -514,6 +531,66 @@ Cron : `*/5 * * * * /etc/duckdns/duck.sh` — vérifié avec `crontab -l`.
 
 ---
 
+## 16. Procédure de connexion au cluster (depuis PC1)
+
+### Prérequis
+- Lancer tmux session `zeta` : `tmux new -s zeta` ou `tmux attach -t zeta`
+- Les alias SSH sont définis dans `~/.ssh/config` sur PC1
+
+### Connexions directes (LAN)
+
+```bash
+ssh zeta-calc-second   # → hprzeta@[IP_LAN] (PC2 Debian)
+ssh zeta-backup        # → hprzeta@[IP_PC3] (PC3 Ubuntu 18.04)
+ssh zeta-secure        # → hprzeta@[IP_PC4] (PC4 OpenBSD)
+```
+
+> ⚠️ PC4 OpenBSD : si sudo nécessite un TTY interactif, utiliser `ssh -t zeta-secure doas commande`
+
+### Connexion depuis l'extérieur (VPN WireGuard actif)
+
+```bash
+# 1. Activer WireGuard sur le device mobile/distant
+#    Endpoint : [DDNS_PC4]:51820 (IPv6 AAAA)
+# 2. Depuis le device, accès direct au LAN :
+ssh riemann@[IP_PC1]    # PC1 zeta-lab
+ssh hprzeta@[IP_LAN]    # PC2 zeta-calc-second
+ssh hprzeta@[IP_PC3]    # PC3 zeta-backup
+```
+
+### Couleurs tmux par machine
+
+Les scripts SSH changent la couleur de la barre tmux pour identifier visuellement la machine :
+- **Cyan/vert clair** → PC1 zeta-lab (Ubuntu, machine principale)
+- **Jaune/orange** → PC2 zeta-calc-second (Debian)
+- **Cyan clair** → PC3 zeta-backup (Ubuntu 18.04)
+- **Noir** → PC4 zeta-secure (OpenBSD — sobre, bastion)
+
+Exemple de wrapper SSH avec changement de couleur :
+
+```bash
+# Changer couleur barre tmux à la connexion
+tmux set-option -g status-bg colour214   # jaune → PC2
+ssh hprzeta@[IP_LAN]
+tmux set-option -g status-bg colour28    # restaurer vert foncé par défaut
+```
+
+### Scripts pré-run obligatoires (PC1)
+
+```bash
+# Avant tout run de calcul zéros :
+bash ~/projet_zeta/scripts/zeta_turbo_on.sh
+
+# Lancer le run (exemple) :
+cd ~/projet_zeta
+nohup python src/calculs/optimisation/compute_zeros_v12.py ... &
+
+# Après le run :
+bash ~/projet_zeta/scripts/zeta_turbo_off.sh
+```
+
+---
+
 ## Voir aussi
 
 - [[Plancher-Hardware-Architecture]] — limites hardware, mur de latence
@@ -523,4 +600,7 @@ Cron : `*/5 * * * * /etc/duckdns/duck.sh` — vérifié avec `crontab -l`.
 
 ---
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · 526 lignes*
+> **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-16
+
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · ~590 lignes*
