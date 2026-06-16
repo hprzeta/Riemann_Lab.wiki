@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **16 juin 2026 — renommage hostnames cluster (zeta-calc-second, zeta-backup, zeta-secure)**
+> Mis à jour : **16 juin 2026 — session cluster : wiki/SVG/PDF/Handoff mis à jour**
 
 ---
 
@@ -11,19 +11,24 @@
 **Branche courante :** `Riemann_Lab_IA`
 
 **Dernière session accomplie (16 juin 2026 — Claude Code) :**
-- ✅ **Renommage hostnames** — 3/3 confirmés par `ssh {alias} hostname` :
-  - PC2 `zeta-hp3647h` → `zeta-calc-second` · PC3 `zeta-livermore8` → `zeta-backup` · PC4 `zeta-del.local` → `zeta-secure`
-  - Doc mise à jour : Handoff, Architecture, STACK, JOURNAL, 4 SVGs
-  - Commits : `4015367` + `4d5c39a` wiki master · `b05cbdf` IA → `f63f92f` main
+- ✅ **Architecture-Cluster-Zeta.md** wiki mis à jour : 4 nœuds, hostnames officiels, diagramme ASCII, procédure connexion couleurs tmux — commit `5424826` wiki
+- ✅ **Prompts-Claude-Code.md** wiki : sessions 14-15 juin appendées (bastion PC4, WireGuard IPv6, CGNAT, 7 leçons) — commit `9c9ad18` wiki
+- ✅ **SVG** `topo_machines_zeta` + `backup_cluster_map` : `zeta-icor7`→`zeta-lab`, users `emmabuntus`/`pjexosql`→`hprzeta`, OS PC3 Ubuntu 14.04 LTS — kernel 4.4.0-210 i686 32-bit — commit `5c54b7e` IA
+- ✅ **PDF** `doc_zeta_secure_cluster_enrichi.pdf` généré (100 Ko, lualatex) + push Proton Drive
+- ✅ **[[Guide-Linux-Commandes]]** créé (500 lignes, 14 sections) : commandes Linux/BSD + pièges — commit `4c39ca6` wiki · PDF `pdf/cours/Guide-Linux-Commandes.pdf` (84 Ko) + Proton Drive
 
-**Sessions précédentes (15-16 juin) — pour mémoire :**
-- ✅ SSH PC4 + DDNS `[DDNS_PC4]` validés
+**Sessions précédentes (14-15-16 juin) — pour mémoire :**
+- ✅ Renommage hostnames définitif : PC2 `zeta-hp3647h`→`zeta-calc-second` · PC3 `zeta-livermore8`→`zeta-backup` · PC4 `zeta-del.local`→`zeta-secure`
+- ✅ SSH PC4 + DDNS `[DDNS_PC4]` validés (IPv6 SLAAC + DuckDNS AAAA)
 - ✅ PC3 `zeta-backup` : chrony · rsyslog · dnsmasq `.lan` · zeta_monitor.sh déployés
-- ✅ SVG harmonisés v2 · wiki enrichi (§29 Formules_zeta, Bonnes-Pratiques OpenBSD/pf)
+- ✅ Tunnel WireGuard 4G bidirectionnel ✅ (pare-feu IPv6 box SFR configuré)
 
 **Prochaine action prioritaire :**
-> 1. **Calcul v13/T** : implémenter le découpage par fenêtres T (§29 `Formules_zeta.md`) pour distribuer sur `zeta-icor7` + `zeta-calc-second`.
-> 2. **Réseau** : test ping LAN depuis téléphone via tunnel WireGuard (`[LAN]` dans allowed-ips).
+> 1. **Réseau** : tester ping LAN depuis téléphone via tunnel WireGuard (`[LAN]` dans allowed-ips). SSH `riemann@[IP_PC1]` depuis Termux.
+> 2. **DuckDNS SLAAC** : vérifier après ~12 min que AAAA se met à jour automatiquement (cron PC4 duck.sh).
+> 3. **PC3 zeta-backup** → finaliser rôle log-dns-moni (dnsmasq, rsyslog centralisé, glances).
+> 4. **Calcul v13/T** : implémenter le découpage par fenêtres T pour distribuer sur `zeta-lab` + `zeta-calc-second`.
+> 5. Documenter scripts SSH couleurs tmux dans `scripts/tmux-colors.sh`.
 
 ---
 
@@ -157,6 +162,8 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 | sync `IA → main` | `main` | merge commit `98a6b46` (infra cluster) |
 | sync `IA → Test` | `Riemann_Lab_Test` | merge commit `b38b5a6` (infra cluster) |
 | `scripts/zeta_run.sh` | `Riemann_Lab_IA` | **MODIFIÉ** — pointe sur `compute_zeros_v12.py` · commit `33205f2` |
+| `Guide-Linux-Commandes.md` | wiki `master` | **NOUVEAU** — guide vivant Linux/BSD (14 sections, pièges) · commit `4c39ca6` |
+| `pdf/cours/Guide-Linux-Commandes.pdf` | local | **NOUVEAU** — PDF 84 Ko · Proton Drive ✅ |
 | sync `IA → main` | `main` | merge commit `e398a37` (zeta_run v12) |
 | sync `IA → Test` | `Riemann_Lab_Test` | merge commit `8d2b657` (zeta_run v12) |
 | sync `IA → C` | `Riemann_Lab_C` | merge commit `723c625` (zeta_run v12) |
@@ -208,25 +215,23 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ### Machines
 
-| Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau |
-|---|---|---|---|---|---|---|
-| `zeta-icor7` | Machine principale de calcul | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi |
-| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | — | Gigabit ETH |
-| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH |
-| **`zeta-secure`** | **PC4 — bastion VPN/pare-feu** | **x86 i386** | — | **[IP_PC4]** | **[WG_PC4]** (concentrateur) | **ETH · OpenBSD 7.9** |
+| Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau | OS |
+|---|---|---|---|---|---|---|---|
+| `zeta-lab` | Machine principale de calcul | Intel i7-7500U · 4 cœurs HT | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Ubuntu Linux |
+| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz · 2C | 4 GB DDR3 | [IP_PC2] | — | Gigabit ETH | Debian 6.1 amd64 |
+| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz · 2C | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH | Ubuntu 14.04 LTS — kernel 4.4.0-210 i686 32-bit |
+| **`zeta-secure`** | **Dell Dimension 4500 · bastion VPN/pare-feu** | **Pentium 4 @2.4GHz i386** | — | **[IP_PC4]** | **[WG_PC4]** (concentrateur) | **ETH** | **OpenBSD 7.9 i386** |
 
-> Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
-> PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard, périmètre réseau.
-> Renommage 2026-06-16 : `zeta-hp3647h` → `zeta-calc-second` · `zeta-livermore8` → `zeta-backup` · `zeta-del.local` → `zeta-secure` (PC4) — **3/3 confirmés ✅**.
+> Hostnames DÉFINITIFS au 2026-06-16 — ne plus changer.
 
 ### Pipeline backup nocturne (automatique)
 
 | Étape | Machine | Heure (cron) | Action |
 |---|---|---|---|
-| 1 | `zeta-icor7` | 01h50 | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/ → pjexosql@[IP_PC3]:~/backup/` |
+| 1 | `zeta-lab` | 01h50 | `rsync -aq -e 'ssh -i ~/.ssh/id_backup' logs/ wiki/ pdf/ → hprzeta@[IP_PC3]:~/backup/` |
 | 2 | `zeta-backup` | 02h00 | `rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/` |
 
-- Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique entre les machines
+- Clé SSH `~/.ssh/id_backup` (ed25519, sans passphrase) — connexion automatique entre les machines
 - Script générateur des diagrammes : `scripts/backup_cluster_map.sh`
 
 ### Accès VPN externe (PC4 — zeta-secure) ✅
@@ -254,4 +259,4 @@ Petits t (t < 200, ~1% des zéros) : `mpmath_petit_t` dans compute_zeros_v12.py.
 
 ---
 
-*Handoff.md · 16 juin 2026 · hostnames renommés (zeta-calc-second, zeta-backup, zeta-secure) · zeta-secure PC4 VPN IPv6 ✅ · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing ✅ · LMFDB 20/20) · infrastructure cluster opérationnelle · ~265 lignes*
+*Handoff.md · 16 juin 2026 · session cluster : Architecture wiki + SVG + PDF + Prompts mis à jour · zeta-secure PC4 VPN IPv6 opérationnel · v12 T=100k COMPLET (8.8 min · ×2.69 · Turing · LMFDB 20/20) · hostnames DEFINITIFS · ~265 lignes*
