@@ -14,8 +14,7 @@
 ```bash
 cd ~/projet_zeta
 source zeta_env/bin/activate
-# Vérifier run T=10000 en cours (PID 228602)
-tail -f logs/run_v13_T10000_*.log
+zeta-cluster    # tmux session 4 panneaux
 ```
 
 ---
@@ -57,13 +56,16 @@ mpmath.siegelz pour [14, 200] = bottleneck Worker 0 = 101s sur PC2.
 
 > **Vérifier log T=10000 puis distribution PC1+PC2**
 
-1. **Vérifier run T=10000** (PID 228602, lancé 17/06 ~01h20) :
+1. **Installer `python-flint` sur PC2** → `ARB_DISPONIBLE=True` → vitesse ×35 pour [14, 65]
    ```bash
-   tail -50 ~/projet_zeta/logs/run_v13_T10000_*.log
-   # Critère : ~4 516 zéros, Turing COMPLET, > 500 z/s
+   ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2] "pip3 install python-flint"
+   # Test : python3 -c "from arb_wrapper import ARB_DISPONIBLE; print(ARB_DISPONIBLE)"
    ```
-2. Si OK → implémenter distribution PC1+PC2 (segmentation par T, agrégation Turing)
-3. Installer `python-flint` sur PC2 → `ARB_DISPONIBLE=True` → vitesse ×35 pour [14, 65]
+2. **Lancer T=100 000 sur PC1 v13** — prévision ~5 min (vs 8.8 min v12)
+   ```bash
+   zeta-run 100000   # utilise compute_zeros_v12.py — modifier zeta_run.sh pour v13
+   ```
+3. **Distribution PC1+PC2** — segmentation par T, agrégation Turing
    ```bash
    ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2] "pip3 install python-flint"
    ```
@@ -80,7 +82,7 @@ mpmath.siegelz pour [14, 200] = bottleneck Worker 0 = 101s sur PC2.
 | v9 | 26.6 min | 86.5 z/s | COMPLET ✅ | 19/20 | avec turbo |
 | v10 | 23.7 min | 97.1 z/s | COMPLET ✅ | 19/20 | W=8 + turbo |
 | v12 | 8.8 min | 261 z/s | COMPLET ✅ | 20/20 ✅ | Illinois Arb hybride |
-| **v13** | **⏳ en cours** | **~624 z/s attendu** | — | — | T_SEUIL=65 · PID 228602 |
+| **v13** | **~5 min prévu** | **~600+ z/s** | — | — | T_SEUIL=65 — à lancer |
 
 **Gain global v1 → v13 : ×20 000+** (21h → ~5 min prévu)
 
@@ -96,7 +98,7 @@ mpmath.siegelz pour [14, 200] = bottleneck Worker 0 = 101s sur PC2.
 | Version | Temps | Zéros | Note |
 |---|---|---|---|
 | v12 | 2.58 min | 10 137 | sur PC1 seul |
-| **v13** | **⏳ en cours** | ~4 516 attendus | PID 228602 — PC1 turbo |
+| **v13** | **16.0 s · 634 z/s** ✅ | **10 142** | PC1 turbo · LMFDB 20/20 · ×9.7 vs v12 |
 
 ---
 
