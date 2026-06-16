@@ -1,5 +1,5 @@
 > **Fichier :** Prompts-Claude-Code.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-03
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-16
 
 # 📚 Prompts Claude Code — Riemann_Lab
 
@@ -69,4 +69,87 @@ site `docs/index.html` mis à jour (v12 en surbrillance dorée), Handoff réécr
 
 ---
 
-*Prompts-Claude-Code.md · wiki racine · master · hprzeta · MAJ 2026-06-13 · ~72 lignes*
+---
+
+## Session 14-15 juin 2026 — Cluster Zeta : bastion PC4 zeta-secure + tunnel WireGuard externe
+
+### Contexte
+Sessions de nuit (14/06 ~22h → 15/06 ~02h45). Objectif : finaliser les hostnames du cluster,
+déployer PC4 comme bastion WireGuard sous OpenBSD, rendre le cluster accessible de l'extérieur
+(téléphone en 4G). Renommage définitif des machines :
+- PC2 → `zeta-calc-second` (Debian 6.1 amd64, Core2Duo E8400)
+- PC3 → `zeta-backup` (Ubuntu 18.04 LTS, Pentium E2140)
+- PC4 → `zeta-secure` (OpenBSD 7.9 i386, Pentium 4, bastion VPN)
+
+### Prompts clés utilisés
+
+**[14/06] Architecture cluster — décision finale 4 nœuds + hostnames**
+> "changement de plan final : on garde PC1-icore7-zeta-orchestrateur, PC2-hp-zeta-calc-second,
+> PC3-acer-zeta-backup et PC4-delpentium4-zeta-secure. Le PC-i386-tinycore marche mais pas de
+> carte réseau, et on vire le PC5 (pas de barrette mémoire)."
+> Résultat : architecture 4 nœuds figée, hostnames renommés ✅
+
+**[14/06] Installation OpenBSD PC4 zeta-secure**
+> "Installe OpenBSD 7.9 sur PC4 Dell Dimension 4500 (i386). Configure doas, applique syspatch."
+> Résultat : OpenBSD opérationnel, syspatch appliqué (002_smtpd), doas configuré ✅
+
+**[14/06] WireGuard tunnel local PC1 ↔ PC4**
+> "Configure WireGuard sur PC4 (serveur [WG_PC4]) et PC1 (client [WG_PC1]). Teste avec ping."
+> Résultat : handshake OK, 0% perte, tunnel chiffré LAN ✅
+> Incident : NBSP (\xc2\xa0) dans la PrivateKey → fix : `sed -i 's/\xc2\xa0/ /g' wg0.conf`
+
+**[14/06] DuckDNS — [DDNS_PC4]**
+> "Configure DuckDNS. Script /etc/duckdns/duck.sh, cron */5 sur PC4."
+> Résultat : A enregistré ([IP_PUBLIQUE_IPV4]) ✅
+
+**[14/06] Peer téléphone WireGuard — premier essai**
+> "Génère config WireGuard téléphone Android. Endpoint = [DDNS_PC4]:51820.
+> Génère QR code pour import."
+> Résultat : ❌ rx=0, tx croît (keepalive OK) mais rien ne revient — bloqué pour la nuit.
+
+**[15/06] Diagnostic CGNAT — cause racine n°1**
+> "Le téléphone envoie mais reçoit rien. Qu'est-ce qui bloque ?"
+> IP WAN box = [IP_WAN_BOX] (RFC1918) → CGNAT confirmé. Port forwarding IPv4 impossible.
+> Décision : basculer sur IPv6 ✅
+
+**[15/06] SLAAC OpenBSD — pf bloque les Router Advertisements**
+> "PC4 n'obtient pas d'adresse IPv6 globale malgré inet6 autoconf."
+> Cause : `block in` par défaut bloque ICMPv6 type 134 (routeradv).
+> Fix pf.conf :
+> `pass in on $ext_if inet6 proto icmp6 icmp6-type {routeradv, neighbradv, neighbrsol, redir}`
+> Piège : `neighbrsolicit` invalide → nom correct = `neighbrsol`
+> Résultat : adresse globale [IPV6] obtenue ✅
+
+**[15/06] DuckDNS AAAA — enregistrement IPv6 séparé**
+> "Enregistre l'IPv6 de PC4 dans le champ AAAA séparé du dashboard DuckDNS."
+> Résultat : `host -t AAAA [DDNS_PC4]` → correct ✅
+
+**[15/06] Pare-feu IPv6 box SFR — cause racine n°2**
+> "pf OK, IPv6 OK, AAAA OK, mobile a IPv6, mais toujours rx=0. Qu'est-ce qui reste ?"
+> Section « Réseau v6 » de la box SFR = pare-feu IPv6 indépendant du NAT IPv4, liste blanche vide.
+> Fix : règle WireGuard-IPv6 → dest 2a02:...126c / UDP 51820 / Activer=On
+> Résultat : handshake 4G bidirectionnel ✅ SUCCÈS FINAL
+
+**[15/06] Élargissement accès LAN téléphone**
+> "Donne au peer téléphone accès [RESEAU_WG] + [LAN]."
+> `doas wg set wg0 peer 6euaN... allowed-ips [RESEAU_WG],[LAN]`
+> Sur téléphone : éditer tunnel → Adresses IP autorisées : `[RESEAU_WG], [LAN]` ✅
+
+**[15/06] DuckDNS script v2 — A + AAAA auto (rotation SLAAC)**
+> "Script duck.sh qui extrait l'IPv6 stable de re0 et met à jour AAAA dynamiquement."
+> `IP6=$(ifconfig re0 | awk '/inet6/ && !/fe80/ && !/temporary/ {print $2; exit}')`
+> Cron */5 déjà en place → maintient A et AAAA à jour ✅
+
+### Leçons retenues (15 juin 2026)
+1. `curl -4 ifconfig.me` depuis l'intérieur du réseau ne détecte pas le CGNAT.
+2. Sous OpenBSD, `block in` bloque les RA → SLAAC échoue même avec `AUTOCONF6` actif.
+3. `net.inet6.ip6.accept_rtadv` n'existe pas sous OpenBSD (FreeBSD/NetBSD seulement).
+4. pf ICMPv6 : nom correct = `neighbrsol` (pas `neighbrsolicit`).
+5. Box SFR GR140IG : pare-feu IPv6 **séparé** du NAT IPv4 — section « Réseau v6 ».
+6. DuckDNS : champs A et AAAA distincts sur le dashboard et dans l'API (`&ipv6=ADDR`).
+7. NBSP (\xc2\xa0) dans les fichiers de config WireGuard (copier-coller mobile) → erreur
+   "wrong length or format". Fix : `sed -i 's/\xc2\xa0/ /g' fichier.conf`
+
+---
+
+*Prompts-Claude-Code.md · wiki racine · master · hprzeta · MAJ 2026-06-16 · ~145 lignes*
