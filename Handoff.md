@@ -2,30 +2,41 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **17 juin 2026 (soir) — bug #2 confirmé DÉTERMINISTE (pas un aléa) — dépendant de la phase de grille STEP**
+> Mis à jour : **17 juin 2026 (nuit) — 2 bugs corrigés (dérive scan_arb.c + partitionnement T_MIN≠0), run #4 toujours INCOMPLET (5 manquants) — bug #2 (phase de grille) toujours non résolu**
 
 ---
 
 ## 📍 REPRENDRE ICI
 
-**Branche courante :** `Riemann_Lab_C` — commit `42e5a4a`
+**Branche courante :** `Riemann_Lab_C` — commit `8f755eb` (poussé)
 
-**⚠️ NE PAS supposer le STEP suffisant.** Le correctif STEP (commit `30d05ee`) est confirmé
-réel et efficace pour le bug qu'il cible (paires de zéros fusionnées dans un même pas), mais
-3 runs T=500 000 plus tard, le run reste **systématiquement INCOMPLET** à cause d'un
-**second bug, déterministe et reproductible** (voir détail ci-dessous) — pas un aléa de
-contention/thermique comme supposé initialement. **À corriger avant de faire confiance à un
-run T=500k ou T=1M comme définitif.**
+**Coupure de courant en cours de session (17/06 soir) :** deux correctifs en cours de test
+ont été retrouvés et finalisés à la reprise — voir section ci-dessous. Le run T=500 000
+relancé après ces corrections reste **INCOMPLET (5 manquants)** : légère amélioration
+(6→5 vs la tentative précédente) mais **bug #2 toujours actif** — voir hypothèse de travail
+inchangée plus bas (phase de grille / rejet de bracket dans `illinois_refine_arb`).
 
-**Hypothèse de travail pour la prochaine session :** le bug dépend de la **phase de la
-grille de scan** (`t_min_worker + k·STEP`, STEP = décimale non ronde) — un même zéro réel
+**⚠️ PC2 (`zeta-calc-second`) n'est PAS un dépôt git** — pas de `.git`, `git` absent du PATH.
+Le code y est synchronisé **manuellement par scp**, sans script dédié. Avant toute session
+distribuée, vérifier que PC2 a bien les dernières versions de `compute_zeros_v13.py` et
+`c_modules/scan_arb.c` (+ **recompiler** `scan_arb.so` sur PC2 via `make scan_arb.so` — ne
+jamais copier le `.so` binaire entre PC1/PC2, architectures différentes). Constaté ce soir :
+PC2 avait un `compute_zeros_v13.py` du 17/06 02h00 et un `scan_arb.c` du 12/06, tous deux
+obsolètes. **Manque un script `zeta_sync_pc2.sh`** — à créer en prochaine session pour
+automatiser ce scp+recompilation et éviter de refaire cette vérification manuelle.
+
+**Hypothèse de travail bug #2 (inchangée, toujours à vérifier) :** le bug dépend de la **phase
+de la grille de scan** (`t_min_worker + k·STEP`, STEP = décimale non ronde) — un même zéro réel
 (écart voisin normal, pas une paire serrée) peut être détecté ou manqué selon l'origine
 `t_min` du worker qui scanne cette zone, ce qui suggère un problème de **précision/validation
 de bracket dans `illinois_refine_arb`** (rejet d'un bracket valide comme "spurieux") plutôt
 qu'un problème de densité de zéros. Pistes : instrumenter `scan_arb.c` / `illinois_refine_arb`
-autour de t=387062.31486855 et t=451627.48269273 (toujours les 2 mêmes points, confirmés sur
-2 runs identiques) pour voir si le bracket est seulement raté (pas de sign-change détecté)
-ou trouvé puis rejeté à l'affinage.
+autour des points manquants (les anciens t=387062.31486855 et t=451627.48269273 restent à
+re-vérifier — les bornes de worker ont changé ce soir avec le fix de partitionnement, donc les
+5 points manquants du run #4 ne sont **pas encore identifiés précisément**, juste comptés via
+les checkpoints Turing). **Première tâche de la prochaine session : identifier les 5 t exacts
+manquants** (comparer le CSV fusionné `calculs/v13_distribue_T500000_20260617_213126/` à une
+liste de référence ou à un rescan dense) avant de retenter quoi que ce soit.
 
 **Lancement (alias autonome, créé cette session) :**
 ```bash
@@ -42,6 +53,62 @@ cd ~/projet_zeta
 source zeta_env/bin/activate
 zeta-cluster    # tmux session 4 panneaux
 ```
+
+---
+
+## ✅ Session du 17 juin 2026 (nuit) — 2 bugs corrigés + run #4
+
+**Contexte :** coupure de courant pendant la session précédente, en plein test d'un correctif
+de dérive cumulative dans `scan_arb.c`. À la reprise, les logs de test (`test_scan_fix_worker6/7.log`)
+montraient des résultats incompréhensibles (0/20 LMFDB, ~600k manquants) — diagnostic révélé
+**deux causes distinctes, l'une bénigne (LMFDB sans rapport à T élevé), l'autre un vrai bug**.
+
+**Bug A — dérive cumulative `scan_arb.c` (déjà en cours de correction avant la coupure) :**
+remplace l'accumulation `t += step` par un recalcul exact `t = t_min + k·step`. Sur un long
+segment, l'arrondi cumulé de `t += step` peut dériver jusqu'à ~2e-4, suffisant pour décaler la
+grille et manquer un zéro.
+
+**Bug B — `_partitionner_adaptatif()` cassé pour T_MIN ≠ 0 (découvert ce soir) :**
+`compute_zeros_v13.py` calculait les cibles de répartition par worker comme `i × N(T_MAX)/W`
+— une cible **absolue depuis T=0**, alors que la recherche binaire cherche le `t` correspondant
+dans `[T_MIN, T_MAX]`. Si `T_MIN` est grand (sous-segment, ou run PC2 d'un run distribué dont le
+pivot est élevé), presque toutes les cibles sont déjà inférieures à `N(T_MIN)` → la recherche
+binaire s'effondre vers `T_MIN` pour tous les workers sauf le dernier, qui traite alors **tout
+l'intervalle seul**. Concrètement : sur les 2 segments de test, 7 workers sur 8 recevaient un
+intervalle de largeur 0.5 et 1 seul faisait tout le travail. **Ce bug touchait aussi PC2 dans
+tous les runs distribués précédents** (PC2 reçoit toujours `[T_PIVOT, T_MAX]` avec T_PIVOT≠0).
+Corrigé en rendant les cibles relatives à `N(T_MIN)`.
+
+**Commit `8f755eb` (`Riemann_Lab_C`, poussé) — les deux fix.**
+
+**Validation par rescan des 2 segments du run #2/#3 qui avait échoué :**
+| Segment | Zéros | Avant (1 seul worker actif) | Après (8 workers réels) |
+|---|---|---|---|
+| `[361858.4, 416310.3]` | 95 613 (inchangé) | 7,89 min | **4,41 min** (×1,79) |
+| `[416309.8, 470124.8]` | 95 610 (inchangé) | 7,89 min | **4,11 min** (×1,9) |
+
+Comptages identiques avant/après → confirme que le bug B ne faussait pas les résultats,
+seulement la parallélisation (gain ×1,8-1,9, cohérent avec 4 cœurs physiques / 8 process).
+
+**Synchronisation PC2 :** code obsolète détecté (voir alerte ci-dessus dans REPRENDRE ICI),
+`compute_zeros_v13.py` + `scan_arb.c` envoyés par scp, `scan_arb.so` recompilé sur PC2 via
+`make scan_arb.so` (architecture différente de PC1, jamais copier le binaire).
+
+**Run #4 — distribution complète T=500 000 relancée avec les 2 fix :**
+| | Zéros | Durée (mur) |
+|---|---|---|
+| PC1 `[14, 470124.8]` | 764 897 | 35,36 min |
+| PC2 `[470124.8, 500000]` | 53 512 | 35,36 min |
+| **Fusion dédupliquée** | **818 409** | — |
+
+**Turing global : ❌ INCOMPLET — 5 zéros manquants** (818 409 / 818 414 attendus). Vitesse
+effective 385,8 z/s. Amélioration marginale vs run #3 (6 manquants → 5), mais **bug #2
+(phase de grille, voir REPRENDRE ICI) toujours présent et non corrigé** — les 2 fix de ce
+soir étaient réels mais ne sont pas la cause du problème persistant. Turbo correctement
+désactivé en fin de run (`CPU governor → powersave` vérifié).
+
+**Décision (hprzeta) :** arrêt de session, reprise demain. Aucune nouvelle piste tentée sur
+le bug #2 ce soir au-delà de la mise à jour de l'hypothèse de travail.
 
 ---
 
@@ -274,4 +341,4 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-*Handoff.md · 16 juin 2026 · monitor 4/4 ✅ + zeta_tmux.sh ✅ · prochaine : v13 distribution PC1+PC2 · ~120 lignes*
+*Handoff.md · 17 juin 2026 (nuit) · bugs dérive+partitionnement corrigés (commit `8f755eb`) · run #4 INCOMPLET (5 manquants, bug #2 phase de grille toujours actif) · prochaine : identifier les 5 t exacts manquants + créer zeta_sync_pc2.sh*
