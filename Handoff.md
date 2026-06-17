@@ -2,36 +2,39 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **17 juin 2026 (fin d'après-midi) — STEP corrigé MAIS run T=500000 #2 toujours KO (nouveau bug non-déterministe)**
+> Mis à jour : **17 juin 2026 (soir) — bug #2 confirmé DÉTERMINISTE (pas un aléa) — dépendant de la phase de grille STEP**
 
 ---
 
 ## 📍 REPRENDRE ICI
 
-**Branche courante :** `Riemann_Lab_C` — commit `30d05ee`
+**Branche courante :** `Riemann_Lab_C` — commit `42e5a4a`
 
 **⚠️ NE PAS supposer le STEP suffisant.** Le correctif STEP (commit `30d05ee`) est confirmé
 réel et efficace pour le bug qu'il cible (paires de zéros fusionnées dans un même pas), mais
-le run T=500 000 **relancé avec ce correctif est encore INCOMPLET** (7 manquants) — pour une
-**raison différente, non-déterministe** : 2 zéros isolés (gap normal, pas de paire serrée)
-manqués pendant le run complet à 8 workers/40 min, mais retrouvés sans problème quand on les
-rescanne isolément juste après. Cause non identifiée (contention CPU/mémoire ou instabilité
-Arb/FLINT sous charge soutenue ?) — **à investiguer avant de faire confiance à un run T=500k
-ou T=1M comme définitif.**
+3 runs T=500 000 plus tard, le run reste **systématiquement INCOMPLET** à cause d'un
+**second bug, déterministe et reproductible** (voir détail ci-dessous) — pas un aléa de
+contention/thermique comme supposé initialement. **À corriger avant de faire confiance à un
+run T=500k ou T=1M comme définitif.**
 
-**Prochaine action prioritaire :** investiguer le second bug (non-déterminisme). Piste de
-départ : relancer le run complet T=500 000 une ou deux fois de plus et comparer les zéros
-manqués à chaque fois — s'ils diffèrent à chaque run → vrai aléa (contention/thermique) ;
-s'ils sont toujours les mêmes → bug caché reproductible mal isolé par nos tests ciblés.
+**Hypothèse de travail pour la prochaine session :** le bug dépend de la **phase de la
+grille de scan** (`t_min_worker + k·STEP`, STEP = décimale non ronde) — un même zéro réel
+(écart voisin normal, pas une paire serrée) peut être détecté ou manqué selon l'origine
+`t_min` du worker qui scanne cette zone, ce qui suggère un problème de **précision/validation
+de bracket dans `illinois_refine_arb`** (rejet d'un bracket valide comme "spurieux") plutôt
+qu'un problème de densité de zéros. Pistes : instrumenter `scan_arb.c` / `illinois_refine_arb`
+autour de t=387062.31486855 et t=451627.48269273 (toujours les 2 mêmes points, confirmés sur
+2 runs identiques) pour voir si le bracket est seulement raté (pas de sign-change détecté)
+ou trouvé puis rejeté à l'affinage.
+
+**Lancement (alias autonome, créé cette session) :**
 ```bash
-cd ~/projet_zeta
-source zeta_env/bin/activate
-nohup bash -c 'printf "O\n" | python scripts/zeta_distribute.py 500000' \
-  > logs/distribute_T500000_nohup_$(date +%Y%m%d_%H%M).log 2>&1 &
-# Dashboard live :
-tmux new-session -d -s zeta-progress "source zeta_env/bin/activate && python scripts/zeta_run_progress.py"
-tmux attach -t zeta-progress   # q=quitter, d=détail workers
+zeta-distribute 500000          # turbo + dashboard tmux + run nohup détaché
+zeta-progress                   # s'attacher au dashboard live
+zeta-pid                        # PID du run actif
+zeta-log                        # suivre le log (bloquant, Ctrl+C pour sortir)
 ```
+Détail script : `scripts/zeta_distribute_run.sh` · doc : `Guide-Linux-Commandes.md` §17.
 
 **Commande de reprise générale (PC1) :**
 ```bash
@@ -42,25 +45,28 @@ zeta-cluster    # tmux session 4 panneaux
 
 ---
 
-## ⚠️ Suite (17 juin, fin d'après-midi) — run T=500000 #2 toujours KO, second bug découvert
+## ⚠️ Suite (17 juin, soir) — run #3 IDENTIQUE au run #2 : bug DÉTERMINISTE, pas un aléa
 
-Run relancé avec le STEP corrigé (`30d05ee`) via `nohup` + dashboard `zeta-progress` :
-**❌ KO — 7 zéros manquants** (818 407/818 414), 39,25 min. Légèrement pire qu'avant (6
-manquants) en apparence, mais la cause est différente — comparaison précise des deux runs
-complets (818 408 ancien vs 818 407 nouveau) :
+**Run #2** (STEP corrigé, via nohup manuel) : ❌ KO — 7 zéros manquants (818 407/818 414).
+**Run #3** (STEP corrigé, via le nouvel alias `zeta-distribute`) : ❌ KO — **résultat
+strictement identique** : 818 407 zéros, mêmes checkpoints Turing exacts, **0 différence**
+zéro par zéro avec le run #2 (vérifié par comparaison directe des deux CSV fusionnés).
 
-- **1 zéro récupéré** : t=273193.66313771 — **confirme le correctif STEP** : ses voisins dans
-  l'ancien run montraient un gap doublé (~1,45 contre ~0,5 normal), signature exacte du bug
-  "paire fusionnée dans un pas". Mécanisme corrigé validé une 2ᵉ fois, indépendamment.
-- **2 zéros perdus** par rapport à l'ancien run : t=387062.31486855 et t=451627.48269273.
-  Leurs voisins ont des écarts **normaux** (~0,4–0,65, pas de paire serrée) → **pas le même
-  bug**. Rescannés isolément juste après (fenêtres ±100 autour de chaque point) : **les deux
-  sont retrouvés sans problème**, à distance exacte 0.000000 du point attendu.
-- **Conclusion :** un **second problème, non-déterministe**, cause des ratés rares et isolés
-  (~2 sur 818 k zéros, ~1 sur 400 000 évaluations) spécifiquement pendant les runs longs à
-  pleine charge (8 workers, ~40 min) — non reproductible en isolant la zone après coup.
-  Origine non identifiée : contention CPU/mémoire sous turbo, ou instabilité numérique rare
-  de la lib Arb/FLINT sous charge/durée soutenue sont les hypothèses de départ.
+**Conclusion révisée :** ce n'est **pas** un aléa de contention/thermique (hypothèse de la
+session précédente, infirmée). Les **2 mêmes zéros** (t=387062.31486855 et
+t=451627.48269273) manquent **systématiquement** dans le run complet à 8 workers, mais sont
+retrouvés sans problème dans un rescan isolé sur une fenêtre étroite autour de chaque point.
+
+**Piste retenue :** la différence entre les deux contextes est la **phase de la grille de
+scan**. Le run complet calcule les points échantillonnés comme `t_min_worker + k·STEP` à
+partir des bornes de segmentation par worker (ex. Worker 6 démarre à t=361858.4 pour couvrir
+387062.31), alors qu'un rescan isolé démarre sa propre grille depuis le t_min de la fenêtre
+de test (≈387000) — avec un STEP non entier (0.004559891...), ces deux grilles ne tombent
+**pas sur les mêmes points exacts**. Comme l'écart autour de ces 2 zéros est **normal**
+(~0,4–0,65, pas une paire serrée), un step ~0.0046 devrait mathématiquement toujours
+détecter un changement de signe quelque part dans cet intervalle — sauf si le problème est
+en aval du scan (validation/rejet de bracket dans `illinois_refine_arb`, précision Arb à un
+point de grille particulier) plutôt qu'un vrai manque de résolution.
 
 **Décision (hprzeta) :** documenter l'état, investiguer plus tard. Pas de nouveau run lancé
 après ce diagnostic.
