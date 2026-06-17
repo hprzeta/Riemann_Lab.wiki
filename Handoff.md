@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **17 juin 2026 (après-midi) — STEP adaptatif corrigé, T=500000 à relancer**
+> Mis à jour : **17 juin 2026 (fin d'après-midi) — STEP corrigé MAIS run T=500000 #2 toujours KO (nouveau bug non-déterministe)**
 
 ---
 
@@ -10,15 +10,28 @@
 
 **Branche courante :** `Riemann_Lab_C` — commit `30d05ee`
 
-**Prochaine action prioritaire :** relancer T=500 000 distribué **en nohup** pour confirmer
-Turing COMPLET avec le STEP corrigé (le précédent run était KO — voir ci-dessous) :
+**⚠️ NE PAS supposer le STEP suffisant.** Le correctif STEP (commit `30d05ee`) est confirmé
+réel et efficace pour le bug qu'il cible (paires de zéros fusionnées dans un même pas), mais
+le run T=500 000 **relancé avec ce correctif est encore INCOMPLET** (7 manquants) — pour une
+**raison différente, non-déterministe** : 2 zéros isolés (gap normal, pas de paire serrée)
+manqués pendant le run complet à 8 workers/40 min, mais retrouvés sans problème quand on les
+rescanne isolément juste après. Cause non identifiée (contention CPU/mémoire ou instabilité
+Arb/FLINT sous charge soutenue ?) — **à investiguer avant de faire confiance à un run T=500k
+ou T=1M comme définitif.**
+
+**Prochaine action prioritaire :** investiguer le second bug (non-déterminisme). Piste de
+départ : relancer le run complet T=500 000 une ou deux fois de plus et comparer les zéros
+manqués à chaque fois — s'ils diffèrent à chaque run → vrai aléa (contention/thermique) ;
+s'ils sont toujours les mêmes → bug caché reproductible mal isolé par nos tests ciblés.
 ```bash
 cd ~/projet_zeta
 source zeta_env/bin/activate
-nohup python scripts/zeta_distribute.py 500000 > logs/distribute_T500000_nohup.log 2>&1 &
+nohup bash -c 'printf "O\n" | python scripts/zeta_distribute.py 500000' \
+  > logs/distribute_T500000_nohup_$(date +%Y%m%d_%H%M).log 2>&1 &
+# Dashboard live :
+tmux new-session -d -s zeta-progress "source zeta_env/bin/activate && python scripts/zeta_run_progress.py"
+tmux attach -t zeta-progress   # q=quitter, d=détail workers
 ```
-⚠️ Plus lent qu'avant : le nouveau STEP est ~2,3× plus petit à T=500000 (0.0044 vs 0.010),
-prévoir possiblement >40 min (l'ancien run avait pris 39,12 min avec un STEP moins sûr).
 
 **Commande de reprise générale (PC1) :**
 ```bash
@@ -26,6 +39,31 @@ cd ~/projet_zeta
 source zeta_env/bin/activate
 zeta-cluster    # tmux session 4 panneaux
 ```
+
+---
+
+## ⚠️ Suite (17 juin, fin d'après-midi) — run T=500000 #2 toujours KO, second bug découvert
+
+Run relancé avec le STEP corrigé (`30d05ee`) via `nohup` + dashboard `zeta-progress` :
+**❌ KO — 7 zéros manquants** (818 407/818 414), 39,25 min. Légèrement pire qu'avant (6
+manquants) en apparence, mais la cause est différente — comparaison précise des deux runs
+complets (818 408 ancien vs 818 407 nouveau) :
+
+- **1 zéro récupéré** : t=273193.66313771 — **confirme le correctif STEP** : ses voisins dans
+  l'ancien run montraient un gap doublé (~1,45 contre ~0,5 normal), signature exacte du bug
+  "paire fusionnée dans un pas". Mécanisme corrigé validé une 2ᵉ fois, indépendamment.
+- **2 zéros perdus** par rapport à l'ancien run : t=387062.31486855 et t=451627.48269273.
+  Leurs voisins ont des écarts **normaux** (~0,4–0,65, pas de paire serrée) → **pas le même
+  bug**. Rescannés isolément juste après (fenêtres ±100 autour de chaque point) : **les deux
+  sont retrouvés sans problème**, à distance exacte 0.000000 du point attendu.
+- **Conclusion :** un **second problème, non-déterministe**, cause des ratés rares et isolés
+  (~2 sur 818 k zéros, ~1 sur 400 000 évaluations) spécifiquement pendant les runs longs à
+  pleine charge (8 workers, ~40 min) — non reproductible en isolant la zone après coup.
+  Origine non identifiée : contention CPU/mémoire sous turbo, ou instabilité numérique rare
+  de la lib Arb/FLINT sous charge/durée soutenue sont les hypothèses de départ.
+
+**Décision (hprzeta) :** documenter l'état, investiguer plus tard. Pas de nouveau run lancé
+après ce diagnostic.
 
 ---
 
