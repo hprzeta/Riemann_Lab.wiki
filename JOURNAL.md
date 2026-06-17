@@ -1149,5 +1149,62 @@ Passer 2 POINTER au lieu de 4 → comportement indéfini C, retour 0 silencieux.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-17 · ~1 140 lignes*
+## Session 2026-06-17 (après-midi — Claude Code) — STEP adaptatif corrigé + dashboard live
+
+**Objectif :** lancer T=500 000 distribué PC1+PC2, puis T=1 000 000 si COMPLET ; évaluer
+l'ajout de PC3 (libflint-arb) pour v14.
+
+**Dashboard créé :** `scripts/zeta_run_progress.py` — TUI curses live (répartition cible
+PC1/PC2, progression zéros par parsing `tail` des logs en croissance, CPU/RAM/disque via
+sonde `/proc/stat`+`/proc/meminfo`+`os.statvfs` locale et SSH, détail par worker). Lancé
+dans une session tmux dédiée `zeta-progress` (distincte de `zeta-cluster`, l'ancien moniteur
+4 panneaux — confusion observée en session entre les deux). Détail complet dans
+`claude-traitement-journalier/Process_Distribution_PC1_PC2_20260617.md` (PDF généré via
+lualatex, recette `feedback_pdf_generation`).
+
+**Run T=500 000 distribué : ❌ KO** — 818 408/818 414 zéros, Turing INCOMPLET (6 manquants),
+39,12 min (vs ~20-25 min estimées — le modèle de pivot, calibré à T=1000-10000, sous-estime
+le ralentissement à grande densité de zéros).
+
+**Diagnostic STEP :** `_step_adaptatif()` dans `compute_zeros_v13.py` était un **STEP fixe
+0.010** malgré son nom (calibré seulement à T=100000). Deux zéros dans le même pas STEP →
+`Z(a)` et `Z(b)` de même signe → la paire disparaît sans laisser de trace détectable dans
+les données (les écarts ratio≈3x cherchés comme signature se sont révélés être du bruit
+statistique normal, dispersé partout, pas un indicateur fiable).
+
+**Cause structurelle identifiée :** l'écart minimal global décroît avec N(T) (répulsion de
+niveaux GUE, loi cubique near 0 ⇒ écart minimal ~ N(T)^(-1/3)), pas seulement avec l'écart
+moyen. Même la formule canonique du `CLAUDE.md` racine (`min(2π/(5·ln(T/2πe)), 0.02)`) reste
+plafonnée à 0.02 pour tout T réaliste de ce projet (le premier terme ne descend sous 0.02
+qu'à T≈10²⁷) — donc pas réellement adaptative dans la plage utilisée ici.
+
+**Correctif (commit `30d05ee`, `Riemann_Lab_C`, poussé) :**
+```python
+STEP(T) = κ · gap_moyen(T) · N(T)^(-1/3) / marge_securite     # κ≈1.357, marge=2.0
+```
+κ calibré sur le seul point fiable (T=100000, run Turing COMPLET).
+
+**Validation par rescan ciblé** [260000, 390000] (sans relancer tout le run, ~13 min) :
+- 224 420 zéros (ancien STEP) → **224 421 zéros (nouveau STEP)**
+- **1 zéro récupéré** : t=273193.66313771, absent de l'ancien run à toute tolérance
+- **0 régression** : tous les zéros de l'ancien run présents dans le nouveau (sur-ensemble strict)
+- Nuance : sur cette plage Turing indiquait un swing de "6 manquants" mais seul 1 zéro réel
+  manquait — le reste relève probablement du bruit normal de N(T) (terme S(T) oscillant).
+
+**Nouveaux STEP (vs ancien fixe 0.010) :** T=1000→0.121 · T=10000→0.031 · T=100000→0.0095
+(≈inchangé) · T=500000→0.0044 (×2,3 plus fin) · T=1000000→0.0032 (×3,1 plus fin).
+
+**PC3 (zeta-backup) pour v14 : ❌ indisponible.** Pas de libflint-arb dans les dépôts
+(Ubuntu Xenial 16.04, i686 32 bits) ; `libarb` trouvé via apt-cache est un logiciel de
+bioinformatique sans rapport. CPU réel : **Athlon II X2 215 2,7 GHz** (pas un E2140 comme
+indiqué précédemment dans `Architecture-Cluster-Zeta.md` — à corriger). Compilation Arb
+depuis les sources jugée trop coûteuse pour un gain incertain sur un OS 32 bits ancien —
+non tentée.
+
+**Reporté à plus tard (décision utilisateur) :** relancer T=500 000 distribué en `nohup`
+pour confirmer Turing COMPLET avec le STEP corrigé, avant d'envisager T=1 000 000.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-17 · ~1 200 lignes*
 

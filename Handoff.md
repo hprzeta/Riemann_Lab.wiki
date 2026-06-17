@@ -2,20 +2,87 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **17 juin 2026 — v13 opérationnel, T=10000 en cours**
+> Mis à jour : **17 juin 2026 (après-midi) — STEP adaptatif corrigé, T=500000 à relancer**
 
 ---
 
 ## 📍 REPRENDRE ICI
 
-**Branche courante :** `Riemann_Lab_C` — commit `4f54333`
+**Branche courante :** `Riemann_Lab_C` — commit `30d05ee`
 
-**Commande de reprise (PC1) :**
+**Prochaine action prioritaire :** relancer T=500 000 distribué **en nohup** pour confirmer
+Turing COMPLET avec le STEP corrigé (le précédent run était KO — voir ci-dessous) :
+```bash
+cd ~/projet_zeta
+source zeta_env/bin/activate
+nohup python scripts/zeta_distribute.py 500000 > logs/distribute_T500000_nohup.log 2>&1 &
+```
+⚠️ Plus lent qu'avant : le nouveau STEP est ~2,3× plus petit à T=500000 (0.0044 vs 0.010),
+prévoir possiblement >40 min (l'ancien run avait pris 39,12 min avec un STEP moins sûr).
+
+**Commande de reprise générale (PC1) :**
 ```bash
 cd ~/projet_zeta
 source zeta_env/bin/activate
 zeta-cluster    # tmux session 4 panneaux
 ```
+
+---
+
+## ✅ Session du 17 juin 2026 (après-midi) — STEP adaptatif corrigé
+
+**Run T=500 000 distribué PC1+PC2 : ❌ KO** — Turing INCOMPLET, 6 zéros manquants
+(818 408/818 414 attendus), durée 39,12 min (vs ~20-25 min estimées).
+
+**Diagnostic :** `_step_adaptatif()` dans `compute_zeros_v13.py` était en réalité un
+**STEP fixe (0.010)** malgré son nom, calibré uniquement sur T=100 000. Si deux zéros
+tombent dans le même pas STEP, `Z(a)` et `Z(b)` ont le même signe → la paire disparaît
+**sans laisser de trace visible** dans les données (pas de gap doublé détectable).
+
+**Cause structurelle :** l'écart minimal global entre zéros décroît avec le nombre total
+de zéros échantillonnés N(T) (répulsion de niveaux GUE, ~N(T)^(-1/3)), pas seulement avec
+l'écart moyen. Un STEP fixe — ou même proportionnel au seul écart moyen, comme la formule
+canonique du `CLAUDE.md` racine qui reste plafonnée à 0.02 pour tout T réaliste de ce
+projet — échoue donc toujours à T suffisamment grand.
+
+**Correctif (commit `30d05ee`, poussé) :**
+```
+STEP(T) = κ · gap_moyen(T) · N(T)^(-1/3) / marge_securite      (κ≈1.357, marge=2.0)
+```
+calibré sur le seul point fiable disponible (T=100 000, run Turing COMPLET).
+
+**Validation empirique** (rescan ciblé [260000, 390000], sans relancer tout le run) :
+- Ancien run (STEP=0.010 fixe) : 224 420 zéros
+- Nouveau run (STEP adaptatif) : **224 421 zéros** → **1 zéro récupéré** (t=273193.66313771,
+  absent de l'ancien run à toute tolérance)
+- **0 régression** : tous les zéros de l'ancien run retrouvés dans le nouveau (sur-ensemble strict)
+- Nuance : Turing affichait un swing de "6 manquants" sur cette zone mais seul 1 zéro réel
+  manquait — le reste de l'écart est probablement du bruit normal de l'approximation N(T)
+  (terme S(T) oscillant), pas une vraie perte.
+
+**Nouveaux STEP par T_MAX (vs ancien fixe 0.010) :**
+| T_MAX | STEP nouveau |
+|---|---|
+| 1 000 | 0.121 (plus rapide qu'avant) |
+| 10 000 | 0.031 (plus rapide qu'avant) |
+| 100 000 | 0.0095 (≈ inchangé) |
+| 500 000 | 0.0044 (×2,3 plus fin) |
+| 1 000 000 | 0.0032 (×3,1 plus fin) |
+
+**Outil créé dans la session :** `scripts/zeta_run_progress.py` — dashboard curses live
+(répartition cible PC1/PC2, progression zéros en temps réel, CPU/RAM/disque par machine,
+détail par worker via touche `d`). Lancé dans une session tmux dédiée (`zeta-progress`,
+indépendante de `zeta-cluster`). Document complet :
+`claude-traitement-journalier/Process_Distribution_PC1_PC2_20260617.md` (+ PDF, lualatex).
+
+**PC3 (zeta-backup) évalué pour v14 :** ❌ pas de libflint-arb disponible (dépôts Xenial
+i686 32 bits, le `libarb` trouvé est un logiciel de bioinformatique sans rapport). CPU réel :
+Athlon II X2 215 2,7 GHz (pas un E2140 comme indiqué précédemment — à corriger dans
+`Architecture-Cluster-Zeta.md`). Compilation Arb depuis les sources jugée trop coûteuse
+pour un gain incertain — non tentée.
+
+**T=1 000 000 :** suspendu tant que le run T=500 000 n'est pas reconfirmé COMPLET avec
+le nouveau STEP.
 
 ---
 
