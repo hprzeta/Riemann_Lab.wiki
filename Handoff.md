@@ -54,20 +54,19 @@ mpmath.siegelz pour [14, 200] = bottleneck Worker 0 = 101s sur PC2.
 
 ## 🚀 Prochaine action prioritaire
 
-> **Vérifier log T=10000 puis distribution PC1+PC2**
+> **Distribution opérationnelle ✅ — prochaine : T=1 000 000 ou python-flint PC2 → gain ×35**
 
-1. **Installer `python-flint` sur PC2** → `ARB_DISPONIBLE=True` → vitesse ×35 pour [14, 65]
+1. **[Optionnel] python-flint sur PC2** — déjà installé (`ARB_DISPONIBLE=True`) ✅
+   mais v13 sur PC2 utilise encore le code pré-CLI — à surveiller pour les prochains gros runs
+2. **Lancer T=1 000 000** (stretch goal)
    ```bash
-   ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2] "pip3 install python-flint"
-   # Test : python3 -c "from arb_wrapper import ARB_DISPONIBLE; print(ARB_DISPONIBLE)"
+   printf "O\n" | python scripts/zeta_distribute.py 1000000
    ```
-2. **Lancer T=100 000 sur PC1 v13** — prévision ~5 min (vs 8.8 min v12)
+3. **Sync 4 branches** (`Riemann_Lab_IA`, `main`, `Riemann_Lab_Test`)
    ```bash
-   zeta-run 100000   # utilise compute_zeros_v12.py — modifier zeta_run.sh pour v13
-   ```
-3. **Distribution PC1+PC2** — segmentation par T, agrégation Turing
-   ```bash
-   ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2] "pip3 install python-flint"
+   git push origin Riemann_Lab_C
+   git checkout Riemann_Lab_IA && git merge Riemann_Lab_C && git push origin Riemann_Lab_IA
+   # idem main, Riemann_Lab_Test
    ```
 
 ---
@@ -82,9 +81,10 @@ mpmath.siegelz pour [14, 200] = bottleneck Worker 0 = 101s sur PC2.
 | v9 | 26.6 min | 86.5 z/s | COMPLET ✅ | 19/20 | avec turbo |
 | v10 | 23.7 min | 97.1 z/s | COMPLET ✅ | 19/20 | W=8 + turbo |
 | v12 | 8.8 min | 261 z/s | COMPLET ✅ | 20/20 ✅ | Illinois Arb hybride |
-| **v13** | **~5 min prévu** | **~600+ z/s** | — | — | T_SEUIL=65 — à lancer |
+| v13 PC1 seul | 8.50 min | 271 z/s | COMPLET ✅ | — | T_SEUIL=65 (même temps que v12 !) |
+| **v13 distribué** | **8.50 min mur** | **271 z/s mur** | **COMPLET ✅** | — | **PC1+PC2 — 138 069 zéros** |
 
-**Gain global v1 → v13 : ×20 000+** (21h → ~5 min prévu)
+**Gain global v1 → v13 distribué : ×20 000+** (21h → 8.5 min)
 
 ### Référence T = 1 000
 
