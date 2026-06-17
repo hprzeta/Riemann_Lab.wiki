@@ -739,3 +739,32 @@ Vérifier : `ssh host "python3 -c 'import sys; print([p for p in sys.path if \".
 Si vide : passer `PYTHONUSERSITE=1` dans la commande SSH, ou utiliser `--break-system-packages`.
 
 *Leçon session 2026-06-17 — python-flint 0.8.0 installé sur PC2 (Debian 12, Python 3.11).*
+
+---
+
+## 17. Alias Riemann_Lab — distribution PC1+PC2
+
+Alias ajoutés au `~/.bashrc` de PC1 (session 2026-06-17) pour lancer la distribution
+PC1+PC2 sans passer par Claude Code — script autonome `scripts/zeta_distribute_run.sh`.
+
+```bash
+zeta-distribute 500000          # lance T=500k distribué PC1+PC2 + dashboard
+zeta-distribute 1000000         # lance T=1M
+zeta-distribute 500000 --no-dashboard  # sans dashboard tmux
+zeta-progress                   # s'attacher au dashboard en cours
+zeta-pid                        # voir PID du run actif
+zeta-log                        # suivre le log en temps réel
+```
+
+**Détail du script `zeta_distribute_run.sh` :**
+- Active le turbo (`sudo scripts/zeta_turbo_on.sh` — sudoers NOPASSWD, non interactif).
+- Lance `zeta_run_progress.py` dans une session tmux `zeta-progress` (sauf `--no-dashboard`).
+- Lance `zeta_distribute.py $T_MAX` en `nohup`, détaché, avec confirmation auto-répondue
+  (`printf "O\n" |`) — sans quoi le script plante en `EOFError` (pas de TTY pour `input()`).
+- PID écrit dans `/tmp/zeta_distribute.pid`, log dans `logs/distribute_T<T_MAX>_nohup_<horodatage>.log`.
+
+**Limites connues :**
+- `--help` n'est pas géré : `zeta-distribute --help` lancerait un vrai run avec
+  `T_MAX="--help"` (ne pas l'utiliser ; pas de validation d'argument dans le script).
+- `zeta-log` (`tail -f ... | tail -1`) ne s'arrête jamais tout seul (`tail -f` est bloquant) —
+  utile pour suivre en direct, mais ne convient pas à un usage scripté/non interactif.
