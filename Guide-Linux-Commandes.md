@@ -713,3 +713,29 @@ pip3 install python-flint
 # Vérifier
 python3 -c "from arb_wrapper import ARB_DISPONIBLE; print(ARB_DISPONIBLE)"
 ```
+
+---
+
+## pip sur Debian externally-managed (Python 3.11+, PEP 668)
+
+Debian 12 et Ubuntu 23.04+ bloquent `pip install` système par défaut (PEP 668).
+
+```bash
+# Option 1 — install utilisateur (sans sudo, packages dans ~/.local/)
+pip3 install paquet --user
+
+# Option 2 — forcer install système (machines dédiées calcul, pas de serveur de prod)
+pip3 install paquet --break-system-packages
+
+# Option 3 — venv (isolation propre, recommandé pour projets)
+python3 -m venv ~/mon_venv
+source ~/mon_venv/bin/activate
+pip install paquet
+```
+
+**Attention PYTHONPATH en SSH :** un package installé `--user` est dans `~/.local/lib/pythonX.Y/site-packages/`.
+Si le script est lancé via `ssh host "python3 script.py"` (shell non-interactif), ce chemin peut être absent.
+Vérifier : `ssh host "python3 -c 'import sys; print([p for p in sys.path if \".local\" in p])'"`.
+Si vide : passer `PYTHONUSERSITE=1` dans la commande SSH, ou utiliser `--break-system-packages`.
+
+*Leçon session 2026-06-17 — python-flint 0.8.0 installé sur PC2 (Debian 12, Python 3.11).*

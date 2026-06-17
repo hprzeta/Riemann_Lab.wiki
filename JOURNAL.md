@@ -10,6 +10,22 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-17 — 02h14 — MILESTONE : Distribution PC1+PC2 T=100k — commits 98de98e / 1a4f2b3
+
+- PC1 [14, 94119] : 129 041 zéros — 8.50 min
+- PC2 [94119, 100000] : 9 028 zéros — 8.50 min
+- Fusion : **138 069 zéros uniques**, Turing COMPLET ✅, 0 manquant
+- Marge pivot −15% : PC1+PC2 synchronisés à la seconde près (8.50 min chacun)
+- python-flint 0.8.0 installé PC2 → `ARB_DISPONIBLE=True`
+- `zeta_distribute.py` opérationnel : pivot N(T), SSH, scp, fusion CSV, Turing global
+- `compute_zeros_v13.py` : mode CLI `--t-min --t-max --horodatage` (non-interactif)
+- `zeta_run.sh` mis à jour : v12 → v13
+- 4 branches synchronisées : `Riemann_Lab_C` · `Riemann_Lab_IA` · `main` · `Riemann_Lab_Test`
+- Site mis à jour : section Cluster Zeta 4 machines + tableau perf v13 distribué
+- Prochaine étape : T=500k distribué, puis v14 avec PC3
+
+---
+
 ## 2026-06-16 — Renommage hostnames architecture officielle
 
 ### Nouveaux noms (alias SSH `zeta-hp`/`zeta-acer`/`zeta-del` inchangés)

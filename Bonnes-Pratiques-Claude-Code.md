@@ -829,4 +829,19 @@ lib.scan_zeros_arb.argtypes = (
 
 ---
 
+## Distribution calcul multi-machine (zeta_distribute.py)
+
+*Leçon session 2026-06-17 — Distribution PC1+PC2 T=100k validée.*
+
+- **pip3 install X --break-system-packages** (Debian 12, PEP 668) — pip3 système bloque l'install sans flag explicite. `--user` peut marcher mais les paquets vont dans `~/.local/lib/` qui peut ne pas être dans PYTHONPATH si le script est lancé via SSH sans shell interactif. Vérifier avec `python3 -c "import sys; print(sys.path)"`.
+- **Toujours vérifier ARB_DISPONIBLE avant benchmark cross-machine** — un `ARB_DISPONIBLE=False` sur PC2 multiplie par ×100 le temps de la zone [14,65] (mpmath.siegelz au lieu de Arb).
+- **Marge pivot PC2 : −15%** — compense overhead SSH (~5 s de setup) + CPU plus lent + swap potentiel. `N_pivot = N_total - int(N_pc2_eq * 0.85)`. Marge −5% trop faible (PC2 finissait 20% après PC1).
+- **dry-run obligatoire avant vrai run** — `python scripts/zeta_distribute.py T --dry-run` affiche la segmentation et les durées prévues sans lancer le calcul.
+- **Surplus zéros aux bords de segment = normal** — chevauchement de ±0.5 entre workers internes crée des doublons. Déduplication `tolerance=0.01` suffit. Turing COMPLET (0 manquant) est le vrai critère.
+- **PC2 finit avant PC1 = bon signe** — signifie que la marge est efficace et que l'agrégation Turing peut démarrer dès que PC1 termine. Si PC2 finit après → augmenter la marge.
+- **PYTHONPATH cross-machine** — sur PC2 sans venv, les modules sont à plat dans `src/calculs/optimisation/`. Passer `export PYTHONPATH=.../src/calculs/optimisation` dans la commande SSH, pas `src/`.
+- **Nom CSV v13** — convention : dossier `v13_T{T_MIN:.0f}_{T_MAX:.0f}_{horodatage}/`, CSV `zeros_v13_T{T_MAX:.0f}_{horodatage}.csv` (T_MAX seul dans le nom du CSV, pas T_MIN).
+
+---
+
 *Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · ~820 lignes*
