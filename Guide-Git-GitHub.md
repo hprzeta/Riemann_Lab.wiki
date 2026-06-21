@@ -1,5 +1,8 @@
 # 🧭 Guide Git & GitHub — projet_zeta
 
+> **Fichier :** Guide-Git-GitHub.md · **Dossier :** wiki racine (`~/projet_zeta/Riemann_Lab.wiki/`)
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-21
+
 > Principe fondamental : **tout se fait en LOCAL, puis on pousse vers GitHub.**
 > Ne jamais modifier directement sur GitHub (sauf urgence).
 
@@ -519,4 +522,78 @@ tail -50 calculs/run_T100k_step_delta3_20260610_1717.log
 ```
 
 ---
-*Guide personnel — hprzeta / projet_zeta — mis à jour le 1ᵉʳ juin 2026 · 10 juin 2026 (leçons sessions 09-10) · ~510 lignes*
+
+## 22. 🔐 Authentification GitHub CLI (`gh`) et création de pull requests (session 21 juin 2026)
+
+### Pourquoi authentifier `gh`
+
+`gh` (GitHub CLI) permet de piloter GitHub depuis le terminal — créer des pull requests, gérer des issues, etc. — sans manipuler de token manuellement. C'est ce qui permet à Claude Code d'agir directement sur GitHub (ex. `gh pr create`) plutôt que de te renvoyer vers le site web.
+
+### Authentification via device login
+
+```bash
+gh auth login
+```
+
+Répondre aux questions interactives :
+1. `What account do you want to log into?` → **GitHub.com**
+2. `What is your preferred protocol for Git operations?` → **HTTPS**
+3. `Authenticate Git with your GitHub credentials?` → **Yes**
+4. `How would you like to authenticate GitHub CLI?` → **Login with a web browser**
+
+Le terminal affiche alors un **code à 8 caractères** (ex. `1272-E323`) et une URL :
+```
+https://github.com/login/device
+```
+
+Étapes côté navigateur :
+1. Ouvrir cette URL
+2. Se connecter au compte `hprzeta`
+3. Entrer le code affiché dans le terminal
+4. Sur la page **« Authorize GitHub CLI »**, vérifier les permissions demandées :
+   - **Gists**
+   - **Organizations** (lecture seule)
+   - **Repositories** (publics + privés) ← **permission essentielle pour créer des PR**
+5. Cliquer **Authorize github**
+
+Le terminal se débloque automatiquement dès l'autorisation validée. Vérifier le résultat :
+```bash
+gh auth status
+# ✓ Logged in to github.com account hprzeta (keyring)
+# - Token scopes: 'gist', 'read:org', 'repo'
+```
+
+> ⚠️ **Le code expire après 1 minute.** S'il expire avant la validation côté navigateur, relancer simplement `gh auth login`.
+
+### Créer une pull request avec `gh pr create`
+
+Une fois authentifié, créer une PR directement depuis le terminal (sans passer par le formulaire web) :
+
+```bash
+gh pr create --base <branche_cible> --head <branche_source> \
+  --title "docs(ops): titre court" \
+  --body "Description de la PR"
+```
+
+**Prérequis :** la branche source (`--head`) doit déjà être poussée sur GitHub (`git push -u origin <branche>`).
+
+`gh` signale au passage les fichiers non commités/untracked présents dans le répertoire de travail (`Warning: N uncommitted changes`) — c'est informatif, ça **n'empêche pas** la création de la PR.
+
+Résultat : l'URL de la PR créée s'affiche directement, par exemple :
+```
+https://github.com/hprzeta/Riemann_Lab/pull/6
+```
+
+### Alternative manuelle (sans authentification `gh`)
+
+Si `gh` n'est pas authentifié, `git push` d'une nouvelle branche affiche déjà un lien direct vers le formulaire de création de PR :
+
+```
+remote: Create a pull request for 'ma-branche' on GitHub by visiting:
+remote:      https://github.com/hprzeta/Riemann_Lab/pull/new/ma-branche
+```
+
+Ouvrir ce lien dans un navigateur et remplir le formulaire GitHub manuellement (titre, description, branche cible).
+
+---
+*Guide-Git-GitHub.md · wiki racine · branche master · hprzeta · MAJ 2026-06-21 · 599 lignes*
