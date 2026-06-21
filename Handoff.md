@@ -3,6 +3,52 @@
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
 > Mis à jour : **17 juin 2026 (nuit) — 2 bugs corrigés (dérive scan_arb.c + partitionnement T_MIN≠0), run #4 toujours INCOMPLET (5 manquants) — bug #2 (phase de grille) toujours non résolu**
+> + **22 juin 2026 — tâche système parallèle en cours** (SSD vault RAG, branche `Riemann_Lab_Test`) — voir section dédiée juste ci-dessous
+
+---
+
+## 📍 REPRENDRE ICI — Tâche système parallèle : préparation SSD vault RAG (Objectif 2)
+
+**Branche :** `Riemann_Lab_Test` (tâche système — aucun commit sur cette branche, repo de code non concerné)
+
+**Contexte :** SSD Micron 1100 256 Go réel (vérifié — modèle `Micron_1100_MTFDDAK256TBN`,
+S/N `1702155DE7AA`) destiné au vault RAG/ChromaDB de l'Objectif 2 (agent IA autonome de
+recherche mathématique). Disque récupéré avec 4 partitions résiduelles Windows (EFI, MSR,
+BitLocker, RE) à effacer complètement et reformater en ext4 pleine disque.
+
+**Diagnostic Phase 1 — terminé, disque sain :**
+- Capacité confirmée 256 GB / 238,47 GiB — pas de fraude (contrairement à l'incident du SSD
+  3,8 To rejeté précédemment sur ce projet, voir mémoire `project_ssd_pc1_anomalie`)
+- `smartctl -i` → `Rotation Rate: Solid State Device` : confirme un vrai SSD (le
+  `rotational=1` lu dans `/sys/block/sdb/queue/` était un faux positif, probablement lié au
+  contrôleur/pont SATA, pas au disque)
+- SMART santé globale **PASSED** — `Percent_Lifetime_Remain` 89 % restant, 1991 h d'usage,
+  1002 cycles d'allumage : usure normale pour un disque d'occasion
+- ⚠️ Anomalie mineure non bloquante : liaison SATA négociée à 1,5 Gb/s (max 6,0 Gb/s) +
+  2 erreurs CRC UDMA → probablement câble/port, à vérifier si possible mais n'empêche pas
+  la suite des opérations
+
+**Phase 2 — effacement + reformatage : EN COURS.** Chaque commande `sudo` destructive est
+affichée par Claude, validée explicitement par hprzeta, puis **exécutée par hprzeta
+lui-même dans son terminal** (le tool Bash de Claude Code n'a pas de TTY pour `sudo` dans
+ce contexte) ; le résultat est collé dans la conversation avant de passer à l'étape
+suivante.
+
+| Étape | Commande | État |
+|---|---|---|
+| 1. Démontage | (déjà démonté, vérifié via `lsblk -f`) | ✅ |
+| 2. Effacement signatures | `sudo wipefs -a /dev/sdb` | ✅ confirmé (GPT primaire + secours + PMBR effacés) |
+| 3. Table GPT propre | `sudo parted /dev/sdb mklabel gpt` | ✅ (silencieux, pas d'erreur) |
+| 4. Partition unique pleine disque | `sudo parted /dev/sdb mkpart primary ext4 0% 100%` | ⚠️ commande lancée mais **résultat de `lsblk /dev/sdb` jamais récupéré** — à reconfirmer en priorité à la reprise |
+| 5. Formatage ext4 | `sudo mkfs.ext4 [options]` (bytes-per-inode à discuter, usage petits fichiers ChromaDB) | ❌ pas fait |
+| 6. Montage + fstab | `/mnt/vault_rag`, récupérer UUID, ligne fstab `noatime` | ❌ pas fait |
+| 7. Permissions + arborescence | `chown riemann:riemann` + `mkdir {chromadb,corpus,llamaindex_cache,agent_logs}` | ❌ pas fait |
+| 8. STACK.md (wiki, branche `master`) | référence SSD + point de montage + usage + date de mise en service | ❌ pas fait |
+
+**Prochaine action immédiate à la reprise :** relancer `lsblk /dev/sdb` (ou
+`sudo parted /dev/sdb print`) pour confirmer que la partition `sdb1` existe bien avant de
+lancer `mkfs.ext4`. Si confirmé → discuter les paramètres `mkfs.ext4` puis poursuivre les
+étapes 5 à 8 ci-dessus dans l'ordre.
 
 ---
 
