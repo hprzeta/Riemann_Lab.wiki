@@ -67,6 +67,17 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 > `OLLAMA_MODELS=/mnt/data/models_ia/ollama` · `OLLAMA_CUDA=1` (`.bashrc`).
 > 1 seul modèle LLM à la fois (4 GB VRAM).
 
+### Stockage — disque rejeté
+
+> **SSD 3.8 To externe (USB, `/dev/sdb`) — REJETÉ.** Testé sur `zeta-icor7` (PC1)
+> le 21 juin 2026 en vue d'un volume dédié au vault RAG/ChromaDB de l'Objectif 2.
+> `mkfs.ext4` a échoué (erreur d'E/S), dmesg a révélé une erreur SCSI
+> *« Logical block address out of range »* dès ~2,03 To (bien avant les 3,81 To
+> annoncés). Confirmation finale par `f3probe --destructive` : **capacité
+> utilisable = 0 octet (0 bloc)**. Disque défectueux ou frauduleux (fausse
+> capacité). Retourné au vendeur / mis au rebut. **Ne jamais réintégrer ce
+> disque au projet.**
+
 ### Cluster Zeta — toutes les machines
 
 | Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau | Rôle |
@@ -295,4 +306,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · **16 juin 2026 — renommage hostnames : zeta-calc-second, zeta-backup, zeta-secure** · STACK.md · ~297 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · **16 juin 2026 — renommage hostnames : zeta-calc-second, zeta-backup, zeta-secure** · **21 juin 2026 — SSD 3.8 To externe REJETÉ (f3probe : 0 byte utilisable, disque défectueux/frauduleux)** · STACK.md · ~307 lignes*
