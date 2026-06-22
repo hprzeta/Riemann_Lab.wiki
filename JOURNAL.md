@@ -10,6 +10,35 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-22 — Vault RAG Micron 1100 mis en service + convention PDF clarifiée — commit `69a55f7` wiki
+
+**Résultat :** SSD Micron 1100 256 Go formaté ext4 et monté sur `/mnt/vault_rag` pour
+ChromaDB/LlamaIndex (Objectif 2). Confusion identifiée et corrigée dans
+`pdf/clone/rapport_clonage_zeta.md` (`Riemann_Lab_IA`) : ce disque y était documenté comme
+« exclu, non touché » (Windows/BitLocker) au 21 juin — statut à mettre à jour suite à son
+reformatage.
+
+| Action | Résultat |
+|---|---|
+| Partitionnement + formatage `/dev/sdb1` | `mkfs.ext4 -i 8192 -m 1 -L vault_rag`, UUID `9476fad5-8512-4e0d-8cd4-50c9acae01c2` |
+| Montage permanent | `/mnt/vault_rag`, `fstab` `defaults,noatime`, confirmé `rw,noatime` |
+| Arborescence | `chromadb/` · `corpus/` · `llamaindex_cache/` · `agent_logs/`, propriétaire `riemann:riemann` |
+| Piège résolu | `blkid` simple affichait une signature `vfat` périmée (cache) après le formatage ext4 réussi — confirmé propre via `blkid -p` et `wipefs` (sondage direct, sans cache) |
+| `Handoff.md` + `STACK.md` | Section « Stockage — vault RAG (Objectif 2) » ajoutée, commit `69a55f7` |
+
+**Confusion détectée :** un prompt externe a décrit ce disque comme un « Samsung M2 Portable
+500 Go USB3 » (réutilisant l'UUID et les commandes réelles du Micron). Vérification du
+rapport `rapport_clonage_zeta.md` : le Samsung 500 Go y est un disque **distinct**, dédié au
+clone Kali bootable — sans rapport avec le vault RAG. Correction du rapport de clonage
+(§2 + nouvelle section Phase F) prévue en session suivante sur `Riemann_Lab_IA`.
+
+**Convention clarifiée — emplacement des PDF de cadrage/rapports :** vivent dans
+`pdf/<sujet>/` (ex. `pdf/clone/`) sur la branche **`Riemann_Lab_IA`**, jamais dans une
+branche `ops/*` séparée ni dans `docs/` (réservé au site GitHub Pages). Toujours vérifier
+`git ls-tree -r --name-only origin/<branche> | grep pdf` avant de supposer un chemin.
+
+---
+
 ## 2026-06-17 — 02h14 — MILESTONE : Distribution PC1+PC2 T=100k — commits 98de98e / 1a4f2b3
 
 - PC1 [14, 94119] : 129 041 zéros — 8.50 min

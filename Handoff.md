@@ -371,6 +371,10 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 - Sudoers `zeta_turbo` ✅ fonctionnel depuis 12 juin 2026
 - Jamais `git add -A` sans `git status` + `grep mcp .gitignore` avant
 - PC3 : **toujours** utiliser `.format()` (pas f-strings) et `PYTHONNOUSERSITE=1`
+- **Les PDF de cadrage/rapports vivent dans `pdf/<sujet>/` sur la branche `Riemann_Lab_IA`**
+  (ex. `pdf/clone/rapport_clonage_zeta.md`) — jamais dans une branche `ops/*` séparée ni dans
+  `docs/` (réservé au site GitHub Pages). Vérifier avec
+  `git ls-tree -r --name-only origin/<branche> | grep pdf` avant de supposer un chemin.
 
 ---
 
