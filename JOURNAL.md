@@ -10,6 +10,26 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-22 (soir) — Correction rapport clonage (Micron vs Samsung) + WeasyPrint installé — commits `a6a6cda` · `93ad97a` (Riemann_Lab_IA)
+
+**Résultat :** `pdf/clone/rapport_clonage_zeta.md` corrigé (le vault RAG concerne le Micron
+1100, pas le Samsung 500 Go comme l'avait affirmé à tort un prompt externe) + PDF régénéré.
+
+| Action | Résultat |
+|---|---|
+| Vérification branches | `pdf/clone/` existe uniquement sur `Riemann_Lab_IA` — pas de `ops/clonage-2026-06` |
+| Correction §2 + nouvelle §11 Phase F | Tableau disque Micron mis à jour, section complète (contexte, paramètres, commandes, piège `vfat`, arborescence) — commit `a6a6cda` |
+| `pip install weasyprint markdown` dans `zeta_env` | ✅ — dépendances système (pango/cairo/gdk_pixbuf, Noto Color Emoji) déjà présentes |
+| **Bug découvert** | CSS `font-family: "DejaVu Sans", "Noto Color Emoji"` sur le `body` → **tous les chiffres disparaissent** du PDF rendu (Noto Color Emoji avale les glyphes numériques) |
+| Correctif | Retirer la police emoji de la `font-family` du texte courant ; fallback fontconfig automatique suffit pour les emojis |
+| PDF régénéré + vérifié visuellement | 72 pages, 5,88 Mo — commit `93ad97a`, script réutilisable `pdf/clone/generate_pdf.py` |
+
+**Leçon retenue :** ne jamais lister une police emoji explicitement dans la `font-family` du
+corps de texte avec WeasyPrint — elle peut capturer des caractères non-emoji (chiffres) si
+le moteur de fallback la priorise mal.
+
+---
+
 ## 2026-06-22 — Vault RAG Micron 1100 mis en service + convention PDF clarifiée — commit `69a55f7` wiki
 
 **Résultat :** SSD Micron 1100 256 Go formaté ext4 et monté sur `/mnt/vault_rag` pour

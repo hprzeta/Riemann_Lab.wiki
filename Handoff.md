@@ -55,6 +55,19 @@ revérifier avec `-p` ou `wipefs` avant de s'inquiéter.
 **Tâche terminée.** Vault RAG disponible sur `/mnt/vault_rag`, prêt pour l'installation
 de ChromaDB/LlamaIndex (Objectif 2 — agent IA autonome).
 
+**Suite (même soirée) — correction du rapport de clonage + régénération PDF :** un prompt
+externe avait mal attribué la configuration du vault RAG au « Samsung 500 Go » (disque réel
+= clone Kali bootable, sans rapport). Corrigé dans `pdf/clone/rapport_clonage_zeta.md`
+(branche `Riemann_Lab_IA`, commit `a6a6cda`) : tableau §2 + nouvelle section **§11 Phase F**
+documentant le vrai disque (Micron 1100). PDF régénéré (commit `93ad97a`) via **WeasyPrint,
+désormais installé dans `zeta_env`** (`pip install weasyprint markdown`).
+
+⚠️ **Piège WeasyPrint découvert :** la pile CSS `font-family: "DejaVu Sans", "Noto Color
+Emoji", sans-serif` sur le `body` fait disparaître **tous les chiffres** du document rendu
+(Noto Color Emoji avale les glyphes numériques). Ne jamais lister une police emoji explicite
+dans la `font-family` du texte courant — laisser le fallback fontconfig automatique gérer les
+emojis. Script de génération réutilisable : `pdf/clone/generate_pdf.py` (CSS correct inclus).
+
 ---
 
 ## 📍 REPRENDRE ICI
