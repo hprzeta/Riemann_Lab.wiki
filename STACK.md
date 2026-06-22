@@ -78,6 +78,27 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 > capacité). Retourné au vendeur / mis au rebut. **Ne jamais réintégrer ce
 > disque au projet.**
 
+### Stockage — vault RAG (Objectif 2)
+
+> **SSD Micron 1100 256 Go (`Micron_1100_MTFDDAK256TBN`, S/N `1702155DE7AA`)
+> — EN SERVICE depuis le 22 juin 2026.** Disque de remplacement après le rejet
+> du SSD 3,8 To ci-dessus (modèle différent, capacité réelle confirmée :
+> 256 GB / 238,47 GiB). SMART : `PASSED`, 89 % lifetime remaining, 1991 h
+> d'usage, 1002 cycles d'allumage — usure normale (occasion).
+> ⚠️ Anomalie mineure non bloquante : liaison SATA négociée à 1,5 Gb/s
+> (max 6,0 Gb/s) + 2 erreurs CRC UDMA, probablement câble/port — à surveiller.
+
+| Élément | Valeur |
+|---|---|
+| Device | `/dev/sdb1` (partition unique, GPT, pleine disque) |
+| Filesystem | ext4 — `mkfs.ext4 -i 8192 -m 1 -L vault_rag` |
+| UUID | `9476fad5-8512-4e0d-8cd4-50c9acae01c2` |
+| Point de montage | `/mnt/vault_rag` (`fstab` : `defaults,noatime`) |
+| Propriétaire | `riemann:riemann` |
+| Arborescence | `chromadb/` · `corpus/` · `llamaindex_cache/` · `agent_logs/` |
+| Usage | Vault RAG/ChromaDB — Objectif 2 (agent IA autonome de recherche) |
+| Mise en service | 22 juin 2026 |
+
 ### Cluster Zeta — toutes les machines
 
 | Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau | Rôle |

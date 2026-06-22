@@ -28,27 +28,32 @@ BitLocker, RE) à effacer complètement et reformater en ext4 pleine disque.
   2 erreurs CRC UDMA → probablement câble/port, à vérifier si possible mais n'empêche pas
   la suite des opérations
 
-**Phase 2 — effacement + reformatage : EN COURS.** Chaque commande `sudo` destructive est
-affichée par Claude, validée explicitement par hprzeta, puis **exécutée par hprzeta
-lui-même dans son terminal** (le tool Bash de Claude Code n'a pas de TTY pour `sudo` dans
-ce contexte) ; le résultat est collé dans la conversation avant de passer à l'étape
-suivante.
+**Phase 2 — effacement + reformatage : ✅ TERMINÉE (22 juin 2026).** Chaque commande
+`sudo` destructive a été affichée par Claude, validée explicitement par hprzeta, puis
+**exécutée par hprzeta lui-même dans son terminal** (le tool Bash de Claude Code n'a pas
+de TTY pour `sudo` dans ce contexte) ; le résultat collé dans la conversation avant de
+passer à l'étape suivante.
 
 | Étape | Commande | État |
 |---|---|---|
 | 1. Démontage | (déjà démonté, vérifié via `lsblk -f`) | ✅ |
 | 2. Effacement signatures | `sudo wipefs -a /dev/sdb` | ✅ confirmé (GPT primaire + secours + PMBR effacés) |
-| 3. Table GPT propre | `sudo parted /dev/sdb mklabel gpt` | ✅ (silencieux, pas d'erreur) |
-| 4. Partition unique pleine disque | `sudo parted /dev/sdb mkpart primary ext4 0% 100%` | ⚠️ commande lancée mais **résultat de `lsblk /dev/sdb` jamais récupéré** — à reconfirmer en priorité à la reprise |
-| 5. Formatage ext4 | `sudo mkfs.ext4 [options]` (bytes-per-inode à discuter, usage petits fichiers ChromaDB) | ❌ pas fait |
-| 6. Montage + fstab | `/mnt/vault_rag`, récupérer UUID, ligne fstab `noatime` | ❌ pas fait |
-| 7. Permissions + arborescence | `chown riemann:riemann` + `mkdir {chromadb,corpus,llamaindex_cache,agent_logs}` | ❌ pas fait |
-| 8. STACK.md (wiki, branche `master`) | référence SSD + point de montage + usage + date de mise en service | ❌ pas fait |
+| 3. Table GPT propre | `sudo parted /dev/sdb mklabel gpt` | ✅ confirmé via `parted print` |
+| 4. Partition unique pleine disque | `sudo parted /dev/sdb mkpart primary ext4 0% 100%` | ✅ confirmé (`sdb1` visible dans `lsblk -f`) |
+| 5. Formatage ext4 | `sudo mkfs.ext4 -i 8192 -m 1 -L vault_rag /dev/sdb1` | ✅ UUID `9476fad5-8512-4e0d-8cd4-50c9acae01c2`, 31 260 672 inodes |
+| 6. Montage + fstab | `/mnt/vault_rag`, UUID, ligne fstab `defaults,noatime` | ✅ confirmé via `findmnt` (`rw,noatime`) |
+| 7. Permissions + arborescence | `chown riemann:riemann` + `mkdir {chromadb,corpus,llamaindex_cache,agent_logs}` | ✅ |
+| 8. STACK.md (wiki, branche `master`) | référence SSD + point de montage + usage + date de mise en service | ✅ section « Stockage — vault RAG (Objectif 2) » ajoutée |
 
-**Prochaine action immédiate à la reprise :** relancer `lsblk /dev/sdb` (ou
-`sudo parted /dev/sdb print`) pour confirmer que la partition `sdb1` existe bien avant de
-lancer `mkfs.ext4`. Si confirmé → discuter les paramètres `mkfs.ext4` puis poursuivre les
-étapes 5 à 8 ci-dessus dans l'ordre.
+**Point notable pendant la procédure :** `blkid /dev/sdb1` (sans option) a affiché à tort
+`TYPE="vfat"` après le formatage ext4 réussi — résidu d'un **cache blkid périmé**, pas un
+vrai problème. Confirmé propre par `wipefs /dev/sdb1` (signature unique : ext4) et
+`blkid -p /dev/sdb1` (sondage direct, sans cache) → `TYPE="ext4"`. Ne pas se fier à un
+`blkid` simple juste après un reformatage si le résultat semble incohérent — toujours
+revérifier avec `-p` ou `wipefs` avant de s'inquiéter.
+
+**Tâche terminée.** Vault RAG disponible sur `/mnt/vault_rag`, prêt pour l'installation
+de ChromaDB/LlamaIndex (Objectif 2 — agent IA autonome).
 
 ---
 
