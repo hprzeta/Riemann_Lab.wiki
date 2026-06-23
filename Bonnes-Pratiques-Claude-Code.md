@@ -844,4 +844,39 @@ lib.scan_zeros_arb.argtypes = (
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · ~820 lignes*
+## Maintenance périodique — tokens expirés / reconnexions (23 juin 2026)
+
+### Reconnexion Claude Code (`/login`)
+
+Quand la session Claude Code se déconnecte (token expiré), relancer l'authentification
+depuis le terminal :
+
+```
+/login
+```
+
+Choisir **Claude account with subscription**, puis ouvrir `platform.claude.com` dans le
+navigateur, récupérer le code affiché et le coller dans le terminal pour valider la
+reconnexion.
+
+> 💡 Comme pour `gh auth status` (Guide-Git-GitHub.md §23), si Claude Code répond de façon
+> anormale en début de session (erreurs d'auth, refus d'outil), vérifier d'abord l'état de
+> connexion via `/login` avant de chercher un autre bug.
+
+### Mise à jour des userPreferences (claude.ai)
+
+Les instructions personnalisées du compte web claude.ai (distinctes de `~/.claude/CLAUDE.md`,
+qui ne s'applique qu'à Claude Code) se gèrent depuis :
+
+```
+claude.ai → Settings → Général → Instructions pour Claude
+```
+
+Le 23 juin 2026, l'ancien prompt présent dans ce champ était devenu obsolète (référençait
+un contexte de session périmé) et a été remplacé par une version courte et à jour. À
+recontrôler périodiquement — ce champ n'est pas synchronisé avec `~/.claude/CLAUDE.md` et
+peut diverger silencieusement si l'un des deux est mis à jour sans l'autre.
+
+---
+
+*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · 23 juin 2026 (§ Maintenance périodique — tokens expirés) · 882 lignes*

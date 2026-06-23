@@ -596,4 +596,37 @@ remote:      https://github.com/hprzeta/Riemann_Lab/pull/new/ma-branche
 Ouvrir ce lien dans un navigateur et remplir le formulaire GitHub manuellement (titre, description, branche cible).
 
 ---
-*Guide-Git-GitHub.md · wiki racine · branche master · hprzeta · MAJ 2026-06-21 · 599 lignes*
+
+## 23. 🔄 Maintenance périodique — tokens expirés (23 juin 2026)
+
+### Symptôme
+
+`gh` refuse une opération (push, `gh pr create`, etc.) en signalant que le token est expiré
+ou invalide. Le token GitHub CLI a une durée de vie limitée et doit être renouvelé
+périodiquement — ce n'est pas une anomalie, c'est attendu.
+
+### Procédure de reconnexion
+
+```bash
+gh auth login
+```
+
+Répondre aux questions interactives (identique à la procédure §22) :
+1. `What account do you want to log into?` → **GitHub.com**
+2. `What is your preferred protocol for Git operations?` → **HTTPS**
+3. `How would you like to authenticate GitHub CLI?` → **Login with a web browser**
+
+Ouvrir l'URL affichée (`https://github.com/login/device`), entrer le code à 8 caractères,
+se connecter au compte `hprzeta`, puis **Authorize github**.
+
+Vérifier le résultat :
+```bash
+gh auth status
+```
+
+> 💡 **Réflexe avant toute session Git/GitHub :** si une commande `gh` échoue de façon
+> inattendue, vérifier d'abord `gh auth status` avant de chercher un autre bug — un token
+> expiré est la cause la plus fréquente et la plus rapide à corriger.
+
+---
+*Guide-Git-GitHub.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · 632 lignes*
