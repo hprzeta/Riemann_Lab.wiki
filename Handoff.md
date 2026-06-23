@@ -27,10 +27,10 @@ SMART overall **PASSED**, Reallocated/Pending/Uncorrectable = 0/0/0, 3 547 h d'u
 `/mnt/vault_rag`, pour que systemd ne bloque plus le boot si ce point de montage non
 critique est indisponible/lent à apparaître.
 
-⚠️ **Rapport source incomplet :** `Riemann_Lab.wiki/MAINTENANCE_2026-06-23.md` (commit
-`6f9e679`) s'arrête juste après l'annonce de la correction, sans citer la ligne `fstab`
-exacte ni de section de validation post-correctif (reboot test). À compléter si un doute
-réapparaît sur ce point de montage.
+✅ **Rapport complété** : `Riemann_Lab.wiki/MAINTENANCE_2026-06-23.md` cite désormais la
+ligne `fstab` exacte (`UUID=9476fad5-...  /mnt/vault_rag  ext4  defaults,noatime,nofail  0  2`,
+confirmée présente sur PC1). Reste à valider : un test de reboot complet n'a pas encore
+été effectué depuis l'ajout de `nofail`.
 
 ---
 
