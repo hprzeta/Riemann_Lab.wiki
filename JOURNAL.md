@@ -1255,5 +1255,39 @@ pour confirmer Turing COMPLET avec le STEP corrigé, avant d'envisager T=1 000 0
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-17 · ~1 200 lignes*
+## Session 2026-06-23 (matin) — Incident Emergency Mode résolu (fstab nofail)
+
+**Contexte :** maintenance préventive sur PC1 (`riemann@zeta-lab`) — écran **Emergency
+Mode** au démarrage Ubuntu, accompagné d'un bruit de disque inhabituel ; boot normal
+possible ensuite via Ctrl+D → login.
+
+**Symptômes observés :**
+| Symptôme | Description |
+|---|---|
+| Emergency Mode au boot | Ubuntu bascule en mode urgence avant le login |
+| Bruit disque | Son inhabituel pendant la phase de démarrage |
+| Boot normal ensuite | Ctrl+D → login normal, système fonctionnel |
+
+**Cause racine :** entrée `/etc/fstab` **bloquante** pour le SSD Micron 1100
+(`/mnt/vault_rag`, mis en service le 22/06) — systemd cherche l'UUID du SSD, time out,
+bascule en Emergency Mode. Le bruit de disque = HDD système `sda` en retry pendant ce
+timeout de montage (pas une défaillance du HDD).
+
+**Diagnostic disque système `sda` (Seagate BarraCuda ST1000LM035-1RK172, 1 To) :**
+- SMART overall : ✅ PASSED
+- Reallocated/Pending/Uncorrectable : ✅ 0 / 0 / 0
+- Power_On_Hours : 3 547 h (~148 jours) · Température : 37 °C
+- Self-test court : ✅ Completed without error
+
+**Correction appliquée :** ajout de l'option `nofail` à la ligne `/etc/fstab` du point de
+montage `/mnt/vault_rag`, pour éviter qu'un montage non critique bloque le boot.
+
+**Commit :** `6f9e679` (wiki, `MAINTENANCE_2026-06-23.md`) — rapport source incomplet
+(s'arrête juste après l'annonce du correctif, sans citer la ligne `fstab` exacte ni de
+validation post-correctif par reboot). Log complété ici à partir du rapport disponible ;
+à vérifier par un reboot test si le doute revient sur ce point de montage.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · ~1 290 lignes*
 

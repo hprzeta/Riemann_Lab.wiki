@@ -3,7 +3,34 @@
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
 > Mis à jour : **17 juin 2026 (nuit) — 2 bugs corrigés (dérive scan_arb.c + partitionnement T_MIN≠0), run #4 toujours INCOMPLET (5 manquants) — bug #2 (phase de grille) toujours non résolu**
-> + **22 juin 2026 — tâche système parallèle en cours** (SSD vault RAG, branche `Riemann_Lab_Test`) — voir section dédiée juste ci-dessous
+> + **22 juin 2026 — tâche système parallèle terminée** (SSD vault RAG, branche `Riemann_Lab_Test`)
+> + **23 juin 2026 — incident Emergency Mode résolu** (fstab bloquant sur PC1) — voir section dédiée juste ci-dessous
+
+---
+
+## ✅ Session du 23 juin 2026 — Incident Emergency Mode résolu (fstab nofail)
+
+**Contexte :** maintenance préventive sur PC1 (`riemann@zeta-lab`) suite à l'apparition d'un
+écran **Emergency Mode** au démarrage Ubuntu, accompagné d'un bruit de disque inhabituel.
+Boot normal possible ensuite via Ctrl+D → login.
+
+**Cause racine identifiée :** une entrée `/etc/fstab` **bloquante** pour le SSD Micron 1100
+(`/mnt/vault_rag`, mis en service le 22 juin) — systemd cherche l'UUID du SSD au boot, time
+out, puis bascule en Emergency Mode. Le bruit de disque = le HDD système `sda` qui retry
+pendant ce timeout de montage (pas un signe de défaillance du HDD lui-même).
+
+**Diagnostic disque système `sda` (Seagate BarraCuda ST1000LM035-1RK172, 1 To) — sain :**
+SMART overall **PASSED**, Reallocated/Pending/Uncorrectable = 0/0/0, 3 547 h d'usage
+(~148 jours), 37 °C, self-test court complété sans erreur. Le HDD n'est pas en cause.
+
+**Correction appliquée :** ajout de l'option `nofail` à la ligne `/etc/fstab` du SSD
+`/mnt/vault_rag`, pour que systemd ne bloque plus le boot si ce point de montage non
+critique est indisponible/lent à apparaître.
+
+⚠️ **Rapport source incomplet :** `Riemann_Lab.wiki/MAINTENANCE_2026-06-23.md` (commit
+`6f9e679`) s'arrête juste après l'annonce de la correction, sans citer la ligne `fstab`
+exacte ni de section de validation post-correctif (reboot test). À compléter si un doute
+réapparaît sur ce point de montage.
 
 ---
 
