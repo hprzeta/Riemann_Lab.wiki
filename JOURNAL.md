@@ -1354,5 +1354,102 @@ priorité : tâche 3 (`zeta_sync_pc2.sh`).
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · 1 358 lignes*
+## Session 2026-06-23 (soir — Claude Code) — Trou de couverture au pivot PC1/PC2 + marge STEP resserrée
+
+**Contexte :** reprise de la tâche dépriorisée du run #4 (5 manquants T=500000, voir session
+après-midi ci-dessus), à la demande explicite de hprzeta : « lever cette limite en
+distribuant sur PC1 et PC2 ». PC2 (`zeta-calc-second`, [IP_PC2]) joignable ce soir
+(alias SSH local manquant — `zeta-hp` pointe vers la même IP que l'ancien nom, ssh direct
+par IP fonctionne).
+
+### Investigation — skill `riemann-code-review` + relecture `Formules_zeta.md`/`Bibliotheques.md`
+
+Avant de relancer un calcul identique (qui aurait reproduit le même résultat 818409/818414,
+calcul déterministe), relecture ciblée des formules + du code C pour chercher des pistes non
+testées par les 3 méthodes post-hoc de l'après-midi. Deux pistes trouvées :
+
+**Piste A — trou de couverture structurel au pivot.** `scripts/zeta_distribute.py` lance PC1
+sur exactement `[14.0, T_PIVOT]` et PC2 sur exactement `[T_PIVOT, T_MAX]`, **sans overlap**,
+alors que `_partitionner_adaptatif()` (frontières internes entre workers d'une même machine)
+applique un `OVERLAP=0.5` explicite « pour couvrir les brackets sur les bords de segment ».
+Cette protection n'existe qu'en interne, jamais à la frontière PC1↔PC2. Mécaniquement, dans
+`scan_zeros_arb` (boucle `while t_min+(k+1)*step <= t_max`), PC1 s'arrête au dernier point de
+grille **≤ T_PIVOT** (jamais exactement T_PIVOT) et PC2 démarre **exactement à** T_PIVOT en
+ne regardant que vers l'avant : il existe donc une fenêtre aveugle de largeur < 1 STEP
+(~0,0044 à T=500000) **autour de T_PIVOT (~470124,8 pour le run #4)** qu'aucune des deux
+machines ne scanne jamais. Aucun des 4 candidats vérifiés l'après-midi (bisection N_exact)
+ne couvre cette zone précise.
+
+**Piste B (plus incertaine) — marge de sécurité STEP basée sur un point unique.** Le
+docstring de `_step_adaptatif()` (`compute_zeros_v13.py`, commit `30d05ee` du 17/06) admet
+lui-même un écart minimal mesuré de **0,01281 à T≈453540** (dans la plage du run #4) contre
+un STEP=0,010 de l'époque → marge **×1,28**, qualifiée de « **quasi-échec** » dans le code.
+La formule adaptative actuelle (κ=1,357) n'a été calibrée que sur **un seul point** (T=100000)
+puis extrapolée ×5 par une loi théorique N(T)^(-1/3), sans revalidation empirique à ce point
+de mesure à 453540.
+
+### Fix 1 — `OVERLAP_PIVOT=2.0` dans `zeta_distribute.py`
+
+PC1 étendu à `[14.0, T_PIVOT+2.0]`, PC2 étendu à `[T_PIVOT-2.0, T_MAX]` ; la déduplication
+existante (`fusionner_csv`, tolerance=0.01) absorbe le chevauchement (tolérance < écart
+minimal réel mesuré ~0,013, donc aucun risque de fusionner deux zéros distincts). Validé en
+`--dry-run` avant lancement.
+
+### Run #5 — overlap seul (MARGE_SECURITE=2.0 inchangée) : ❌ PIRE, 8 manquants
+
+Lancé 23/06 21:39:03, durée 41,55 min mur. **Fusion : 764898 (PC1) + 53514 (PC2) → 818406
+zéros uniques** (818412 bruts − 6 doublons dans la zone d'overlap, cohérent avec l'écart
+moyen mesuré ~0,56 à T≈470000 sur une fenêtre de 4,0 → ~7 zéros attendus en double — le
+mécanisme d'overlap/dédoublonnage fonctionne correctement). **Turing : ❌ INCOMPLET, 8
+manquants** (vs 5 sur le run #4 de référence) :
+
+| T | Calculés | Attendus | Delta |
+|---|---|---|---|
+| 62651,16 | 81840 | 81839 | −1 (surplus) |
+| 142387,60 | 204601 | 204601 | 0 |
+| 266310,16 | 409203 | 409204 | +1 |
+| 384797,81 | 613804 | 613810 | +6 |
+| 499999,67 | 818406 | 818414 | +8 |
+
+**Diagnostic de la régression :** comparaison des segments des 8 workers PC1 entre le run #4
+(référence, `logs/distribute_pc1_20260617_213126.log`) et ce run
+(`logs/distribute_pc1_20260623_213903.log`) — **toutes les frontières internes ont décalé**
+(ex. Worker 3/4 : 250489,1 → 250490,3 ; Worker 6/7 : 416310,3 → 416311,4), pas seulement la
+frontière du pivot (+2,0 voulu). Cause : `_partitionner_adaptatif()` recalcule **toutes** les
+coupures par recherche binaire sur N(T) en fonction du `T_MAX` passé à PC1 — modifier le
+pivot pour corriger le trou de couverture a changé ce `T_MAX`, donc fait glisser en cascade
+les 7 frontières internes de PC1 (et pareil côté PC2). Avec la marge STEP déjà fine par
+endroits (piste B, ×1,28 « quasi-échec »), certaines nouvelles positions de frontière se sont
+révélées plus défavorables que les précédentes. **Le fix du pivot (overlap) lui-même n'est
+pas remis en cause** — il a correctement absorbé sa propre zone de chevauchement — mais il a
+révélé que la marge STEP globale (piste B) est le facteur dominant, pas seulement le trou de
+pivot.
+
+### Fix 2 — `MARGE_SECURITE` 2.0 → 3.0 dans `_step_adaptatif()`
+
+```python
+MARGE_SECURITE = 3.0  # resserré le 23/06/2026 — voir docstring complet dans le fichier
+```
+STEP résultant à T=500000 : 0,00443 → 0,00295 (×1,5 plus fin). Fichier synchronisé sur PC2
+par `scp` direct (sync ciblée d'un seul fichier Python, **pas** via `zeta_sync_pc2.sh` — ce
+script reste non testé en conditions réelles, voir tâche 3 de l'après-midi) ; valeur vérifiée
+sur PC2 après transfert (`grep MARGE_SECURITE`).
+
+### Run #6 — overlap + MARGE×3 : lancé, **en cours au moment de cette note**
+
+Lancé 23/06 22:27:23, STEP=0,00304 (PC1) / 0,00295 (PC2), mêmes segments de workers que le
+run #5 (recalculés avec le nouveau STEP mais bornes T_MIN/T_MAX identiques). Estimation
+~46-48 min (le scan ne représentait que ~26 % du temps total mesuré sur le run #5 — l'essentiel
+du temps est l'affinage Illinois/Arb, indépendant du STEP). **Résultat non encore connu à la
+rédaction de cette note** — voir `Handoff.md` pour le statut à jour et le résultat dès
+disponible.
+
+### Note annexe — `zeta-progress`
+
+Alias déjà présent dans `~/.bashrc` (créé lors de la session du 17/06, `tmux attach -t
+zeta-progress`) — vérifié fonctionnel ce soir, pas recréé.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · 1 455 lignes*
 

@@ -312,16 +312,29 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 
 | Version | Temps | Zéros | Statut | Commit |
 |---|---|---|---|---|
-| **v13 distribué PC1+PC2 — run #4 (RÉFÉRENCE OFFICIELLE)** | **35.36 min mur** | **818 409 / 818 414 (99,9994 %)** | **Turing INCOMPLET (5 manquants) — accepté comme limitation connue, voir Handoff.md 23/06** | `8f755eb` |
+| v13 distribué PC1+PC2 — run #4 (ancienne référence) | 35.36 min mur | 818 409 / 818 414 (99,9994 %) | Turing INCOMPLET (5 manquants) | `8f755eb` |
+| v13 distribué + `OVERLAP_PIVOT=2.0` seul — run #5 | 41.55 min mur | 818 406 / 818 414 | ❌ Turing INCOMPLET (**8 manquants — pire**) | (non commité) |
+| v13 distribué + overlap + `MARGE_SECURITE=3.0` — run #6 | en cours (lancé 22:27:23) | — | **⏳ EN COURS** | (non commité) |
 
-> **5 manquants non localisables.** 3 méthodes de localisation post-hoc testées le 23 juin
-> 2026 (analyse statistique des écarts, scan à phase de grille décalée, bisection N_exact) —
-> toutes négatives ou faux positifs. Le déficit est réel (stable sur plusieurs précisions de
-> calcul à T_max) mais structurellement invisible dans les données déjà calculées. Cause
-> probable : rejet silencieux de bracket dans `illinois_refine_arb` ou limite de précision
-> `Z_double` C0+C1 — pas un problème de phase de grille de scan. Détail complet : `JOURNAL.md`
-> session 2026-06-23. **Pas de re-run prévu** (calcul déterministe, même résultat garanti) —
-> nécessiterait une instrumentation du pipeline C pour aller plus loin.
+> **23/06 soir — tentative de levée de la limitation (5 manquants), en cours.** Diagnostic
+> initial (après-midi, 3 méthodes post-hoc — voir ancienne note ci-dessous) jugé épuisé ;
+> relecture de `Formules_zeta.md`/`Bibliotheques.md` + skill `riemann-code-review` a fait
+> remonter 2 pistes neuves : (A) `zeta_distribute.py` n'avait **aucun overlap** à la
+> frontière PC1/PC2 (contrairement à l'overlap interne `OVERLAP=0.5` entre workers d'une
+> même machine) → trou de couverture structurel de largeur < 1 STEP autour de T_PIVOT ;
+> (B) le docstring de `_step_adaptatif()` documente lui-même une marge mesurée
+> « quasi-échec ×1,28 » à T≈453540, calibrée sur un seul point (T=100000). Fix A
+> (`OVERLAP_PIVOT=2.0`) appliqué seul → **régression à 8 manquants** (run #5) : changer le
+> pivot a fait glisser en cascade toutes les frontières internes des 8 workers PC1 (et PC2)
+> via `_partitionner_adaptatif()` (recherche binaire sur N(T) recalculée entièrement), et la
+> marge STEP déjà fine (piste B) a rendu certaines nouvelles positions plus défavorables.
+> L'overlap lui-même fonctionne correctement (dédoublonnage vérifié). Fix B
+> (`MARGE_SECURITE` 2.0→3.0, STEP ×1,5 plus fin) appliqué en plus, run #6 relancé — résultat
+> à venir. Détail complet : `JOURNAL.md` session « 2026-06-23 (soir — Claude Code) ».
+>
+> **Historique (ancien diagnostic, après-midi 23/06) :** 3 méthodes de localisation post-hoc
+> sur le run #4 (analyse statistique des écarts, scan à phase de grille décalée, bisection
+> N_exact) — toutes négatives ou faux positifs sur les 5 manquants d'alors.
 
 ### Infrastructure — zeta_turbo
 
@@ -330,6 +343,7 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | `zeta_turbo_on.sh` | — | ✅ fonctionnel | sudoers `/etc/sudoers.d/zeta_turbo` installé 2026-06-12 · gain mesuré : 26.6 min T=100k |
 | `zeta_turbo_off.sh` | — | ✅ fonctionnel | restauration CPU governor + swappiness + services |
 | `zeta_run.sh` | `33205f2` | ✅ mis à jour | pointe sur `compute_zeros_v12.py` depuis 2026-06-13 (était v4_1) |
+| `zeta_sync_pc2.sh` | `23a79b7` | ⚠️ créé, non testé | rsync sources Python+C vers PC2 + recompile `scan_arb.so`/`illinois_mpfr.so`/`illinois_arb.so` (détection auto `libflint-arb` système via `ldconfig`) — à valider, PC2 injoignable le 23/06 |
 
 > **Découverte v7 :** réduire $N_\text{termes}/4$ invalide les signes Z_rs (faux zéros).
 > Le vrai levier : `prec_fast = 64 bits` → 1 limbe mpfr → SIMD AVX2 automatique.
@@ -344,4 +358,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · **16 juin 2026 — renommage hostnames : zeta-calc-second, zeta-backup, zeta-secure** · **21 juin 2026 — SSD 3.8 To externe REJETÉ (f3probe : 0 byte utilisable, disque défectueux/frauduleux)** · **23 juin 2026 — T=500000 run #4 accepté comme référence officielle (818409/818414, 99,9994 %)** · STACK.md · 347 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · **16 juin 2026 — renommage hostnames : zeta-calc-second, zeta-backup, zeta-secure** · **21 juin 2026 — SSD 3.8 To externe REJETÉ (f3probe : 0 byte utilisable, disque défectueux/frauduleux)** · **23 juin 2026 — T=500000 run #4 accepté comme référence officielle (818409/818414, 99,9994 %)** · **23 juin 2026 — zeta_sync_pc2.sh créé (`23a79b7`), non testé (PC2 injoignable)** · **23 juin 2026 soir — tentative de levée des 5 manquants : `OVERLAP_PIVOT` (régression à 8) + `MARGE_SECURITE`×3, run #6 en cours** · STACK.md · 361 lignes*
