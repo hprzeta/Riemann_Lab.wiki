@@ -1,11 +1,11 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-16
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-23
 
 # 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
 > Réseau local domestique · 4 machines Ubuntu/Debian/OpenBSD
 > Interconnexion SSH sans mot de passe · PC4 = bastion WireGuard accès externe IPv6
-> **Statut : MONITOR 4/4 ✅ + TMUX CLUSTER ✅ — 16 juin 2026**
+> **Statut : MONITOR 4/4 ✅ + TMUX CLUSTER ✅ + ACCÈS DISTANT PC1 VALIDÉ ✅ — 23 juin 2026**
 
 ---
 
@@ -471,6 +471,40 @@ PublicKey = [CLE_PUB_TEL]
 AllowedIPs = [WG_TEL]/32
 ```
 
+### Correction PC1 — accès distant validé (2026-06-23)
+
+> Config PC1 créée le 14/06 mais jamais testée hors LAN : deux erreurs bloquaient
+> l'accès complet au cluster depuis l'extérieur (ex. Paris/Free, hors du LAN SFR de PC4).
+
+| Champ `wg0.conf` (PC1) | Avant (cassé) | Après (corrigé) |
+|---|---|---|
+| `Endpoint` | `[IP_PC4]:51820` (IP LAN — injoignable hors réseau SFR) | `[DDNS_PC4]:51820` |
+| `AllowedIPs` | `[WG_PC4]/32` (route uniquement PC4) | `[RESEAU_WG], [LAN]` (route tout le LAN via le tunnel) |
+
+```bash
+# Correctifs appliqués sur PC1
+sudo cp /etc/wireguard/wg0.conf /etc/wireguard/wg0.conf.bak
+sudo sed -i 's|Endpoint = [IP_PC4]:51820|Endpoint = [DDNS_PC4]:51820|' /etc/wireguard/wg0.conf
+sudo sed -i 's|AllowedIPs = [WG_PC4]/32|AllowedIPs = [RESEAU_WG], [LAN]|' /etc/wireguard/wg0.conf
+sudo wg-quick up wg0
+sudo systemctl enable wg-quick@wg0   # persistance au démarrage
+```
+
+**Validation depuis PC1, hors LAN SFR (Paris/Free, 2026-06-23) :**
+
+| Cible | Résultat |
+|---|---|
+| `ping [WG_PC4]` (PC4 tunnel) | ✅ 0 % perte, 13 ms |
+| `ping [IP_PC2]` (PC2 via PC4) | ✅ 0 % perte, 11 ms |
+| `ping [IP_PC3]` (PC3 via PC4) | ✅ 0 % perte, 15 ms |
+| `ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2]` | ✅ connexion OK |
+
+> Le routage IPv4 LAN via le tunnel (point resté « reporté » pour le téléphone, voir
+> tableau ci-dessus) fonctionnait déjà côté PC4 (`net.inet.ip.forwarding` actif) —
+> aucune modification nécessaire côté PC4 pour ce test.
+> PC1 est donc maintenant un client WireGuard pleinement opérationnel, accessible
+> à distance (4G, autre box) avec accès complet au LAN [LAN].
+
 ---
 
 ## 13. Configuration pf (PC4) — règles critiques IPv6
@@ -666,6 +700,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-16 (monitor 4/4 + tmux cluster)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-23 (accès distant PC1 validé hors LAN)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-16 · ~640 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · ~670 lignes*
