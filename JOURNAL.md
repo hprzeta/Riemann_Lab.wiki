@@ -1435,14 +1435,91 @@ par `scp` direct (sync ciblée d'un seul fichier Python, **pas** via `zeta_sync_
 script reste non testé en conditions réelles, voir tâche 3 de l'après-midi) ; valeur vérifiée
 sur PC2 après transfert (`grep MARGE_SECURITE`).
 
-### Run #6 — overlap + MARGE×3 : lancé, **en cours au moment de cette note**
+### Run #6 — overlap (Option A) + MARGE×3 : ❌ 6 manquants
 
-Lancé 23/06 22:27:23, STEP=0,00304 (PC1) / 0,00295 (PC2), mêmes segments de workers que le
-run #5 (recalculés avec le nouveau STEP mais bornes T_MIN/T_MAX identiques). Estimation
-~46-48 min (le scan ne représentait que ~26 % du temps total mesuré sur le run #5 — l'essentiel
-du temps est l'affinage Illinois/Arb, indépendant du STEP). **Résultat non encore connu à la
-rédaction de cette note** — voir `Handoff.md` pour le statut à jour et le résultat dès
-disponible.
+Lancé 23/06 22:27:23, terminé 23:13:11 (45,34 min mur), STEP=0,00304 (PC1) / 0,00295 (PC2),
+**mêmes segments de workers que le run #5** (confirmé par diff direct des logs — la
+partition ne dépend que de T_MIN/T_MAX/N_WORKERS, jamais du STEP). Fusion :
+764900 (PC1) + 53514 (PC2) → 818408 zéros uniques. **Turing : ❌ INCOMPLET, 6 manquants**
+(818408/818414) :
+
+| T | Calculés | Attendus | Delta |
+|---|---|---|---|
+| 62651,16 | 81840 | 81839 | −1 (surplus) |
+| 142387,98 | 204602 | 204600 | −2 (surplus) |
+| 266310,16 | 409204 | 409204 | 0 |
+| 384797,81 | 613806 | 613810 | +4 |
+| 499999,67 | 818408 | 818414 | +6 |
+
+**Interprétation :** à phase de grille strictement identique (run #5 = run #6), resserrer la
+marge (2.0→3.0) fait baisser 8→6 manquants — le mécanisme « deux zéros dans le même pas STEP »
+répond positivement à un STEP plus fin. Mais run #6 (marge 3.0, phase décalée) reste pire que
+run #4 (marge 2.0, phase originale) : **5 < 6**, alors même que la marge nominale de #6 est
+plus grande. Conclusion à ce stade : la position exacte des frontières (la « phase » de la
+grille d'échantillonnage) compte au moins autant que la taille brute de la marge.
+
+### Option B (24/06, après minuit) — overlap appliqué *après* le partitionnement
+
+Hypothèse testée : si on évite de perturber les frontières internes des workers (en gardant
+`T_PIVOT` exact, identique au run #4, au lieu de l'étendre de ±2,0 *avant* de le passer à
+`_partitionner_adaptatif()`), et qu'on comble le trou de couverture structurel par un **3e
+calcul séparé**, minuscule, qui ne scanne que la fenêtre
+`[T_PIVOT-2,0, T_PIVOT+2,0]` (~7 zéros attendus), alors PC1 et PC2 retrouvent exactement la
+phase de grille du run #4, et seul ce petit supplément ajoute la correction du trou de pivot.
+
+**Implémentation** (`scripts/zeta_distribute.py`) : `lancer_pc1`/`lancer_pc2` reçoivent à
+nouveau `T_PIVOT` exact (pas `T_PIVOT±OVERLAP_PIVOT`) ; nouvelle fonction
+`lancer_pivot_supplement()` lance `compute_zeros_v13.py --t-min T_PIVOT-2 --t-max T_PIVOT+2`
+en local, séquentiellement après PC1+PC2 (avant `zeta_turbo_off.sh`) ; `fusionner_csv()`
+généralisée pour accepter une liste de N CSVs (3 dans ce cas) au lieu de 2 fixes. Validé en
+`--dry-run` : PC1 `[14.0, 470124.76]`, PC2 `[470124.76, 500000]` — bornes identiques (à
+0,01 près) au run #4.
+
+### Run #7 — Option B (frontières originales + supplément pivot), MARGE toujours à 3.0
+
+Lancé 24/06 00:23:46, terminé 01:07:19 (43,36 min mur, dont 42,58 min PC1+PC2 + le
+supplément pivot rapide). PC1 a trouvé **764893** zéros — quasiment identique au run #4
+(764897), confirmant que les frontières sont bien restaurées à l'identique. Fusion :
+764893 (PC1) + 53512 (PC2) + 6 (pivot) → 818405 zéros uniques. **Turing : ❌ INCOMPLET,
+9 manquants** — **pire que tous les runs précédents** :
+
+| T | Calculés | Attendus | Delta |
+|---|---|---|---|
+| 62651,16 | 81840 | 81839 | −1 (surplus) |
+| 142387,60 | 204601 | 204601 | 0 |
+| 266309,19 | 409202 | 409202 | 0 |
+| 384796,47 | 613803 | 613807 | +4 |
+| 499999,67 | 818405 | 818414 | +9 |
+
+**Diagnostic :** avec des frontières quasi identiques au run #4 (PC1 764893 vs 764897 — écart
+de 4 seulement), la seule variable restante est `MARGE_SECURITE` (3.0 ici, 2.0 dans le run #4).
+**Le résultat est pire avec la marge plus large** (9 > 5) — ce qui invalide l'hypothèse
+« plus de marge = plus sûr » : `STEP` n'est pas un paramètre monotone. Chaque valeur de STEP
+définit une grille de points d'échantillonnage entièrement différente, et qu'une paire de
+zéros proches tombe dans le même pas dépend de la **phase exacte** de cette grille relative à
+la position réelle des zéros, pas seulement de sa taille. Sur 4 runs (2 jeux de frontières ×
+2 marges), **aucune combinaison testée ne bat le run #4 d'origine** (5 manquants) :
+
+| Run | Frontières | MARGE_SECURITE | Manquants |
+|---|---|---|---|
+| #4 (référence) | originales | 2.0 | **5** |
+| #5 | décalées (Option A) | 2.0 | 8 |
+| #6 | décalées (Option A) | 3.0 | 6 |
+| #7 | originales (Option B) | 3.0 | 9 |
+
+### Décision (hprzeta, 24/06) — arrêt du tâtonnement, run #4 confirmé comme référence
+
+Continuer à ajuster `MARGE_SECURITE` à l'aveugle revient à une recherche sans garantie de
+convergence (4 essais, aucune amélioration sur la référence). **Décision : ne plus toucher
+`MARGE_SECURITE`/`OVERLAP_PIVOT` ce soir.** Le run #4 (818409/818414, 5 manquants, 17/06)
+reste la référence officielle du projet pour T=500000 (déjà actée le 23/06 après-midi — voir
+plus haut). L'amélioration de ce déficit est reportée : seule piste jugée fiable pour aller
+plus loin, instrumenter `scan_arb.c`/`illinois_refine_arb` pour logger directement les
+brackets rejetés lors d'un run réel, plutôt que deviner via des ajustements de STEP a priori.
+`scripts/zeta_distribute.py` (Option B, fonction `lancer_pivot_supplement` + `fusionner_csv`
+généralisée) et `compute_zeros_v13.py` (`MARGE_SECURITE=3.0`) restent dans l'arbre de travail
+sur `Riemann_Lab_C`, **non commités** — la valeur 3.0 n'étant pas validée comme une
+amélioration, elle ne doit pas être committée en l'état (à rediscuter avant toute publication).
 
 ### Note annexe — `zeta-progress`
 
@@ -1451,5 +1528,5 @@ zeta-progress`) — vérifié fonctionnel ce soir, pas recréé.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · 1 455 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-24 · 1 532 lignes*
 
