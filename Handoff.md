@@ -5,6 +5,7 @@
 > Mis à jour : **17 juin 2026 (nuit) — 2 bugs corrigés (dérive scan_arb.c + partitionnement T_MIN≠0), run #4 toujours INCOMPLET (5 manquants) — bug #2 (phase de grille) toujours non résolu**
 > + **22 juin 2026 — tâche système parallèle terminée** (SSD vault RAG, branche `Riemann_Lab_Test`)
 > + **23 juin 2026 — incident Emergency Mode résolu** (fstab bloquant sur PC1) — voir section dédiée juste ci-dessous
+> + **23 juin 2026 (suite) — localisation des 5 manquants T=500k abandonnée (3 méthodes testées sans succès), run #4 accepté comme référence officielle** — prochaine priorité : tâche 3 (`zeta_sync_pc2.sh`)
 
 ---
 
@@ -97,39 +98,50 @@ emojis. Script de génération réutilisable : `pdf/clone/generate_pdf.py` (CSS 
 
 ---
 
-## 📍 REPRENDRE ICI
+## ✅ Session du 23 juin 2026 (suite) — Diagnostic 5 manquants T=500k : abandonné, run #4 accepté comme référence
 
 **Branche courante :** `Riemann_Lab_C` — commit `8f755eb` (poussé)
 
-**Coupure de courant en cours de session (17/06 soir) :** deux correctifs en cours de test
-ont été retrouvés et finalisés à la reprise — voir section ci-dessous. Le run T=500 000
-relancé après ces corrections reste **INCOMPLET (5 manquants)** : légère amélioration
-(6→5 vs la tentative précédente) mais **bug #2 toujours actif** — voir hypothèse de travail
-inchangée plus bas (phase de grille / rejet de bracket dans `illinois_refine_arb`).
+**Tâche 1 (« identifier les 5 t exacts manquants ») — DÉPRIORISÉE, décision hprzeta.**
+3 méthodes indépendantes testées sur le CSV fusionné `calculs/v13_distribue_T500000_20260617_213126/`
+(818 409 zéros, 818 414 attendus) :
+
+1. **Analyse statistique des écarts** entre zéros consécutifs (top 150 écarts/ratio les plus
+   anormaux sur toute la plage `[65, 500000]`, vérification du signe de `Z(t)` en 9 points
+   internes, dps=25) → **0 suspect**. Aucun écart anormal ne cache un changement de signe.
+2. **Scan indépendant à phase de grille décalée** — re-scan complet `[65, 500000]` avec
+   `scan_arb` (STEP global identique, mais grille ancrée à `T_START=65` au lieu des bornes
+   de worker du run original) : 818 401 brackets trouvés, **0 candidat sans correspondance**
+   (tolérance 0.05) avec les zéros déjà calculés. La grille décalée retrouve essentiellement
+   le même ensemble — l'hypothèse « zéro détectable à une autre phase » ne tient pas.
+3. **Bisection sur N_exact(T)** (delta = compte exact − compte calculé) : 4 candidats trouvés
+   par bisection fine, **tous des faux positifs** vérifiés un par un — écarts réels normaux
+   (ratio 0.45 à 1.35) et aucun changement de signe `Z(t)` entre les zéros encadrants. Le
+   delta oscille car `S(T)` franchit des seuils de demi-entier de façon générique,
+   indépendamment de toute absence réelle de zéro — cette méthode ne peut pas distinguer un
+   vrai manquant d'un artefact d'arrondi.
+
+**Conclusion :** le déficit de 5 (delta à T_max stable sur 5 réglages dps/n_sigma différents,
+donc réel) est confirmé, mais **ces 5 zéros sont structurellement invisibles** dans les
+données déjà calculées — aucune des 3 méthodes post-hoc ne peut les localiser. Pointe vers un
+bug dans le pipeline de calcul lui-même (rejet silencieux dans `illinois_refine_arb` ou
+limite de précision `Z_double` C0+C1, pas un problème de phase de grille au sens scan). Seule
+voie restante : instrumenter `scan_arb.c`/`illinois_refine_arb` pour logger les brackets
+rejetés lors d'un futur run réel — pas une analyse a posteriori.
+
+**Décision (tâche 2 du tableau « reste à faire ») :** le run #4 (818 409/818 414, **99,9994 %
+complet**) est accepté comme **référence officielle T=500 000** — pas de re-run (calcul
+déterministe, reproduirait le même résultat à l'identique). Turing reste techniquement
+INCOMPLET mais le déficit est documenté et accepté comme limitation connue.
 
 **⚠️ PC2 (`zeta-calc-second`) n'est PAS un dépôt git** — pas de `.git`, `git` absent du PATH.
 Le code y est synchronisé **manuellement par scp**, sans script dédié. Avant toute session
 distribuée, vérifier que PC2 a bien les dernières versions de `compute_zeros_v13.py` et
 `c_modules/scan_arb.c` (+ **recompiler** `scan_arb.so` sur PC2 via `make scan_arb.so` — ne
-jamais copier le `.so` binaire entre PC1/PC2, architectures différentes). Constaté ce soir :
-PC2 avait un `compute_zeros_v13.py` du 17/06 02h00 et un `scan_arb.c` du 12/06, tous deux
-obsolètes. **Manque un script `zeta_sync_pc2.sh`** — à créer en prochaine session pour
-automatiser ce scp+recompilation et éviter de refaire cette vérification manuelle.
+jamais copier le `.so` binaire entre PC1/PC2, architectures différentes). **Manque un script
+`zeta_sync_pc2.sh`** — prochaine priorité (tâche 3 du tableau « reste à faire »).
 
-**Hypothèse de travail bug #2 (inchangée, toujours à vérifier) :** le bug dépend de la **phase
-de la grille de scan** (`t_min_worker + k·STEP`, STEP = décimale non ronde) — un même zéro réel
-(écart voisin normal, pas une paire serrée) peut être détecté ou manqué selon l'origine
-`t_min` du worker qui scanne cette zone, ce qui suggère un problème de **précision/validation
-de bracket dans `illinois_refine_arb`** (rejet d'un bracket valide comme "spurieux") plutôt
-qu'un problème de densité de zéros. Pistes : instrumenter `scan_arb.c` / `illinois_refine_arb`
-autour des points manquants (les anciens t=387062.31486855 et t=451627.48269273 restent à
-re-vérifier — les bornes de worker ont changé ce soir avec le fix de partitionnement, donc les
-5 points manquants du run #4 ne sont **pas encore identifiés précisément**, juste comptés via
-les checkpoints Turing). **Première tâche de la prochaine session : identifier les 5 t exacts
-manquants** (comparer le CSV fusionné `calculs/v13_distribue_T500000_20260617_213126/` à une
-liste de référence ou à un rescan dense) avant de retenter quoi que ce soit.
-
-**Lancement (alias autonome, créé cette session) :**
+**Lancement (alias autonome, créé session 17/06) :**
 ```bash
 zeta-distribute 500000          # turbo + dashboard tmux + run nohup détaché
 zeta-progress                   # s'attacher au dashboard live

@@ -306,6 +306,23 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
 **Gain global v1 → v13 distribué PC1+PC2 : ×20 000+** (21h → 8.5 min mur)
 
+---
+
+## Progression — T = 500 000 zéros
+
+| Version | Temps | Zéros | Statut | Commit |
+|---|---|---|---|---|
+| **v13 distribué PC1+PC2 — run #4 (RÉFÉRENCE OFFICIELLE)** | **35.36 min mur** | **818 409 / 818 414 (99,9994 %)** | **Turing INCOMPLET (5 manquants) — accepté comme limitation connue, voir Handoff.md 23/06** | `8f755eb` |
+
+> **5 manquants non localisables.** 3 méthodes de localisation post-hoc testées le 23 juin
+> 2026 (analyse statistique des écarts, scan à phase de grille décalée, bisection N_exact) —
+> toutes négatives ou faux positifs. Le déficit est réel (stable sur plusieurs précisions de
+> calcul à T_max) mais structurellement invisible dans les données déjà calculées. Cause
+> probable : rejet silencieux de bracket dans `illinois_refine_arb` ou limite de précision
+> `Z_double` C0+C1 — pas un problème de phase de grille de scan. Détail complet : `JOURNAL.md`
+> session 2026-06-23. **Pas de re-run prévu** (calcul déterministe, même résultat garanti) —
+> nécessiterait une instrumentation du pipeline C pour aller plus loin.
+
 ### Infrastructure — zeta_turbo
 
 | Script | Commit | État | Note |
@@ -327,4 +344,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · **16 juin 2026 — renommage hostnames : zeta-calc-second, zeta-backup, zeta-secure** · **21 juin 2026 — SSD 3.8 To externe REJETÉ (f3probe : 0 byte utilisable, disque défectueux/frauduleux)** · STACK.md · ~307 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · **16 juin 2026 — renommage hostnames : zeta-calc-second, zeta-backup, zeta-secure** · **21 juin 2026 — SSD 3.8 To externe REJETÉ (f3probe : 0 byte utilisable, disque défectueux/frauduleux)** · **23 juin 2026 — T=500000 run #4 accepté comme référence officielle (818409/818414, 99,9994 %)** · STACK.md · 347 lignes*

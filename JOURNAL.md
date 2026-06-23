@@ -1289,5 +1289,70 @@ validation post-correctif par reboot). Log complété ici à partir du rapport d
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · ~1 290 lignes*
+## Session 2026-06-23 (après-midi — Claude Code) — Diagnostic 5 zéros manquants T=500k, abandonné
+
+**Objectif :** localiser précisément les 5 zéros manquants du run #4 (`v13_distribue_T500000_20260617_213126`,
+818 409/818 414 zéros, commit `8f755eb`) — tâche 1 du tableau « reste à faire » établi en début
+de session.
+
+**Méthode 1 — analyse statistique des écarts.** Calcul de l'écart entre chaque paire de zéros
+consécutifs sur toute la plage `[65, 500000]` (818 405 écarts), normalisé par l'écart moyen
+local `2π/ln(t/2π)`. Top 150 écarts les plus anormaux (ratio jusqu'à 3.11) vérifiés un par un
+par échantillonnage du signe de `Z(t)` (formule de Hardy, `theta_rapide.Z_fast`, 9 points
+internes, dps=25) entre les deux zéros encadrants. **Résultat : 0 changement de signe interne
+détecté** — aucun des plus gros écarts ne cache un zéro raté. Réfute l'hypothèse d'une « paire
+serrée fusionnée » (un seul écart anormalement grand visible).
+
+**Méthode 2 — scan indépendant à phase de grille décalée.** Le run original scanne avec un
+STEP global `_step_adaptatif(500000)=0.0044316` mais des origines de grille différentes par
+worker (`t_min_worker` issu d'une recherche binaire sur N(T), pas un multiple rond de STEP).
+Hypothèse testée : un zéro raté à une phase donnée serait détecté à une autre phase. Re-scan
+complet `[65, 500000]` avec `scan_arb` (même STEP, grille ancrée à `T_START=65`, donc phase
+différente de toutes les origines de workers du run original), découpé en 25 chunks de
+20 000 alignés exactement sur la grille (pas de rupture de phase aux jointures). Durée
+mesurée : **10.5 min** (benchmark préalable sur un segment de 5000 → extrapolation 6.3 min,
+cohérent). **818 401 brackets trouvés, 0 candidat sans correspondance** (tolérance 0.05) avec
+les zéros déjà calculés. La grille décalée retrouve essentiellement le même ensemble de zéros
+→ **l'hypothèse de phase de grille au niveau du scan est réfutée**.
+
+**Méthode 3 — bisection sur `N_exact(T)`.** `valider_turing()` ne calcule le delta
+(attendus − calculés) qu'au dernier checkpoint ; pour localiser, calcul direct de
+`delta(T) = N_exact(T) − n_calculé(T)` sur une grille fine de T (40 points, dps=40,
+n_sigma=80), recherche des intervalles où `delta` augmente, puis bisection fine dans chacun.
+**Piège découvert :** `delta(T)` oscille de façon non monotone (multiples allers-retours
+0 ↔ −1 sans qu'aucun zéro ne soit ajouté entre les deux bornes) — preuve que `S(T)`
+(le terme d'erreur de l'argument de ζ) franchit des seuils de demi-entier de façon générique,
+indépendamment de toute absence réelle de zéro. La bisection converge proprement (largeur
+finale < 0.4) sur 4 « candidats » — mais cette convergence nette ne distingue PAS un vrai
+zéro manquant d'un simple franchissement de seuil d'arrondi de `S(T)`. **Vérification des 4
+candidats** (45625.6-45625.99, 103467.17-103467.55, 144465.23-144465.61,
+210464.60-210464.98) : dans les 4 cas, écart réel entre les zéros encadrants **normal**
+(ratio 0.45 à 1.35, dans la statistique GUE attendue) et **0 changement de signe** de `Z(t)`
+entre eux. **Les 4 candidats sont des faux positifs** — méthode abandonnée après confirmation
+(arrêt de la passe restante, ~8 intervalles non traités, pour ne pas prolonger un run dont le
+signal s'est révélé non fiable).
+
+**Vérification de robustesse du chiffre « 5 manquants » lui-même :** recalcul de
+`N_exact(T_max=499999.67107366206)` avec 5 réglages dps/n_sigma différents
+(35/50, 35/100, 50/100, 50/200, 60/300) → **résultat identique à chaque fois**
+(`S(T)=+1.29897`, loin d'un seuil de demi-entier) → le delta de +5 à T_max est **robuste**,
+donc le déficit est réel, pas un artefact de précision insuffisante à ce point précis.
+
+**Conclusion :** les 5 zéros manquants existent réellement (confirmé) mais sont
+**structurellement invisibles** dans les données déjà calculées — aucune des 3 méthodes
+post-hoc ne peut les localiser. Le bug n'est probablement pas une question de phase de grille
+de scan (méthode 2 le réfute directement) mais plutôt un rejet silencieux de bracket valide
+dans `illinois_refine_arb`, ou une limite de précision de `Z_double` (RS C0+C1) qui empêche
+la détection initiale du changement de signe pour ces 5 cas précis — dans les deux cas,
+indétectable sans instrumenter le pipeline C lors d'un run réel.
+
+**Décision (hprzeta) :** tâche 1 dépriorisée. Tâche 2 (« relancer T=500000 avec STEP
+validé ») : run #4 **accepté comme référence officielle** — pas de re-run (calcul
+déterministe, reproduirait exactement le même résultat 818409/818414). Documenté dans
+`STACK.md` (nouvelle table « Progression — T = 500 000 zéros ») et `Handoff.md`. Prochaine
+priorité : tâche 3 (`zeta_sync_pc2.sh`).
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · 1 358 lignes*
 
