@@ -5,7 +5,114 @@
 > Mis à jour : **17 juin 2026 (nuit) — 2 bugs corrigés (dérive scan_arb.c + partitionnement T_MIN≠0), run #4 toujours INCOMPLET (5 manquants) — bug #2 (phase de grille) toujours non résolu**
 > + **22 juin 2026 — tâche système parallèle terminée** (SSD vault RAG, branche `Riemann_Lab_Test`)
 > + **23 juin 2026 — incident Emergency Mode résolu** (fstab bloquant sur PC1) — voir section dédiée juste ci-dessous
-> + **23 juin 2026 (suite) — localisation des 5 manquants T=500k abandonnée (3 méthodes testées sans succès), run #4 accepté comme référence officielle** — prochaine priorité : tâche 3 (`zeta_sync_pc2.sh`)
+> + **23 juin 2026 (suite) — localisation des 5 manquants T=500k abandonnée (3 méthodes testées sans succès), run #4 accepté comme référence officielle**
+> + **23 juin 2026 (suite 2) — `zeta_sync_pc2.sh` créé (commit `23a79b7`) — non testé, PC2 injoignable**
+> + **23-24 juin 2026 (soir/nuit) — 4 tentatives de levée des 5 manquants T=500k (#5 à #7), aucune ne bat le run #4 — arrêt du tâtonnement décidé par hprzeta, run #4 confirmé référence officielle**
+
+---
+
+## 📍 REPRENDRE ICI — Instrumentation brackets opérationnelle (26/06/2026)
+
+**Session du 26 juin 2026 — 2 tâches accomplies :**
+
+### Tâche 2 — `zeta_sync_pc2.sh` validé (PC2 accessible ✅)
+Fix : `ldconfig` absent du PATH SSH de PC2 → remplacé par `PATH=/sbin:/usr/sbin:$PATH ldconfig`.
+Les 3 `.so` compilent maintenant sans erreur sur PC2 :
+- `scan_arb.so` recompilé (26/06 14:29) ✅
+- `illinois_mpfr.so` à jour ✅
+- `illinois_arb.so` recompilé (26/06 14:49, libflint-arb.so.2 via ldconfig) ✅
+
+### Tâche 1 — Instrumentation brackets : `ZETA_DEBUG_BRACKETS` (commit `7914fa3`)
+
+**Pourquoi :** les 5 zéros manquants du run #4 (T=500000) sont structurellement
+invisibles en post-hoc. La seule voie est de logger directement pendant un run réel.
+
+**Ce qui a été ajouté :**
+- `scan_arb.c` : `scan_set_debug_log(path)` + `scan_close_debug_log()` — chaque
+  bracket `[a,b]` détecté écrit `BRACKET t_a t_b Z(a) Z(b)` dans le log
+- `illinois_arb.c` : `arb_set_debug_log(path)` + `arb_close_debug_log()` — 3 événements
+  loggés : `REJECT` (rejet silencieux fa·fb ≥ 0), `FALLBACK_ZRS` (Z_rs désaccord avec
+  fa/fb), `NEWTON_FINAL` (résidu Z final + delta Newton)
+- `scan_arb_wrapper.py` : `scan_enable_debug_log(path)` / `scan_disable_debug_log()`
+- `compute_zeros_v13.py` : activation via env var `ZETA_DEBUG_BRACKETS=<répertoire>`,
+  post-fork par worker, sans race condition (chaque worker-fork a sa propre copie mémoire)
+
+**Usage :**
+```bash
+# Activation : fichiers scan_wN.log + arb_wN.log dans le répertoire cible
+export ZETA_DEBUG_BRACKETS=logs/debug_brackets_T500k
+printf "500000\nO\n" | python src/calculs/optimisation/compute_zeros_v13.py
+# Ou via distribute (PC1+PC2) — à vérifier que l'env var passe bien au subprocess PC2
+
+# Analyser les rejets (REJECT = zéro potentiellement manqué)
+grep REJECT logs/debug_brackets_T500k/arb_w*.log
+grep FALLBACK_ZRS logs/debug_brackets_T500k/arb_w*.log
+```
+
+**Validé :** T=1000, Turing COMPLET, 16 fichiers log (scan_w0-7 + arb_w0-7), aucun REJECT.
+
+**Prochaine étape concrète :** lancer un run T=500000 (local PC1 seul, pas distribué)
+avec `ZETA_DEBUG_BRACKETS=logs/debug_brackets_T500k` et analyser les lignes REJECT/FALLBACK.
+Le run PC1 seul prend ~35 min (même durée que le run distribué — PC2 ne traite que 6,5% du
+total) et sera plus simple à instrumenter. À faire dès qu'on est prêt à investiguer.
+
+⚠️ **Note :** pour le run distribué (zeta_distribute.py), l'env var doit aussi être
+exportée côté PC2. Le script `zeta_distribute.py` ne le transmet pas encore — à ajouter
+si le run PC1 seul ne suffit pas pour localiser les 5 manquants.
+
+---
+
+## 📍 REPRENDRE ICI — Tâtonnement STEP/overlap T=500 000 arrêté, run #4 reste la référence
+
+**Décision (hprzeta, 24/06) :** après 4 runs de tâtonnement sans amélioration, **arrêt
+définitif pour ce soir**. Ne plus toucher `MARGE_SECURITE`/`OVERLAP_PIVOT` sans nouvelle
+piste. Le run #4 (818409/818414, 5 manquants, 17/06, commit `8f755eb`) reste la **référence
+officielle** du projet pour T=500000 — décision déjà actée le 23/06 après-midi, reconfirmée
+ce soir après les essais infructueux.
+
+**Branche courante :** `Riemann_Lab_C` — modifications **non commitées, à laisser en l'état**
+(ne pas committer, la valeur `MARGE_SECURITE=3.0` n'est pas une amélioration validée) :
+- `scripts/zeta_distribute.py` — Option B (`lancer_pivot_supplement()`, `fusionner_csv()`
+  généralisée à N CSVs)
+- `src/calculs/optimisation/compute_zeros_v13.py` — `MARGE_SECURITE` 2.0→3.0 (synchronisé
+  sur PC2 par `scp` direct, à resynchroniser si jamais revert)
+
+**Récapitulatif des 4 tentatives (détail complet : `JOURNAL.md` sessions 23/06 soir et
+24/06) :**
+
+| Run | Frontières workers | MARGE_SECURITE | Résultat |
+|---|---|---|---|
+| **#4 (référence officielle)** | originales | 2.0 | **5 manquants** |
+| #5 | décalées (Option A — overlap avant partitionnement) | 2.0 | 8 manquants — pire |
+| #6 | décalées (Option A) | 3.0 | 6 manquants — pire |
+| #7 | originales (Option B — overlap après partitionnement) | 3.0 | 9 manquants — pire que tout |
+
+**Pourquoi aucune piste n'a marché :**
+1. **Trou de couverture au pivot PC1/PC2** (réel, diagnostiqué) — `zeta_distribute.py`
+   n'avait aucun overlap à la frontière, contrairement à l'overlap interne `OVERLAP=0.5`
+   entre workers d'une même machine. Mais le corriger en amont (Option A, run #5) perturbe
+   en cascade les 7 autres frontières de chaque machine via `_partitionner_adaptatif()`
+   (recherche binaire sur N(T) recalculée entièrement avec le nouveau T_MAX) → régression.
+2. **Le corriger en aval (Option B, run #7)** restaure des frontières quasi identiques au
+   run #4 (vérifié : PC1 764893 zéros vs 764897, écart de 4 seulement) — mais le résultat
+   est tout de même pire (9 vs 5), parce que la seule variable encore différente
+   (`MARGE_SECURITE` 3.0 vs 2.0) suffit à changer la grille d'échantillonnage et donc quelles
+   paires de zéros proches sont détectées ou non.
+3. **Conclusion :** `STEP` n'est **pas un paramètre monotone** — resserrer la marge ne
+   garantit pas moins de manquants, parce que chaque valeur de STEP définit une grille
+   entièrement différente (pas un raffinement de la précédente), et la détection d'une paire
+   de zéros proches dépend de la phase exacte de cette grille, pas seulement de sa finesse.
+   Tâtonner cette valeur à l'aveugle n'a pas de garantie de convergence.
+
+**Prochaine action (si reprise un jour, pas de date prévue) :** instrumenter
+`scan_arb.c`/`illinois_refine_arb` pour logger directement les brackets détectés/rejetés lors
+d'un run réel sur T=500000 — seule voie qui permettrait de localiser les 5 manquants sans
+deviner. Nécessite de modifier le code C (ajout de logs dans le scan et l'affinage), pas
+juste ajuster des paramètres Python.
+
+**Aucune action requise avant la prochaine session** — le projet est dans un état stable
+(run #4 accepté, code expérimental non commité laissé en l'état pour référence si on reprend
+ce fil plus tard).
 
 ---
 
@@ -134,12 +241,20 @@ complet**) est accepté comme **référence officielle T=500 000** — pas de re
 déterministe, reproduirait le même résultat à l'identique). Turing reste techniquement
 INCOMPLET mais le déficit est documenté et accepté comme limitation connue.
 
-**⚠️ PC2 (`zeta-calc-second`) n'est PAS un dépôt git** — pas de `.git`, `git` absent du PATH.
-Le code y est synchronisé **manuellement par scp**, sans script dédié. Avant toute session
-distribuée, vérifier que PC2 a bien les dernières versions de `compute_zeros_v13.py` et
-`c_modules/scan_arb.c` (+ **recompiler** `scan_arb.so` sur PC2 via `make scan_arb.so` — ne
-jamais copier le `.so` binaire entre PC1/PC2, architectures différentes). **Manque un script
-`zeta_sync_pc2.sh`** — prochaine priorité (tâche 3 du tableau « reste à faire »).
+**✅ Tâche 3 — `zeta_sync_pc2.sh` créé (commit `23a79b7`, `Riemann_Lab_C`, poussé).**
+PC2 (`zeta-calc-second`) n'est PAS un dépôt git (pas de `.git`, `git` absent du PATH) ; le
+code y était synchronisé manuellement par scp, sans script dédié — source des versions
+obsolètes constatées le 17/06. Le script automatise : vérification connectivité → `rsync`
+des sources Python (`src/calculs/optimisation/*.py`) et C (`c_modules/*.c,*.h,Makefile`,
+**jamais les `.so`**, architectures différentes) → recompilation sur PC2 lui-même de
+`scan_arb.so`, `illinois_mpfr.so` et `illinois_arb.so` (ce dernier détecte automatiquement
+le chemin système `libflint-arb.so.2` via `ldconfig`, différent du chemin python-flint
+utilisé sur PC1).
+
+⚠️ **Non testé en conditions réelles** : PC2 ([IP_PC2]) injoignable au moment de
+l'écriture (« No route to host » — éteint ou hors réseau). **À valider à la prochaine
+connexion PC2** : lancer `scripts/zeta_sync_pc2.sh` et vérifier que les 3 `.so` compilent
+sans erreur (en particulier la détection `ldconfig` de `libflint-arb`).
 
 **Lancement (alias autonome, créé session 17/06) :**
 ```bash
@@ -448,4 +563,4 @@ URL : `https://hprzeta.github.io/Riemann_Lab/`
 
 ---
 
-*Handoff.md · 17 juin 2026 (nuit) · bugs dérive+partitionnement corrigés (commit `8f755eb`) · run #4 INCOMPLET (5 manquants, bug #2 phase de grille toujours actif) · prochaine : identifier les 5 t exacts manquants + créer zeta_sync_pc2.sh*
+*Handoff.md · 17 juin 2026 (nuit) · bugs dérive+partitionnement corrigés (commit `8f755eb`) · **23 juin 2026 — tâche 1 (5 manquants T=500k) dépriorisée, run #4 accepté comme référence officielle · tâche 3 (`zeta_sync_pc2.sh`) créée, non testée (PC2 injoignable)** · **23-24 juin 2026 — 4 runs de tâtonnement STEP/overlap (#5 à #7), aucun ne bat run #4, arrêt décidé** · 515 lignes*
