@@ -51,14 +51,20 @@ grep FALLBACK_ZRS logs/debug_brackets_T500k/arb_w*.log
 
 **Validé :** T=1000, Turing COMPLET, 16 fichiers log (scan_w0-7 + arb_w0-7), aucun REJECT.
 
-**Prochaine étape concrète :** lancer un run T=500000 (local PC1 seul, pas distribué)
-avec `ZETA_DEBUG_BRACKETS=logs/debug_brackets_T500k` et analyser les lignes REJECT/FALLBACK.
-Le run PC1 seul prend ~35 min (même durée que le run distribué — PC2 ne traite que 6,5% du
-total) et sera plus simple à instrumenter. À faire dès qu'on est prêt à investiguer.
+### ✅ Runs debug T=500k effectués (26/06/2026) — CONCLUSION DÉFINITIVE
 
-⚠️ **Note :** pour le run distribué (zeta_distribute.py), l'env var doit aussi être
-exportée côté PC2. Le script `zeta_distribute.py` ne le transmet pas encore — à ajouter
-si le run PC1 seul ne suffit pas pour localiser les 5 manquants.
+**Run debug #1 (MARGE=3.0) :** bug découvert — `max_brackets=100 000` figé causait une
+troncature silencieuse (102k zeros/worker > 100k) → 16 107 manquants, chaque scan_wN.log
+à exactement 100 000 lignes. Corrigé en commit `2b94b9f`.
+
+**Run debug #2 (MARGE=2.0, fix max_brackets, ~35 min) :** 818 406/818 414 zéros (8 manquants).
+LMFDB **20/20** ✅. Logs : **0 REJECT, 0 FALLBACK_ZRS** sur 818 406 appels illinois_refine_arb.
+Brackets scan : 818 406 lignes (= zeros calculés, pas de troncature).
+
+**Conclusion :** les N manquants sont **100 % des ratés du scan** Z_double — les deux points
+d'échantillonnage autour de ces zéros tombent du même côté de Z(t). L'affinage illinois_refine_arb
+est parfaitement fiable. La voie REJECT/FALLBACK est **définitivement éliminée**. 8 manquants
+ici (vs 5 dans run #4) car frontières workers différentes = phase de grille différente.
 
 ---
 

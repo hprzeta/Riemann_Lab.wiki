@@ -10,6 +10,39 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-26 — 15h58 — Instrumentation debug + 2 bugs corrigés + conclusion zéros manquants — commits 7914fa3, 2b94b9f
+
+### Tâches accomplies
+
+**1. `zeta_sync_pc2.sh` validé (PC2 accessible)**
+Fix : `ldconfig` absent du PATH SSH → `PATH=/sbin:/usr/sbin:$PATH ldconfig`.
+Les 3 `.so` compilent sans erreur sur PC2 (scan_arb.so, illinois_mpfr.so, illinois_arb.so).
+
+**2. Instrumentation ZETA_DEBUG_BRACKETS — commit `7914fa3`**
+- `scan_arb.c` : `scan_set_debug_log` — log chaque bracket BRACKET t_a t_b Z(a) Z(b)
+- `illinois_arb.c` : `arb_set_debug_log` — log REJECT, FALLBACK_ZRS, NEWTON_FINAL
+- `scan_arb_wrapper.py` : `scan_enable_debug_log` / `scan_disable_debug_log`
+- `compute_zeros_v13.py` : activation via `ZETA_DEBUG_BRACKETS=<répertoire>`, per-worker
+
+**3. Bug max_brackets découvert + corrigé — commit `2b94b9f`**
+Run debug #1 (MARGE=3.0) : 16 107 manquants. Chaque scan_wN.log = exactement 100 000 lignes.
+Cause : `max_brackets=100 000` figé alors que T=500k demande ~102 302 brackets/worker.
+Fix : `max_brackets = max(150_000, int((N(t_end) - N(t_start)) × 2))` calculé dans le worker.
+
+**4. Conclusion définitive sur les zéros manquants — run debug #2 (MARGE=2.0)**
+- 818 406 / 818 414 zéros (8 manquants), LMFDB 20/20 ✅
+- **0 REJECT, 0 FALLBACK_ZRS** sur 818 406 appels à illinois_refine_arb
+- Brackets scan : 818 406 lignes (pas de troncature)
+- **CONCLUSION : les manquants sont 100 % des ratés du scan Z_double (phase de grille)**
+  illinois_refine_arb est parfaitement fiable. La voie REJECT/FALLBACK est éliminée.
+  8 manquants ici vs 5 dans run #4 : frontières workers différentes = phase de grille différente.
+
+### Prochaine piste (si on veut éliminer les manquants)
+Scan adaptatif : détecter les extrema locaux de |Z(t)| proches de zéro pendant le scan,
+même sans changement de signe détecté. Nécessite de modifier scan_arb.c en profondeur.
+
+---
+
 ## 2026-06-22 (soir) — Correction rapport clonage (Micron vs Samsung) + WeasyPrint installé — commits `a6a6cda` · `93ad97a` (Riemann_Lab_IA)
 
 **Résultat :** `pdf/clone/rapport_clonage_zeta.md` corrigé (le vault RAG concerne le Micron
