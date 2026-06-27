@@ -8,6 +8,65 @@
 > + **23 juin 2026 (suite) — localisation des 5 manquants T=500k abandonnée (3 méthodes testées sans succès), run #4 accepté comme référence officielle**
 > + **23 juin 2026 (suite 2) — `zeta_sync_pc2.sh` créé (commit `23a79b7`) — non testé, PC2 injoignable**
 > + **23-24 juin 2026 (soir/nuit) — 4 tentatives de levée des 5 manquants T=500k (#5 à #7), aucune ne bat le run #4 — arrêt du tâtonnement décidé par hprzeta, run #4 confirmé référence officielle**
+> + **27 juin 2026 — rescan ciblé implémenté dans v13 + run T=5 000 000 lancé (~8.6h)**
+
+---
+
+## 📍 REPRENDRE ICI — Run T=5 000 000 EN COURS (27/06/2026)
+
+**Run lancé le 27/06/2026, durée estimée ~8.6h (fin estimée : 28/06 matin).**
+
+### Feature implémentée : rescan ciblé par déficit (`rescan_segments_deficit`)
+
+Ajoutée dans `compute_zeros_v13.py` (branche `Riemann_Lab_C`, non commité — à committer après validation du run).
+
+**Principe :**
+Après le run principal (8 workers), pour chaque segment worker compare `n_trouvés` à
+`N(t_hi) - N(t_lo)`. Tout segment en déficit est re-scanné avec `STEP/2` via un
+`multiprocessing.Pool` parallèle (un worker par segment en déficit). Les zéros bruts
+du rescan sont fusionnés avec `dedupliquer()` avant la validation Turing finale.
+
+**Détail technique :**
+- `calculer_zeros_v13()` retourne désormais `(zeros, stats, profil, segments)` — 4-tuple
+- `rescan_segments_deficit(zeros, segments, T_MAX, step)` — Section 3b dans le fichier
+- Rescan uniquement en mode local (`_cli.t_min is None`) — pas en mode distribué
+- `ecrire_log()` : nouveau paramètre `rapport_rescan=None` — section [7] dans le log
+- MARGE_SECURITE revertée à **2.0** (était 3.0 dans le working copy — revert effectué)
+
+**Validé sur T=1000 :** Turing COMPLET ✅, LMFDB 20/20 ✅, rescan parallèle 0.2s.
+
+**Paramètres du run T=5 000 000 :**
+```
+T_MAX          = 5 000 000
+STEP           ≈ 0.001571  (adaptatif — ×2.8 plus fin qu'à T=500k)
+MARGE_SECURITE = 2.0
+N_WORKERS      = 8  (PC1 uniquement — pas distribué)
+N(T) attendus  ≈ 10 016 473 zéros
+Mode           : interactif local (rescan ciblé actif)
+```
+
+**Commandes de suivi :**
+```bash
+tail -f logs/run_v13_T5M_*.log          # log en temps réel
+grep "RESCAN\|Turing\|COMPLET\|manquant" logs/run_v13_T5M_*.log   # résumé rapide
+```
+
+### Actions à effectuer à la fin du run
+
+1. **Si Turing COMPLET (10 016 473/10 016 473) :**
+   ```bash
+   sudo scripts/zeta_turbo_off.sh
+   git add scripts/zeta_distribute.py src/calculs/optimisation/compute_zeros_v13.py
+   git commit -m "feat(v13): rescan ciblé par déficit (STEP/2, parallèle) + revert MARGE=2.0"
+   git push origin Riemann_Lab_C
+   # puis sync 4 branches
+   ```
+2. **Si encore des manquants :** lire le log section [7] RESCAN CIBLÉ — nombre de segments
+   rescannés et zéros récupérés ; décider de la prochaine piste.
+3. **Turbo off obligatoire** même si le run échoue :
+   ```bash
+   sudo scripts/zeta_turbo_off.sh
+   ```
 
 ---
 
