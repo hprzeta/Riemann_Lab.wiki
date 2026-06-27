@@ -1627,5 +1627,113 @@ zeta-progress`) — vérifié fonctionnel ce soir, pas recréé.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-24 · 1 532 lignes*
+## Session 2026-06-26 (soir — Claude Code) — Fix max_brackets dynamique + confirmation 0 REJECT/FALLBACK arb
+
+**Commits :** `7914fa3` (instrumentation brackets) · `2b94b9f` (max_brackets dynamique)
+
+### Contexte
+
+Suite au run T=500k run #4 (818409/818414, 5 manquants), l'instrumentation `ZETA_DEBUG_BRACKETS`
+a été ajoutée à `scan_arb.c` et `illinois_refine_arb.c` pour tracer en production les brackets
+rejetés. Run de diagnostic T=50 000 lancé avec `ZETA_DEBUG_BRACKETS=logs/brackets_debug/` pour
+identifier les causes des 5 manquants.
+
+### Fix — `max_brackets` dynamique dans `scan_arb.c`
+
+**Bug :** `MAX_BRACKETS = 512` fixé à la compilation → buffer saturable quand N_RS est grand
+(t ≥ 62000 : N_RS ≈ 99 termes Arb, densité de zéros élevée → plus de 512 brackets par segment
+possible). Quand le buffer est plein, les brackets supplémentaires sont silencieusement ignorés.
+
+**Fix :** `max_brackets` alloué dynamiquement dans `scan_arb_c()` :
+```c
+int max_brackets = (int)((t_end - t_start) / step * 2) + 64;
+```
+Allocation dynamique sur le tas (`malloc`/`free`) au lieu du tableau statique.
+Dépassement silencieux impossible.
+
+### Résultat
+
+- 0 REJECT · 0 FALLBACK sur le run T=50k de diagnostic
+- Confirmé : les 5 manquants de T=500k run #4 sont dus au scan Z_double (phase de grille),
+  pas à l'affinage `illinois_refine_arb` (qui est parfaitement fiable)
+- Décision : cause des manquants = ratés du scan, pas de l'affinage → point de départ pour v13+
+  rescan ciblé par déficit
+
+---
+
+## Session 2026-06-27 (après-midi + soir — Claude Code) — Run T=5M + rescan v13 + P1 fp.siegelz + analyse Obj2
+
+### Run T=5 000 000 — lancé 16h02
+
+```
+PID principal : 46040   Workers : 46085–46092 (8 workers)
+STEP = 0.001571 (adaptatif, MARGE=2.0)   N attendus ≈ 10 016 473
+```
+
+Lancé via : `printf "5000000\nO\n" | nohup python src/calculs/optimisation/compute_zeros_v13.py > logs/run_v13_T5M.log &`
+
+**ETA initiale :** 28/06 ~15h30 (~24h)
+**ETA révisée** (calcul depuis checkpoints Worker 0 à 19h30) : **29/06 ~02h–11h (~35–43h)**
+
+Cause de la sous-estimation : le scan `scan_arb` scale en $T^{3/2}$, pas en $T$. Worker 7
+[4.4M–5M] a $N_\text{RS} = \lfloor\sqrt{5\times10^6 / 2\pi}\rfloor = 892$ termes Arb par
+évaluation, vs ~100 à $T=500k$. Durée scan Worker 7 $\propto (5M)^{3/2} - (4.4M)^{3/2}$
+>> durée Worker 0 → Worker 7 finit le scan vers ~01h00 le 29/06.
+
+Mise à jour index.html (commit `f25da46`, Riemann_Lab_IA, poussé) : ETA corrigée.
+
+### v13 + rescan ciblé — validé T=1000
+
+`rescan_segments_deficit()` implémentée dans `calculer_zeros_v13()` : identifie les workers
+en déficit ($n_\text{trouvés} < N(t_{hi}) - N(t_{lo})$), relance avec STEP/2.
+Validé T=1000 : 649 zéros · Turing COMPLET ✅ · LMFDB 20/20 ✅.
+Non commité — en attente fin run T=5M (contrainte : rien sur Riemann_Lab_C pendant le run).
+
+### P1 — fp.siegelz pour le bloc petit-t [14, 65]
+
+**Contexte :** la note `Formules_zeta.md §18.4` documente un gain ×40 (`fp.siegelz` vs
+`mp.siegelz` dps=35) pour l'architecture v4.1. En v13, la situation est différente :
+- `T_SEUIL_PETIT_T = 65.0` (not 300)
+- Détection [14,65] : déjà via `arb_hardy_z` (Arb, 0.77 ms/appel) — plus rapide que fp.siegelz
+- Affinage [14,65] : `mpmath.findroot(arb_hardy_z, ...)` — Python loop avec overhead mpf
+
+**Optimisation implémentée :** remplacé l'affinage par `mpmath.fp.findroot(mpmath.fp.siegelz, ...)`
+(float64 natif, sans overhead mpf). La détection reste sur `arb_hardy_z` (signes garantis).
+
+**Résultat T=1000 :** 14 zéros dans [14,65] → précision ~1e-13 à 1e-15. Turing ✅, LMFDB 20/20.
+Gain réel pour T=100k : < 0.5s (seulement ~18 zéros dans [14,65]).
+Non commité — en attente fin T=5M.
+
+### P2 — Benchmark T=100k reporté
+
+Impossible pendant T=5M : appeler `zeta_turbo_off.sh` après le run T=100k couperait les
+optimisations CPU pour T=5M (CPU governor → powersave, swappiness = 60). Les résultats
+seraient aussi biaisés par la compétition 9 processus T=5M + 8 workers T=100k sur 4 cœurs i7.
+**À relancer après fin du run T=5M (29/06 ~02h–11h).**
+
+### P3 — Analyse condition Obj2 : T=100k < 5 min
+
+| Scénario | T=100k | Atteint ? |
+|---|---|---|
+| v13 actuel (mesuré 8.50 min) | 8.50 min | ❌ |
+| + P1 fp.siegelz | 8.50 min (~0s gain) | ❌ |
+| + TOL 1e-12 → 1e-9 (×1.4) | ~6.1 min | ❌ |
+| + v14 hybride Z_double→Arb (×8) | **~1.1 min** | **✅** |
+
+Gap actuel : ×1.70 à combler. **La seule voie vers Obj2 est v14** (Illinois hybride
+Z_double pour Phase 1 → Arb pour 2-3 dernières itérations). Effort estimé : 2 jours.
+v14 ramènerait T=5M de ~35h à ~4–5h.
+
+### Checklist post-run T=5M
+
+Ordre à suivre après confirmation fin du run :
+1. `zeta_turbo_off.sh`
+2. Analyse log `logs/run_v13_T5M.log` : Turing, manquants, z/s
+3. Commit `compute_zeros_v13.py` + `scripts/zeta_distribute.py` → Riemann_Lab_C
+4. Run T=100k benchmark (P2) — mesurer z/s et durée
+5. Si Obj2 non atteint → démarrer v14
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-24 · 27 juin 2026 · ~1 670 lignes*
 
