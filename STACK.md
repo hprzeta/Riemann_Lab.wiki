@@ -56,10 +56,11 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 |---|---|
 | IP | [IP_PC1] · WiFi |
 | CPU | Intel i7, 4 cœurs |
-| RAM | 8 GB + 16 GB swap |
+| RAM | 8 GB soudés + **upgrade prévu : +16 Go SO-DIMM DDR4 2133 MHz → 24 Go total** |
+| Swap actuel | 16 GB (nécessaire sous charge 8 workers — disparaîtra après upgrade) |
 | GPU affichage | Intel HD Graphics 620 |
 | GPU calcul | NVIDIA GeForce GTX 960M — 4 GB VRAM |
-| CUDA | 12.0 / 12.2 — Compute Capability 5.0 |
+| CUDA | 12.0 / 12.2 — Compute Capability 5.0 (< 6.0 → NVRTC non supporté) |
 | OS | Ubuntu, VSCode, Python 3.12 |
 
 > **nvtop :** lire le graphe historique du haut (fiable), pas la colonne GPU%
@@ -208,15 +209,23 @@ npx flowise start   # http://localhost:3000
 - [x] Run T=100 000 — **138 069 zéros, Turing COMPLET, 30.9 min, 74.49 z/s (v7)** ✅
 - [x] Site GitHub Pages mis à jour v6+v7 — commit `9dc0d23`, vérifié 11 juin 2026 ✅
 - [x] Benchmark v8 — prec_fast/prec_full + W=4 vs W=8 → plancher hardware i7 atteint ✅
-- [ ] v8 test T=10 000 en cours — critères : Turing COMPLET · LMFDB 19/20 · 0 manquant
-- [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
 - [x] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`. ✅ corrigé (raw.githubusercontent.com)
 - [x] v9 Brent C/mpfr : 26.6 min (turbo) · ×1.80 vs v8 ✅
 - [x] v10 W=8 forcé : 23.7 min · ×5040 vs v1 ✅
 - [x] v12 : Illinois hybride 2-phases (illinois_arb.c) — **8.8 min T=100k · 0 manquant · Turing COMPLET ✅**
+- [x] **v13 + rescan ciblé par déficit** — Section 3b `rescan_segments_deficit()`, STEP/2 parallèle — validé T=1000 ✅ — non commité (en attente run T=5M)
+- [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
+- [ ] **Run T=5 000 000 en cours** (27/06/2026, ETA 28/06 ~15h30, ~24h, PC1 turbo)
 
 ### Phase C — accélération Illinois
 - [x] Appliquer + valider Option B (`illinois_refine` fa/fb depuis Python) — T=10 000 ✅
+- [x] Instrumentation brackets `ZETA_DEBUG_BRACKETS` — commits `7914fa3` + `2b94b9f` ✅
+- [x] Rescan ciblé par déficit `rescan_segments_deficit()` dans v13 — validé T=1000 ✅
+- [ ] **v14 — Illinois hybride Z_double→Arb dans `illinois_arb.c` (PRIORITÉ)** — gain estimé ×8
+  - Principe : Z_double pour les premières itérations (|b-a| > 1e-6) → Arb pour les 2-3 dernières
+  - Réduit les appels Arb coûteux de ~25 à ~3 par zéro à haute T
+  - À T=5M : N_RS=892 termes/éval Arb → goulot confirmé ; Z_double suffit pour converger à 1e-6
+- [ ] **v15 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
 - [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
 ### Objectif 2 — agent IA autonome
@@ -308,6 +317,17 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 
 ---
 
+## Progression — T = 5 000 000 zéros
+
+| Version | Temps | Zéros | Statut | Note |
+|---|---|---|---|---|
+| **v13 PC1 local + rescan ciblé — EN COURS** | **~24h estimé (ETA 28/06 ~15h30)** | ~10 016 473 attendus | **🔄 En cours (lancé 27/06 16h02)** | STEP=0.001571 · 8 workers · turbo · N_RS=892 termes Arb |
+
+> Goulot confirmé : N_RS=892 termes Arb à T=5M vs 282 à T=500k → ×3.16 de ralentissement par zéro.
+> Prochaine optimisation : Illinois hybride Z_double→Arb dans `illinois_arb.c` (v14) → gain ×8 estimé.
+
+---
+
 ## Progression — T = 500 000 zéros
 
 | Version | Temps | Zéros | Statut | Commit |
@@ -367,4 +387,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 (v9 turbo 26.6 min, sudoers, infrastructure turbo) · 12 juin 2026 fin de soirée (v10 W=8 23.7 min ×5040) · 13 juin 2026 — v12 terminée (illinois_arb.c hybride 2-phases, 8.8 min, 0 manquant, Turing COMPLET ✅, LMFDB 20/20 ✅) · 13 juin 2026 — infrastructure cluster (zeta-hp3647h, zeta-livermore8, backup rsync+rclone, SVGs `cd11a5f`+`c33fb3a`) · 13 juin 2026 — zeta_run.sh → v12 (`33205f2`) · 4 branches sync · **15 juin 2026 — PC4 zeta-secure VPN WireGuard IPv6 opérationnel** · **16 juin 2026 — renommage hostnames : zeta-calc-second, zeta-backup, zeta-secure** · **21 juin 2026 — SSD 3.8 To externe REJETÉ (f3probe : 0 byte utilisable, disque défectueux/frauduleux)** · **23 juin 2026 — T=500000 run #4 accepté comme référence officielle (818409/818414, 99,9994 %)** · **23 juin 2026 — zeta_sync_pc2.sh créé (`23a79b7`), non testé (PC2 injoignable)** · **24 juin 2026 — 4 runs de tâtonnement STEP/overlap (#5 à #7), aucun ne bat run #4, arrêt décidé** · STACK.md · 370 lignes*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · **27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé (ETA 28/06 ~15h30), stratégie Illinois hybride v14 identifiée, upgrade RAM PC1 +16 Go décidé** · STACK.md*

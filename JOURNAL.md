@@ -10,6 +10,72 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-06-27 — 16h02 — Rescan ciblé v13 + run T=5 000 000 lancé + stratégie optimisation Illinois hybride
+
+### Feature : rescan ciblé par déficit dans `compute_zeros_v13.py` (branche `Riemann_Lab_C`)
+
+**Contexte :** les 5 manquants du run T=500k (run #4) ont été définitivement attribués le 26/06
+aux ratés du scan Z_double (phase de grille). L'affinage illinois_refine_arb est parfait
+(0 REJECT / 0 FALLBACK sur 818 406 appels). Nouvelle approche : rescan STEP/2 après le run
+principal sur les segments en déficit.
+
+**Implémentation :**
+- `calculer_zeros_v13()` → 4-tuple `(zeros, stats, profil, segments)` (segments exposé pour rescan)
+- `rescan_segments_deficit(zeros, segments, T_MAX, step)` — Section 3b — nouveau
+  - Identifie les segments worker avec `n_trouvés < N(t_hi) - N(t_lo)`
+  - Relance les segments en déficit en parallèle (`multiprocessing.Pool`) avec `STEP/2`
+  - Retourne zeros bruts pour fusion par `dedupliquer()` dans `main()`
+  - Worker IDs 100+i pour distinguer dans les logs
+- `ecrire_log()` → paramètre `rapport_rescan=None`, section [7] RESCAN CIBLÉ dans le log
+- `main()` : rescan uniquement en mode local (`_cli.t_min is None`), pas en mode distribué
+- MARGE_SECURITE revertée **2.0** (était 3.0 dans le working copy — modifications non commitées)
+
+**Validation T=1000 :** Turing COMPLET ✅ · LMFDB 20/20 ✅ · rescan parallèle 0.2s · 0 nouveau zéro net (aucun vrai manquant à T=1000, déficits = artefacts N(T))
+
+**Non commité** → en attente du résultat du run T=5M pour valider.
+
+### Run T=5 000 000 lancé à 16h02 (PC1, 8 workers, turbo)
+
+| Paramètre | Valeur |
+|---|---|
+| T_MAX | 5 000 000 |
+| N(T) attendus | ~10 016 473 zéros |
+| STEP | 0.001571 (adaptatif, ×2.8 plus fin qu'à T=500k) |
+| MARGE_SECURITE | 2.0 |
+| Mode | PC1 local (rescan ciblé actif) — pas distribué |
+| PID principal | 46040 · workers 46085-46092 |
+| Log | `logs/run_v13_T5M.log` |
+| Dossier résultats | `calculs/v13_T5000000_20260627_160257/` |
+| Durée estimée | **~24h** (ETA 28/06 ~15h30) |
+
+**Note sur la durée :** l'estimation initiale de 8.6h était fausse — elle ne tenait pas compte
+du facteur de ralentissement Arb à haute valeur de T. N_RS ≈ √(T/2π) = 892 termes à T=5M
+vs 282 à T=500k → ×3.16 de ralentissement par zéro. Avec N(5M)/N(500k) = ×12.2 et
+l'overhead scan ×2.8, durée totale ≈ 24h.
+À 17h50 (1h48 écoulées) : ~7.6% estimé.
+
+### Stratégie d'optimisation identifiée pour les runs longs
+
+| Niveau | Optimisation | Gain estimé | Effort | Cible |
+|---|---|---|---|---|
+| 1a | Distribution PC1+PC2 (`zeta_distribute.py`) | ×2 | immédiat | T=5M si relancé |
+| 1b | TOL_ARB 1e-12 → 1e-9 | ×1.4 | 30 min | T=5M |
+| **2** | **Illinois hybride Z_double→Arb dans `illinois_arb.c`** | **×8** | **2 jours** | **v14 — priorité** |
+| 3 | Odlyzko-Schönhage (sous-linéaire) | ×50+ | semaines | v15+ |
+
+**Principe Illinois hybride (Niveau 2) :** dans `illinois_refine_arb`, utiliser Z_double
+(rapide, O(N_RS) amortized avec C0+C1) pour les premières itérations jusqu'à |b-a| < 1e-6,
+puis basculer sur Arb uniquement pour les 2-3 dernières iterations de précision finale.
+Réduit les appels Arb coûteux de ~25 à ~3 par zéro → ×8 estimé sur le goulot.
+
+### Matériel — upgrade RAM PC1 décidé
+
++16 Go SO-DIMM DDR4 2133 MHz dans le slot libre de l'ASUS ZenBook UX510UWK.
+(8 Go soudés + 1 slot libre → 24 Go total après upgrade)
+Motivation : éliminer l'usage du swap sous charge 8 workers (actuellement 16 Go swap nécessaires).
+
+---
+
 ## 2026-06-26 — 15h58 — Instrumentation debug + 2 bugs corrigés + conclusion zéros manquants — commits 7914fa3, 2b94b9f
 
 ### Tâches accomplies
