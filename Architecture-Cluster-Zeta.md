@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-23
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04
 
 # 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
@@ -24,7 +24,7 @@ Internet (4G / WiFi externe)
                │ + VPN [RESEAU_WG]
    ┌───────────┼───────────────┬──────────────────┐
    │           │               │                  │
-PC1 .24      PC2 .94        PC3 .22           [box SFR]
+PC1 .24      PC2 .52        PC3 .22           [box SFR]
 zeta-lab   zeta-calc-     zeta-backup         GR140IG
 Ubuntu i7  second Debian  Ubuntu 14.04 i686   CGNAT IPv4
 Orchestr.  Core2Duo       backup+log          WAN=10.153.x
@@ -700,6 +700,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-23 (accès distant PC1 validé hors LAN)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04 (correction IP PC2 .94 → .52)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-06-23 · ~670 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · ~705 lignes*

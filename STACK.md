@@ -50,7 +50,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 ## 🖥️ Matériel
 
-### Machine principale — `zeta-icor7`
+### Machine principale — `zeta-lab`
 
 | Composant | Valeur |
 |---|---|
@@ -70,7 +70,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 ### Stockage — disque rejeté
 
-> **SSD 3.8 To externe (USB, `/dev/sdb`) — REJETÉ.** Testé sur `zeta-icor7` (PC1)
+> **SSD 3.8 To externe (USB, `/dev/sdb`) — REJETÉ.** Testé sur `zeta-lab` (PC1)
 > le 21 juin 2026 en vue d'un volume dédié au vault RAG/ChromaDB de l'Objectif 2.
 > `mkfs.ext4` a échoué (erreur d'E/S), dmesg a révélé une erreur SCSI
 > *« Logical block address out of range »* dès ~2,03 To (bien avant les 3,81 To
@@ -104,8 +104,8 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 | Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau | Rôle |
 |---|---|---|---|---|---|---|---|
-| `zeta-icor7` | Machine principale | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Calcul + orchestration |
-| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_LAN] | — | Gigabit ETH | Nœud calcul auxiliaire |
+| `zeta-lab` | Machine principale | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Calcul + orchestration |
+| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_PC2] | — | Gigabit ETH | Nœud calcul auxiliaire |
 | `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH | Relais backup → ProtonDrive |
 | **`zeta-secure`** | **PC4 — bastion VPN/pare-feu** | **x86 i386** | — | **[IP_PC4]** | **[WG_PC4]** | **ETH · OpenBSD 7.9** | **Point d'entrée VPN externe ✅** |
 
@@ -124,10 +124,10 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 | Étape | Machine source | Heure | Destination | Commande |
 |---|---|---|---|---|
-| 1 — rsync local→Acer | `zeta-icor7` (cron 01h50) | 01h50 | `pjexosql@[IP_PC3]:~/backup/` | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/` |
+| 1 — rsync local→Acer | `zeta-lab` (cron 01h50) | 01h50 | `pjexosql@[IP_PC3]:~/backup/` | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/` |
 | 2 — rclone Acer→cloud | `zeta-backup` (cron 02h00) | 02h00 | `protondrive:hprzeta/Riemann_Lab/backup/` | `/usr/bin/rclone copy ~/backup/` |
 
-- Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique `zeta-icor7 → zeta-backup`
+- Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique `zeta-lab → zeta-backup`
 - Répertoires sauvegardés : `logs/` · `wiki/` · `pdf/`
 
 ### Scripts & diagrammes
