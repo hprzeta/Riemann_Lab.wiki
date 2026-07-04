@@ -26,5 +26,27 @@ Test de `wg_auto.sh` en mode déplacement, connexion via hotspot mobile (Port_Ar
 ## Prochaine étape
 Vérifier les logs et règles pf sur PC4 en LAN maison (comparer avec §7 du wiki réseau). Endpoint `wg0.conf` restauré en IPv4 (`[DDNS_PC4]:51820`) après le test.
 
+## ⚠️ Piège — le dispatcher `99-wg-auto` interfère avec le diagnostic manuel
+
+Pendant ce test, `wg0` a été retrouvé **remonté tout seul** entre deux vérifications, alors
+qu'il venait d'être descendu manuellement (`wg-quick down`). Cause probable : le dispatcher
+NetworkManager `/etc/NetworkManager/dispatcher.d/99-wg-auto` s'est redéclenché sur un
+événement réseau du hotspot (ex. renouvellement DHCP) et a relancé `wg_auto.sh --quiet`
+— qui, détectant le mode déplacement avec `wg0` down, l'a remonté automatiquement avec
+le fichier de config tel quel à ce moment (comportement normal du script, mais gênant
+pour un debug pas-à-pas).
+
+**Solution pour un diagnostic manuel propre :** désactiver temporairement le dispatcher
+avant de manipuler `wg0` à la main, puis le réactiver après :
+```bash
+sudo chmod -x /etc/NetworkManager/dispatcher.d/99-wg-auto   # désactive
+# ... manipulations manuelles de wg0 ...
+sudo chmod +x /etc/NetworkManager/dispatcher.d/99-wg-auto   # réactive
+```
+
+Leçon annexe : bien exécuter la commande de sauvegarde (`cp wg0.conf wg0.conf.bak-ipv4`)
+*avant* toute modification d'endpoint — dans cette session elle n'avait pas été lancée,
+sans conséquence ici car le fichier est resté cohérent, mais à ne pas oublier la prochaine fois.
+
 ---
-*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · 27 lignes*
+*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · 45 lignes*
