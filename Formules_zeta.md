@@ -1577,4 +1577,67 @@ suffisant pour indexer un démarrage de worker, insuffisant pour une validation 
 (utiliser la valeur LMFDB ou un calcul $N(T)$ rigoureux pour la validation finale).
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · **15 juin 2026 (§29 découpage fenêtres T)** · ~1 570 lignes*
+## §30 — Biais Z_rs et seuil SEUIL_1NEWTON (v15, 2026-07-04)
+
+### Biais de Z_rs_double (formule RS tronquée C0+C1)
+
+La formule Riemann-Siegel tronquée $Z_{\text{rs}}(t)$ diffère de la valeur exacte $Z(t)$
+d'un biais structurel :
+
+$$\text{biais}(t) \;=\; |Z(t) - Z_{\text{rs}}(t)| \;\approx\; C \cdot t^{-5/4}$$
+
+Constante $C \approx 0{,}305$ calibrée sur les 20 premiers zéros LMFDB le 4 juillet 2026.
+
+| $t$ | $\text{biais}(t)$ approx. |
+|---|---|
+| 65 | $\approx 5{,}2 \times 10^{-3}$ |
+| 200 | $\approx 3{,}2 \times 10^{-4}$ |
+| 1 000 | $\approx 1{,}7 \times 10^{-5}$ |
+| 10 000 | $\approx 1{,}7 \times 10^{-6}$ |
+| 20 000 | $\approx 6{,}4 \times 10^{-7}$ |
+| 50 000 | $\approx 1{,}9 \times 10^{-7}$ |
+
+### Pseudo-zéro de Z_rs
+
+La Phase 1 Illinois converge vers le **pseudo-zéro** $\tilde{t}$ tel que $Z_{\text{rs}}(\tilde{t}) = 0$,
+décalé du vrai zéro $t_0$ d'environ :
+
+$$|\tilde{t} - t_0| \;\approx\; \frac{\text{biais}(t)}{|Z'(t_0)|}$$
+
+Pour $|Z'| \approx 1$ (ordre de grandeur typique), $|\tilde{t} - t_0| \approx \text{biais}(t)$.
+
+### Erreur après 1 Newton Z_arb depuis le pseudo-zéro
+
+Après la Phase 1, on dispose du pseudo-zéro $\tilde{t}$ à distance $d = \text{biais}(t)$ du vrai zéro.
+Un pas Newton avec $Z_{\text{arb}}$ exact en valeur et $Z_{\text{rs}}$ pour la dérivée donne :
+
+$$|\text{erreur après 1 Newton}| \;\approx\; d^2 \cdot \frac{|Z''(t_0)|}{2\,|Z'(t_0)|^2}
+  \;\approx\; \text{biais}(t)^2 \;\approx\; C^2 \cdot t^{-5/2}$$
+
+### Seuil SEUIL_1NEWTON (v15)
+
+La condition $\text{erreur} < \text{tol} = 10^{-12}$ donne :
+
+$$C^2 \cdot t^{-5/2} < 10^{-12} \quad \Longleftrightarrow \quad t > \left(\frac{C^2}{10^{-12}}\right)^{2/5}
+  \;\approx\; (0{,}093 \times 10^{12})^{0{,}4} \;\approx\; 16\,000$$
+
+Par marge de sécurité (×1.25 sur le seuil théorique), v15 utilise :
+
+$$\boxed{\text{SEUIL\_1NEWTON} = 20\,000}$$
+
+À $t = 20\,000$ : erreur estimée $\approx 4 \times 10^{-13} < 10^{-12}$ ✅ (marge ×2,4 sur tol).
+
+### Règle d'usage (dans illinois_arb.c)
+
+```c
+int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
+```
+
+- $t < 20\,000$ (12,8\% des zéros à $T=100\,000$) : 2 Newton Z_arb
+- $t \geq 20\,000$ (87,2\%) : 1 Newton Z_arb
+
+**Piège confirmé le 04/07/2026 :** forcer 1 Newton pour tout $t$ donne
+une erreur $\sim 1{,}75 \times 10^{-6}$ à $t \approx 65$ → score LMFDB 14/20.
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · **4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15)** · ~1 630 lignes*

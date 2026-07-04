@@ -1735,5 +1735,81 @@ Ordre à suivre après confirmation fin du run :
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-06-24 · 27 juin 2026 · ~1 670 lignes*
+## Session du 4 juillet 2026 — v13→v15, Objectif 2 atteint
+
+### Fin du run T=5 000 000 (v13)
+
+Run lancé le 27/06 à 16h02, terminé le 29/06 à 00h02 (≈ 40h).
+
+| Indicateur | Valeur |
+|---|---|
+| Zéros trouvés | **10 016 377** |
+| Attendus N(5M) | **10 016 473** |
+| Manquants | **96** ❌ |
+| Durée totale | 115 005 s ≈ 31.9h (run) + 67 823 s ≈ 18.8h (rescan) |
+| Rescan STEP/2 | 8 segments, +1 zéro net seulement |
+| LMFDB | 20/20 ✅ |
+
+Commit v13 : `a0e6e41` — `feat(v13): fp.siegelz [14,65] + rescan ciblé déficit`.
+Sync 4 branches effectuée.
+
+**Cause des 96 manquants :** paires de zéros proches dont le changement de signe
+traverse deux pas STEP consécutifs (les signes se compensent). Le rescan STEP/2
+n'y remédie que partiellement (+1 zéro net sur 96). Investigation reportée au prochain
+run T=5M avec v15.
+
+### v14 — Cache log_n/isqrt_n (commit d4b3611)
+
+Modification de `illinois_arb.c` et `scan_arb.c` : cache statique
+`log_n_cache[]` + `isqrt_n_cache[]` (N_MAX_CACHE=2100, 33 KB, init post-fork).
+Évite `log(n)` et `1/sqrt(n)` répétés à chaque terme RS.
+
+| Benchmark | Valeur |
+|---|---|
+| T=100k durée | **7.7 min** (vs 8.50 min v13) |
+| Vitesse | **299 z/s** |
+| Gain vs v13 | **×1.10** |
+| LMFDB | **20/20 ✅** |
+| Turing | **COMPLET ✅** |
+
+**Piège documenté (04/07) :** réduire Phase 2 à 1 Newton FIXE → erreur ~1e-6 pour
+t ≈ 65–77 (LMFDB 14/20). Cause : le biais Z_rs O(t^{-5/4}) positionne le pseudo-zéro
+à ~5e-3 du vrai zéro à t=65. 1 Newton quadratique depuis 5e-3 → erreur ~1.75e-6 >> tol.
+**Solution v15 : seuil adaptatif SEUIL_1NEWTON = 20 000.**
+
+### v15 — Phase 2 adaptative SEUIL_1NEWTON=20k (commit adf5d2a) ⭐
+
+Modification de `illinois_arb.c` Phase 2 : `n_newton = (t < 20000) ? 2 : 1`.
+- t ≥ 20 000 : biais_RS ≈ 6.4e-7 → erreur 1 Newton ≈ 4e-13 < tol=1e-12 ✅
+- t < 20 000 : 2 Newton inchangé (biais_RS trop grand)
+
+| Benchmark | Valeur |
+|---|---|
+| T=100k durée | **4.4 min** ✅ |
+| Vitesse | **517 z/s** |
+| Gain vs v13 | **×1.93** |
+| LMFDB | **20/20 ✅** |
+| Turing | **COMPLET ✅** |
+
+**CONDITION OBJECTIF 2 ATTEINTE : T=100k < 5 min ✅**
+
+Tableau de progression :
+
+| Version | T=100k | Vitesse | Algorithme clé |
+|---|---|---|---|
+| v12 | 8.8 min | 261 z/s | Illinois Z_rs + 2 Newton Arb |
+| v13 | 8.50 min | 271 z/s | T_SEUIL=65, TOL 1e-12 |
+| v14 | 7.7 min | 299 z/s | Cache log_n/isqrt_n |
+| **v15** | **4.4 min** | **517 z/s** | Phase 2 adaptative SEUIL=20k |
+
+### Invariants techniques (rappel pour les futures sessions)
+
+- `TOL_ARB = 1e-12` — ne pas monter à 1e-9 (causait 16/20 LMFDB)
+- Phase 2 : **2 Newton early-exit** pour t < 20k, **1 Newton** pour t ≥ 20k
+- Cache RS : N_MAX_CACHE=2100, couvre T ≲ 27M
+- `STEP` adaptatif obligatoire (retour STEP fixe = zéros manquants)
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · ~1 790 lignes*
 

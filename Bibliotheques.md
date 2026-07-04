@@ -701,4 +701,82 @@ avec :
 Voir [[analyse_problemes_v10_v12]] pour l'analyse complète.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · **12 juin 2026 (§16 brent_mpfr.c + sudoers)***
+
+## §17 — v13→v15 : cache RS statique + Phase 2 adaptative (2026-07-04)
+
+### Cache log_n / isqrt_n (v14)
+
+**Fichiers :** `illinois_arb.c` et `scan_arb.c`
+
+```c
+#define N_MAX_CACHE 2100  /* couvre T ≲ 27M (N_RS=2100 termes) */
+
+static double log_n_cache[N_MAX_CACHE + 1];   /* log(n) pour n=1..2100 */
+static double isqrt_n_cache[N_MAX_CACHE + 1]; /* 1/sqrt(n) */
+static int    g_cache_ready = 0;
+
+static void init_rs_cache(void) {
+    if (g_cache_ready) return;
+    for (int n = 1; n <= N_MAX_CACHE; n++) {
+        log_n_cache[n]   = log((double)n);
+        isqrt_n_cache[n] = 1.0 / sqrt((double)n);
+    }
+    g_cache_ready = 1;
+}
+```
+
+**Taille mémoire :** 2 × 2101 × 8 octets = **33 KB** — tient en cache L2.
+**Initialisation :** appelée une fois par worker après `fork()`. Idempotente.
+**Couverture :** $T \lesssim 27\,\text{M}$ (pour $T > 27\text{M}$ : fallback sans cache).
+
+**Impact dans la boucle RS :**
+```c
+/* avant v14 */
+sum += cos(th - t * log((double)n)) / sqrt((double)n);   /* log + sqrt à chaque terme */
+/* v14+ */
+sum += cos(th - t * log_n_cache[n]) * isqrt_n_cache[n]; /* lecture tableau : ~4 cycles */
+```
+
+**Gain mesuré :** ×1.10 sur T=100k (log/sqrt ≈ 50 cycles chacun vs accès L2 ≈ 4 cycles).
+
+### Coût arb_fpwrap_cdouble_hardy_z (calibré 04/07/2026)
+
+| Indicateur | Valeur |
+|---|---|
+| Coût moyen à T=100k ($N_\text{RS} \approx 126$ termes) | **≈ 1,8 ms/appel** |
+| Coût à T=5M ($N_\text{RS} \approx 892$ termes) | **≈ 0,9 ms/appel** |
+| Flags standard | `flags=0` (précision automatique avec garantie d'erreur) |
+| Part Illinois dans T=100k | **≈ 98 %** du temps total |
+
+> Le coût Z_arb diminue relativement avec T car Arb ajuste sa précision interne.
+> À T=5M, chaque appel traite plus de termes mais avec une précision suffisante
+> plus facilement détectable — coût sub-linéaire en $N_\text{RS}$.
+
+### Phase 2 adaptative — SEUIL_1NEWTON (v15)
+
+**Principe :** le biais Z_rs $\approx C \cdot t^{-5/4}$ ($C \approx 0{,}305$) fait que
+le pseudo-zéro Phase 1 est à une distance $\sim \text{biais}(t)$ du vrai zéro.
+Erreur après 1 Newton $\approx \text{biais}^2 \approx C^2 \cdot t^{-5/2}$.
+Seuil : $C^2 \cdot t^{-5/2} < 10^{-12} \Leftrightarrow t \gtrsim 16\,000$.
+Par marge ×1.25 : **SEUIL_1NEWTON = 20 000**.
+
+```c
+int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
+```
+
+**Résultats v12 → v15 (T=100 000) :**
+
+| Version | Temps | Vitesse | Algorithme Phase 2 |
+|---|---|---|---|
+| v12 | 8.8 min | 261 z/s | 2 Newton Z_arb (early-exit naturel t>50k) |
+| v13 | 8.50 min | 271 z/s | idem + T_SEUIL_PETIT_T=65 |
+| v14 | 7.7 min | 299 z/s | v13 + cache log_n/isqrt_n |
+| **v15** | **4.4 min** | **517 z/s** | v14 + SEUIL_1NEWTON=20k |
+
+**Condition Objectif 2 atteinte le 4 juillet 2026 : T=100k < 5 min ✅**
+
+**Piège confirmé :** 1 Newton fixe pour tout $t$ → erreur $\sim 1{,}75 \times 10^{-6}$
+à $t \approx 65$ (LMFDB 14/20). Voir [[Formules_zeta]] §30.
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · **4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅)** · ~760 lignes*

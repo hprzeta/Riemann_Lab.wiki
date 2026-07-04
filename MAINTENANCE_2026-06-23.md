@@ -46,3 +46,4 @@ séquence de boot).
 Ligne confirmée présente dans `/etc/fstab` sur PC1 (vérifié par lecture directe du fichier,
 23 juin 2026). Aucun test de reboot complet effectué depuis l'ajout de `nofail` — à
 confirmer lors du prochain redémarrage de PC1.
+

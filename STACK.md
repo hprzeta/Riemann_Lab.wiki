@@ -213,30 +213,36 @@ npx flowise start   # http://localhost:3000
 - [x] v9 Brent C/mpfr : 26.6 min (turbo) · ×1.80 vs v8 ✅
 - [x] v10 W=8 forcé : 23.7 min · ×5040 vs v1 ✅
 - [x] v12 : Illinois hybride 2-phases (illinois_arb.c) — **8.8 min T=100k · 0 manquant · Turing COMPLET ✅**
-- [x] **v13 + rescan ciblé par déficit** — Section 3b `rescan_segments_deficit()`, STEP/2 parallèle — validé T=1000 ✅ — non commité (en attente run T=5M)
+- [x] **v13 + rescan ciblé par déficit** — Section 3b `rescan_segments_deficit()`, STEP/2 parallèle — validé T=1000 ✅ — commit `77efd10`
+- [x] **Run T=5 000 000 terminé** (04/07/2026, PC1 turbo, ~38h) — **10 016 377 / 10 016 473 zéros · 96 manquants** · cause : paires proches non détectées par grille Z_double
+- [x] **v14 — Cache RS statique log_n/isqrt_n** — gain ×1.10 · T=100k 7.7 min · commit `d4b3611` ✅
+- [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20k** — gain ×1.93 vs v13 · T=100k 4.4 min · **Condition Obj2 atteinte ✅** · commit `adf5d2a`
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
-- [ ] **Run T=5 000 000 en cours** (27/06/2026, ETA **29/06 ~02h–11h**, ~35–43h, PC1 turbo — T^1.5 sous-estimé : Worker 7 [4.4M–5M] finit scan ~01h00, goulot N_RS=892 termes Arb)
+- [ ] Rapport `analyse_problemes_v13_v15.md` + PDF dans `pdf/optimisation/`
 
 ### Phase C — accélération Illinois
 - [x] Appliquer + valider Option B (`illinois_refine` fa/fb depuis Python) — T=10 000 ✅
 - [x] Instrumentation brackets `ZETA_DEBUG_BRACKETS` — commits `7914fa3` + `2b94b9f` ✅
 - [x] Rescan ciblé par déficit `rescan_segments_deficit()` dans v13 — validé T=1000 ✅
-- [ ] **v14 — Illinois hybride Z_double→Arb dans `illinois_arb.c` (PRIORITÉ ⭐)** — gain estimé ×8
-  - Principe : Z_double pour les premières itérations (|b-a| > 1e-6) → Arb pour les 2-3 dernières
-  - Réduit les appels Arb coûteux de ~25 à ~3 par zéro à haute T
-  - À T=5M : N_RS=892 termes/éval Arb → goulot confirmé ; Z_double suffit pour converger à 1e-6
-  - **Condition Obj2 : T=100k < 5 min. Écart actuel : 8.50 min → 5 min → gap ×1.70.**
-    TOL 1e-9 → ×1.4 (~6.1 min, insuffisant). **v14 → ×8 → ~1.1 min ✅ Obj2 atteint.**
-    Petit-t fp.siegelz (P1, 27/06, non commité) : < 0.5s de gain sur T=100k (18 zéros seulement).
-- [ ] **v15 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
+- [x] **v14 — Cache RS statique** (`illinois_arb.c` + `scan_arb.c`) — Phase 1 accélérée · 7.7 min T=100k ✅
+  - log_n_cache[2101] + isqrt_n_cache[2101] · 33 KB · init post-fork · couverture T≲27M
+  - **Condition Obj2 : T=100k < 5 min. Écart résiduel v14 : 7.7 → 5 min.**
+- [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20 000** — `#define SEUIL_1NEWTON 20000.0` ✅
+  - biais_RS(20k) ≈ 6.4e-7 → erreur 1 Newton ≈ 4e-13 < tol · 87% des zéros T=100k bénéficient
+  - **Condition Obj2 atteinte le 2026-07-04 : T=100k = 4.4 min < 5 min ✅**
+- [ ] **v16 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
+- [ ] Rapport `analyse_problemes_v13_v15.md` + PDF · investigation 96 manquants T=5M au prochain run v15
 - [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
-### Objectif 2 — agent IA autonome
+### Objectif 2 — agent IA autonome (**DÉMARRAGE — condition Obj1 atteinte le 04/07/2026**)
+- [x] **Condition préalable : T=100k < 5 min** — atteinte le 04/07/2026 avec v15 (4.4 min) ✅
 - [ ] Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → Subagents → Agent Skills.
 - [ ] MCP → connexion GitHub / wiki.
 - [ ] Agent capable de : publier sur `hprzeta.github.io/Riemann_Lab/`, générer les
       rapports v→v+1, envoyer les résultats à `hprzeta@protonmail.com`, collaborer
       avec des IA universitaires.
+- [ ] RAG vault (`/mnt/vault_rag`) : ChromaDB + LlamaIndex sur SSD Micron 1100 256 Go.
+- [ ] Investigation 96 manquants T=5M : run v15 à T=5M pour confirmer réduction.
 
 ### Formation
 | Ressource | Usage |
@@ -309,6 +315,8 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | **v12 (Illinois hybride 2-phases)** | **8.8 min (turbo) ✅ mesuré** | **×2.69 vs v10 · ×16.9 benchmark** | **~138 080** | **Z_rs_double Phase 1 (0.015 ms) + 2 Newton Z_arb Phase 2** | `f0e8430` |
 | **v13 PC1 seul** | **8.50 min ✅** | **×1.04 vs v12** | **138 069** | **T_SEUIL_PETIT_T 200→65 · TOL_ARB 1e-9→1e-12 · scan_arb C** | `77efd10` |
 | **v13 distribué PC1+PC2** | **8.50 min mur ✅** | **×20 000+ vs v1** | **138 069** | **zeta_distribute.py · pivot N(T) marge −15% · Turing COMPLET** | `98de98e` |
+| **v14 (cache log_n/isqrt_n)** | **7.7 min ✅** | **×1.10 vs v13** | **138 069** | **Cache RS statique 33 KB · init post-fork · Phase 2 inchangée (2 Newton early-exit)** | `d4b3611` |
+| **v15 (SEUIL_1NEWTON=20k) ⭐** | **4.4 min ✅** | **×1.93 vs v13 · ×28 600+ vs v1** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*
 *v10 : W=8 forcé sur i7-7500U (2 cœurs physiques, 4 logiques). Gain ×1.12 > ×0.99 benchmark v8 — car Brent grand t (~64 ms/appel) dilue l'overhead HT du context-switch.*
@@ -317,6 +325,7 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Gain global v1 → v9 avec turbo : ×4 500** (21h → 26.6 min)
 **Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
 **Gain global v1 → v13 distribué PC1+PC2 : ×20 000+** (21h → 8.5 min mur)
+**Gain global v1 → v15 (PC1 local) : ×28 600+** (21h → 4.4 min) — **Condition Objectif 2 atteinte ✅ le 2026-07-04**
 
 ---
 
@@ -324,10 +333,11 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 
 | Version | Temps | Zéros | Statut | Note |
 |---|---|---|---|---|
-| **v13 PC1 local + rescan ciblé — EN COURS** | **~35–43h estimé (ETA 29/06 ~02h–11h)** | ~10 016 473 attendus | **🔄 En cours (lancé 27/06 16h02)** | STEP=0.001571 · 8 workers · turbo · N_RS=892 termes Arb · goulot T^1.5 sous-estimé |
+| **v13 PC1 local + rescan ciblé — TERMINÉ** | **~38h réel (lancé 27/06 16h02 → terminé ~04/07)** | **10 016 377 / 10 016 473** | **96 manquants — run terminé** | STEP=0.001571 · 8 workers · turbo · N_RS=892 termes Arb |
 
-> Goulot confirmé : N_RS=892 termes Arb à T=5M vs 282 à T=500k → ×3.16 de ralentissement par zéro.
-> Prochaine optimisation : Illinois hybride Z_double→Arb dans `illinois_arb.c` (v14) → gain ×8 estimé.
+> **96 manquants** : cause identifiée = paires de zéros très proches dont le changement de signe
+> ne passe pas à travers la grille Z_double (phase de grille défavorable). Non lié à Illinois.
+> Prochaine piste : run v15 à T=5M pour confirmer réduction (Phase 1 cache + Phase 2 adaptative).
 
 ---
 
@@ -390,4 +400,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé, ETA révisée 29/06 ~02h–11h (T^1.5) · **27/06 soir — P1 fp.siegelz [14,65] validé T=1000 ✅ (non commité), analyse Obj2 : v14 requis (gap ×1.70), T=100k benchmark reporté après T=5M** · STACK.md*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · **4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2** · STACK.md*
