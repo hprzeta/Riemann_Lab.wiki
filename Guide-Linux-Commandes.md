@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-16 (session monitor 4/4 + zeta_tmux)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04 (wg_auto.sh — bascule WireGuard maison/déplacement)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -768,3 +768,61 @@ zeta-log                        # suivre le log en temps réel
   `T_MAX="--help"` (ne pas l'utiliser ; pas de validation d'argument dans le script).
 - `zeta-log` (`tail -f ... | tail -1`) ne s'arrête jamais tout seul (`tail -f` est bloquant) —
   utile pour suivre en direct, mais ne convient pas à un usage scripté/non interactif.
+
+---
+
+## 18. wg_auto.sh — Bascule WireGuard automatique maison/déplacement (PC1)
+
+### Règle maison / déplacement
+
+| Situation | Test | Action |
+|---|---|---|
+| 🏠 **Maison** | PC4 (`[IP_PC4]`) joignable en ping direct sur l'interface physique | `wg0` **DOWN** (LAN direct, plus rapide) |
+| 🧳 **Déplacement** | PC4 injoignable en LAN | `wg0` **UP** (tunnel via DuckDNS) |
+
+**Cause du besoin :** les `AllowedIPs` du tunnel incluent `[LAN]` (LAN maison).
+Si `wg0` reste monté à la maison, le routage tente de passer par le tunnel au lieu du
+LAN direct — or la box SFR ne fait pas de NAT loopback (pas de hairpinning), donc le
+trafic vers l'IP publique/DuckDNS depuis l'intérieur du LAN échoue ou boucle. Il faut
+donc désactiver `wg0` quand PC4 est joignable en direct, et l'activer sinon.
+
+### Le script
+
+`scripts/wg_auto.sh` :
+- Ping `[IP_PC4]` (PC4) en forçant l'interface physique (`ip route ... | grep -v wg0`,
+  jamais `wg0` lui-même, sinon le test est faussé par le tunnel en cours).
+- **Maison** (ping OK) → si `wg0` actif : `sudo wg-quick down wg0`.
+- **Déplacement** (ping KO) → si `wg0` inactif : `sudo wg-quick up wg0`, puis vérifie le
+  tunnel avec un ping sur `[WG_PC4]` (passerelle VPN côté PC4).
+- Log dans `logs/wg_auto.log` (append) + notification bureau (`notify-send`) systématique.
+
+### Les 3 messages possibles
+
+```
+🏠 MAISON — WireGuard DÉSACTIVÉ                          # wg0 était up, vient d'être coupé
+🏠 MAISON — WireGuard déjà désactivé                      # rien à faire (mode --quiet : silencieux)
+🧳 DÉPLACEMENT — WireGuard ACTIVÉ                         # wg0 monté, tunnel [WG_PC4] répond
+🧳 DÉPLACEMENT — WireGuard déjà activé                    # rien à faire (mode --quiet : silencieux)
+⚠️ DÉPLACEMENT — WireGuard activé mais tunnel NE RÉPOND PAS  # wg0 up mais [WG_PC4] ne répond pas
+                                                            # → vérifier connexion internet / DuckDNS
+```
+
+### Utilisation
+
+```bash
+wg-auto                       # alias ~/.bashrc — affiche le message dans le terminal
+bash scripts/wg_auto.sh       # équivalent direct
+bash scripts/wg_auto.sh --quiet   # pas d'affichage terminal si déjà dans le bon état
+                                   # (utilisé par le dispatcher NetworkManager)
+
+zeta-cluster                  # scripts/zeta_tmux.sh appelle wg_auto.sh (sans --quiet)
+                               # avant de monter la session tmux du cluster
+```
+
+### Intégration NetworkManager (automatique à chaque connexion réseau)
+
+`/etc/NetworkManager/dispatcher.d/99-wg-auto` appelle `wg_auto.sh --quiet` à chaque
+événement `up`/`vpn-up` — la notification bureau prévient du basculement sans action
+manuelle. Nécessite `sudo -u riemann` (le dispatcher tourne en root) et une entrée
+`sudoers` `NOPASSWD` ciblée pour `wg-quick`/`wg show` (sinon `sudo` bloque en
+non-interactif, faute de TTY).
