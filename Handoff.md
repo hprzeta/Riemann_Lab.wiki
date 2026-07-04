@@ -2,105 +2,85 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **4 juillet 2026** — v14 commitée · benchmark T=100k mesuré · Handoff actualisé
+> Mis à jour : **4 juillet 2026** — v15 active · Objectif 2 démarré · sync 4 branches
 
 ---
 
-## 📍 REPRENDRE ICI — Prochaine étape : v15 ou run T=5M avec v14
+## 📍 REPRENDRE ICI — Prochain jalon : Objectif 2
 
-### État actuel (4 juillet 2026)
+### Prochaine action prioritaire
+
+**Démarrer Objectif 2 — agent IA autonome de recherche mathématique.**
+
+La condition préalable (T=100k < 5 min) est atteinte le 04/07/2026 avec v15 (4.4 min). ✅
+
+Étapes Objectif 2 :
+1. Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → Subagents → Agent Skills
+2. MCP → connexion GitHub / wiki (`.mcp.json` — ne jamais commiter)
+3. RAG vault : ChromaDB + LlamaIndex sur `/mnt/vault_rag` (SSD Micron 1100 256 Go)
+4. Agent capable de : publier sur le site, générer les rapports v→v+1, envoyer les résultats
+
+**Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
+
+---
+
+## ✅ État actuel (4 juillet 2026 — fin de session)
 
 | Élément | État |
 |---|---|
-| Run T=5M (v13) | ✅ Terminé — 10 016 377 zéros / 10 016 473 attendus (96 manquants) |
-| v13 | ✅ Commitée sur 4 branches (commit a0e6e41) |
-| v14 | ✅ Commitée sur 4 branches (commit d4b3611) |
-| Benchmark v14 T=100k | ✅ 7.7 min, 299 z/s, 20/20 LMFDB, Turing COMPLET |
+| Run T=5M (v13) | ✅ Terminé — 10 016 377 / 10 016 473 zéros · **96 manquants** |
+| v13 | ✅ Commitée 4 branches · commit `a0e6e41` |
+| v14 | ✅ Commitée 4 branches · commit `d4b3611` · 7.7 min T=100k |
+| **v15** | ✅ **Commitée Riemann_Lab_C** · commit `adf5d2a` · **4.4 min** · Obj2 ✅ |
+| BLOC 1 (wiki) | ✅ JOURNAL §04/07 · Formules_zeta §30 · Bibliotheques §17 · STACK v12→v15 |
+| BLOC 2 (skills) | ✅ riemann-lab + phase-c-illinois mis à jour · skills_export/ commité |
+| BLOC 3 (site) | ✅ docs/index.html v15 · ×28 600+ · 4.4 min · Obj2 ✅ |
+| BLOC 4 (rapport) | ✅ analyse_problemes_v13_v15.md + PDF · wiki `2f845e4` · pdf `fda4fb9` |
+| BLOC 5 (sync) | 🔄 en cours — sync 4 branches + Handoff |
 
 ---
 
-## 📊 Tableau des versions — T=100k
+## 📊 Tableau des versions — T=100k (PC1, 8 workers, turbo)
 
-| Version | Temps | Vitesse | Turing | Algorithme clé |
-|---|---|---|---|---|
-| v12 | 8.8 min | 261 z/s | COMPLET ✅ | Illinois Z_rs_double + 2 Newton Arb |
-| v13 | 8.50 min | 271 z/s | COMPLET ✅ | T_SEUIL=65, TOL 1e-12 |
-| **v14** | **7.7 min** | **299 z/s** | **COMPLET ✅** | cache log_n/isqrt_n RS |
-| v15 (objectif) | **< 5 min** | > 460 z/s | — | à définir (voir ci-dessous) |
+| Version | Temps | Vitesse | Turing | LMFDB | Commit | Algorithme clé |
+|---|---|---|---|---|---|---|
+| v12 | 8.8 min | 261 z/s | COMPLET ✅ | 20/20 | `f0e8430` | Illinois Z_rs_double + 2 Newton Arb |
+| v13 | 8.50 min | 271 z/s | COMPLET ✅ | 20/20 | `77efd10` | T_SEUIL=65, TOL 1e-12 |
+| v14 | 7.7 min | 299 z/s | COMPLET ✅ | 20/20 | `d4b3611` | + cache log_n/isqrt_n 33 KB |
+| **v15** ⭐ | **4.4 min** | **517 z/s** | **COMPLET ✅** | **20/20** | `adf5d2a` | + SEUIL_1NEWTON=20k |
+
+**Gain global v1 → v15 : ×28 600+** (21h → 4.4 min)
 
 ---
 
-## 📊 Analyse v14 — ce qui a marché et ce qui n'a pas marché
+## 🧮 Invariants techniques v15
 
-### Ce qui a marché
-
-Cache statique `log_n_cache[]` + `isqrt_n_cache[]` dans `illinois_arb.c` et `scan_arb.c` :
-- Gain mesuré : ×1.10 sur T=100k (8.50 → 7.7 min)
-- T=10k : ×2.17 apparent (N_RS petit → cache très efficace)
-
-### Ce qui n'a PAS marché (piège à ne pas retomber)
-
-**1 Newton Z_arb au lieu de 2 en Phase 2 :** Erreur ~1e-6 pour t ≈ 65-77 (score LMFDB 14/20).
-
-Cause : le biais Z_rs O(t^{-5/4}) positionne le pseudo-zéro Phase 1 à ~biais/|Z'| du vrai zéro.
-À t=65 : biais ≈ 5e-3 → pseudo-zéro à ~5e-3. 1 Newton depuis 5e-3 → erreur ~1.75e-6 >> tol.
-Solution v13 (gardée en v14) : 2 Newton avec early-exit (`if |Zt| < tol return`).
-En pratique, pour t > ~50 000 : k=0 retourne immédiatement → 1 seul Z_arb effectif.
-
-### Analyse du goulot Illinois
-
-| Composant | Coût à T=100k | % du temps total |
+| Invariant | Valeur | Raison |
 |---|---|---|
-| Illinois Phase 2 (Newton Z_arb) | ~3.6 ms/zéro | ~98% |
-| Illinois Phase 1 (Z_rs cache) | ~0.02 ms/zéro | ~0.5% |
-| Scan (Z_double C) | ~0.02 ms/zéro | ~0.5% |
+| `SEUIL_1NEWTON` | 20 000 | biais_RS(20k) ≈ 6.4e-7 → ε 1 Newton ≈ 4e-13 < tol |
+| `N_MAX_CACHE` | 2100 | couvre T ≲ 27M, 33 KB, tient en L2 |
+| Phase 2 t < 20k | 2 Newton | biais_RS grand → 1 Newton insuffisant (erreur ~1e-6) |
+| Phase 2 t ≥ 20k | 1 Newton | économie 1 Z_arb · 87% des zéros T=100k |
+| `tol` Illinois | 1e-12 | cohérent avec LMFDB 20/20 |
+| Fallback mpmath | t < 65 | N_RS < 3 termes → Z_rs_double imprécis |
 
-**Le goulot est Phase 2 (Z_arb), qui ne peut pas être facilement accéléré.**
-Z_arb = `arb_fpwrap_cdouble_hardy_z` (~1.8 ms à T=50k moyen). Interface externe → pas de levier direct.
-
----
-
-## 🚀 Pistes v15 — pour passer sous 5 min
-
-### Gap à combler : 7.7 min → 5 min = ×1.54
-
-**Piste A — Réduire le nombre d'appels Z_arb (Phase 2)**
-
-En v13/v14, Phase 2 : `dZ` calculé via Z_rs (2 appels), puis `Zt = Z_arb`. Total : 2 Z_rs + 1 Z_arb par iter, 2 iter max.
-
-Idée : précalculer la dérivée numérique `dZ` avec h=1e-6 (au lieu de 1e-4) → dérivée plus précise → 1 seul Newton suffisant pour t > 10 000 (au lieu de 50 000).
-
-Au lieu de 4 Z_rs + 2 Z_arb (pour t < 50k), on ferait : 2 Z_rs + 1 Z_arb pour t > 10k.
-N(10k) ≈ 10 137 zéros sur 138 064 (7.3%).
-Gain sur 92.7% des zéros : 1 Z_arb au lieu de 2 → ×1.9 sur Phase 2.
-Gain global : ×(1/( 0.073 + 0.927/2 )) ≈ **×1.86** → T=100k : 7.7/1.86 ≈ **4.1 min** ✅
-
-**À valider :** est-ce que h=1e-6 + 1 Newton suffit pour t=10 000 ?
-Biais Z_rs(t=10 000) ≈ 0.305 × 10000^{-5/4} ≈ 1.71e-6.
-Erreur 1 Newton depuis 1.71e-6 ≈ (1.71e-6)² = 2.9e-12 ≈ tol → **limite, à tester**.
-
-**Piste B — illinois_arb_v2.c avec arb_fpwrap à précision réduite**
-
-`arb_fpwrap_cdouble_hardy_z` avec flags=0 calcule avec des garanties strictes (précision interne élevée). Si on peut passer flags=2 (ou un autre flag) pour une précision réduite acceptable pour tol=1e-9, le calcul serait plus rapide. **À investiguer dans la doc FLINT**.
-
-**Piste C — Méthode hybride dps=15 pour Phase 2**
-
-Remplacer Z_arb par `mp.fp.siegelz` (float64 natif, sans overhead mpmath) appelé depuis C via embedded Python ou via ctypes Python. Mais d'après les mesures : arb est ×27 plus rapide que mp.fp.siegelz pour Z(t). Cette piste est contre-productive.
-
-**Piste D (recommandée pour v15) — Tester Piste A avec seuil t=10k**
-
-Modifier `illinois_arb.c` Phase 2 : si `t_curr > 10000` → 1 seul Newton. Sinon 2.
-Benchmark immédiat sur T=10k et T=100k pour valider LMFDB et Turing.
+**Piège absolu :** 1 Newton fixe pour TOUT t → erreur ~1.75e-6 à t≈65 (LMFDB 14/20).
+Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-## 🔍 96 zéros manquants T=5M — statut
+## 🔍 96 zéros manquants T=5M — diagnostic définitif
 
-Le rescan STEP/2 n'a récupéré que +1 zéro net. Les 96 restants résistent.
-Cause probable : paires de zéros proches dont le bracket traverse 2 pas STEP consécutifs
-(les changements de signe se compensent). Rescan STEP/3 ou STEP/4 nécessaire.
+| Indicateur | Valeur |
+|---|---|
+| Zéros attendus N(5M) | 10 016 473 |
+| Zéros trouvés v13 | 10 016 377 |
+| Manquants | **96** |
+| 0 REJECT / 0 FALLBACK | ✅ confirmé par `ZETA_DEBUG_BRACKETS` |
+| Cause | paires de zéros proches → pas de changement de signe visible sur grille Z_double |
+| Illinois correct | oui — les brackets fournis sont tous bien affinés |
 
-**Décision :** investiguer lors du prochain run T=5M avec v14. Ne pas investiguer maintenant.
+**Piste :** run v15 T=5M — économie ~18h (35h→~17h). Même STEP → manquants probablement identiques. Si réduction souhaitée : STEP/2 dans les segments déficitaires (rescan ciblé).
 
 ---
 
@@ -108,10 +88,13 @@ Cause probable : paires de zéros proches dont le bracket traverse 2 pas STEP co
 
 - Jamais `git add -A` sans `git status` + `grep mcp .gitignore` avant
 - `STEP` adaptatif obligatoire — ne pas revenir à STEP fixe
-- Turbo : toujours `turbo_on.sh` avant run long, `turbo_off.sh` après
+- Turbo : toujours `zeta_turbo_on.sh` avant run long, `zeta_turbo_off.sh` après
 - Ne pas modifier `compute_zeros_v2.py` (référence 21h)
 - `mpc_zeta` absent de libmpc 1.3.1 — ne pas l'utiliser
-- **Illinois Phase 2 : garder 2 Newton avec early-exit** — 1 Newton fixe → erreur 1e-6 pour t < 200
+- **Illinois Phase 2 : garder 2 Newton pour t < SEUIL_1NEWTON** — 1 Newton fixe → erreur 1e-6 pour t < 200
+- `plt.savefig()` + `plt.close()` — jamais `plt.show()` en production
+- PDF rapports → `pdf/optimisation/` sur Riemann_Lab_IA UNIQUEMENT
+- SVG → `docs/images/` UNIQUEMENT ; jamais dans `scripts/` ni `docs/` racine
 
 ---
 
@@ -119,11 +102,25 @@ Cause probable : paires de zéros proches dont le bracket traverse 2 pas STEP co
 
 | Hostname | IP | OS | Rôle |
 |---|---|---|---|
-| `zeta-icor7` | [IP_PC1] | Ubuntu · i7 4c | Calcul principal + orchestration |
-| `zeta-calc-second` | [IP_LAN] | Debian · Core2Duo | Calcul auxiliaire |
-| `zeta-backup` | [IP_PC3] | Ubuntu · Pentium | Backup rsync+rclone |
-| `zeta-secure` | [IP_PC4] | OpenBSD 7.9 | Bastion WireGuard VPN |
+| `zeta-icor7` (PC1) | [IP_PC1] | Ubuntu · i7 4c | Calcul principal + orchestration |
+| `zeta-calc-second` (PC2) | [IP_LAN] | Debian · Core2Duo | Calcul auxiliaire |
+| `zeta-backup` (PC3) | [IP_PC3] | Ubuntu · Pentium | Backup rsync+rclone · auto |
+| `zeta-secure` (PC4) | [IP_PC4] | OpenBSD 7.9 | Bastion WireGuard VPN |
 
 ---
 
-*Handoff.md · 4 juillet 2026 · v14 commitée (7.7 min T=100k, ×1.10 vs v13) · piste v15 : seuil 1 Newton t>10k · ~95 lignes*
+## 📦 Commits de la session 04/07/2026
+
+| Commit | Branche | Description |
+|---|---|---|
+| `d4b3611` | Riemann_Lab_C | feat(v14): cache log_n/isqrt_n — 7.7 min T=100k |
+| `adf5d2a` | Riemann_Lab_C | feat(v15): SEUIL_1NEWTON=20k — 4.4 min · Obj2 ✅ |
+| `a0864f1` | Riemann_Lab_C | chore(skills): export skills v14/v15 |
+| `3f28651` | Riemann_Lab_C | feat(site): index.html v15 · ×28 600+ |
+| `fda4fb9` | Riemann_Lab_C | docs(rapport): analyse_problemes_v13_v15 PDF |
+| `613c426` | wiki/master | docs(wiki): BLOC 1 — JOURNAL/Formules/Biblio/STACK |
+| `2f845e4` | wiki/master | docs(analyse): rapport v13→v15 MD |
+
+---
+
+*Handoff.md · **4 juillet 2026** · v15 active (4.4 min T=100k · ×1.93 vs v13 · LMFDB 20/20) · Objectif 2 démarré · ~100 lignes*
