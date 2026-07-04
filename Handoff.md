@@ -22,6 +22,16 @@ La condition préalable (T=100k < 5 min) est atteinte le 04/07/2026 avec v15 (4.
 
 **Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
 
+### À reprendre aussi — vérif WireGuard hotspot (secondaire, pas bloquant)
+
+`wg_auto.sh` créé + dispatcher NetworkManager + sudoers installés (session 04/07/2026).
+Cause racine du blocage tunnel trouvée et corrigée sur PC4 : `AllowedIPs` vide pour le
+peer PC1 (doublon `wgaip [WG_PC1]/32` sur le mauvais peer dans `/etc/hostname.wg0`),
+corrigé en live (`wg set`) + fichier persistant. **Reste à faire :** retester depuis un
+hotspot mobile (endpoint IPv6 si le forfait bloque le handshake IPv4 — voir §
+« Cause racine » du hotspot) pour confirmer que ping/SSH passent bien maintenant à
+travers le tunnel. Détails complets → `Diagnostic-WireGuard-Hotspot.md`.
+
 ---
 
 ## ✅ État actuel (4 juillet 2026 — fin de session)
@@ -102,8 +112,8 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 | Hostname | IP | OS | Rôle |
 |---|---|---|---|
-| `zeta-icor7` (PC1) | [IP_PC1] | Ubuntu · i7 4c | Calcul principal + orchestration |
-| `zeta-calc-second` (PC2) | [IP_LAN] | Debian · Core2Duo | Calcul auxiliaire |
+| `zeta-lab` (PC1) | [IP_PC1] | Ubuntu · i7 4c | Calcul principal + orchestration |
+| `zeta-calc-second` (PC2) | [IP_PC2] | Debian · Core2Duo | Calcul auxiliaire |
 | `zeta-backup` (PC3) | [IP_PC3] | Ubuntu · Pentium | Backup rsync+rclone · auto |
 | `zeta-secure` (PC4) | [IP_PC4] | OpenBSD 7.9 | Bastion WireGuard VPN |
 
