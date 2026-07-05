@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **5 juillet 2026** — RAG BrainVault ingéré + monitoring + guide débutant · sync 4 branches
+> Mis à jour : **6 juillet 2026** — audit des 4 skills Claude Code · fusion phase-c-illinois · sync 4 branches
 
 ---
 
@@ -31,6 +31,34 @@ Reste :
   trop grossier ? Ne pas supposer que le retrieval fonctionne avant nouvelle vérif.
 
 **Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
+
+### ✅ Audit des 4 skills Claude Code (06/07/2026) — 2 désync réelles corrigées
+
+Vérification systématique des skills du projet sur les 3 emplacements (global
+`~/.claude/skills/`, repo tracké `.claude/skills/`, `skills_export/`) :
+
+- **`riemann-lab`** — `SKILL.md` OK, mais `references/{Formules_zeta,Bibliotheques}.md`
+  dans le repo tracké étaient **restés figés** au commit `8dc5908` (500/349 lignes)
+  alors que `skills_export`/global avaient les mises à jour v14/v15 + KaTeX (969/428
+  lignes). Cause : le commit `269aff5` n'avait synchronisé que `SKILL.md`, pas les
+  références. **Corrigé** : copie depuis `skills_export` → commit `87ffa12`.
+- **`phase-c-illinois`** — désync plus grave : **vraie divergence**, pas un simple
+  retard. Depuis le 11/06, la copie repo avait continué avec le contenu v6/v7/v8
+  (leçon précision SIMD) pendant que `skills_export`/global évoluaient séparément
+  avec v9/v12-v15 (Brent, cache RS, SEUIL_1NEWTON) — chaque copie manquait le contenu
+  de l'autre. **Corrigé** : fusion manuelle des deux lignées en un fichier
+  chronologique complet v4.1→v15 (368 lignes) — commit `acefd4b`.
+- **`riemann-code-review`** et **`riemann-security-review`** — ✅ RAS, identiques
+  partout (global = repo, 123 lignes chacun), absents de `skills_export/` par design
+  (jamais exportés là, pas une désync).
+
+**Leçon retenue :** la « règle de double mise à jour » (voir `CLAUDE.md` racine) doit
+couvrir explicitement `SKILL.md` **et** tous les fichiers `references/*.md` — un
+commit qui ne touche que `SKILL.md` laisse les références dériver silencieusement.
+
+Sync 4 branches (les 2 fix) : `Riemann_Lab_C` (`87ffa12` puis `acefd4b`) → `main`
+(`6a151b0` puis `54e4f70`) · `Riemann_Lab_IA` (`c2741f1` puis `ba80b59`) ·
+`Riemann_Lab_Test` (`0771117` puis `89dbff3`). Toutes à jour avec origin.
 
 ### ✅ Session RAG BrainVault (05/07/2026, suite) — outillage + guide + sync
 
