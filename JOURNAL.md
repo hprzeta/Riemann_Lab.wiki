@@ -1811,5 +1811,59 @@ Tableau de progression :
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · ~1 790 lignes*
+## Session du 5 juillet 2026 — Outillage RAG BrainVault + guide débutant + sync 4 branches
+
+### `scripts/rag_monitor.py` — surveillance du vault RAG
+
+Script de photo instantanée (ou `--watch N`) de l'état du vault `/mnt/vault_rag` :
+garde de montage SSD (leçon : écriture silencieuse sur disque système si non monté),
+espaces disque, tailles chromadb/llamaindex_cache/agent_logs, collections ChromaDB,
+dernier log d'ingestion, et `--test-query` (latence embedding + recherche HNSW seule,
+sans LLM).
+
+Test de validation :
+
+| Indicateur | Valeur |
+|---|---|
+| Collection | `riemann_lab_corpus` |
+| Chunks | **838** ✅ |
+| Chargement modèle (`all-MiniLM-L6-v2`) | 18.4 s |
+| Embedding question | 2.04 s |
+| Recherche HNSW | **0.091 s** ✅ (< 1 s) |
+
+Commité sur `Riemann_Lab_C` (`95381e5`), puis synchronisé (voir plus bas).
+
+### `Guide-RAG-BrainVault-Debutant` — MD + PDF
+
+Guide pédagogique pour reprise à froid du RAG (BrainVault, ChromaDB, LlamaIndex).
+- `.md` → wiki racine, commit `8dd129b`
+- `.pdf` → `pdf/optimisation/` sur `Riemann_Lab_IA`, commit `9d1f25f`, + copie
+  ProtonDrive `protondrive:hprzeta/Riemann_Lab/cours/`
+
+### Sync 4 branches
+
+Fusion des 3 commits `Riemann_Lab_C` (`rag_ingest_corpus.py`, `rag_monitor.py`,
+`inbox_ia_liens.md`) dans les 3 autres branches, sans conflit (fichiers absents des
+cibles) :
+
+| Branche | Commit après sync |
+|---|---|
+| `Riemann_Lab_C` (source) | `95381e5` |
+| `main` | `e3ae517` |
+| `Riemann_Lab_IA` | `0305742` |
+| `Riemann_Lab_Test` | `7d7e866` |
+
+Les 4 branches sont à jour avec leur origin respective.
+
+### Piège RAG documenté — retrieval encore imparfait (voir aussi `Handoff.md`)
+
+Bug confirmé et corrigé : le modèle d'embedding de la **requête** doit être identique
+à celui de l'**ingestion** (`all-MiniLM-L6-v2`) — un modèle différent (`bge-small-en-v1.5`
+testé par erreur) donne des distances ~1.6 et des extraits hors sujet. Point non résolu :
+même avec le bon modèle, une requête test ne remonte pas toujours le bon chunk en top-5
+(distances 1.37–1.45) — à creuser (reformulation de requête ? chunking trop grossier ?).
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · ~1 840 lignes*
 
