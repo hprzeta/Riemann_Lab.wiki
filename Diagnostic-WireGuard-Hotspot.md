@@ -35,7 +35,7 @@ restrictive côté serveur). C'est exactement ce qui a été observé ici.
 
 ## 4. Schéma — déroulé du diagnostic
 
-![Schéma diagnostic WireGuard hotspot](schema_diagnostic.png)
+![Schéma diagnostic WireGuard hotspot](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/docs/images/schema_diagnostic.png)
 
 ## 5. Interférence observée — dispatcher NetworkManager
 
@@ -71,7 +71,7 @@ elle-même fonctionne correctement dans les deux contextes (maison et déplaceme
 déclenchée soit par le dispatcher réseau, soit par `zeta_tmux.sh` au lancement du
 cluster.
 
-![Schéma automatisation wg_auto.sh](schema_automatisation.png)
+![Schéma automatisation wg_auto.sh](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/docs/images/schema_automatisation.png)
 
 **Point de vigilance** : un handshake réussi ne garantit pas que le tunnel transporte
 des données — c'est une limite réseau externe, pas un défaut du script.
