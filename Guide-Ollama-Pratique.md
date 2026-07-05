@@ -1,0 +1,166 @@
+# 🦙 Guide pratique Ollama — Riemann_Lab
+
+> **Fichier :** Guide-Ollama-Pratique.md · **Dossier :** wiki (racine)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-05
+
+> 🧭 **Rôle de cette page.** Référence pratique et évolutive pour l'usage d'Ollama dans
+> le projet (Objectif 2 — BrainVault). Contrairement à `Guide-RAG-BrainVault-Debutant.md`
+> (pédagogie RAG), cette page est **opérationnelle** : commandes, config matérielle,
+> pièges rencontrés, benchmarks réels. **Enrichie au fil des sessions de test.**
+
+---
+
+## 1. Installation & service
+
+Ollama tourne comme service systemd sur `zeta-lab` (PC1) :
+
+```bash
+# État du service
+systemctl status ollama --no-pager
+
+# Lancer manuellement si le service est down
+ollama serve &
+
+# Lister les modèles installés
+ollama list
+```
+
+> ⚠️ Le service systemd peut s'arrêter proprement (`status=0/SUCCESS`) après un usage
+> manuel (ex. libération RAM avant reset de quota) — ce n'est pas un crash, il faut juste
+> le relancer avec `ollama serve &` avant tout test RAG.
+
+---
+
+## 2. Configuration matérielle (zeta-lab / PC1)
+
+| Paramètre | Valeur | Note |
+|---|---|---|
+| GPU | NVIDIA GeForce **GTX 960M** | Maxwell, compute capability 5.0 |
+| VRAM totale | 4.0 GiB | ~3.4 GiB disponible (reste réservé système/affichage) |
+| Driver | CUDA 12.2 | détection automatique au démarrage (`inference compute`) |
+| `OLLAMA_MODELS` | `/mnt/data/models_ia/ollama/` | **ne jamais migrer** (cold storage, 651 Go) |
+| `OLLAMA_HOST` | `http://127.0.0.1:11434` | API locale uniquement, pas exposée sur le LAN |
+| `OLLAMA_KEEP_ALIVE` | `5m0s` (défaut) | le modèle se décharge de la VRAM 5 min après la dernière requête |
+| Contexte par défaut | 4096 tokens | calculé automatiquement selon la VRAM dispo (`vram-based default context`) |
+
+> 💡 **Le GPU accélère réellement l'inférence.** Les estimations initiales (1-3 min/réponse)
+> supposaient du CPU pur ; avec la GTX 960M détectée en CUDA, la génération devrait être
+> nettement plus rapide — à mesurer et consigner ci-dessous (§5).
+
+---
+
+## 3. Modèles installés
+
+| Modèle | Taille disque | Usage prévu |
+|---|---|---|
+| `mathstral:latest` | 4.1 GB | Spécialisé maths — génération RAG principale |
+| `deepseek-coder:6.7b` | 3.8 GB | Assistance code |
+| `phi3:mini` | 2.2 GB | Modèle léger, tests rapides |
+| `qwen3:4b` | 2.5 GB | Alternative générale |
+
+```bash
+ollama list                    # lister
+ollama pull mathstral          # (re)télécharger si absent
+ollama show mathstral          # détails (paramètres, quantization, contexte)
+```
+
+---
+
+## 4. Monitoring pendant l'inférence
+
+Deux façons de surveiller Ollama en train de tourner :
+
+**A. htop — filtrer sur le process**
+```bash
+htop
+# puis F4, taper "ollama", Entrée
+```
+Repère le process `ollama runner` (PID différent de `ollama serve`) qui monte en CPU/RAM
+pendant la génération.
+
+**B. nvidia-smi — vérifier l'usage GPU réel**
+```bash
+watch -n 1 nvidia-smi
+```
+Pendant la génération mathstral, la VRAM utilisée et le `GPU-Util %` doivent grimper —
+confirme que l'inférence passe bien par CUDA et pas par un fallback CPU silencieux.
+
+**C. rag_monitor.py — côté vault, pas côté Ollama**
+```bash
+python scripts/rag_monitor.py --watch 5
+```
+Utile pendant une ingestion ; pour un simple test question/réponse, peu de mouvement
+côté disque — complémentaire à A/B, pas un remplacement.
+
+---
+
+## 5. Benchmarks réels (à compléter au fil des tests)
+
+| Date | Modèle | Question / tâche | Contexte (chunks) | Temps génération | GPU util. observé | Note |
+|---|---|---|---|---|---|---|
+| _à remplir_ | mathstral | Q1 SEUIL_1NEWTON | 3 chunks (RAG) | — | — | premier test génératif complet |
+| _à remplir_ | mathstral | Q2 IP cluster | 3 chunks (RAG) | — | — | test contrôle qualité (voir Guide-RAG §5) |
+
+> 📝 À chaque session de test, ajouter une ligne : date, modèle, tâche, temps mesuré,
+> observations GPU/CPU. Objectif : construire une vraie référence de perf locale.
+
+---
+
+## 6. Pièges rencontrés
+
+| Piège | Symptôme | Solution |
+|---|---|---|
+| Service arrêté après libération RAM manuelle | `ollama list` / `ollama serve` ne répond pas | `ollama serve &`, revérifier avec `ollama list` |
+| `OLLAMA_KEEP_ALIVE` expire entre deux questions | Rechargement modèle (délai supplémentaire) inattendu en plein test | Enchaîner les questions du test dans la fenêtre de 5 min, ou raccourcir volontairement l'attente |
+| GPU mal détecté par outils tiers (`canirun.ai`) | GTX 960M annoncée en 2 Go via WebGPU | Ollama natif (CUDA) détecte correctement les 4 Go — ne pas se fier aux détecteurs web pour dimensionner |
+| Relancer `ollama serve &` alors qu'une instance tourne déjà | `Error: listen tcp 127.0.0.1:11434: bind: address already in use` | **Pas grave** : le port 11434 est déjà occupé par l'instance existante, qui répond normalement. Toujours vérifier AVANT de lancer (§1) : `systemctl status ollama` ou `pgrep -fa ollama` |
+
+---
+
+## 7. Incident réel documenté — lancements multiples (05/07/2026)
+
+**Contexte** : plusieurs `ollama serve &` lancés à la suite dans la même session sans
+vérification préalable de l'état du service.
+
+**A.1 — htop montre 9 lignes "ollama serve" sous le même arbre**
+
+![htop threads ollama](images/ollama_htop_threads.png)
+
+Ligne `Tasks: 165, 860 thr, 126 kthr` en haut : ce ne sont **pas 9 processus distincts**
+mais les **threads** du même processus `ollama serve` (PID racine 538774), affichés par
+htop en vue arborescente. VIRT/RES identiques sur chaque ligne → confirme qu'il s'agit
+d'un seul processus multi-threadé, pas d'une fuite de processus zombies.
+
+**A.2 — Tentative de relance : port déjà occupé**
+
+![bind address already in use](images/ollama_bind_address_in_use.png)
+
+`ollama serve &` lancé une 2ᵉ fois → nouveau PID (554456) mais
+`Error: listen tcp 127.0.0.1:11434: bind: address already in use`. L'instance d'origine
+(538774) tournait déjà et répond normalement — `ollama list` fonctionne et affiche les
+4 modèles sans erreur.
+
+**A.3 — Confirmation que mathstral reste accessible malgré l'erreur**
+
+![mathstral confirmé malgré erreur bind](images/ollama_mathstral_confirme.png)
+
+Même après une 2ᵉ tentative infructueuse (PID 554862, même erreur bind), `ollama list |
+grep mathstral` retrouve bien `mathstral:latest` (surligné) — la génération n'est donc
+**jamais interrompue** par ces tentatives de relance en double.
+
+**Leçon retenue** : l'erreur `address already in use` est un signal **rassurant**, pas
+un échec — elle prouve qu'Ollama tournait déjà. Le réflexe correct reste néanmoins de
+vérifier `systemctl status ollama --no-pager 2>/dev/null || pgrep -fa ollama` **avant**
+tout `ollama serve &`, pour éviter le bruit inutile dans les logs et les PID orphelins
+en arrière-plan (jobs `[1]`, `[2]`... qui s'accumulent dans le shell).
+
+---
+
+## Voir aussi
+
+- [[Guide-RAG-BrainVault-Debutant]] — pédagogie RAG, vocabulaire, schémas
+- [[STACK]] — stack outils complet, roadmap Objectif 2
+- `scripts/rag_monitor.py` — surveillance du vault (complémentaire, pas Ollama lui-même)
+
+---
+*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 166 lignes*
