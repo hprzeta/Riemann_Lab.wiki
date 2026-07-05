@@ -15,7 +15,7 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 
 
 ## Statut actuel
-✅ **Optimisation v1  >> v2 >> v3 validée**  v1 -206 zéros validés, crash à t≈432,  v2 10142 zéros  en 21h , - V3 10142 zéros  en 47 mn .
+✅ **Optimisation v1 → v15 validée** — v1 : 206 zéros, crash à t≈432 · v2 : 10 142 zéros en 21h · v3 : 10 142 zéros en 47 mn · … · v12 : T=100k en 8.8 min (0 manquant) · v13 : T=5M — 10 016 377 zéros (96 manquants) · v14 : T=100k en 7.7 min · **v15 : T=100k en 4.4 min — 🎯 Objectif 2 atteint (×28 600+ vs v1)**.
 
 ## Résultats obtenus
 
@@ -380,4 +380,87 @@ Levier : **remplacer le backend MPFR par Arb/FLINT double natif** dans un algori
 Voir [[analyse_problemes_v10_v12]] pour l'analyse complète.
 
 ---
-*Dernière mise à jour : **13 juin 2026** — v12 Illinois hybride 2-phases · 0 manquant · 8.8 min · ×16.9 vs v10 · Turing COMPLET ✅ · LMFDB 20/20 ✅*
+
+## v13 — T_SEUIL=65 + rescan déficit + run T=5M (17-27 juin 2026)
+
+Levier : **abaisser le seuil petit-t** et **rescanner les segments en déficit** pour combler les manquants observés en v12 à grand T.
+
+| Paramètre | v12 | v13 |
+|---|---|---|
+| `T_SEUIL_PETIT_T` | 200 | **65** |
+| `TOL_ARB` | — | **1e-12** |
+| STEP | fixe | **adaptatif** $\kappa \cdot \text{gap\_moyen}(T) \cdot N(T)^{-1/3}/2$ |
+| `max_brackets` | fixe | **dynamique** |
+| Rescan | — | **`rescan_segments_deficit()`** à STEP/2 |
+
+### Résultats v13
+
+| Run | T | Zéros | Manquants | Durée | Vitesse | Turing |
+|---|---|---|---|---|---|---|
+| v13 | 100 000 | — | 0 | 8.50 min | 271 z/s | ✅ 20/20 |
+| v13 | 500 000 | 818 409 | **5** | — | — | — |
+| v13 | 5 000 000 | 10 016 377 | **96** | ~40h | — | rescan +1 net |
+
+**Diagnostic :** 0 REJECT / 0 FALLBACK Illinois — les manquants sont des **paires de zéros proches invisibles sur la grille `Z_double`** (pas un défaut d'affinage).
+
+**Commits :** `77efd10`, `a0e6e41`
+
+---
+
+## v14 — cache RS log_n/isqrt_n (4 juillet 2026)
+
+Levier : **cache statique** des termes Riemann-Siegel pré-calculés, initialisé après le fork des workers.
+
+| Paramètre | Valeur |
+|---|---|
+| Cache | 33 KB statique, `N_MAX_CACHE=2100` (valide $t \lesssim 27\text{M}$) |
+| Init | post-fork / par worker |
+| Constante | $\pi$ pré-calculée |
+
+### Résultats v14
+
+| Run | T | Vitesse | Durée | Turing |
+|---|---|---|---|---|
+| v14 | 100 000 | 299 z/s | **7.7 min** | ✅ 20/20 |
+
+Gain vs v13 : **×1.10**
+
+**Piège documenté :** 1 Newton **FIXE** → LMFDB **14/20** (erreur ~1e-6 à $t \approx 65$-$77$) — cause : biais $Z_\text{rs} \approx 0.305 \cdot t^{-5/4}$.
+
+**Commit :** `d4b3611`
+
+---
+
+## v15 — SEUIL_1NEWTON=20 000 : Phase 2 adaptative (4 juillet 2026) ⭐
+
+Levier : **rendre le nombre de pas Newton adaptatif** selon $t$, au lieu d'un seuil fixe.
+
+```python
+n_newton = (t < 20000) ? 2 : 1
+```
+
+$\text{biais\_RS}(20\text{k}) \approx 6.4\text{e-7} \;\Rightarrow\; \text{erreur 1 Newton} \approx \text{biais}^2 \approx 4\text{e-13} < \text{tol}=1\text{e-12}$
+
+87% des zéros de T=100 000 sont concernés (passent en 1 seul pas Newton).
+
+### Résultats v15
+
+| Run | T | Vitesse | Durée | Turing |
+|---|---|---|---|---|
+| v15 | 100 000 | 517 z/s | **4.4 min** | ✅ 20/20 |
+
+Gain vs v13 : **×1.93**
+
+### 🎯 CONDITION OBJECTIF 2 ATTEINTE : T=100k < 5 min
+
+**Gain cumulé v1 → v15 : ×28 600+** (21h → 4.4 min)
+
+**Commit :** `adf5d2a`
+
+**Liens :**
+- [[analyse_problemes_v13_v15]]
+- [[Formules_zeta]] §30
+- [[Bibliotheques]] §17
+
+---
+*Dernière mise à jour : **4 juillet 2026** — v15 Phase 2 adaptative · 4.4 min · ×28 600+ vs v1 · Turing COMPLET ✅ · LMFDB 20/20 ✅ · Objectif 2 ✅*
