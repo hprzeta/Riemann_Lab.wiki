@@ -22,15 +22,14 @@ La condition préalable (T=100k < 5 min) est atteinte le 04/07/2026 avec v15 (4.
 
 **Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
 
-### À reprendre aussi — vérif WireGuard hotspot (secondaire, pas bloquant)
+### ✅ WireGuard hotspot — terminé (05/07/2026)
 
-`wg_auto.sh` créé + dispatcher NetworkManager + sudoers installés (session 04/07/2026).
-Cause racine du blocage tunnel trouvée et corrigée sur PC4 : `AllowedIPs` vide pour le
-peer PC1 (doublon `wgaip [WG_PC1]/32` sur le mauvais peer dans `/etc/hostname.wg0`),
-corrigé en live (`wg set`) + fichier persistant. **Reste à faire :** retester depuis un
-hotspot mobile (endpoint IPv6 si le forfait bloque le handshake IPv4 — voir §
-« Cause racine » du hotspot) pour confirmer que ping/SSH passent bien maintenant à
-travers le tunnel. Détails complets → `Diagnostic-WireGuard-Hotspot.md`.
+`wg_auto.sh` + dispatcher NetworkManager + sudoers installés (04/07/2026). Cause racine
+du blocage tunnel trouvée et corrigée sur PC4 : `AllowedIPs` vide pour le peer PC1
+(doublon `wgaip [WG_PC1]/32` sur le mauvais peer dans `/etc/hostname.wg0`). **Fix
+confirmé le 05/07/2026** depuis un hotspot mobile (endpoint IPv6) : ping + SSH + accès
+PC2/PC3 tous OK, 0% perte. Le blocage handshake IPv4 par ce forfait mobile reste
+non résolu (contournement : endpoint IPv6). Détails → `Diagnostic-WireGuard-Hotspot.md`.
 
 ---
 
