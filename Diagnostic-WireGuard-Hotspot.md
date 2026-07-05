@@ -1,7 +1,7 @@
 > **Fichier :** Diagnostic-WireGuard-Hotspot.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-05
 
-# Diagnostic — Blocage WireGuard sur hotspot mobile
+# Diagnostic — Blocage WireGuard sur hotspot mobile ✅ RÉSOLU
 
 ## 1. Contexte
 
@@ -52,17 +52,21 @@ sudo chmod -x /etc/NetworkManager/dispatcher.d/99-wg-auto
 sudo chmod +x /etc/NetworkManager/dispatcher.d/99-wg-auto
 ```
 
-## 6. Conclusion
+## 6. Conclusion (état initial du diagnostic)
 
-- **IPv4** : le hotspot bloque le handshake (CGNAT/DPI) → confirmé.
+- **IPv4** : le hotspot bloque le handshake (CGNAT/DPI) → confirmé, non résolu
+  (contournable en IPv6, voir §2).
 - **IPv6** : handshake + keepalive OK, stables dans le temps, mais **aucune donnée
   applicative** ne traverse (ni ICMP ni TCP), même après attente et à taille de
   paquet minimale.
-- **Cause probable** : filtrage `pf` sur PC4 (OpenBSD) au niveau du forwarding vers
-  `[RESEAU_WG]`, ou DPI/NAT plus fin de l'opérateur mobile bloquant spécifiquement
-  le trafic de données soutenu au-delà du handshake.
-- **Non résolu à distance** : PC4 n'est joignable que via ce tunnel, donc logs `pf`
-  inaccessibles depuis le hotspot.
+- **Cause envisagée à ce stade** : filtrage `pf` sur PC4 (OpenBSD) au niveau du
+  forwarding vers `[RESEAU_WG]`, ou DPI/NAT plus fin de l'opérateur mobile bloquant
+  spécifiquement le trafic de données soutenu au-delà du handshake.
+- **Non résolu à distance à ce stade** : PC4 n'est joignable que via ce tunnel, donc
+  logs `pf` inaccessibles depuis le hotspot.
+
+> ✅ **Cause réelle trouvée et corrigée depuis** — voir §9 « Résolution confirmée ».
+> Ce n'était ni `pf`, ni un DPI mobile : `AllowedIPs` était vide pour le peer PC1 sur PC4.
 
 ## 7. Vue globale — automatisation maison / déplacement
 
@@ -76,11 +80,67 @@ cluster.
 **Point de vigilance** : un handshake réussi ne garantit pas que le tunnel transporte
 des données — c'est une limite réseau externe, pas un défaut du script.
 
-## 8. Prochaine étape
+## 8. Étape suivante à l'époque
 
 Vérifier les logs et règles `pf` sur PC4 en LAN maison (comparer avec §7 du wiki
 réseau). Endpoint `wg0.conf` restauré en IPv4 (`[DDNS_PC4]:51820`)
 après le test.
+
+## 9. Résolution confirmée (05/07/2026)
+
+### 🎯 Cause racine — `AllowedIPs` vide pour le peer PC1 sur PC4
+
+En LAN maison, `doas pfctl -sr` sur PC4 n'a montré **aucune règle bloquante** — le
+trafic sur `wg0` (ping et TCP) est bien autorisé par `pf`. Le vrai coupable :
+`doas wg show wg0` a révélé deux peers :
+
+```
+peer: [CLE_PUB_TEL]
+  allowed ips: [WG_PC1]/32, [WG_TEL]/32   ← doublon, [WG_PC1]/32 ne devrait pas être ici
+
+peer: [CLE_PUB_PC1]   ← PC1
+  allowed ips: (none)                       ← rien n'est autorisé pour PC1 !
+```
+
+Un `/32` WireGuard ne peut appartenir qu'à un seul peer dans la table de routage du
+noyau. `/etc/hostname.wg0` contenait une ligne `wgaip [WG_PC1]/32` en trop sous le
+bloc `wgpeer 6euaNc/...`, ce qui volait l'IP `[WG_PC1]/32` au peer PC1 — pourtant
+bien déclarée pour lui via la ligne `!wg set ... allowed-ips [WG_PC1]/32` plus haut
+dans le même fichier.
+
+**Pourquoi le handshake/keepalive fonctionnaient quand même :** ces paquets de
+contrôle n'ont pas de charge IP interne, donc ils ne sont pas soumis au filtrage
+`AllowedIPs` — seul le trafic de données réel (ping, SSH...) est concerné, d'où le
+symptôme trompeur « tunnel qui a l'air OK mais rien ne passe ».
+
+### Correctif appliqué (live + persistant, sans coupure du tunnel de l'autre peer)
+
+```bash
+# Live — via wg set (remplace la liste allowed-ips de chaque peer)
+doas wg set wg0 peer [CLE_PUB_TEL] allowed-ips [WG_TEL]/32
+doas wg set wg0 peer [CLE_PUB_PC1] allowed-ips [WG_PC1]/32
+
+# Persistant — retire la ligne wgaip en trop dans /etc/hostname.wg0
+doas sed -i '/^wgaip [WG_PC1]\/32$/d' /etc/hostname.wg0
+```
+
+### ✅ Retest hotspot mobile — confirmation
+
+Retest depuis le même hotspot mobile (`Port_Armel`), endpoint IPv6 :
+
+| Test | Résultat |
+|---|---|
+| Handshake WireGuard (IPv6) | OK — 6 secondes, 604 B received |
+| `ping [WG_PC4]` (PC4, gateway VPN) | ✅ 0% perte, RTT 42-52 ms |
+| SSH TCP port 22 → `[WG_PC4]` | ✅ succeeded |
+| `ping [IP_PC2]` (PC2, via tunnel) | ✅ 0% perte, RTT 40-55 ms |
+| `ping [IP_PC3]` (PC3, via tunnel) | ✅ 0% perte, RTT 36-55 ms |
+
+Le tunnel transporte désormais les données réelles, et l'accès à l'ensemble du
+cluster LAN (PC2/PC3) fonctionne en déplacement via l'endpoint IPv6. Endpoint
+`wg0.conf` sur PC1 remis en IPv4/hostname après le test. Le blocage du handshake
+en IPv4 par ce forfait mobile reste, lui, non résolu (contournement : endpoint IPv6
+à chaque déplacement avec ce forfait précis).
 
 ## Voir aussi
 
@@ -89,4 +149,4 @@ après le test.
 - [[Guide-Linux-Commandes]] — §18, commandes réseau
 
 ---
-*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · 95 lignes*
+*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 152 lignes*
