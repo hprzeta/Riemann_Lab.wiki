@@ -184,13 +184,19 @@ ollama pull phi3:mini
 | Outil | Statut | Rôle |
 |---|---|---|
 | Context7 (MCP) | 🔜 | Doc à jour (mpmath, numpy, libmpfr) injectée dans Claude |
-| LlamaIndex | 🔜 | RAG — ingestion PDFs + wiki + GitHub |
-| ChromaDB | 🔜 | Base vectorielle locale `~/projet_zeta/brain/` |
-| sentence-transformers | 🔜 | Embeddings locaux |
+| LlamaIndex | ✅ en service | RAG — ingestion PDFs + wiki + prompts (`scripts/rag_ingest_corpus.py`) |
+| ChromaDB | ✅ en service | Collection `riemann_lab_corpus` — **838 chunks** — `/mnt/vault_rag/chromadb` |
+| sentence-transformers | ✅ en service | `all-MiniLM-L6-v2` — mêmes modèle ingestion/requête obligatoire |
+| `scripts/rag_monitor.py` | ✅ (05/07/2026) | Surveillance vault : montage, tailles, collections, `--test-query` (latence HNSW 0.091 s) |
+| `Guide-RAG-BrainVault-Debutant` | ✅ (05/07/2026) | Guide débutant MD (wiki) + PDF (`pdf/optimisation/` + ProtonDrive `cours/`) |
 | Manim | 🔜 | Animations math (style 3Blue1Brown) |
 | Flowise | 🔜 (fin Obj. 1) | Second Cerveau visuel low-code |
 | n8n / Activepieces | 🔜 (Obj. 2) | Automatisation GitHub → mail → publication |
 | LangChain / LM Studio | 🔜 (Obj. 2) | Framework agent complet |
+
+> Vault RAG : SSD Micron 1100 256 Go dédié, monté sur `/mnt/vault_rag` (mis en service
+> 22/06/2026). **Garde obligatoire avant écriture** : vérifier le montage (`mountpoint`)
+> — sinon écriture silencieuse sur le disque système (leçon 05/07/2026, voir `rag_monitor.py`).
 
 ```bash
 pip install manim llama-index chromadb sentence-transformers
@@ -241,7 +247,10 @@ npx flowise start   # http://localhost:3000
 - [ ] Agent capable de : publier sur `hprzeta.github.io/Riemann_Lab/`, générer les
       rapports v→v+1, envoyer les résultats à `hprzeta@protonmail.com`, collaborer
       avec des IA universitaires.
-- [ ] RAG vault (`/mnt/vault_rag`) : ChromaDB + LlamaIndex sur SSD Micron 1100 256 Go.
+- [x] **RAG vault (`/mnt/vault_rag`)** : ChromaDB + LlamaIndex — **838 chunks ingérés**,
+      `rag_monitor.py` (surveillance) + guide débutant publiés (05/07/2026) ✅
+- [ ] Industrialiser la boucle RAG (script réutilisable retrieval + génération)
+- [ ] Résoudre le retrieval imparfait (chunk pertinent pas toujours en top-5 — voir `JOURNAL.md` 05/07)
 - [ ] Investigation 96 manquants T=5M : run v15 à T=5M pour confirmer réduction.
 
 ### Formation
@@ -400,4 +409,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · **4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2** · STACK.md*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · **5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches** · STACK.md*
