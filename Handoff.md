@@ -2,25 +2,47 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **4 juillet 2026** — v15 active · Objectif 2 démarré · sync 4 branches
+> Mis à jour : **5 juillet 2026** — RAG BrainVault ingéré + monitoring + guide débutant · sync 4 branches
 
 ---
 
-## 📍 REPRENDRE ICI — Prochain jalon : Objectif 2
+## 📍 REPRENDRE ICI — Prochain jalon : Objectif 2 (suite)
 
 ### Prochaine action prioritaire
 
-**Démarrer Objectif 2 — agent IA autonome de recherche mathématique.**
+**Objectif 2 — étapes 1-4 FAITES** (RAG vault opérationnel, 838 chunks ingérés).
+Reste :
+1. Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → **Subagents → Agent Skills** (à faire)
+2. Industrialiser la boucle RAG mathstral (script réutilisable retrieval + génération,
+   au lieu de commandes Python ad hoc en one-shot)
+3. Terminer le test RAG complet 2 questions (question 2 "IP cluster" pas encore lancée)
 
-La condition préalable (T=100k < 5 min) est atteinte le 04/07/2026 avec v15 (4.4 min). ✅
+### 🐛 Piège RAG documenté (05/07/2026) — retrieval encore imparfait
 
-Étapes Objectif 2 :
-1. Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → Subagents → Agent Skills
-2. MCP → connexion GitHub / wiki (`.mcp.json` — ne jamais commiter)
-3. RAG vault : ChromaDB + LlamaIndex sur `/mnt/vault_rag` (SSD Micron 1100 256 Go)
-4. Agent capable de : publier sur le site, générer les rapports v→v+1, envoyer les résultats
+- **Bug confirmé et corrigé :** le modèle d'embedding de la **requête** doit être
+  IDENTIQUE à celui de l'**ingestion** (`sentence-transformers/all-MiniLM-L6-v2`,
+  voir `scripts/rag_ingest_corpus.py`). Avec un modèle différent (`bge-small-en-v1.5`
+  testé par erreur) → distances ~1.6, extraits totalement hors sujet.
+- **Point non résolu :** même avec le bon modèle, la requête "Quel est le seuil
+  SEUIL_1NEWTON et pourquoi cette valeur ?" ne remonte PAS le bon chunk
+  (`analyse_problemes_v13_v15.md`) en top-5 — distances encore élevées (1.37-1.45),
+  extraits hors sujet (analyse complexe, séries, tableau symboles, commentaires
+  v13/v14 non liés). À creuser à la reprise : reformulation de requête ? chunking
+  trop grossier ? Ne pas supposer que le retrieval fonctionne avant nouvelle vérif.
 
 **Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
+
+### ✅ Session RAG BrainVault (05/07/2026, suite) — outillage + guide + sync
+
+- `scripts/rag_monitor.py` créé et testé (`--test-query`) : collection
+  `riemann_lab_corpus` **838 chunks** confirmés, recherche HNSW **0.091 s** (< 1 s ✅),
+  chargement modèle embedding 18.4 s. Garde montage SSD intégrée (leçon 05/07 : écriture
+  silencieuse si `/mnt/vault_rag` non monté).
+- `Guide-RAG-BrainVault-Debutant.md` (wiki racine) + `.pdf` (`pdf/optimisation/` sur
+  `Riemann_Lab_IA` + copie ProtonDrive `cours/`) publiés — guide pédagogique pour reprise
+  à froid du RAG.
+- Sync 4 branches effectué : `Riemann_Lab_C` (`95381e5`) → `main` (`e3ae517`) ·
+  `Riemann_Lab_IA` (`0305742`) · `Riemann_Lab_Test` (`7d7e866`). Toutes à jour avec origin.
 
 ### ✅ WireGuard hotspot — terminé (05/07/2026)
 
