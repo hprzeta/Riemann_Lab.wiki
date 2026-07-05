@@ -1,6 +1,6 @@
 # Base de Connaissance — Riemann_Lab
 ## Pour l'entraînement de l'agent IA autonome (Objectif 2)
-> Généré le 19 mai 2026 · Mis à jour le 1ᵉʳ juin 2026 — hprzeta
+> Généré le 19 mai 2026 · Mis à jour le 5 juillet 2026 — hprzeta
 
 ---
 
@@ -14,8 +14,8 @@
 **Wiki :** https://github.com/hprzeta/Riemann_Lab/wiki  
 
 **Double objectif :**
-- **Obj. 1** (en cours) : Calculer les 10 000 premiers zéros non-triviaux de ζ(s), valider ×LMFDB, publier.
-- **Obj. 2** (futur) : Agent IA autonome de recherche mathématique sur l'Hypothèse de Riemann, collaborant avec IA universitaires.
+- **Obj. 1** (atteint, poursuivi) : Calcul des zéros non-triviaux de ζ(s), validé ×LMFDB. État au 04/07/2026 : version v15 en production, **10 016 377 zéros** calculés au total, T=100 000 en 4.4 min (517 z/s), run T=5 000 000 terminé.
+- **Obj. 2** (**démarré le 04/07/2026**) : Agent IA autonome de recherche mathématique sur l'Hypothèse de Riemann, collaborant avec IA universitaires. Ce document sert de base de connaissance initiale pour son ingestion RAG (voir §7.2).
 
 ---
 
@@ -115,9 +115,22 @@ L'HR implique : $|\pi(x) - \text{li}(x)| = O(\sqrt{x}\ln x)$
 
 ---
 
-## 3. État computationnel au 19 mai 2026
+## 3. État computationnel au 04 juillet 2026 (v15)
 
-### 3.1 Résultats obtenus
+> Section historique conservée ci-dessous (§3.1-3.2 d'origine, mai 2026) pour mémoire de la
+> trajectoire v3→v15. État courant en premier.
+
+### 3.0 Résultats courants (v15)
+
+| Calcul | Résultat |
+|---|---|
+| Total cumulé | **10 016 377 zéros** non-triviaux calculés |
+| T = 100 000 | 4.4 min, 517 z/s (v15, SEUIL_1NEWTON=20k) |
+| T = 5 000 000 | Run complet terminé (juillet 2026) |
+| Affinage Illinois | Porté en C (`illinois_arb.c`/`.so`), gain majeur vs mpmath pur — Phase C **terminée et en production** (le goulot 80-90% décrit en §3.4 est résolu) |
+| Précédent v13→v15 | Voir `analyse_problemes_v13_v15.md` (cache RS + SEUIL_1NEWTON) sur le wiki |
+
+### 3.1 Résultats obtenus (historique, mai 2026)
 
 | Calcul | Résultat | Fichier |
 |---|---|---|
@@ -157,6 +170,10 @@ Temps total = Détection Z(t) [10-20%] + Affinage Illinois [80-90%]
 
 **Solution Phase C :** porter Illinois en C + libmpfr → ×5–10 sur l'affinage.
 
+> ✅ **Mise à jour 04/07/2026 :** Phase C terminée et en production (`illinois_arb.c`/`.so`,
+> branche `Riemann_Lab_C`). Le goulot Illinois est résolu ; voir §3.0 pour les gains mesurés.
+> Architecture v3 (§3.3) obsolète — orchestrateur courant : `compute_zeros_v15.py`.
+
 ---
 
 ## 4. Hardware
@@ -187,18 +204,15 @@ Temps total = Détection Z(t) [10-20%] + Affinage Illinois [80-90%]
 ## 6. Stack LLM locale (Ollama)
 
 ```
-/mnt/data/ollama/ — partition 651 GB, 576 GB libres
+/mnt/data/ollama/ — partition 651 GB, 590 GB libres
 OLLAMA_MODELS=/mnt/data/ollama
 OLLAMA_CUDA=1  ← GPU forcé
 
-Modèles installés :
-- mathstral          ← mathématiques
-- deepseek-coder     ← code Python/C
-- qwen3:4b           ← usage général
-
-À installer :
-- deepseek-math:7b   ← raisonnement mathématique
-- phi3:mini          ← modèle léger
+Modèles installés (état 04/07/2026, tous les 4 présents) :
+- mathstral:latest       ← mathématiques (4.1 GB)
+- deepseek-coder:6.7b    ← code Python/C (3.8 GB)
+- qwen3:4b               ← usage général (2.5 GB)
+- phi3:mini              ← modèle léger (2.2 GB)
 ```
 
 ---
@@ -227,17 +241,24 @@ Agent principal (Claude Code / claw-code)
 
 ### 7.2 Pipeline d'ingestion RAG
 
+> **État 04/07/2026** (bilan complet : `etat_rag_brainvault_20260704.md`) :
+> `chromadb` (1.5.9), `langchain`/`langchain-community`/`langchain-core`, `sentence-transformers`
+> (5.3.0) **installés** dans `zeta_env`. **`llama-index` manquant** — à installer avant la
+> première ingestion. Stockage : SSD dédié **`/mnt/vault_rag`** (et non `~/projet_zeta/brain/`),
+> structure `corpus/`, `chromadb/`, `llamaindex_cache/`, `agent_logs/`. Convention d'environnement :
+> `VAULT_RAG=/mnt/vault_rag`.
+
 Sources à ingérer dans ChromaDB :
-- Wiki Riemann_Lab (toutes les pages .md)
-- PDFs : Titchmarsh, Odlyzko, rapports v2→v3, handoff
-- Code source (src/)
+- Wiki Riemann_Lab (pages courantes .md — voir règle d'ingestion dans `etat_rag_brainvault_20260704.md`)
+- PDFs : Titchmarsh, Odlyzko (référencés, non possédés localement à ce jour), rapports vN→vN+1, handoff
+- Code source (`src/`) — **ingéré directement depuis la branche `Riemann_Lab_C` (raw GitHub)**, jamais dupliqué sur `inbox-ia`
 - Transcripts YouTube (3Blue1Brown, etc.)
 - LMFDB (tables de zéros)
 - arXiv math.NT (prépublications récentes)
 
 ```bash
-pip install llama-index chromadb sentence-transformers
-# Chemin : ~/projet_zeta/brain/
+pip install llama-index llama-index-vector-stores-chroma llama-index-embeddings-huggingface
+# Chemin : $VAULT_RAG=/mnt/vault_rag (SSD dédié, monté nofail)
 ```
 
 ### 7.3 Cours Anthropic Skilljar — Parcours recommandé
@@ -360,4 +381,4 @@ make && python test_illinois.py
 *Mettre à jour à chaque transition de version vN→vN+1.*
 
 ---
-*Auteur : hprzeta · Dernière mise à jour : 1ᵉʳ juin 2026 — 363 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 5 juillet 2026 — 384 lignes*
