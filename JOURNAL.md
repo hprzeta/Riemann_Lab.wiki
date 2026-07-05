@@ -1865,5 +1865,68 @@ même avec le bon modèle, une requête test ne remonte pas toujours le bon chun
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · ~1 840 lignes*
+## Session du 6 juillet 2026 — Audit des 4 skills Claude Code
+
+Vérification systématique des skills du projet sur les 3 emplacements : global
+`~/.claude/skills/`, repo tracké `.claude/skills/`, `skills_export/`.
+
+### `riemann-lab` — références figées, corrigé
+
+`SKILL.md` identique partout. Mais `references/Formules_zeta.md` (500 lignes) et
+`references/Bibliotheques.md` (349 lignes) dans le repo tracké étaient restés figés
+au commit initial `8dc5908`, alors que `skills_export`/global avaient les mises à jour
+v14/v15 + règle KaTeX (969/428 lignes). Cause : le commit `269aff5`
+("aligner .claude/skills avec skills_export") n'avait en fait touché **que**
+`SKILL.md`, jamais les fichiers de références.
+
+**Fix :** copie de `skills_export/riemann-lab/references/*.md` vers
+`.claude/skills/riemann-lab/references/*.md` — commit `87ffa12`.
+
+### `phase-c-illinois` — vraie divergence en deux lignées, fusionné
+
+Plus grave qu'un simple retard : depuis le 11/06, la copie repo (`.claude/skills/`,
+version frontmatter 0.4.0) avait continué avec le contenu v6/v7/v8 (leçon technique
+précision→SIMD ×16, benchmark v8), pendant que `skills_export`/global (version 0.3.0,
+pourtant datés plus récemment au 04/07) avaient évolué séparément avec le contenu
+v9 (Brent), v12-v15 (Arb, cache RS, SEUIL_1NEWTON) — **chaque copie manquait le
+contenu unique de l'autre**.
+
+**Fix :** fusion manuelle des deux lignées en un document chronologique complet
+v4.1 → v15 (368 lignes, version 0.5.0) :
+- Table « État Phase C » unifiée avec tous les jalons (v6 à v15) dans l'ordre
+- Réordonnancement de la section v9 (Brent) qui était placée après v13-v15 par erreur
+- Ligne « Rapport `analyse_problemes_v13_v15.md` » corrigée de « à faire » à « FAIT »
+  (elle l'était depuis le 04/07 — commit `fda4fb9`)
+- Section v8 condensée avec renvoi vers `analyse_problemes_v8_v9.md` (déjà documenté
+  dans le wiki) plutôt que dupliquer le détail complet
+- Renvoi vers `Handoff.md` pour la liste des tâches restantes au lieu d'une todo-list
+  dupliquée et obsolète
+
+Commit `acefd4b`, propagé aux 3 emplacements identiques.
+
+### `riemann-code-review` et `riemann-security-review` — RAS
+
+Identiques entre global et repo tracké (123 lignes chacun, aucun diff). Absents de
+`skills_export/` par design (jamais exportés là — seuls `phase-c-illinois` et
+`riemann-lab` le sont) : pas une désynchronisation.
+
+### Sync 4 branches (les 2 fix)
+
+| Branche | Commit fix `riemann-lab` | Commit fix `phase-c-illinois` |
+|---|---|---|
+| `Riemann_Lab_C` (source) | `87ffa12` | `acefd4b` |
+| `main` | `6a151b0` | `54e4f70` |
+| `Riemann_Lab_IA` | `c2741f1` | `ba80b59` |
+| `Riemann_Lab_Test` | `0771117` | `89dbff3` |
+
+### Leçon retenue
+
+La « règle de double mise à jour » (`src/calculs/optimisation/CLAUDE.md`) doit couvrir
+explicitement `SKILL.md` **et** tous les fichiers `references/*.md` — un commit qui ne
+touche que `SKILL.md` laisse les références dériver silencieusement, invisible tant
+que personne ne compare les 3 emplacements ligne à ligne.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-06 · ~1 900 lignes*
 

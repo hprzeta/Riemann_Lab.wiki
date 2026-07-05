@@ -175,9 +175,15 @@ ollama pull phi3:mini
 |---|---|---|
 | `riemann-lab` | ✅ | Mémoire projet — KaTeX, wiki, Python, Git |
 | `phase-c-illinois` | ✅ | Phase C — libmpfr, Illinois C, ctypes |
-| `code-review` | 🔜 | Audit code Python/C |
-| `security-review` | 🔜 | Vérif sécurité scripts et `.so` |
+| `riemann-code-review` | ✅ | Audit code Python/C |
+| `riemann-security-review` | ✅ | Vérif sécurité scripts et `.so` |
 | `mattpocock/skills` | 🔜 (Obj. 2) | Skills communautaires généralistes |
+
+> **Audit 3 emplacements (06/07/2026)** : global `~/.claude/skills/`, repo tracké
+> `.claude/skills/`, `skills_export/`. 2 désync réelles trouvées et corrigées —
+> `riemann-lab/references/*.md` figées au commit initial, `phase-c-illinois` ayant
+> divergé en deux lignées (v6/v7/v8 vs v9/v12-v15) depuis le 11/06. `riemann-code-review`
+> et `riemann-security-review` : RAS, identiques partout. Détail → `JOURNAL.md` 06/07/2026.
 
 ### MCP · RAG · Tools
 
@@ -409,4 +415,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · **5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches** · STACK.md*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · STACK.md*
