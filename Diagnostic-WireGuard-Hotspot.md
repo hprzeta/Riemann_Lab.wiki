@@ -1,7 +1,7 @@
 > **Fichier :** Diagnostic-WireGuard-Hotspot.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-05 (fix confirmé)
 
-# Diagnostic — Blocage WireGuard sur hotspot mobile
+# Diagnostic — Blocage WireGuard sur hotspot mobile ✅ RÉSOLU
 
 ## Contexte
 Test de `wg_auto.sh` en mode déplacement, connexion via hotspot mobile (Port_Armel).
@@ -56,9 +56,29 @@ doas sed -i '/^wgaip [WG_PC1]\/32$/d' /etc/hostname.wg0
 Vérifié après coup : `6euaNc` → `[WG_TEL]/32` seul, `vRmx` (PC1) → `[WG_PC1]/32`. Les deux
 correctifs (live + fichier) sont appliqués — survivra à un reboot de PC4.
 
+## ✅ Confirmation — retest hotspot mobile du 05/07/2026
+
+Retest depuis le même hotspot mobile (`Port_Armel`), endpoint IPv6, après le correctif :
+
+| Test | Résultat |
+|---|---|
+| Handshake WireGuard (IPv6) | OK — `6 secondes`, `604 B received` |
+| `ping [WG_PC4]` (PC4, gateway VPN) | ✅ 0% perte, RTT 42-52 ms |
+| SSH TCP port 22 → `[WG_PC4]` | ✅ `succeeded` |
+| `ping [IP_PC2]` (PC2, via tunnel) | ✅ 0% perte, RTT 40-55 ms |
+| `ping [IP_PC3]` (PC3, via tunnel) | ✅ 0% perte, RTT 36-55 ms |
+
+**Le correctif `AllowedIPs` sur PC4 est confirmé effectif** — le tunnel transporte
+maintenant les données réelles (pas seulement le handshake/keepalive), et l'accès à
+l'ensemble du cluster LAN (PC2/PC3) fonctionne en déplacement via l'endpoint IPv6.
+
+Endpoint `wg0.conf` sur PC1 remis en IPv4/hostname (`[DDNS_PC4]:51820`)
+après le test — le blocage handshake IPv4 par ce forfait mobile reste, lui, non résolu
+(nécessite l'endpoint IPv6 à chaque déplacement avec ce forfait précis).
+
 ## Prochaine étape
-Retester depuis un hotspot mobile (endpoint IPv6 si le forfait bloque le handshake IPv4)
-pour confirmer que ping/SSH passent désormais réellement à travers le tunnel.
+Terminé pour ce forfait/hotspot. Reste en option : tester avec un autre opérateur/SIM
+pour voir si le blocage IPv4 est spécifique à ce forfait (voir hypothèse initiale).
 
 ## ⚠️ Piège — le dispatcher `99-wg-auto` interfère avec le diagnostic manuel
 
@@ -83,4 +103,4 @@ Leçon annexe : bien exécuter la commande de sauvegarde (`cp wg0.conf wg0.conf.
 sans conséquence ici car le fichier est resté cohérent, mais à ne pas oublier la prochaine fois.
 
 ---
-*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · 76 lignes*
+*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 96 lignes*
