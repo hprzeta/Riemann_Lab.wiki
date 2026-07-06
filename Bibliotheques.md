@@ -754,11 +754,10 @@ sum += cos(th - t * log_n_cache[n]) * isqrt_n_cache[n]; /* lecture tableau : ~4 
 
 ### Phase 2 adaptative — SEUIL_1NEWTON (v15)
 
-**Principe :** le biais Z_rs $\approx C \cdot t^{-5/4}$ ($C \approx 0{,}305$) fait que
-le pseudo-zéro Phase 1 est à une distance $\sim \text{biais}(t)$ du vrai zéro.
-Erreur après 1 Newton $\approx \text{biais}^2 \approx C^2 \cdot t^{-5/2}$.
-Seuil : $C^2 \cdot t^{-5/2} < 10^{-12} \Leftrightarrow t \gtrsim 16\,000$.
-Par marge ×1.25 : **SEUIL_1NEWTON = 20 000**.
+**Principe (dérivation complète : [[Formules_zeta]] §30) :** le biais de Z_rs fait
+diverger le pseudo-zéro de Phase 1 du vrai zéro d'une quantité qui, après 1 pas Newton,
+donne une erreur $< 10^{-12}$ à partir de $t \gtrsim 16\,000$ — d'où, avec marge ×1.25 :
+**SEUIL_1NEWTON = 20 000**.
 
 ```c
 int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
@@ -779,4 +778,4 @@ int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
 à $t \approx 65$ (LMFDB 14/20). Voir [[Formules_zeta]] §30.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · **4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅)** · ~760 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · 4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅) · **6 juillet 2026 (§17 dédupliqué — dérivation SEUIL_1NEWTON renvoyée vers Formules_zeta §30, source canonique)** · ~755 lignes*
