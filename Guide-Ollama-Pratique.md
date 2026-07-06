@@ -156,6 +156,34 @@ en arrière-plan (jobs `[1]`, `[2]`... qui s'accumulent dans le shell).
 
 ---
 
+## Historique incidents système
+
+> Diagnostic du 2026-07-06 sur PC1 (`zeta-lab`, 7,6 Go RAM, GTX 960M 4 Go VRAM).
+> Méthode : `dmesg`/`journalctl -k` (sudo NOPASSWD, pas d'OOM kernel classique ni
+> throttling trouvés) + lecture directe de `/var/log/syslog` (groupe `adm`, sans sudo)
+> pour les événements `systemd-oomd` et les logs `ollama`.
+
+| Date | Symptôme | Cause identifiée | RAM/VRAM au moment du fait | Résolution | Prévention |
+|---|---|---|---|---|---|
+| 2026-07-05/06 ~00:23 | Fenêtres fermées (VS Code + Firefox/Claude.ai) pendant test mathstral | **`systemd-oomd`** (OOM *userspace*, basé sur la pression mémoire PSI — pas le kernel OOM killer) a tué `app-code.scope` (21 proc., pression 78,70 % > seuil 50 % pendant >20 s) puis `snap.firefox.scope` (14 proc., 66,36 %). Aucun reboot, aucun OOM kernel classique, aucun throttling thermique. **Ollama était en réalité arrêté** depuis 14:58 le 05/07 (redémarré seulement à 08:35 le 06/07) → ce n'est pas un chargement mathstral en cours qui a déclenché *ce* kill précis, mais l'accumulation seule de VS Code (2h28 de CPU cumulé) + Firefox | VS Code 2,2 Go ; RAM totale système 7,6 Go ; swap quasi inutilisé (swappiness=10 via `zeta_turbo_on.sh`) | Aucune action — kill silencieux, pas de reboot nécessaire | Fermer Firefox/onglets superflus avant sessions longues ; `free -h` avant de lancer un gros test ; le seuil oomd (50 % de pression sur `user.slice`) est bas pour une machine à 7,6 Go |
+| 2026-07-05 ~14:28 | Chargement mathstral en timeout (1 m 47 s, `context canceled`) | `systemd-oomd` a tué Firefox (21 proc., pression 74,50 %) puis VS Code (23 proc., pression 93,89 %) pendant le chargement du modèle (offload partiel GPU 19-23/33 couches, reste sur CPU/RAM) | VRAM GPU libre ~3,5-3,7 Go/4 Go (marge GPU correcte) ; RAM système saturée par VS Code + Firefox + chargement modèle | Ollama arrêté manuellement à 14:58 après l'incident | Vérifier RAM libre avant `ollama run mathstral` ; fermer apps lourdes avant chaque test |
+| 2026-07-06 ~09:19 | Nouveau chargement mathstral en timeout (1 m 31 s) — **reproduit pendant la rédaction de ce diagnostic**, ~22 min avant la session d'analyse | Pattern identique à 14:28 : `systemd-oomd` tue GNOME Shell (3 proc.) puis VS Code (31 proc., 2,9 Go, pression 73,45 %) | VRAM GPU libre ~3,55-3,68 Go/4 Go ; VS Code déjà à 2,9 Go RAM avant le kill (fuite progressive avec la durée de session) | Aucune — kill silencieux | ⚠️ Ce test a été relancé alors que la consigne était d'attendre la fin du diagnostic — à clarifier : relance manuelle ou automatique (cron/extension) ? |
+
+**Cause structurelle commune** : mathstral-7B (quantifié Q4) n'offload que 19-23 couches
+sur 33 vers le GPU (960M, 4 Go VRAM) — le reste tourne sur CPU/RAM système. Sur une
+machine à seulement 7,6 Go de RAM, combiné à VS Code (qui accumule 2-3 Go avec la durée
+de session) et Firefox/Claude.ai ouverts, la pression mémoire dépasse régulièrement le
+seuil de 50 % que `systemd-oomd` applique à `user.slice`, qui tue alors le plus gros
+consommateur — souvent VS Code, jamais Ollama lui-même (il tourne dans `system.slice`,
+non surveillé par cette règle). Le swap (swappiness=10, config `zeta_turbo`) n'amortit
+pas ces pics : il privilégie la performance de calcul au détriment de la marge mémoire.
+
+**Piste de prévention pour Objectif 2 (RAG)** : avant tout test mathstral, fermer
+Firefox et les fenêtres VS Code non essentielles, ou lancer le test depuis un terminal
+`ssh` sans session graphique pour libérer la RAM disputée par `user.slice`.
+
+---
+
 ## Voir aussi
 
 - [[Guide-RAG-BrainVault-Debutant]] — pédagogie RAG, vocabulaire, schémas
@@ -163,4 +191,4 @@ en arrière-plan (jobs `[1]`, `[2]`... qui s'accumulent dans le shell).
 - `scripts/rag_monitor.py` — surveillance du vault (complémentaire, pas Ollama lui-même)
 
 ---
-*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 166 lignes*
+*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-06 · 190 lignes*
