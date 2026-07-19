@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **19 juillet 2026** — rag_query.py créé + testé (BLOC 2/3 RAG) · vérification programmatique anti-hallucination ajoutée
+> Mis à jour : **19 juillet 2026** — rag_query.py créé, testé, durci (2 faux positifs corrigés) · chantier RAG (3 blocs) clos
 
 ---
 
@@ -80,6 +80,32 @@ les IP des 4 machines du cluster ? » → attendu `.24 / .52 / .22 / .54`.
    `[fichier]` strictement, mais mathstral a produit `([fichier])` (délimiteurs
    doublés) — regex simplifié pour chercher le nom de fichier directement, peu
    importe l'enrobage.
+
+### ✅ Confirmation croisée sur SEUIL_1NEWTON (19/07/2026, suite) — 2 faux positifs trouvés et corrigés
+
+Retest de la question déjà validée pour confirmer les garde-fous — a bien révélé 2 bugs
+(commit `3307bad`, `Riemann_Lab_C`) :
+
+1. `citations_douteuses()` comparait le nom de fichier extrait de la réponse au
+   **chemin complet** stocké en métadonnée pour le code (`src/.../illinois_arb.c`)
+   → faux positif "citation fabriquée" sur une source pourtant bien retrouvée.
+   Fix : comparaison sur `os.path.basename` des deux côtés.
+2. `valeurs_non_ancrees()` ne gérait pas les séparateurs de milliers — mathstral a
+   répondu `20,000.0` pour la valeur correcte `20000.0` → faux positif. Fix :
+   `normaliser_separateurs_milliers()` (virgule/espace suivi d'un chiffre) appliquée
+   aux deux côtés avant comparaison.
+
+Après correction, un 3ᵉ appel a produit `20.000 (double)` — le check l'a signalé
+**à raison** : lu en notation française, `20.000` = 20 (pas 20 000), littéralement
+absent de la source. **Le check fonctionne comme prévu** : il ne fait pas que
+détecter des valeurs fausses, il détecte aussi un formatage ambigu qui mérite une
+vérification humaine. Note en passant : mathstral change de format à chaque appel
+pour la même valeur (`20000.0` → `20,000.0` → `20.000`) — instabilité de
+formatage numérique à garder en tête au-delà du seul risque d'hallucination.
+
+**Chantier RAG (3 blocs + mitigation hallucination) considéré clos pour cette
+session.** Prochaine reprise : Anthropic Skilljar (point 1 ci-dessus), ou nouvelle
+priorité à définir.
 
 **Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
 
