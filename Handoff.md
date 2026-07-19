@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **6 juillet 2026** — audit des 4 skills Claude Code · fusion phase-c-illinois · sync 4 branches
+> Mis à jour : **19 juillet 2026** — rag_query.py créé + testé (BLOC 2/3 RAG) · hallucination mathstral détectée sur IP cluster
 
 ---
 
@@ -11,24 +11,46 @@
 ### Prochaine action prioritaire
 
 **Objectif 2 — étapes 1-4 FAITES** (RAG vault opérationnel, 838 chunks ingérés).
-Reste :
+**19/07/2026 : boucle RAG industrialisée ET testée sur les 2 questions de contrôle**
+(voir section ci-dessous) — reste :
 1. Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → **Subagents → Agent Skills** (à faire)
-2. Industrialiser la boucle RAG mathstral (script réutilisable retrieval + génération,
-   au lieu de commandes Python ad hoc en one-shot)
-3. Terminer le test RAG complet 2 questions (question 2 "IP cluster" pas encore lancée)
+2. **Décider quoi faire de l'hallucination mathstral détectée sur Q2** (IP cluster) :
+   contraindre le prompt (citation exacte obligatoire ?), regrouper les chunks source
+   avant génération, ou documenter la limite et avancer quand même ?
+3. ✅ ~~Industrialiser la boucle RAG~~ → `scripts/rag_query.py` (commit `86ab0ae`,
+   `Riemann_Lab_C`) — retrieval ChromaDB + génération mathstral en une commande,
+   garde montage SSD, avertissement RAM, log optionnel.
+4. ✅ ~~Terminer le test RAG complet 2 questions~~ → fait, résultats ci-dessous.
 
-### 🐛 Piège RAG documenté (05/07/2026) — retrieval encore imparfait
+### 🐛 Piège RAG — retrieval marginal mais compensé par le contexte (confirmé 19/07/2026)
 
-- **Bug confirmé et corrigé :** le modèle d'embedding de la **requête** doit être
-  IDENTIQUE à celui de l'**ingestion** (`sentence-transformers/all-MiniLM-L6-v2`,
-  voir `scripts/rag_ingest_corpus.py`). Avec un modèle différent (`bge-small-en-v1.5`
-  testé par erreur) → distances ~1.6, extraits totalement hors sujet.
-- **Point non résolu :** même avec le bon modèle, la requête "Quel est le seuil
-  SEUIL_1NEWTON et pourquoi cette valeur ?" ne remonte PAS le bon chunk
-  (`analyse_problemes_v13_v15.md`) en top-5 — distances encore élevées (1.37-1.45),
-  extraits hors sujet (analyse complexe, séries, tableau symboles, commentaires
-  v13/v14 non liés). À creuser à la reprise : reformulation de requête ? chunking
-  trop grossier ? Ne pas supposer que le retrieval fonctionne avant nouvelle vérif.
+- **Bug d'affichage corrigé le 06/07** (`file_name`→`file`, commit `9445f62`) : ce n'était
+  qu'un bug d'affichage dans `rag_monitor.py`, pas le vrai problème.
+- **Le vrai problème persiste, maintenant quantifié :** pour la requête "Quel est le
+  seuil SEUIL_1NEWTON ?", le bon chunk (`analyse_problemes_v13_v15.md`, distance 1.182)
+  reste hors du top-6 (chunks génériques à 1.116-1.179 mieux classés). Cause probable :
+  `all-MiniLM-L6-v2` (généraliste anglais) discrimine mal le jargon technique
+  français+code sur ce corpus très mathématique — bruit de fond élevé (1.1-1.6 partout).
+- **Mais la génération a quand même donné la bonne réponse (`20000.0`)** grâce à un
+  chunk voisin pertinent (`illinois_arb.c`, distance 1.179, contient la définition
+  C). Donc retrieval imparfait ≠ échec systématique — à re-tester avec `--k` plus
+  grand ou un `chunk_size` réduit si on veut fiabiliser.
+
+### 🆕 Piège RAG n°2 — hallucination mathstral malgré bon retrieval (découvert 19/07/2026)
+
+Test de contrôle qualité prévu (`Guide-RAG-BrainVault-Debutant.md` §5) : « Quelles sont
+les IP des 4 machines du cluster ? » → attendu `.24 / .52 / .22 / .54`.
+
+- **Retrieval bon cette fois** (distances 0.994-1.122, nettement meilleures que Q1).
+- **Génération avec 2 erreurs sur 4** : mathstral a répondu `.24 / .53 / .25 / .54` —
+  PC2 et PC3 inventés (`.53` au lieu de `.52`, `.25` au lieu de `.22`). Pas le piège
+  `.94` (archive obsolète) déjà documenté — un problème différent et nouveau.
+- **Hypothèse :** les 4 IP ne sont pas regroupées dans un seul chunk retrouvé (le
+  chunk #2 dit "Fiche technique des **3** machines" — la 4ᵉ IP vient d'un autre
+  extrait), le modèle a pu "recomposer" en confondant des chiffres.
+- **Leçon :** un bon retrieval ne garantit pas une génération fidèle sur des données
+  factuelles précises (IP, seuils, constantes) — vérifier systématiquement contre la
+  source avant de faire confiance à une réponse RAG chiffrée.
 
 **Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
 
