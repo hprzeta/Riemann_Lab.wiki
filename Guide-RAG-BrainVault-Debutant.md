@@ -1,7 +1,7 @@
 # 🧠 Guide RAG / BrainVault pour débutant — comprendre et surveiller la partie IA de Riemann_Lab
 
 > **Fichier :** Guide-RAG-BrainVault-Debutant.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-05
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-19
 
 > 🧭 **Rôle de cette page.** Expliquer **sans jargon** comment fonctionne le cerveau IA du projet
 > (le RAG « BrainVault » sur le SSD `/mnt/vault_rag`), ce que sont tous ces fichiers mystérieux
@@ -218,28 +218,157 @@ ingestion_20260705_140201.log (5 dernières lignes)
 
 ---
 
-## 7. Et après ? (où on en est dans l'Objectif 2)
+## 7. Le problème du K et du retrieval imparfait
 
-| Étape du plan | État |
-|---|---|
-| 1. Corpus poussé sur inbox-ia + manifeste | ✅ 05/07 |
-| 2. Stack installée + hello-world SSD | ✅ 05/07 |
-| 3. Ingestion complète (106 docs → 838 chunks) | ✅ 05/07 |
-| 4. Première requête RAG (SEUIL_1NEWTON) | ✅ 05/07 |
-| 5. Boucle complète avec **Ollama/mathstral** + parcours Skilljar (API → MCP → Subagents) | 🔜 en cours |
+> Section ajoutée après diagnostic du 19/07/2026.
 
-La suite logique : brancher mathstral sur ChromaDB pour des réponses génératives locales,
-puis construire l'agent autonome (MCP + subagents) qui interrogera ce vault pour publier
-rapports et résultats.
+### C'est quoi K ?
+
+Quand tu poses une question, ChromaDB retourne les **K chunks les plus proches** (K = nombre
+fixé à l'avance, ex. K=6). Seuls ces K chunks sont donnés à mathstral pour générer la réponse.
+
+```
+Question posée
+      │
+      ▼
+ChromaDB calcule la distance entre la question et les 838 chunks
+      │
+      ▼
+Tri par distance croissante :
+
+  Rang 1  distance 1.116  → chunk quelconque  ← donné à mathstral ✅
+  Rang 2  distance 1.134  → chunk quelconque  ← donné à mathstral ✅
+  Rang 3  distance 1.151  → chunk quelconque  ← donné à mathstral ✅
+  Rang 4  distance 1.163  → chunk quelconque  ← donné à mathstral ✅
+  Rang 5  distance 1.171  → chunk quelconque  ← donné à mathstral ✅
+  Rang 6  distance 1.179  → chunk quelconque  ← donné à mathstral ✅
+  ───────────────────────────────────────────────────────────────────
+  Rang 7  distance 1.182  → BON chunk ❌ jamais vu par mathstral !!!
+```
+
+**Le bon chunk existe dans la base — mais il n'est pas dans le top-K.**
+Mathstral ne peut pas lire ce qu'on ne lui donne pas.
+
+### Pourquoi all-MiniLM-L6-v2 discrimine mal ?
+
+Ce modèle d'embedding a été entraîné sur du **texte anglais généraliste**.
+Il ne comprend pas bien :
+- Le français technique (`"seuil adaptatif de la phase Newton"`)
+- Le code mélangé au texte (`SEUIL_1NEWTON=20000` dans un `.c`)
+- Les notations mathématiques (`Z_rs`, `ζ(s)`, `T=100k`)
+
+Résultat : les distances de **tout le corpus** se retrouvent entassées entre 1.1 et 1.2
+— le modèle ne fait plus la différence entre un chunk pertinent et du bruit.
+
+### Solutions possibles
+
+| Solution | Difficulté | Effet |
+|---|---|---|
+| Augmenter K (ex. 6→15) | Facile, 1 ligne | Le bon chunk entre dans le top-K, mais plus de bruit pour mathstral |
+| Changer de modèle d'embedding | Moyen | Meilleure discrimination, mais **ré-ingestion complète obligatoire** |
+| Améliorer le chunking (garder code + contexte ensemble) | Long | Chunks plus riches sémantiquement |
+
+> ⚠️ Changer le modèle d'embedding = tout refaire : les 838 vecteurs actuels deviennent
+> inutilisables car calculés avec l'ancien modèle. Les deux modèles parlent des "langues de
+> nombres" incompatibles.
+
+---
+
+## 8. Le problème de l'hallucination — session du 19/07/2026
+
+> Ce qui a été découvert lors du premier test génératif complet avec mathstral.
+
+### Les 2 questions de validation
+
+**Q1** — *"Quelle est la valeur de SEUIL_1NEWTON ?"*
+Réponse attendue : `20000`
+Résultat : ✅ correct — par chance (chunk voisin `illinois_arb.c` dans le top-K)
+
+**Q2** — *"Quelles sont les IP des 4 machines du cluster ?"*
+Réponse attendue : `.24 / .52 / .22 / .54`
+Résultat : ❌ **mathstral invente 2 IP sur 4** (`.53` / `.25` au lieu de `.52` / `.22`)
+
+Pourtant le retrieval de Q2 était **bon** (distances 0.99–1.12, les bons chunks étaient là).
+
+**Leçon clé** : un bon retrieval ne garantit pas une génération fidèle sur des données
+factuelles précises. Mathstral "lit" correctement les chunks mais **invente quand même**.
+
+### Tentative échouée : forcer la citation des sources
+
+Idée : ajouter dans le prompt *"cite le fichier source après chaque fait"*.
+
+Résultat : **PIRE** — retest Q2 → **4/4 IP fausses** (contre 2/4 sans consigne),
+avec citations correctes des fichiers sur chaque ligne. La citation d'une source réelle
+n'empêche pas l'invention de la valeur. Un modèle 7B local ne peut pas s'auto-vérifier.
+
+```
+Exemple de réponse avec consigne de citation :
+  PC1 : [IP_LAN]  [Architecture-Cluster-Zeta.md]   ← IP fausse, fichier réel
+  PC2 : [IP_LAN]  [Architecture-Cluster-Zeta.md]   ← IP fausse, fichier réel
+  PC3 : [IP_LAN]  [Architecture-Cluster-Zeta.md]   ← IP fausse, fichier réel
+  PC4 : [IP_PC2]  [Architecture-Cluster-Zeta.md]   ← IP fausse, fichier réel
+```
+
+### Solution retenue : vérification programmatique
+
+Fonction `valeurs_non_ancrees()` ajoutée dans `scripts/rag_query.py` (commit `01934df`) :
+
+```python
+# Principe : comparer chaque nombre/IP de la réponse
+# au texte BRUT des chunks récupérés
+# → si une valeur est dans la réponse mais absente des chunks → signalée
+
+valeurs_non_ancrees(reponse, chunks_recus)
+# ✅ détecte 2/2 IP fausses (sans consigne de citation)
+# ✅ détecte 3/3 IP fausses (avec consigne de citation)
+```
+
+**Limite connue** : ne détecte pas une valeur correcte attribuée à la mauvaise entité
+(le chiffre `.52` existe dans les chunks, mais ce n'est pas l'IP de PC3).
+
+### Bugs de détection corrigés
+
+Deux faux positifs trouvés et corrigés dans la même session :
+
+| Bug | Symptôme | Fix |
+|---|---|---|
+| Comparaison chemin complet vs basename | `illinois_arb.c` ≠ `src/.../illinois_arb.c` → fausse alerte | `os.path.basename()` des deux côtés |
+| Séparateurs de milliers | mathstral répond `20,000.0` pour `20000.0` → fausse alerte | `normaliser_separateurs_milliers()` |
+
+> 📌 Instabilité mathstral documentée : la même valeur numérique peut sortir sous 3 formats
+> différents selon les appels (`20000.0` → `20,000.0` → `20.000`). À garder en tête pour
+> tout test de validation RAG.
+
+---
+
+## 9. État du chantier RAG — bilan au 19/07/2026
+
+| Étape | État | Date |
+|---|---|---|
+| 1. Corpus poussé sur inbox-ia + manifeste | ✅ | 05/07 |
+| 2. Stack installée + hello-world SSD | ✅ | 05/07 |
+| 3. Ingestion complète (106 docs → 838 chunks) | ✅ | 05/07 |
+| 4. Première requête RAG retrieval (SEUIL_1NEWTON) | ✅ | 05/07 |
+| 5. Script `rag_query.py` industrialisé (retrieval + génération) | ✅ | 19/07 (`86ab0ae`) |
+| 6. Test génératif complet Q1+Q2 avec mathstral | ✅ | 19/07 |
+| 7. Garde-fou anti-hallucination `valeurs_non_ancrees()` | ✅ | 19/07 (`01934df`) |
+| 8. Fix faux positifs (basename + séparateurs milliers) | ✅ | 19/07 (`3307bad`) |
+| 9. Améliorer le retrieval (K, modèle embedding, chunking) | 🔜 | — |
+| 10. Parcours Skilljar (API → MCP → Subagents → Agent Skills) | 🔜 | — |
+
+**Chantier RAG 3 blocs considéré clos.** La base est industrialisée et durcie.
+Prochaine décision : améliorer le retrieval (§7) ou passer au parcours Skilljar.
 
 ---
 
 ## Voir aussi
 
 - [[etat_rag_brainvault_20260704]] — le bilan d'audit et le plan en 5 étapes
+- [[Guide-Ollama-Pratique]] — config matérielle, incidents OOM, benchmarks
 - [[ORGANISATION_FICHIERS]] — où vit quoi (règle d'ingestion, inbox-ia)
 - [[STACK]] — outils, matériel, roadmap Objectif 2
 - [[Bonnes-Pratiques-Claude-Code]] — gestion contexte/tokens
+- `scripts/rag_query.py` — script RAG industrialisé (commit `3307bad`)
 
 ---
-*Guide-RAG-BrainVault-Debutant.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 245 lignes*
+*Guide-RAG-BrainVault-Debutant.md · wiki racine · branche master · hprzeta · MAJ 2026-07-19 · 374 lignes*
