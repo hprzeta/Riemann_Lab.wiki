@@ -2,7 +2,7 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **19 juillet 2026** — rag_query.py créé + testé (BLOC 2/3 RAG) · hallucination mathstral détectée sur IP cluster
+> Mis à jour : **19 juillet 2026** — rag_query.py créé + testé (BLOC 2/3 RAG) · vérification programmatique anti-hallucination ajoutée
 
 ---
 
@@ -11,16 +11,24 @@
 ### Prochaine action prioritaire
 
 **Objectif 2 — étapes 1-4 FAITES** (RAG vault opérationnel, 838 chunks ingérés).
-**19/07/2026 : boucle RAG industrialisée ET testée sur les 2 questions de contrôle**
+**19/07/2026 : boucle RAG industrialisée, testée, et durcie contre l'hallucination**
 (voir section ci-dessous) — reste :
 1. Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → **Subagents → Agent Skills** (à faire)
-2. **Décider quoi faire de l'hallucination mathstral détectée sur Q2** (IP cluster) :
-   contraindre le prompt (citation exacte obligatoire ?), regrouper les chunks source
-   avant génération, ou documenter la limite et avancer quand même ?
-3. ✅ ~~Industrialiser la boucle RAG~~ → `scripts/rag_query.py` (commit `86ab0ae`,
-   `Riemann_Lab_C`) — retrieval ChromaDB + génération mathstral en une commande,
-   garde montage SSD, avertissement RAM, log optionnel.
+2. ✅ ~~Décider quoi faire de l'hallucination mathstral~~ → tranché : la consigne de
+   citation seule ne suffit PAS (mathstral cite une vraie source pour une valeur
+   fausse), ajout d'une vérification programmatique (`valeurs_non_ancrees()`,
+   commit `01934df`) qui compare les chiffres de la réponse au texte brut des
+   chunks — signal fiable indépendant de ce que le modèle prétend citer.
+3. ✅ ~~Industrialiser la boucle RAG~~ → `scripts/rag_query.py` (commits `86ab0ae`
+   puis `01934df`, `Riemann_Lab_C`) — retrieval ChromaDB + génération mathstral en
+   une commande, garde montage SSD, avertissement RAM, log optionnel, détection
+   d'hallucination sur valeurs numériques/IP.
 4. ✅ ~~Terminer le test RAG complet 2 questions~~ → fait, résultats ci-dessous.
+5. **Limite connue à garder en tête :** `valeurs_non_ancrees()` ne détecte pas une
+   valeur correcte mal **attribuée** (ex. la bonne IP `.52` collée à la mauvaise
+   machine) — seulement une valeur totalement absente du contexte. Pas un problème
+   bloquant aujourd'hui, mais à ne pas oublier si un test futur semble "propre"
+   alors que l'attribution est fausse.
 
 ### 🐛 Piège RAG — retrieval marginal mais compensé par le contexte (confirmé 19/07/2026)
 
@@ -51,6 +59,27 @@ les IP des 4 machines du cluster ? » → attendu `.24 / .52 / .22 / .54`.
 - **Leçon :** un bon retrieval ne garantit pas une génération fidèle sur des données
   factuelles précises (IP, seuils, constantes) — vérifier systématiquement contre la
   source avant de faire confiance à une réponse RAG chiffrée.
+
+### 🔧 Mitigation testée et durcie (19/07/2026, suite)
+
+1. **Tentative 1 — contraindre le prompt à citer la source exacte** : échec, pire
+   que sans consigne. Retest de la question IP cluster avec prompt exigeant une
+   citation `[fichier]` après chaque fait → mathstral a répondu `.50/.51/.52/.53`
+   (séquence plausible mais **4 valeurs sur 4 fausses**, contre 2/4 sans la
+   consigne) tout en citant correctement `Architecture-Cluster-Zeta.md` sur les 4
+   lignes. **La citation donne une fausse impression de fiabilité sans réduire
+   l'hallucination** — un modèle 7B local n'est pas fiable pour s'auto-vérifier.
+2. **Tentative 2 — vérification programmatique** (`valeurs_non_ancrees()`,
+   `scripts/rag_query.py`, commit `01934df`) : extrait les nombres/IP de la
+   réponse et vérifie leur présence littérale dans le texte brut des chunks
+   récupérés, indépendamment de toute citation déclarée par le modèle. **Testé et
+   validé** : détecte 2/2 IP fausses sur la réponse sans consigne, 3/3 sur celle
+   avec consigne (la 4ᵉ, `.52`, existe dans le contexte mais mal attribuée — non
+   détectable par cette méthode, voir limite ci-dessus).
+3. **Bug annexe corrigé au passage :** `citations_douteuses()` cherchait
+   `[fichier]` strictement, mais mathstral a produit `([fichier])` (délimiteurs
+   doublés) — regex simplifié pour chercher le nom de fichier directement, peu
+   importe l'enrobage.
 
 **Alternative :** run T=5M avec v15 pour investigation des 96 manquants (~18h estimé).
 
