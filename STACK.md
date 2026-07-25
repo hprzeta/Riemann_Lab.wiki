@@ -56,8 +56,8 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 |---|---|
 | IP | [IP_PC1] · WiFi |
 | CPU | Intel i7, 4 cœurs |
-| RAM | 8 GB soudés + **upgrade prévu : +16 Go SO-DIMM DDR4 2133 MHz → 24 Go total** |
-| Swap actuel | 16 GB (nécessaire sous charge 8 workers — disparaîtra après upgrade) |
+| RAM | **16 GB** (upgrade effectué le 25/07/2026 — `free -h` : 15Gi total) |
+| Swap actuel | 16 GB (conservé après upgrade — encore utile sous charge 8 workers) |
 | GPU affichage | Intel HD Graphics 620 |
 | GPU calcul | NVIDIA GeForce GTX 960M — 4 GB VRAM |
 | CUDA | 12.0 / 12.2 — Compute Capability 5.0 (< 6.0 → NVRTC non supporté) |
@@ -104,7 +104,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 | Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau | Rôle |
 |---|---|---|---|---|---|---|---|
-| `zeta-lab` | Machine principale | Intel i7 · 4 cœurs | 8 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Calcul + orchestration |
+| `zeta-lab` | Machine principale | Intel i7 · 4 cœurs | 16 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Calcul + orchestration |
 | `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_PC2] | — | Gigabit ETH | Nœud calcul auxiliaire |
 | `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH | Relais backup → ProtonDrive |
 | **`zeta-secure`** | **PC4 — bastion VPN/pare-feu** | **x86 i386** | — | **[IP_PC4]** | **[WG_PC4]** | **ETH · OpenBSD 7.9** | **Point d'entrée VPN externe ✅** |
@@ -415,4 +415,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · STACK.md*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · STACK.md (hprzeta)*
