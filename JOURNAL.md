@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-06-16
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-07-19
 
 # Riemann_Lab — Journal de bord
 
@@ -1928,5 +1928,93 @@ que personne ne compare les 3 emplacements ligne à ligne.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-06 · ~1 900 lignes*
+## Session du 19 juillet 2026 — rag_query.py industrialisé + durci contre l'hallucination — commits `86ab0ae`, `01934df`, `3307bad` (Riemann_Lab_C)
+
+### Industrialisation de la boucle RAG — `scripts/rag_query.py`
+
+Contexte : chantier RAG BrainVault (Objectif 2) — étapes 1-4 déjà terminées (vault
+opérationnel, 838 chunks ingérés). Reste à fiabiliser la boucle retrieval + génération
+avant de considérer le chantier clos.
+
+- `scripts/rag_query.py` (commit `86ab0ae`) : retrieval ChromaDB + génération mathstral en
+  une seule commande, garde de montage SSD, avertissement RAM, log optionnel.
+- Détection d'hallucination sur valeurs numériques/IP ajoutée (commit `01934df`).
+- 2 faux positifs corrigés (commit `3307bad`, détail plus bas).
+
+### 🐛 Piège RAG — retrieval marginal mais compensé par le contexte
+
+Pour la requête « Quel est le seuil SEUIL_1NEWTON ? », le bon chunk
+(`analyse_problemes_v13_v15.md`, distance 1.182) reste hors du top-6 (chunks génériques à
+1.116–1.179 mieux classés). Cause probable : `all-MiniLM-L6-v2` (généraliste anglais)
+discrimine mal le jargon technique français+code sur ce corpus très mathématique — bruit
+de fond élevé (1.1–1.6 partout). Malgré cela, la génération donne la bonne réponse
+(`20000.0`) grâce à un chunk voisin pertinent (`illinois_arb.c`, distance 1.179, contient
+la définition C). Retrieval imparfait ≠ échec systématique.
+
+### 🆕 Piège RAG n°2 — hallucination malgré bon retrieval
+
+Test de contrôle qualité (`Guide-RAG-BrainVault-Debutant.md` §5) : « Quelles sont les IP
+des 4 machines du cluster ? » → attendu `.24 / .52 / .22 / .54`.
+
+- Retrieval bon cette fois (distances 0.994–1.122, nettement meilleures que Q1).
+- Génération avec 2 erreurs sur 4 : mathstral répond `.24 / .53 / .25 / .54` — PC2 et PC3
+  inventés (`.53` au lieu de `.52`, `.25` au lieu de `.22`). Différent du piège `.94`
+  (archive obsolète) déjà documenté.
+- Hypothèse : les 4 IP ne sont pas regroupées dans un seul chunk retrouvé (un chunk dit
+  « Fiche technique des **3** machines », la 4ᵉ IP vient d'un autre extrait) — le modèle a
+  pu « recomposer » en confondant des chiffres.
+- Leçon : un bon retrieval ne garantit pas une génération fidèle sur des données factuelles
+  précises (IP, seuils, constantes) — vérifier systématiquement contre la source.
+
+### Mitigation testée
+
+1. **Tentative 1 — contraindre le prompt à citer la source exacte : échec, pire que sans
+   consigne.** Retest de la question IP cluster avec citation `[fichier]` obligatoire après
+   chaque fait → `.50/.51/.52/.53` (séquence plausible mais 4 valeurs sur 4 fausses, contre
+   2/4 sans la consigne), tout en citant correctement `Architecture-Cluster-Zeta.md` sur les
+   4 lignes. La citation donne une fausse impression de fiabilité sans réduire
+   l'hallucination — un modèle 7B local n'est pas fiable pour s'auto-vérifier.
+2. **Tentative 2 — vérification programmatique `valeurs_non_ancrees()` : testée et validée.**
+   Extrait les nombres/IP de la réponse et vérifie leur présence littérale dans le texte brut
+   des chunks récupérés, indépendamment de toute citation déclarée par le modèle. Détecte 2/2
+   IP fausses sur la réponse sans consigne, 3/3 sur celle avec consigne (la 4ᵉ, `.52`, existe
+   dans le contexte mais mal attribuée — non détectable par cette méthode).
+3. Bug annexe corrigé au passage : `citations_douteuses()` cherchait `[fichier]`
+   strictement, mais mathstral produit `([fichier])` (délimiteurs doublés) — regex
+   simplifié pour chercher le nom de fichier directement.
+
+### Confirmation croisée SEUIL_1NEWTON — 2 faux positifs trouvés et corrigés (commit `3307bad`)
+
+Retest de la question déjà validée pour confirmer les garde-fous — a révélé 2 bugs :
+
+1. `citations_douteuses()` comparait le nom de fichier extrait de la réponse au **chemin
+   complet** stocké en métadonnée pour le code (`src/.../illinois_arb.c`) → faux positif
+   « citation fabriquée » sur une source pourtant bien retrouvée. Fix : comparaison sur
+   `os.path.basename` des deux côtés.
+2. `valeurs_non_ancrees()` ne gérait pas les séparateurs de milliers — mathstral a répondu
+   `20,000.0` pour la valeur correcte `20000.0` → faux positif. Fix :
+   `normaliser_separateurs_milliers()` (virgule/espace suivi d'un chiffre) appliquée aux
+   deux côtés avant comparaison.
+
+Après correction, un 3ᵉ appel a produit `20.000 (double)` — le check l'a signalé **à
+raison** : lu en notation française, `20.000` = 20 (pas 20 000), littéralement absent de la
+source. Le check fonctionne comme prévu : il détecte aussi un formatage ambigu qui mérite
+une vérification humaine. mathstral change de format à chaque appel pour la même valeur
+(`20000.0` → `20,000.0` → `20.000`) — instabilité de formatage numérique à garder en tête
+au-delà du seul risque d'hallucination.
+
+### Documentation
+
+`Guide-RAG-BrainVault-Debutant.md` §7 (K/retrieval), §8 (hallucination mathstral), §9
+(bilan) mis à jour — commit `caeaf7b` (wiki, `Riemann_Lab_IA` côté PDF `a2411a7`).
+`Handoff.md` (wiki) mis à jour avec les 2 pièges et la mitigation — commits `b35f482`,
+`a9be73f0` (wiki).
+
+**Chantier RAG (3 blocs + mitigation hallucination) considéré clos pour cette session.**
+Prochaine reprise : Anthropic Skilljar (Claude Code 101 → MCP intro/avancé → Subagents →
+Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T=5M v13.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-19 · ~2 020 lignes*
 
