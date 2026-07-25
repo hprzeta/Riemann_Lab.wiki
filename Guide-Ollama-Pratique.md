@@ -1,7 +1,7 @@
 # 🦙 Guide pratique Ollama — Riemann_Lab
 
 > **Fichier :** Guide-Ollama-Pratique.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-05
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-25
 
 > 🧭 **Rôle de cette page.** Référence pratique et évolutive pour l'usage d'Ollama dans
 > le projet (Objectif 2 — BrainVault). Contrairement à `Guide-RAG-BrainVault-Debutant.md`
@@ -40,7 +40,7 @@ ollama list
 | Driver | CUDA 12.2 | détection automatique au démarrage (`inference compute`) |
 | `OLLAMA_MODELS` | `/mnt/data/models_ia/ollama/` | **ne jamais migrer** (cold storage, 651 Go) |
 | `OLLAMA_HOST` | `http://127.0.0.1:11434` | API locale uniquement, pas exposée sur le LAN |
-| `OLLAMA_KEEP_ALIVE` | `5m0s` (défaut) | le modèle se décharge de la VRAM 5 min après la dernière requête |
+| `OLLAMA_KEEP_ALIVE` | `30m` (override systemd, 25/07/2026) | modèle déchargé après 30 min d'inactivité — allongé depuis le défaut `5m0s` suite à l'upgrade RAM 8→16 Go (`STACK.md`) : plus de marge mémoire système, moins de rechargements pendant une session de test enchaînant plusieurs questions |
 | Contexte par défaut | 4096 tokens | calculé automatiquement selon la VRAM dispo (`vram-based default context`) |
 
 > 💡 **Le GPU accélère réellement l'inférence.** Les estimations initiales (1-3 min/réponse)
@@ -192,4 +192,4 @@ Firefox et les fenêtres VS Code non essentielles, ou lancer le test depuis un t
 - `scripts/rag_monitor.py` — surveillance du vault (complémentaire, pas Ollama lui-même)
 
 ---
-*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-06 · 190 lignes*
+*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-25 · 195 lignes*
