@@ -98,11 +98,33 @@ côté disque — complémentaire à A/B, pas un remplacement.
 
 | Date | Modèle | Question / tâche | Contexte (chunks) | Temps génération | GPU util. observé | Note |
 |---|---|---|---|---|---|---|
-| _à remplir_ | mathstral | Q1 SEUIL_1NEWTON | 3 chunks (RAG) | — | — | premier test génératif complet |
-| _à remplir_ | mathstral | Q2 IP cluster | 3 chunks (RAG) | — | — | test contrôle qualité (voir Guide-RAG §5) |
+| 25/07/2026 | mathstral | Q1 SEUIL_1NEWTON | 8 chunks (RAG, `--k 8`) | **117.0 s** (cold — chargement modèle après déchargement) | ~99-100 % · VRAM 3,76/4 Go · RAM 4,4/15,5 Go · swap ~0 | ✅ réponse correcte `20000` + formule biais, citée `[Etape-1-Calcul-des-zéros-non-triviaux.md]`, aucune hallucination — 4ᵉ tentative de la session (voir §5.1) |
+| 25/07/2026 | mathstral | Q2 IP cluster | 8 chunks (RAG, `--k 8`) | **152.5 s** (warm — modèle déjà chargé, dans la fenêtre `OLLAMA_KEEP_ALIVE`) | ~100 % (pics) · VRAM 3,75-3,88 Go · RAM 4,4/15,5 Go · swap ~0 | ✅ 4/4 IP correctes (.24/.52/.22/.54), citations cohérentes, aucune hallucination |
 
 > 📝 À chaque session de test, ajouter une ligne : date, modèle, tâche, temps mesuré,
 > observations GPU/CPU. Objectif : construire une vraie référence de perf locale.
+
+### 5.1 Découverte — le défaut `--k 3` de `rag_query.py` était trop bas (25/07/2026)
+
+Sur Q1, le chunk contenant littéralement `SEUIL_1NEWTON` (`Etape-1-Calcul-des-zéros-non-
+triviaux.md`, "v15 — SEUIL_1NEWTON=20 000 : Phase 2 adaptative...") se classe au
+**rang 7** (distance 1.464) sur la requête "Quel est le seuil SEUIL_1NEWTON et pourquoi
+cette valeur ?" :
+
+| `--k` | Chunk clé (rang 7) inclus ? | Résultat génération |
+|---|---|---|
+| 3 (ancien défaut) | ❌ | Réponse tronquée absurde (`5 [niveau-2-analyse-complexe.md]`) — aucune valeur trouvée |
+| 6 | ❌ (rang 7 > 6) | Chunks plus proches du sujet (`compute_zeros_v13/14/15.py`, "pourquoi 65 et pas 20 ?") mais toujours pas le bon — génération a aussi expiré le timeout HTTP (400 s) sous charge CPU élevée |
+| **8** | ✅ | Réponse correcte `20000`, citée, aucune hallucination |
+
+**Cause du bruit de fond :** le corpus mélange documentation technique (code, analyses)
+et cours pédagogique niveau 0-5 (`niveau-1-series.md`, `niveau-2-analyse-complexe.md`...) —
+`all-MiniLM-L6-v2` rapproche parfois des chunks de cours généralistes du vocabulaire de
+la question avant les chunks techniques précis (déjà noté dans `Handoff.md` du 19/07).
+
+**Action :** défaut de `scripts/rag_query.py --k` changé de **3 → 8** (voir commentaire
+dans le script). Coût : génération plus longue (plus de contexte) mais fiabilité très
+supérieure — aucune régression de hors-sujet observée sur Q2 (8 chunks, tous pertinents).
 
 ---
 
@@ -154,6 +176,30 @@ vérifier `systemctl status ollama --no-pager 2>/dev/null || pgrep -fa ollama` *
 tout `ollama serve &`, pour éviter le bruit inutile dans les logs et les PID orphelins
 en arrière-plan (jobs `[1]`, `[2]`... qui s'accumulent dans le shell).
 
+**B — Test RAG complet Q1/Q2 (25/07/2026) : pas d'OOM, mais incompatibilité torch/GPU**
+
+**Aucun OOM** pendant tout le test (2 générations mathstral + rechargements) : RAM
+utilisée restée stable à **~4,4 Go / 15,5 Go**, **swap ~0** — confirme le bénéfice de
+l'upgrade RAM 8→16 Go du 25/07/2026 (voir `STACK.md`). Contrairement à l'incident du
+06/07 (crash sous 8 Go), aucune marge critique observée cette fois.
+
+**Incident trouvé, non lié à la RAM :** `sentence-transformers` (embedding de la requête,
+modèle `all-MiniLM-L6-v2`) plantait avec `CUDA error: no kernel image is available for
+execution on the device`. Cause : `torch` a été mis à jour vers `2.11.0+cu130`, qui a
+abandonné le support de l'architecture Maxwell (compute capability 5.0) de la GTX 960M.
+**mathstral n'est pas concerné** — il passe par le moteur CUDA natif d'ollama
+(llama.cpp), qui gère toujours cette GPU sans problème (36 % CPU / 64 % GPU observé,
+VRAM ~3,76/4 Go pendant la génération).
+
+**Contournement appliqué (à chaque appel, pas encore automatisé dans le script) :**
+```bash
+export CUDA_VISIBLE_DEVICES=""   # force l'embedding sur CPU, laisse mathstral sur GPU
+python scripts/rag_query.py "..." --k 8
+```
+Coût : négligeable (~2 s pour charger + encoder la question en CPU). **À automatiser**
+dans `rag_query.py` (forcer `device="cpu"` sur `SentenceTransformer(...)`) pour ne plus
+dépendre de la variable d'environnement à chaque appel.
+
 ---
 
 ## Historique incidents système
@@ -192,4 +238,4 @@ Firefox et les fenêtres VS Code non essentielles, ou lancer le test depuis un t
 - `scripts/rag_monitor.py` — surveillance du vault (complémentaire, pas Ollama lui-même)
 
 ---
-*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-25 · 195 lignes*
+*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-25 · 241 lignes*
