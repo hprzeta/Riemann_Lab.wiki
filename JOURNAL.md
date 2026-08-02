@@ -10,6 +10,75 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-08-02 (soir) — Cause racine des 96 manquants v13 trouvée, MARGE/κ recalibrés, cluster PC1+PC2 revalidé, run T=5M v15 distribué lancé — commits `a7fb498`·`63de0f2`·`a04ea1f`·`38c2b36`·`bbb8a6f` (Riemann_Lab_C)
+
+**Contexte :** préparation d'un nouveau run T=5M (v15) pour investiguer les 96 zéros
+manquants du run v13 du 27-29/06. Incident réseau PC2/PC4 résolu en cours de session
+(câble Ethernet PC2 débranché ; alias SSH obsolètes renommés `zeta-hp/zeta-acer/zeta-del`
+→ `zeta-calc-second/zeta-backup/zeta-secure`, alignés sur le renommage du 16/06).
+
+### Cause racine des 96 manquants — enfin identifiée
+
+`MARGE_SECURITE` avait été abaissée de 3.0 à 2.0 juste avant le run T=5M du 27-29/06
+(travail non commité alors, formalisé a posteriori dans `a0e6e41`), annulant sans le
+documenter le correctif du 23/06 (`7914fa3`) déjà posé après que le run T=500000 distribué
+avait donné 8 manquants avec marge=2.0. Le rescan STEP/2 ajouté en compensation n'a
+récupéré que +1 zéro sur 96. Commit `a7fb498` : `MARGE_SECURITE` restaurée à 3.0.
+
+### Recalibration κ — tentative rejetée, puis mesure non censurée décisive
+
+Tentative de recalibrer κ sur 3 points réels (CSV T=100k/500k/5M) : rejetée (`63de0f2`)
+— l'"espacement min" logué est censuré par le pouvoir de résolution du scan lui-même,
+pas une mesure fiable du vrai écart minimal. Mesure **non censurée** à la place : rescan
+ciblé fin (`arb_hardy_z`, STEP/10) sur 3 zones réelles → MARGE=3.0 confirmée insuffisante
+à T≈4,86M (2 manquants directement observés). Bisection : MARGE≈12 = seuil de suffisance
+mesuré. `MARGE_SECURITE` relevée à 15.0 (`a04ea1f`), puis reredescendue à **10.0** après
+tests complémentaires à MARGE=6/8/10 sur les 3 zones (10 = plus basse valeur qui passe
+partout).
+
+### Distribution PC1+PC2 — portage v15 + découverte python-flint sur PC2
+
+`zeta_distribute.py` (jamais adapté depuis v13) porté vers `compute_zeros_v15.py` —
+chemins, conventions de nommage CSV, alias SSH (commit `38c2b36`). `zeta_sync_pc2.sh`
+exécuté pour la première fois : sync + recompilation de `illinois_arb.so`/`scan_arb.so`
+sur PC2 (obsolètes, sans le code SEUIL_1NEWTON de v15).
+
+**Découverte majeure :** python-flint 0.8.0 est installé sur PC2 — absent lors de la
+mesure historique (52 z/s) qui fondait le split 92,3%/7,7% (ratio ×12 supposé). Remesuré
+à neuf (v15, T=1000) : PC1=822,48 z/s, PC2=512,19 z/s → **ratio réel ×1,6**, pas ×12.
+Nouveau split appliqué : PC1 67,4% / PC2 32,6% de N(T).
+
+### Validation du pivot — non censurée, à deux niveaux
+
+1. Run distribué réel T=50000, MARGE=15 : Turing COMPLET (0 manquant) + vérification
+   indépendante (arb_hardy_z, STEP/10) à la frontière : 14/14 zéros identiques.
+2. Idem à MARGE=10, **puis re-testé précisément au vrai T_PIVOT du run T=5M cible**
+   (T≈3 469 744, fenêtre de 40 unités, PC1 local + PC2 SSH + supplément pivot réels) :
+   84 zéros fusionnés, 0 manquant vs référence indépendante. 3 écarts apparents
+   identifiés comme des faux négatifs du script de vérification (dérive d'arrondi
+   `np.arange` sur ~1,1M points), pas des zéros manqués par le pipeline — confirmé en
+   évaluant `arb_hardy_z` directement aux 3 points (changements de signe nets).
+   Commit `bbb8a6f` : `MARGE_SECURITE` = 10.0, validée solo + distribué.
+
+### Run T=5M v15 distribué — lancé
+
+Lancé le 02/08/2026 20h29 via `zeta_distribute_run.sh 5000000` (turbo, dashboard tmux
+`zeta-progress`, nohup). PID 200788. Log `logs/distribute_T5000000_nohup_20260802_202916.log`.
+Segmentation : PC1 `[14, 3469743.76]` (N≈6749158, 67,4%) · PC2 `[3469743.76, 5000000]`
+(N≈3267315, 32,6%). **ETA empirique ~13h** (méthode √t validée sur ce chantier — l'ETA
+naïve affichée par `zeta_distribute.py`/le dashboard au lancement, ~2,3h, sous-estime
+largement : elle ignore la croissance du coût par zéro avec t). Rescan non applicable
+(non câblé en mode distribué, non requis à MARGE=10 validée).
+
+**Limite connue non résolue :** validations faites sur zones réduites (quelques dizaines
+d'unités en t), pas sur la totalité de [14, 5M] — pas de garantie absolue, pas de filet
+de rattrapage automatique si Turing global révèle un manquant en fin de run.
+
+**Prochaine action :** vérifier le résultat Turing complet à la fin du run (~13h après
+20h29 le 02/08, soit ~09h30 le 03/08).
+
+---
+
 ## 2026-08-02 — fix rag_query.py — embedding forcé sur CPU (incompatibilité torch/Maxwell) — commit `e01bb1d` (Riemann_Lab_C)
 
 **Contexte :** lors du test RAG génératif du 25/07/2026 (voir plus bas, « Session du 19
@@ -2046,5 +2115,5 @@ Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-02 · ~2 050 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-02 (soir) · ~2 110 lignes*
 
