@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-07-19
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-02
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,36 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-08-02 — fix rag_query.py — embedding forcé sur CPU (incompatibilité torch/Maxwell) — commit `e01bb1d` (Riemann_Lab_C)
+
+**Contexte :** lors du test RAG génératif du 25/07/2026 (voir plus bas, « Session du 19
+juillet 2026 » — le compte-rendu complet du 25/07 vit dans `Handoff.md`), l'embedding de
+la requête (`sentence-transformers`, `all-MiniLM-L6-v2`) plantait en CUDA avec
+`CUDA error: no kernel image is available for execution on the device`. Cause : `torch
+2.11.0+cu130` a abandonné le support de l'architecture Maxwell (compute capability 5.0)
+de la GTX 960M. Contournement manuel posé ce jour-là : `export CUDA_VISIBLE_DEVICES=""`
+avant chaque appel — fonctionnel mais pas automatisé.
+
+**Fix :** dans `retrieval()` (`scripts/rag_query.py`), l'appel `SentenceTransformer(...)`
+force désormais explicitement `device="cpu"` :
+```python
+modele = SentenceTransformer(MODELE_EMBEDDING, device="cpu")
+```
+`mathstral` n'est pas concerné (moteur CUDA natif d'ollama/llama.cpp, indépendant de
+torch) — seul l'embedding de la requête tournait sur torch/CUDA.
+
+**Vérification :** `/mnt/vault_rag` monté, `python scripts/rag_query.py "Quel est le
+seuil SEUIL_1NEWTON ?" --no-llm --k 3` → chargement modèle 3.43 s, embedding 0.876 s,
+recherche HNSW 0.224 s, aucune erreur CUDA, 3 chunks retrouvés normalement.
+
+**Diffusion :** commit `e01bb1d` sur `Riemann_Lab_C`, mergé (commits `ort` standards,
+historiques divergents entre branches) et poussé sur les 4 branches : `main` `92fe8a7`,
+`Riemann_Lab_IA` `0692938`, `Riemann_Lab_Test` `fe4142b`. Documenté aussi dans
+`Guide-Ollama-Pratique.md` §7-B (résolution de l'incident torch/Maxwell) et
+`Handoff.md` (bloc PROMPT_REPRISE).
+
 ---
 
 ## 2026-06-27 — 16h02 — Rescan ciblé v13 + run T=5 000 000 lancé + stratégie optimisation Illinois hybride
@@ -2016,5 +2046,5 @@ Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-07-19 · ~2 020 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-02 · ~2 050 lignes*
 

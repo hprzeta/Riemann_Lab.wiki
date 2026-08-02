@@ -1,7 +1,7 @@
 # 🦙 Guide pratique Ollama — Riemann_Lab
 
 > **Fichier :** Guide-Ollama-Pratique.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-25
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-02
 
 > 🧭 **Rôle de cette page.** Référence pratique et évolutive pour l'usage d'Ollama dans
 > le projet (Objectif 2 — BrainVault). Contrairement à `Guide-RAG-BrainVault-Debutant.md`
@@ -191,14 +191,20 @@ abandonné le support de l'architecture Maxwell (compute capability 5.0) de la G
 (llama.cpp), qui gère toujours cette GPU sans problème (36 % CPU / 64 % GPU observé,
 VRAM ~3,76/4 Go pendant la génération).
 
-**Contournement appliqué (à chaque appel, pas encore automatisé dans le script) :**
+**Contournement appliqué le 25/07/2026 (à chaque appel, pas encore automatisé dans le script) :**
 ```bash
 export CUDA_VISIBLE_DEVICES=""   # force l'embedding sur CPU, laisse mathstral sur GPU
 python scripts/rag_query.py "..." --k 8
 ```
-Coût : négligeable (~2 s pour charger + encoder la question en CPU). **À automatiser**
-dans `rag_query.py` (forcer `device="cpu"` sur `SentenceTransformer(...)`) pour ne plus
-dépendre de la variable d'environnement à chaque appel.
+Coût : négligeable (~2 s pour charger + encoder la question en CPU).
+
+**Résolu et automatisé le 02/08/2026** : `retrieval()` dans `scripts/rag_query.py` force
+désormais `SentenceTransformer(MODELE_EMBEDDING, device="cpu")` directement — plus besoin
+de poser la variable d'environnement à chaque appel. Vérifié en conditions réelles
+(`/mnt/vault_rag` monté, `--no-llm --k 3`) : chargement 3.43 s, embedding 0.876 s,
+recherche HNSW 0.224 s, aucune erreur CUDA. Commit `e01bb1d` (`Riemann_Lab_C`), synchronisé
+et poussé sur les 4 branches (`main` `92fe8a7`, `Riemann_Lab_IA` `0692938`,
+`Riemann_Lab_Test` `fe4142b`).
 
 ---
 
@@ -238,4 +244,4 @@ Firefox et les fenêtres VS Code non essentielles, ou lancer le test depuis un t
 - `scripts/rag_monitor.py` — surveillance du vault (complémentaire, pas Ollama lui-même)
 
 ---
-*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-07-25 · 241 lignes*
+*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-08-02 · 246 lignes*
