@@ -2115,5 +2115,80 @@ Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-02 (soir) · ~2 110 lignes*
+## Session du 4 août 2026 — Incident alimentation PC1 (3 redémarrages) + correctif UPower + relance run T=5M v15
+
+### Contexte — run T=5M v15 introuvable au retour
+
+Point projet demandé avant absence : le run T=5M v15 lancé le 02/08 à 20:29 (PID
+supposé 200788, investigation des 96 manquants du run v13, cf. session 27/06) était
+censé tourner ~13h sans interruption. Au retour : aucun process actif, dossier de
+résultats `calculs/v15_distribue_T5000000_20260802_202921/` **vide**.
+
+### Diagnostic — reconstitution via `sar` (le journal systemd est volatile, un seul boot conservé)
+
+| Heure | Événement |
+|---|---|
+| 02/08 20:40 | CPU → 98 % (run en cours) |
+| **03/08 00:45** | `LINUX RESTART` non planifié — run tué après ~4h, aucun résultat écrit |
+| 03/08 10:38–19:10 | Machine idle (rien relancé) |
+| **03/08 19:19** | 2ᵉ `LINUX RESTART` |
+| **03/08 23:34 → 04/08 18:19** | Machine **éteinte ~18h45** (trou total syslog) |
+
+**3 redémarrages/extinctions non commandés en moins de 24h** — pas un incident isolé.
+
+**Cause racine identifiée :** PC1 tournait **sur batterie, débranché** (2 alertes
+`"Running on LOW Battery"` le 03/08). `CriticalPowerAction=HybridSleep` configuré à
+5 % de batterie (action forcée à 2 %) dans `/etc/UPower/UPower.conf`, mais **aucun
+`resume=` câblé** (absent de `/proc/cmdline` et de
+`/etc/initramfs-tools/conf.d/resume`), malgré une swapfile de 16G disponible
+(`/mnt/data/swapfile` — un fichier, pas une partition, donc nécessiterait en plus un
+`resume_offset=` précis). La veille hybride ne peut donc pas reprendre proprement et
+dégénère en redémarrage/extinction sauvage au lieu d'une vraie mise en veille.
+Confirmé : débranchement manuel accidentel, pas une panne matérielle récurrente.
+
+### Correctif appliqué (04/08/2026, PC1 uniquement)
+
+```bash
+sudo sed -i 's/CriticalPowerAction=HybridSleep/CriticalPowerAction=PowerOff/' \
+  /etc/UPower/UPower.conf
+sudo systemctl restart upower
+```
+
+Vérifié après coup : `AC0 online: yes`, `CriticalPowerAction=PowerOff` actif en
+mémoire (démon redémarré après l'édition du fichier), aucune veille GNOME/logind
+automatique résiduelle (`sleep-inactive-*=nothing`, `idle-delay=0`,
+`IdleAction=ignore`). Seul point résiduel non modifié : `HandleLidSwitch=suspend`
+(défaut logind) — éviter de fermer le capot pendant un run.
+
+**Audit veille des 4 machines du cluster** — aucune politique de veille automatique
+active nulle part : PC2/PC3 sur défauts systemd sans `IdleAction`, PC4 (OpenBSD) sans
+démon `apmd` actif. PC2/PC3/PC4 sont alimentés en continu, seul PC1 (portable) était
+concerné.
+
+**Documentation :** `Guide-Linux-Commandes.md` §19 (wiki, commit `ed4b48c`).
+
+**Leçon durable :** `nohup`/`setsid` protègent un process d'une fermeture de session
+ou d'une déconnexion SSH, **pas** d'un vrai `poweroff`/reboot — seul un secteur
+branché en continu garantit la survie d'un run long sur un portable.
+
+### Relance du run T=5M v15 (04/08/2026 22:48)
+
+Feu vert donné après vérification secteur branché. Relancé via
+`zeta-distribute 5000000` (= `scripts/zeta_distribute_run.sh`) :
+- PID racine `32270`, horodatage `20260804_224851`
+- PC1 (local, 8 workers) : `[14.0, 3469743.76]` → N≈6 749 158
+- PC2 (SSH zeta-calc-second, 8 workers) : `[3469743.76, 5000000]` → N≈3 267 315
+- Durées prévues : PC1 136,8 min · PC2 106,3 min
+- Logs : `logs/distribute_T5000000_nohup_20260804_224841.log`,
+  `distribute_pc1_20260804_224851.log`, `distribute_pc2_20260804_224851.log`
+- Surveillance automatique active pendant l'absence (progression + détection
+  d'erreur/interruption toutes les 5 min).
+
+**Prochaine action au retour :** vérifier le rapport de distribution final
+(`calculs/v15_distribue_T5000000_20260804_224851/rapport_distribution_*.txt`),
+Turing complet + nombre de manquants vs les 96 du run v13.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-04 (soir) · ~2 190 lignes*
 
