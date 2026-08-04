@@ -826,3 +826,76 @@ zeta-cluster                  # scripts/zeta_tmux.sh appelle wg_auto.sh (sans --
 manuelle. Nécessite `sudo -u riemann` (le dispatcher tourne en root) et une entrée
 `sudoers` `NOPASSWD` ciblée pour `wg-quick`/`wg show` (sinon `sudo` bloque en
 non-interactif, faute de TTY).
+
+---
+
+## 19. UPower — CriticalPowerAction=PowerOff (PC1, incident run T=5M du 02-04/08/2026)
+
+### Incident
+
+Run distribué T=5 000 000 lancé le 02/08/2026 20:29 sur PC1+PC2, jamais abouti
+(dossier de résultats vide). Reconstitution via `sar` (accounting persistant —
+le journal systemd, lui, est volatile et ne conserve qu'un seul boot) :
+
+| Heure | Événement |
+|---|---|
+| 02/08 20:40 | CPU → 98 % (run en cours) |
+| **03/08 00:45** | `LINUX RESTART` non planifié — run tué après ~4h, aucun résultat écrit |
+| **03/08 19:19** | 2ᵉ `LINUX RESTART` |
+| 03/08 23:34 → 04/08 18:19 | Machine **éteinte ~18h45** |
+
+Cause : PC1 (portable) tournait **sur batterie, débranché**, avec deux alertes
+`"Running on LOW Battery"` le 03/08. `CriticalPowerAction=HybridSleep` était
+configuré à 5 % de batterie (action forcée à 2 %) — mais **aucun `resume=` n'est
+câblé** (ni dans `/proc/cmdline`, ni dans `/etc/initramfs-tools/conf.d/resume`),
+malgré une swapfile de 16G disponible (`/mnt/data/swapfile`, sur fichier — donc
+nécessiterait en plus un `resume_offset=` précis, pas juste `resume=UUID`).
+Résultat : la tentative de veille hybride ne peut pas reprendre proprement et
+dégénère en redémarrage/extinction sauvage au lieu d'une vraie mise en veille.
+
+### Correctif appliqué (04/08/2026)
+
+Débranchement accidentel identifié comme cause réelle (pas une panne récurrente) →
+correctif volontairement simple plutôt qu'une réparation complète du hibernate/resume :
+
+```bash
+sudo sed -i 's/CriticalPowerAction=HybridSleep/CriticalPowerAction=PowerOff/' \
+  /etc/UPower/UPower.conf
+sudo systemctl restart upower   # sinon la nouvelle valeur n'est prise qu'au prochain démarrage du démon
+```
+
+`/etc/UPower/UPower.conf` — valeurs pertinentes après correctif :
+
+```
+PercentageLow=20
+PercentageCritical=5
+PercentageAction=2
+CriticalPowerAction=PowerOff
+```
+
+À 2 % de batterie critique : arrêt propre et prévisible (`systemctl poweroff`-like),
+plutôt qu'une veille hybride non fiable sur ce matériel.
+
+### Vérification post-correctif
+
+```bash
+grep CriticalPowerAction /etc/UPower/UPower.conf   # → PowerOff
+upower -i $(upower -e | grep -i AC)                # → online: yes (secteur branché)
+ps -o pid,lstart,cmd -C upowerd                     # → démon redémarré après l'édition du fichier
+```
+
+### État des politiques de veille — les 4 machines du cluster (04/08/2026)
+
+| Machine | OS | Politique de veille automatique |
+|---|---|---|
+| PC1 (zeta-lab) | Linux/systemd | `sleep-inactive-*=nothing`, `idle-delay=0`, `IdleAction=ignore` — aucune veille auto. Résiduel : `HandleLidSwitch=suspend` (défaut) → fermer le capot suspend la machine, à éviter pendant un run. |
+| PC2 (zeta-calc-second) | Linux/systemd | Défauts systemd (`IdleAction=ignore`) — aucune veille auto. |
+| PC3 (zeta-backup) | Linux/systemd | `HandleLidSwitch=lock` (override de 2017), pas de `IdleAction` — aucune veille auto. |
+| PC4 (zeta-secure) | OpenBSD 7.9 | Aucun démon `apmd` actif (absent de `rcctl ls on`) — aucune gestion d'énergie automatique possible. |
+
+PC2/PC3/PC4 sont alimentés en continu (pas de batterie) : le risque UPower/HybridSleep
+ne concerne que PC1.
+
+**Leçon durable :** `nohup`/`setsid` protègent un process d'une fermeture de session
+ou d'une déconnexion SSH, **pas** d'un vrai `poweroff`/reboot de la machine — seul
+un secteur branché en continu (ou un onduleur) garantit la survie d'un run long.
