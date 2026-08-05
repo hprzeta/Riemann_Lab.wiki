@@ -116,6 +116,29 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 > Accès externe : `[DDNS_PC4]:51820` (AAAA — CGNAT IPv4 sur la box SFR).
 > Doc complète : `Architecture-Cluster-Zeta.md` §10-15.
 
+### Ratio de vitesse PC1/PC2 (mesuré 02/08/2026, v15 T=1000)
+
+| Machine | Vitesse mesurée | Split N(T) appliqué |
+|---|---|---|
+| `zeta-lab` (PC1) | 822,48 z/s | 67,4 % |
+| `zeta-calc-second` (PC2) | 512,19 z/s | 32,6 % |
+
+**Ratio réel ×1,6** — remplace un ratio ×12 historiquement supposé (52 z/s mesurés sans
+python-flint, alors absent de PC2). python-flint 0.8.0 s'est révélé installé sur PC2 lors
+de la resynchronisation du 02/08 : remesuré dans les mêmes conditions que PC1, l'écart
+réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
+`scripts/zeta_distribute.py` reflètent ces valeurs.
+
+> ⚠️ **PC2 identifié comme goulot d'étranglement probable en usage réel** (run T=5M v15,
+> 04-05/08/2026) : double pénalité — seulement **2 cœurs physiques** pour 8 workers
+> (oversubscription ×4, contre 4 cœurs dédiés sur PC1) **et** segment assigné sur la zone
+> à t la plus élevée du run (`[3,47M–5M]`), où le coût de scan par point croît avec t
+> (plus de termes Riemann-Siegel nécessaires). Le ratio z/s ci-dessus a été mesuré sur un
+> petit intervalle bas-t (`T=1000`) — il ne capture pas ce second effet. À reconsidérer
+> avant un prochain run à grande échelle : soit rééquilibrer le split en défaveur de PC2,
+> soit réduire son nombre de workers pour limiter l'oversubscription. Détail →
+> `JOURNAL.md` 04-05/08/2026.
+
 ---
 
 ## 🔧 Infrastructure backup
@@ -415,4 +438,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · STACK.md (hprzeta)*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié** · STACK.md (hprzeta)*

@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-02
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-05
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,114 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## Session du 4 août 2026 — Incident alimentation PC1 (3 redémarrages) + correctif UPower + relance run T=5M v15
+
+### Contexte — run T=5M v15 introuvable au retour
+
+Point projet demandé avant absence : le run T=5M v15 lancé le 02/08 à 20:29 (PID
+supposé 200788, investigation des 96 manquants du run v13, cf. session 27/06) était
+censé tourner ~13h sans interruption. Au retour : aucun process actif, dossier de
+résultats `calculs/v15_distribue_T5000000_20260802_202921/` **vide**.
+
+### Diagnostic — reconstitution via `sar` (le journal systemd est volatile, un seul boot conservé)
+
+| Heure | Événement |
+|---|---|
+| 02/08 20:40 | CPU → 98 % (run en cours) |
+| **03/08 00:45** | `LINUX RESTART` non planifié — run tué après ~4h, aucun résultat écrit |
+| 03/08 10:38–19:10 | Machine idle (rien relancé) |
+| **03/08 19:19** | 2ᵉ `LINUX RESTART` |
+| **03/08 23:34 → 04/08 18:19** | Machine **éteinte ~18h45** (trou total syslog) |
+
+**3 redémarrages/extinctions non commandés en moins de 24h** — pas un incident isolé.
+
+**Cause racine identifiée :** PC1 tournait **sur batterie, débranché** (2 alertes
+`"Running on LOW Battery"` le 03/08). `CriticalPowerAction=HybridSleep` configuré à
+5 % de batterie (action forcée à 2 %) dans `/etc/UPower/UPower.conf`, mais **aucun
+`resume=` câblé** (absent de `/proc/cmdline` et de
+`/etc/initramfs-tools/conf.d/resume`), malgré une swapfile de 16G disponible
+(`/mnt/data/swapfile` — un fichier, pas une partition, donc nécessiterait en plus un
+`resume_offset=` précis). La veille hybride ne peut donc pas reprendre proprement et
+dégénère en redémarrage/extinction sauvage au lieu d'une vraie mise en veille.
+Confirmé : débranchement manuel accidentel, pas une panne matérielle récurrente.
+
+### Correctif appliqué (04/08/2026, PC1 uniquement)
+
+```bash
+sudo sed -i 's/CriticalPowerAction=HybridSleep/CriticalPowerAction=PowerOff/' \
+  /etc/UPower/UPower.conf
+sudo systemctl restart upower
+```
+
+Vérifié après coup : `AC0 online: yes`, `CriticalPowerAction=PowerOff` actif en
+mémoire (démon redémarré après l'édition du fichier), aucune veille GNOME/logind
+automatique résiduelle (`sleep-inactive-*=nothing`, `idle-delay=0`,
+`IdleAction=ignore`). Seul point résiduel non modifié : `HandleLidSwitch=suspend`
+(défaut logind) — éviter de fermer le capot pendant un run.
+
+**Audit veille des 4 machines du cluster** — aucune politique de veille automatique
+active nulle part : PC2/PC3 sur défauts systemd sans `IdleAction`, PC4 (OpenBSD) sans
+démon `apmd` actif. PC2/PC3/PC4 sont alimentés en continu, seul PC1 (portable) était
+concerné.
+
+**Documentation :** `Guide-Linux-Commandes.md` §19 (wiki, commit `ed4b48c`).
+
+**Leçon durable :** `nohup`/`setsid` protègent un process d'une fermeture de session
+ou d'une déconnexion SSH, **pas** d'un vrai `poweroff`/reboot — seul un secteur
+branché en continu garantit la survie d'un run long sur un portable.
+
+### Relance du run T=5M v15 (04/08/2026 22:48)
+
+Feu vert donné après vérification secteur branché. Relancé via
+`zeta-distribute 5000000` (= `scripts/zeta_distribute_run.sh`) :
+- PID racine `32270`, horodatage `20260804_224851`
+- PC1 (local, 8 workers) : `[14.0, 3469743.76]` → N≈6 749 158
+- PC2 (SSH zeta-calc-second, 8 workers) : `[3469743.76, 5000000]` → N≈3 267 315
+- Durées prévues : PC1 136,8 min · PC2 106,3 min
+- Logs : `logs/distribute_T5000000_nohup_20260804_224841.log`,
+  `distribute_pc1_20260804_224851.log`, `distribute_pc2_20260804_224851.log`
+- Surveillance automatique active pendant l'absence (progression + détection
+  d'erreur/interruption toutes les 5 min).
+
+**Prochaine action au retour :** vérifier le rapport de distribution final
+(`calculs/v15_distribue_T5000000_20260804_224851/rapport_distribution_*.txt`),
+Turing complet + nombre de manquants vs les 96 du run v13.
+
+### Suite (05/08/2026, nuit) — surveillance en direct, goulot PC2 identifié
+
+**Architecture scan-puis-affinage découverte en observant l'absence de progression :**
+chaque worker (`compute_zeros_v15.py`) exécute `scan_arb()` sur l'intégralité de son
+segment en un seul appel bloquant, PUIS affine les brackets trouvés (boucle qui produit
+les lignes `[Worker N] zéro #...`). Aucune ligne n'apparaît donc tant que le scan n'est
+pas terminé — confirmé sur la tentative du 02/08 elle-même (0 ligne en 4h+ avant d'être
+tuée). Ce n'est pas un bug de `zeta_run_progress.py` (dashboard `touche d`) : son
+`parse_worker_progress()` ne peuple un worker dans l'affichage détail qu'une fois sa
+première ligne de progression émise — comportement voulu, pas une régression.
+
+**PC2 identifié comme goulot d'étranglement probable :** après 7h+ de run, PC1 a déjà
+terminé son Worker 0 (843 000 zéros en ~377 min) et bien avancé le Worker 1
+(~111 z/s en affinage), mais **PC2 n'a produit aucune ligne de progression**, bien que
+ses 8 process SSH soient actifs (`R`, ~24 % CPU chacun). Cause à double pénalité :
+(1) seulement **2 cœurs physiques** pour 8 workers (oversubscription ×4, contre 4 cœurs
+dédiés sur PC1) ; (2) le segment PC2 `[3,47M–5M]` est la zone à t **la plus élevée** de
+tout le run — or le coût de scan par point croît avec t (plus de termes Riemann-Siegel),
+confirmé empiriquement sur PC1 où les workers terminent leur scan dans l'ordre croissant
+de t. Note ajoutée dans `STACK.md` (§Cluster) pour reconsidérer le split PC1/PC2 avant un
+prochain run à grande échelle.
+
+**ETA du 02/08 (~13h, méthode √t) invalidée :** calibrée quand `MARGE_SECURITE` valait
+encore 3.0 ; le run réel tourne à MARGE=10.0 (STEP ~3,3× plus fin depuis les commits
+`a04ea1f`/`bbb8a6f` du 02/08 soir, donc scan ~3,3× plus coûteux). Aucune estimation
+fiable de durée totale tant que PC2 n'a pas produit de données réelles.
+
+**GPU confirmé non exploitable — mur matériel :** logs de lancement, PC1 :
+`GPU NVIDIA GeForce GTX 960M (sm_50) : Compute Capability < 6.0 non supportée par CUDA
+12.x NVRTC → mode CPU` ; PC2 : CuPy absent, CPU aussi. Calcul 100 % CPU sur les deux
+machines par construction — cohérent avec l'investigation GPU/CuPy interrompue le
+16/05/2026 (cf. mémoire de session), rien de nouveau à optimiser dans l'immédiat.
+
 ---
 
 ## 2026-08-02 (soir) — Cause racine des 96 manquants v13 trouvée, MARGE/κ recalibrés, cluster PC1+PC2 revalidé, run T=5M v15 distribué lancé — commits `a7fb498`·`63de0f2`·`a04ea1f`·`38c2b36`·`bbb8a6f` (Riemann_Lab_C)
@@ -76,6 +184,13 @@ de rattrapage automatique si Turing global révèle un manquant en fin de run.
 
 **Prochaine action :** vérifier le résultat Turing complet à la fin du run (~13h après
 20h29 le 02/08, soit ~09h30 le 03/08).
+
+**Suite (04-05/08/2026) :** ce run (PID 200788) n'a jamais atteint cette vérification —
+tué par 3 redémarrages non planifiés causés par une extinction batterie critique mal
+gérée sur PC1 (`UPower CriticalPowerAction=HybridSleep` sans `resume=` configuré).
+Corrigé (`CriticalPowerAction=PowerOff`) et run relancé le 04/08 22h48 (PID 32270).
+Détail complet, découverte du goulot d'étranglement PC2 et état du nouveau run →
+entrée du 04/08/2026 ci-dessus.
 
 ---
 
@@ -2115,80 +2230,5 @@ Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T
 
 ---
 
-## Session du 4 août 2026 — Incident alimentation PC1 (3 redémarrages) + correctif UPower + relance run T=5M v15
-
-### Contexte — run T=5M v15 introuvable au retour
-
-Point projet demandé avant absence : le run T=5M v15 lancé le 02/08 à 20:29 (PID
-supposé 200788, investigation des 96 manquants du run v13, cf. session 27/06) était
-censé tourner ~13h sans interruption. Au retour : aucun process actif, dossier de
-résultats `calculs/v15_distribue_T5000000_20260802_202921/` **vide**.
-
-### Diagnostic — reconstitution via `sar` (le journal systemd est volatile, un seul boot conservé)
-
-| Heure | Événement |
-|---|---|
-| 02/08 20:40 | CPU → 98 % (run en cours) |
-| **03/08 00:45** | `LINUX RESTART` non planifié — run tué après ~4h, aucun résultat écrit |
-| 03/08 10:38–19:10 | Machine idle (rien relancé) |
-| **03/08 19:19** | 2ᵉ `LINUX RESTART` |
-| **03/08 23:34 → 04/08 18:19** | Machine **éteinte ~18h45** (trou total syslog) |
-
-**3 redémarrages/extinctions non commandés en moins de 24h** — pas un incident isolé.
-
-**Cause racine identifiée :** PC1 tournait **sur batterie, débranché** (2 alertes
-`"Running on LOW Battery"` le 03/08). `CriticalPowerAction=HybridSleep` configuré à
-5 % de batterie (action forcée à 2 %) dans `/etc/UPower/UPower.conf`, mais **aucun
-`resume=` câblé** (absent de `/proc/cmdline` et de
-`/etc/initramfs-tools/conf.d/resume`), malgré une swapfile de 16G disponible
-(`/mnt/data/swapfile` — un fichier, pas une partition, donc nécessiterait en plus un
-`resume_offset=` précis). La veille hybride ne peut donc pas reprendre proprement et
-dégénère en redémarrage/extinction sauvage au lieu d'une vraie mise en veille.
-Confirmé : débranchement manuel accidentel, pas une panne matérielle récurrente.
-
-### Correctif appliqué (04/08/2026, PC1 uniquement)
-
-```bash
-sudo sed -i 's/CriticalPowerAction=HybridSleep/CriticalPowerAction=PowerOff/' \
-  /etc/UPower/UPower.conf
-sudo systemctl restart upower
-```
-
-Vérifié après coup : `AC0 online: yes`, `CriticalPowerAction=PowerOff` actif en
-mémoire (démon redémarré après l'édition du fichier), aucune veille GNOME/logind
-automatique résiduelle (`sleep-inactive-*=nothing`, `idle-delay=0`,
-`IdleAction=ignore`). Seul point résiduel non modifié : `HandleLidSwitch=suspend`
-(défaut logind) — éviter de fermer le capot pendant un run.
-
-**Audit veille des 4 machines du cluster** — aucune politique de veille automatique
-active nulle part : PC2/PC3 sur défauts systemd sans `IdleAction`, PC4 (OpenBSD) sans
-démon `apmd` actif. PC2/PC3/PC4 sont alimentés en continu, seul PC1 (portable) était
-concerné.
-
-**Documentation :** `Guide-Linux-Commandes.md` §19 (wiki, commit `ed4b48c`).
-
-**Leçon durable :** `nohup`/`setsid` protègent un process d'une fermeture de session
-ou d'une déconnexion SSH, **pas** d'un vrai `poweroff`/reboot — seul un secteur
-branché en continu garantit la survie d'un run long sur un portable.
-
-### Relance du run T=5M v15 (04/08/2026 22:48)
-
-Feu vert donné après vérification secteur branché. Relancé via
-`zeta-distribute 5000000` (= `scripts/zeta_distribute_run.sh`) :
-- PID racine `32270`, horodatage `20260804_224851`
-- PC1 (local, 8 workers) : `[14.0, 3469743.76]` → N≈6 749 158
-- PC2 (SSH zeta-calc-second, 8 workers) : `[3469743.76, 5000000]` → N≈3 267 315
-- Durées prévues : PC1 136,8 min · PC2 106,3 min
-- Logs : `logs/distribute_T5000000_nohup_20260804_224841.log`,
-  `distribute_pc1_20260804_224851.log`, `distribute_pc2_20260804_224851.log`
-- Surveillance automatique active pendant l'absence (progression + détection
-  d'erreur/interruption toutes les 5 min).
-
-**Prochaine action au retour :** vérifier le rapport de distribution final
-(`calculs/v15_distribue_T5000000_20260804_224851/rapport_distribution_*.txt`),
-Turing complet + nombre de manquants vs les 96 du run v13.
-
----
-
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-04 (soir) · ~2 190 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-05 (nuit) · ~2 225 lignes*
 
