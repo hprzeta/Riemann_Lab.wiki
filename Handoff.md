@@ -2,32 +2,44 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **4 août 2026 (soir)** — incident alimentation PC1 corrigé (UPower PowerOff), run T=5M v15 relancé, surveillance en cours
+> Mis à jour : **6 août 2026 (nuit)** — run T=5M v15 arrêté manuellement (PC2 jamais abouti, 23h20 sans progression), PC1 sauvegardé (6,75M zéros)
 
 ---
 
-## 📍 REPRENDRE ICI — Run T=5M v15 en cours (relancé 04/08/2026 22:48)
+## 📍 REPRENDRE ICI — Run T=5M v15 arrêté manuellement (06/08/2026)
 
-### Prochaine action prioritaire
+### État — décision non tranchée sur la suite
 
-**Au retour / à la reprise :** vérifier l'issue du run T=5M v15 lancé le
-04/08/2026 22:48 (PID racine `32270`, horodatage `20260804_224851`) :
+Le run relancé le 04/08 22:48 (PID racine `32270`) a été **tué manuellement par
+hprzeta le 06/08**, après **23h20 sans la moindre ligne de progression côté PC2**
+(aucune ETA fiable n'a jamais pu être établie malgré plusieurs tentatives d'estimation
+— cf. `JOURNAL.md` entrée 04-06/08 pour le détail complet du diagnostic).
 
-```bash
-cat ~/projet_zeta/calculs/v15_distribue_T5000000_20260804_224851/rapport_distribution_*.txt
-```
+- **PC1 : COMPLET et sauvegardé**, indépendamment de l'arrêt de PC2 —
+  `calculs/v15_T14_3469744_20260804_224851/zeros_v15_T3469744_20260804_224851.csv`
+  (670 Mo, **6 749 092 zéros** sur `[14, 3469743.76]`, attendu N≈6 749 158). Les 8
+  workers ont fini entre 6h17 et 11h49, aucune erreur.
+- **PC2 : tué à la main** (`pkill -f compute_zeros_v15` via SSH) — **~23h20 de calcul
+  perdues, non récupérables** (aucun résultat partiel n'était sur disque). Confirmé
+  sain avant l'arrêt (CPU actif en continu, RAM/swap ok, module C `scan_arb.so` bien
+  chargé) — juste structurellement trop lent : 2 cœurs physiques / 8 workers
+  (oversubscription ×4, vs ×2 sur PC1) + pas de turbo + zone à t la plus élevée du
+  run (coût de scan croissant avec t, confirmé empiriquement sur l'ordre de
+  complétion des workers PC1).
+- `zeta_turbo_off.sh` s'est exécuté automatiquement à la sortie du script (détection
+  de l'échec PC2, ret=255) — système confirmé restauré.
 
-- Si **Turing COMPLET** et manquants comparables/inférieurs aux **96 manquants** du
-  run v13 (04/07/2026, cf. tableau plus bas) → objectif investigation atteint,
-  documenter (JOURNAL + Formules_zeta si nouvelle leçon) et clore ce chantier.
-- Si le run a été interrompu (voir `logs/distribute_T5000000_nohup_20260804_224841.log`)
-  → vérifier `upower -i $(upower -e | grep -i AC)` (secteur), puis relancer avec
-  `zeta-distribute 5000000`.
-- Ne pas oublier `zeta_turbo_off.sh` si le run s'est terminé sans que
-  `zeta_distribute.py` l'ait fait automatiquement (il le fait normalement en fin de
-  script, cf. étape 10).
+**Prochaine action prioritaire — décider de la suite pour T=5M :**
+1. Relancer tel quel en acceptant un run PC2 très long (durée réelle inconnue,
+   aucun débit PC2 n'a jamais été mesuré) ;
+2. Revoir le split PC1/PC2 avant de relancer (moins — voire rien — pour PC2, ou
+   réduire son nombre de workers pour limiter l'oversubscription) ;
+3. Exploiter uniquement le résultat PC1 déjà acquis pour une investigation partielle
+   des 96 manquants du v13, sans couvrir `[3469743.76, 5000000]`.
 
-### ⚠️ Incident résolu (04/08/2026) — lire avant tout run long sur PC1
+**Suivi détaillé complet du run (chronologie heure par heure) :** `logs/suivi_run_T5M.md`.
+
+### ⚠️ Incident alimentation résolu (04/08/2026) — lire avant tout run long sur PC1
 
 Le run T=5M v15 lancé le 02/08 20:29 a été **tué par 3 redémarrages non planifiés**
 en moins de 24h (cause : PC1 débranché, batterie critique, `HybridSleep` sans
@@ -57,14 +69,17 @@ avant de lancer `zeta-distribute`. `nohup`/`setsid` ne protègent **pas** d'un v
 
 ---
 
-## 🔄 Run en cours (4 août 2026 — soir)
+## ⚫ Run T=5M v15 — arrêté (6 août 2026 — nuit)
 
 | Élément | État |
 |---|---|
-| Run T=5M v15 | 🔄 **En cours** — relancé 22:48, PID `32270`, ETA ~137 min (PC1) / ~106 min (PC2) |
+| Run T=5M v15 | ⚫ **Arrêté manuellement** — PC2 sans progression 23h20, tué (PID `32270`) |
+| PC1 | ✅ Terminé et sauvegardé — 6 749 092 zéros, `[14, 3469743.76]` |
+| PC2 | ❌ Tué — ~23h20 de calcul perdues, goulot d'étranglement confirmé (2 cœurs, pas de turbo, zone t la plus élevée) |
 | Incident alimentation PC1 | ✅ Corrigé — `CriticalPowerAction=PowerOff` (UPower), secteur vérifié branché |
-| Surveillance | ✅ Active (poll 5 min, détection erreur/interruption/complétion) |
-| Doc incident | ✅ `Guide-Linux-Commandes.md` §19 (commit `ed4b48c`) + `JOURNAL.md` (04/08) |
+| Surveillance | ⚫ Arrêtée (TaskStop) |
+| Doc | ✅ `Guide-Linux-Commandes.md` §19-20 + `JOURNAL.md` (04-06/08) + `logs/suivi_run_T5M.md` |
+| multi_ia_query.py | ✅ Créé et testé (Claude/DeepSeek/Kimi) — clés API réelles pas encore fournies |
 
 ---
 
@@ -167,4 +182,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **4 août 2026 (soir)** · run T=5M v15 en cours (PID 32270) · incident alimentation PC1 corrigé (UPower PowerOff) · ~185 lignes*
+*Handoff.md · **6 août 2026 (nuit)** · run T=5M v15 arrêté manuellement (PC2 jamais abouti, 23h20) · PC1 sauvegardé (6,75M zéros) · décision de suite à prendre · ~200 lignes*

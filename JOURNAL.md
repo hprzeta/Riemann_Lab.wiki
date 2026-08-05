@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-05
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-06
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,87 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-08-06 (nuit) — Run T=5M v15 arrêté manuellement (PC2 jamais abouti, 23h20 sans progression) + multi_ia_query.py créé
+
+### PC2 — 23h20 sans la moindre ligne de progression, aucune ETA jamais atteignable
+
+Suite de la session du 04-05/08 (run relancé après l'incident alimentation PC1,
+cf. entrée ci-dessous). Pendant toute la surveillance du 05/08 au 06/08 :
+
+- **PC1** a fini l'intégralité de ses 8 workers entre 6h17 (Worker 0) et 11h49
+  (Worker 7) — **6 749 092 zéros** sur `[14, 3469743.76]` (attendu N≈6 749 158),
+  0 erreur. CSV sauvegardé : `calculs/v15_T14_3469744_20260804_224851/
+  zeros_v15_T3469744_20260804_224851.csv` (670 Mo).
+- **PC2 n'a produit STRICTEMENT AUCUNE ligne de progression du lancement (04/08
+  22h48) jusqu'à l'arrêt (06/08), soit 23h20 de calcul continu.** Vérifié en
+  profondeur à plusieurs reprises : les 8 process restaient en état `R`, ~23,7-24%
+  CPU chacun (cohérent avec 2 cœurs physiques / 8 workers), RAM/swap sains,
+  `ELAPSED` en croissance continue (pas figé), module C `scan_arb.so` confirmé
+  chargé (pas de fallback Python lent). **PC2 n'était donc pas bloqué — juste
+  structurellement incapable de finir dans un temps raisonnable.**
+- Tentative de chiffrer un ordre de grandeur par comparaison avec le Worker 7 de
+  PC1 (segment le plus proche en t) : volume de grille PC2/worker ≈ 56% de celui
+  du Worker 7 (qui a mis 11h49) → un débit identique aurait dû donner ~6h30, or on
+  était déjà à plus de 3,5× ce chiffre sans qu'aucun worker PC2 n'ait fini ne
+  serait-ce que sa phase de scan. Écart attribué à 3 facteurs cumulés (tous
+  structurels) : pas de turbo sur PC2, oversubscription ×4 (vs ×2 sur PC1), coût
+  de scan par point plus élevé (zone à t la plus haute du run). **Aucune ETA
+  fiable n'a jamais pu être établie** — 0 point de débit réel mesuré sur PC2 du
+  début à la fin.
+
+### Décision — arrêt manuel (hprzeta, 06/08 nuit)
+
+Après confirmation explicite de la portée (« tout tuer », option retenue face au
+risque de perdre le calcul PC2 en cours vs. laisser tourner indéfiniment sans
+ETA) :
+
+1. PC2 tué via SSH (`pkill -f compute_zeros_v15`) — confirmé arrêté, plus aucun
+   process `python3`. **~23h20 de calcul PC2 perdues, non récupérables** (aucun
+   résultat partiel n'était écrit sur disque, les workers n'écrivent qu'à la fin).
+2. L'orchestrateur local (`zeta_distribute.py`, PID 32270/32273) s'était déjà
+   auto-terminé au moment du kill : la commande SSH bloquante vers PC2 (PID 32465)
+   a remonté un code retour 255 (connexion coupée), correctement détecté et
+   journalisé par le script : `[PC2] terminé en 1415.33 min (ret=255)` →
+   `❌ PC2 a échoué (code 255)`.
+3. `zeta_turbo_off.sh` s'était déjà exécuté automatiquement à la sortie du script
+   — système confirmé restauré (`scaling_governor=powersave` sur les 4 cœurs,
+   `swappiness=10`, bluetooth/avahi-daemon actifs). Rien à restaurer manuellement.
+4. `/tmp/zeta_distribute.pid` nettoyé, surveillance (Monitor Claude Code) arrêtée.
+
+**PC1 reste exploitable seul** pour une investigation partielle des 96 manquants
+du run v13 si besoin, sans attendre PC2. **Décision sur la suite (relancer tel
+quel / revoir le split PC1-PC2 / se contenter du résultat PC1) pas encore prise**
+— cf. `Handoff.md` § REPRENDRE ICI. Détail chronologique complet (heure par heure)
+→ `logs/suivi_run_T5M.md`.
+
+**Architecture scan-puis-affinage documentée dans le skill `phase-c-illinois`** :
+chaque worker scanne tout son segment en un bloc avant la moindre ligne de
+progression — un silence prolongé n'est pas en soi un signe de blocage (à vérifier
+via `ps`, pas via l'absence de logs).
+
+### multi_ia_query.py — orchestrateur Claude/DeepSeek/Kimi créé et testé
+
+`scripts/multi_ia_query.py` : interroge les 3 IA en parallèle
+(`ThreadPoolExecutor`), gestion d'erreur indépendante par IA, rapport Markdown
+versionné dans `pdf/optimisation/Voie_b_5/md_to_claude/` (staging déjà exclu de
+git). DeepSeek et Kimi via le SDK `openai` (API compatible OpenAI, `base_url`
+dédiée) ; Claude via le SDK `anthropic` officiel. Secrets dans `.env` (jamais
+committé).
+
+**Gap de sécurité corrigé au passage :** `.env` était absent des `.gitignore` des
+**4 branches** — ajouté et poussé partout (`Riemann_Lab_C`, `main`,
+`Riemann_Lab_IA`, `Riemann_Lab_Test`). `.env.example` créé comme modèle (committé).
+
+Testé sans clés API (aucune disponible actuellement) : les 3 IA échouent
+proprement en parallèle, rapport généré correctement (0/3 succès affiché, message
+d'erreur clair par IA). `--skip` validé. **Tests avec clés réelles reportés** —
+clés Anthropic/DeepSeek/Kimi pas encore fournies par hprzeta.
+
+Commits : `201f621`→`1a89619` (`.gitignore` × 4 branches), `d4a1d15`
+(`multi_ia_query.py` + `.env.example`, `Riemann_Lab_C`).
+
 ---
 
 ## 2026-08-05 — zeta_backup_status.py créé — échec systématique de la sauvegarde cloud PC3→ProtonDrive découvert (7/7 jours)
@@ -2292,5 +2373,5 @@ Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-05 (nuit) · ~2 295 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-06 (nuit) · ~2 377 lignes*
 
