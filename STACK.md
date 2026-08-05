@@ -153,6 +153,17 @@ réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
 - Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique `zeta-lab → zeta-backup`
 - Répertoires sauvegardés : `logs/` · `wiki/` · `pdf/`
 
+> ⚠️ **Fiabilité — étape 2 (rclone→cloud) en échec systématique, découvert 05/08/2026.**
+> `zeta_backup_status.py` (voir ci-dessous) a mesuré **7/7 jours en échec** sur PC3 :
+> crash Go répété (`fatal error: found bad pointer`), aucune ligne `Transferred:` de
+> succès dans tout l'historique de `~/backup/rclone_cron.log` (50 000+ lignes) — la
+> synchronisation ProtonDrive ne fonctionne peut-être pas depuis longtemps. Cause
+> probable non confirmée : `rclone_cron.log` fait partie de son propre périmètre
+> sauvegardé et grossit pendant la copie, sur un PC3 32 bits (i686) à mémoire limitée
+> (3 GB DDR2). L'étape 1 (rsync local→PC3) atterrit correctement (fichiers reçus
+> confirmés). **Non investigué — priorité pour une prochaine session.** Détail →
+> `JOURNAL.md` 05/08/2026.
+
 ### Scripts & diagrammes
 
 | Fichier | Commit | Rôle |
@@ -162,6 +173,7 @@ réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
 | `docs/images/topo_machines_zeta.svg` | `cd11a5f` | Topologie matérielle du cluster Zeta |
 | `docs/backup_cluster_map.svg` | `c33fb3a` | Copie racine docs/ |
 | `docs/topo_machines_zeta.svg` | `c33fb3a` | Copie racine docs/ |
+| `scripts/zeta_backup_status.py` (05/08/2026) | — | Statut quotidien du pipeline (rsync + rclone) — alias `zeta-backup-status` ; `--date AAAA-MM-JJ` |
 
 ---
 
@@ -438,4 +450,4 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié** · STACK.md (hprzeta)*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · STACK.md (hprzeta)*

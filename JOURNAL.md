@@ -10,6 +10,68 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-08-05 — zeta_backup_status.py créé — échec systématique de la sauvegarde cloud PC3→ProtonDrive découvert (7/7 jours)
+
+**Contexte :** pendant la surveillance du run T=5M v15 (cf. entrée du 04/08 ci-dessous),
+demande d'un outil de vérification quotidienne de l'activité de PC3 (`zeta-backup`),
+jusqu'ici jamais contrôlée sur le fond (statut « ✅ auto » de la mémoire de session
+reposait uniquement sur la présence du cron, pas sur son résultat réel).
+
+### Script créé
+
+`scripts/zeta_backup_status.py` + alias `zeta-backup-status` (`~/.bashrc`, aucun
+conflit de nom trouvé) — deux tableaux :
+1. **PC1→PC3 (rsync)** : déclenchement du cron via `/var/log/syslog(.1)` (le job
+   `-aq` ne journalise rien lui-même) + atterrissage réel via la fraîcheur des
+   fichiers sous `~/backup/{logs,wiki,pdf}` côté PC3 (`find -newermt`).
+2. **PC3→ProtonDrive (rclone)** : parsing de `~/backup/rclone_cron.log` — succès
+   (ligne `Transferred:`), échec (`ERROR`/`fatal error:` Go), ou sauté.
+
+**Piège trouvé en écrivant le script :** l'alias `zeta-backup` (`~/.ssh/config`)
+connecte en tant qu'utilisateur `hprzeta`, mais le dossier `~/backup/` n'existe que
+sous le compte `pjexosql` (même machine, [IP_PC3]) — c'est ce dernier qu'utilise
+la crontab de sauvegarde (`rsync ... pjexosql@[IP_PC3]:~/backup/...`). Le script
+SSH explicitement en `pjexosql` avec la clé `~/.ssh/id_acer`, indépendamment de
+l'alias cluster.
+
+Testé (sans `--date` = 7 derniers jours, puis `--date 2026-08-04` et
+`--date 2026-08-05`) : fonctionne, gère un PC3 injoignable proprement (timeout SSH →
+message clair, pas de crash — vérifié en pointant temporairement vers une IP
+injoignable, script non touché).
+
+### Découverte — sauvegarde cloud en échec systématique
+
+**7 jours sur 7 testés (30/07 → 05/08) : ÉCHEC côté rclone.** Crash Go répété chaque
+nuit vers 02h00 :
+```
+fatal error: found bad pointer in Go heap (incorrect use of unsafe or cgo?)
+```
+(certains jours : `found pointer to free object`), précédé systématiquement de
+`401 Invalid access token` et de conflits `422` (« Un fichier ou un dossier portant
+ce nom existe déjà »). **Aucune ligne `Transferred:` de succès trouvée dans
+l'intégralité du log** (`rclone_cron.log`, 50 539 lignes, ~3,5 MB) — la synchronisation
+cloud ne fonctionne peut-être pas depuis bien plus longtemps que cette semaine, pas
+juste depuis l'incident d'alimentation PC1.
+
+**Cause probable, non confirmée :** `rclone_cron.log` est lui-même à l'intérieur du
+périmètre sauvegardé (`~/backup/`) et grossit *pendant* que rclone le copie — logs
+observés : `Failed to copy: can't copy - source file is being updated (size changed
+from X to Y)`. Sur un PC3 32 bits (i686, Pentium E2140, 3 GB DDR2), ce conflit
+pourrait dégénérer en corruption mémoire (le crash Go `bad pointer`/`pointer to free
+object` est un symptôme classique de heap corruption, pas juste un timeout réseau).
+**Aucune investigation menée cette session** — juste documenté, cf. `STACK.md`
+§ Infrastructure backup et `Handoff.md` (local, section PROMPT_REPRISE) pour la
+priorité de la prochaine session.
+
+**Point positif :** l'étape 1 (rsync PC1→PC3) atterrit correctement quand elle se
+déclenche (fichiers reçus confirmés côté PC3 pour 02/08 et 04/08 sur la période
+testée) — le problème est bien localisé à l'étape 2 (rclone→cloud), pas à l'ensemble
+du pipeline.
+
+**Documentation :** `Guide-Linux-Commandes.md` §20 (wiki).
+
+---
+
 ## Session du 4 août 2026 — Incident alimentation PC1 (3 redémarrages) + correctif UPower + relance run T=5M v15
 
 ### Contexte — run T=5M v15 introuvable au retour
@@ -2230,5 +2292,5 @@ Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-05 (nuit) · ~2 225 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-05 (nuit) · ~2 295 lignes*
 

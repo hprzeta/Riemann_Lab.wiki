@@ -899,3 +899,52 @@ ne concerne que PC1.
 **Leçon durable :** `nohup`/`setsid` protègent un process d'une fermeture de session
 ou d'une déconnexion SSH, **pas** d'un vrai `poweroff`/reboot de la machine — seul
 un secteur branché en continu (ou un onduleur) garantit la survie d'un run long.
+
+---
+
+## 20. zeta_backup_status.py — vérification quotidienne du pipeline de sauvegarde (2026-08-05)
+
+### Pourquoi
+
+Le pipeline de backup (`STACK.md` § Infrastructure backup) est **silencieux par
+construction** : `rsync -aq` (PC1→PC3) ne journalise rien, et le succès du `rclone
+copy` (PC3→ProtonDrive) n'était jusqu'ici jamais vérifié activement — le statut
+`✅ auto` supposé pour PC3 (mémoire de session) n'avait en réalité **jamais été
+contrôlé sur le fond**. Premier lancement du script le 05/08/2026 :
+**7/7 jours en ÉCHEC côté rclone** (crash Go répété — `fatal error: found bad
+pointer/found pointer to free object`, précédé de `401 Invalid access token` et de
+conflits `422` — cause probable : `rclone_cron.log` fait partie de son propre
+périmètre de sauvegarde et grossit pendant la copie, provoquant `source file is
+being updated`, sur un i686 32 bits à mémoire limitée). Aucune ligne `Transferred:`
+de succès trouvée dans tout l'historique du log (50 000+ lignes). **Non résolu à ce
+jour** — nécessite une investigation dédiée (hors périmètre de cette entrée).
+
+### Script
+
+`scripts/zeta_backup_status.py` — deux tableaux :
+1. **Sync 1 (PC1→PC3, rsync)** : déclenchement du cron via `/var/log/syslog(.1)`
+   (preuve d'exécution seulement — `rsync -aq` ne dit rien sur son succès) +
+   atterrissage réel via la fraîcheur des fichiers sous `~/backup/{logs,wiki,pdf}`
+   côté PC3 (`find -newermt`).
+2. **Sync 2 (PC3→ProtonDrive, rclone)** : parsing de `~/backup/rclone_cron.log` —
+   succès (ligne `Transferred:`), échec (`ERROR`/`fatal error:` Go), ou sauté
+   (aucune ligne pour la date).
+
+**⚠️ Piège découvert en écrivant le script :** SSH vers PC3 pour lire `~/backup/`
+doit utiliser l'utilisateur **`pjexosql`** (clé `~/.ssh/id_acer`), **pas** l'alias
+`zeta-backup` du cluster (`~/.ssh/config`, utilisateur `hprzeta`) — ce sont deux
+comptes Unix différents sur la même machine [IP_PC3] ; le dossier `~/backup/`
+n'existe que sous `pjexosql`.
+
+### Utilisation
+
+```bash
+zeta-backup-status                       # 7 derniers jours
+zeta-backup-status --date 2026-08-04     # une date précise (AAAA-MM-JJ)
+```
+
+Alias `~/.bashrc` : `zeta-backup-status='cd ~/projet_zeta && source zeta_env/bin/activate && python scripts/zeta_backup_status.py'`.
+
+Gère un PC3 injoignable proprement (timeout SSH 6-20s selon la commande, `ok=False`
+propagé sans lever d'exception) — affiche `PC3 injoignable` / `PC3 INJOIGNABLE
+(timeout SSH)` au lieu de planter.
