@@ -2620,5 +2620,38 @@ ou `v17 — Odlyzko-Schönhage` (piste long terme, non commencée).
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (nuit) · ~2 610 lignes*
+---
+
+## Session du 8 août 2026 (nuit) — Sync 4 branches (backlog Riemann_Lab_C 02/08 → 08/08)
+
+Demande hprzeta : « sync les autres branches (main, Riemann_Lab_IA, Riemann_Lab_Test). »
+
+Backlog accumulé sur `Riemann_Lab_C` depuis le point de divergence commun
+(`e01bb1d`, fix RAG device=cpu, dernier point où les 4 branches étaient alignées) :
+15 commits couvrant la calibration MARGE_SECURITE (02/08), le portage
+`zeta_distribute.py` v13→v15 + ratio PC1/PC2, `zeta_backup_status.py`, la piste
+multi-IA (créée puis retirée), le profiling Phase C et l'intégration v16 (sessions du
+jour). 49 fichiers modifiés au total (headers FLINT, `illinois_arb.c`, prototypes,
+scripts, skills).
+
+Vérification préalable : `git log origin/main..Riemann_Lab_C` confirmait tout le
+backlog en attente ; `git log Riemann_Lab_C..origin/{main,IA,Test}` ne montrait que
+d'anciens commits de merge déjà réintégrés (pas de contenu réellement absent de
+`Riemann_Lab_C`) — cohérent avec le pattern établi du projet (tout part de
+`Riemann_Lab_C` vers les 3 autres). `.gitignore` (protection `.mcp.json`/`.env`)
+vérifié intact sur les 3 branches cibles avant merge.
+
+Merge `Riemann_Lab_C` → chacune des 3 branches (`--no-ff`, message détaillé) :
+- `Riemann_Lab_IA` : `82bc62e` (poussé)
+- `main` : `b9623b8` (poussé)
+- `Riemann_Lab_Test` : `59b4d0e` (poussé)
+
+**Aucun conflit sur les 3 merges.** Vérification finale : contenu de `illinois_arb.c`
+(et implicitement le reste, mergé depuis le même commit) confirmé **identique (MD5)**
+sur les 4 branches. Les 4 branches sont maintenant réellement à jour entre elles — plus
+de désynchronisation en attente.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (nuit) · ~2 645 lignes*
 

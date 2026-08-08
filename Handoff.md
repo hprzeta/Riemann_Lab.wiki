@@ -7,8 +7,11 @@
 > (remplace `arb_fpwrap`). Revalidé à T=100000 : Turing COMPLET, LMFDB 20/20,
 > **gain ×2,75** (4,4 min → 1,6 min) — Objectif 2 largement dépassé. Commit `00abe5c`
 > + `STACK.md`/skills synchronisés. Découverte annexe (17/20 sur `test_illinois_arb.py`)
-> résolue, sans impact production. Piste multi-IA abandonnée (coût API). Chantier T=5M
-> v15 (06/08) toujours en attente de décision (accéléré par v16 si repris).
+> résolue, sans impact production. Piste multi-IA abandonnée (coût API). **4 branches
+> synchronisées** (`main`/`Riemann_Lab_IA`/`Riemann_Lab_Test` mergées depuis
+> `Riemann_Lab_C`, merges propres sans conflit, `illinois_arb.c` vérifié identique MD5
+> sur les 4). Chantier T=5M v15 (06/08) toujours en attente de décision (accéléré par
+> v16 si repris).
 
 ---
 
