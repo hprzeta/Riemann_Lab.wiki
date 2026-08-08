@@ -2,13 +2,14 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **8 août 2026** — piste `acb_dirichlet_hardy_z` à précision fixe validée
-> sur 300 brackets synthétiques (gain ×5,75 à ×8,82 selon précision, résultat identique
-> bit-à-bit à la production ≥48 bits) ; **intégration en production PAS ENCORE FAITE**
-> (validation Turing-Backlund sur run réel + choix de précision en attente). Découverte
-> annexe distincte : `illinois_arb.so` est à 17/20 sur `test_illinois_arb.py`, pas 20/20
-> comme documenté (voir section dédiée). Piste multi-IA abandonnée (coût API). Chantier
-> T=5M v15 (06/08) toujours en attente de décision, voir plus bas.
+> Mis à jour : **8 août 2026 (soir)** — piste `acb_dirichlet_hardy_z` à précision fixe
+> **VALIDÉE sur run réel T=10000** (précision retenue : 64 bits) : Turing-Backlund
+> COMPLET, LMFDB 20/20, résultats identiques à la production, **gain ×1,98 mesuré
+> bout-en-bout** (20,2s → 10,2s, 501→992 zéros/s). `illinois_arb.c` de production
+> **toujours pas modifié** — intégration (Makefile + remplacement + commit) en attente
+> de décision hprzeta. Découverte annexe (17/20 sur `test_illinois_arb.py`) **résolue** :
+> confirmé sans impact sur le pipeline réel (voir section dédiée). Piste multi-IA
+> abandonnée (coût API). Chantier T=5M v15 (06/08) toujours en attente de décision.
 
 ---
 
@@ -77,31 +78,60 @@ la décision d'abandon multi-IA ci-dessus) :
   | 128 bits | 2,518 | 1,21× | identique |
 
   À partir de **48 bits**, résultat rigoureusement identique à la production sur les 300
-  brackets synthétiques (t~500-150000). Pas encore de gain confirmé à l'échelle d'un run
-  réel — voir plan de validation ci-dessous.
+  brackets synthétiques (t~500-150000).
 
-**⚠️ `illinois_arb.c` de PRODUCTION N'A PAS ÉTÉ MODIFIÉ.** Décision explicite hprzeta
-(08/08 soir) : ne rien intégrer avant (1) un plan de validation Turing-Backlund sur un
-run réel de taille significative (pas seulement les 300 brackets synthétiques), et (2)
-un choix argumenté entre 48 bits (gain max, ×8,82) et 64 bits (marge de sécurité, ×5,75).
+**Décision hprzeta (08/08 soir) : précision retenue = 64 bits** (coïncide avec
+`WP_INITIAL` de `arb_fpwrap` lui-même — marge ~7 décimales au-dessus du besoin théorique
+~40 bits pour tol=1e-12, contre ~2,4 décimales à 48 bits ; le delta de gain ×8,82 vs
+×5,75 jugé secondaire face au risque d'un cas limite non couvert par les 300 brackets
+testés).
+
+### ✅ Validation sur run réel T=10000 (08/08/2026 soir) — PASSE
+
+Plan exécuté intégralement, `illinois_arb.c`/`illinois_arb.so`/`compute_zeros_v15.py` de
+production **non modifiés** (`git status` vérifié vide sur ces 3 fichiers) :
+
+- Nouveaux fichiers isolés : `c_modules/illinois_arb_lowprec.c` (+`.so`, précision en
+  paramètre runtime) et `compute_zeros_v15_test_lowprec.py` (copie quasi à l'identique du
+  worker de production, diff minimal marqué `### LOWPREC ###`, précision fixée à 64 bits).
+- Smoke test T=1000 puis run réel **T=10000** (workflow turbo standard,
+  `zeta_turbo_on.sh`/`off.sh` — sudoers NOPASSWD, aucune intervention manuelle requise),
+  et run de **production T=10000 en comparaison directe** (mêmes segments, même STEP,
+  `compute_zeros_v15.py` invoqué tel quel via `--t-min/--t-max`, pas modifié) :
+
+  | | Production (`arb_fpwrap`) | Test lowprec (64 bits) |
+  |---|---|---|
+  | Zéros trouvés | 10 142 | 10 142 (identiques) |
+  | Turing-Backlund | ✅ COMPLET | ✅ COMPLET |
+  | LMFDB (20 premiers) | 20/20 < 1e-9 | 20/20 < 1e-9 |
+  | Durée run total | 20,2 s | **10,2 s** |
+  | Vitesse | 501,12 z/s | **992,13 z/s** |
+  | **Gain bout-en-bout** | — | **×1,98** |
+
+  Écart avec le ×5,75 mesuré sur les 300 brackets isolés : la phase Illinois (`arb_C`)
+  ne représente que **76,9 % du temps mur total** du run réel (profil détaillé production :
+  124,44s cumulés / 10 130 appels = 12,28 ms/appel) — le reste (détection `scan_arb`,
+  petits t, Turing, overhead multiprocessing) est identique entre les deux runs et ne
+  bénéficie pas de l'optimisation. **×1,98 est le chiffre honnête à retenir pour
+  Objectif 2** (pas le ×5,75, qui isolait artificiellement la seule phase Illinois).
 
 ### Prochaine action prioritaire
 
-1. Choisir la précision (48 vs 64 bits) — argumentaire à trancher avec hprzeta.
-2. Plan de validation : intégrer `illinois_refine_arb_lowprec` dans une copie de test de
-   `compute_zeros_v15.py` (pas la version de production), lancer un run réel (T=10 000 ou
-   T=100 000, via `scripts/zeta_turbo_on.sh` + `zeta_run.sh` comme d'habitude), vérifier
-   Turing-Backlund COMPLET + LMFDB ≥19/20 <1e-10 avant tout remplacement de
-   `illinois_arb.c` en production.
-3. Une fois validé : mettre à jour le Makefile (`-I c_modules/flint-headers-3.3.1`),
-   remplacer `Z_arb` dans `illinois_arb.c`, recompiler, revalider, committer.
+Décider si/quand intégrer en production : mettre à jour le Makefile
+(`-I c_modules/flint-headers-3.3.1`), remplacer `Z_arb` par la version 64 bits dans
+`illinois_arb.c`, recompiler `illinois_arb.so`, revalider (LMFDB + Turing sur au moins
+T=10000, idéalement T=100000 pour re-mesurer Objectif 2), committer. Fichiers de test
+(`compute_zeros_v15_test_lowprec.py`, `illinois_arb_lowprec.c/.so`) encore non commités
+dans le repo — à committer avec l'intégration ou séparément si hprzeta veut garder une
+trace du prototype validé avant remplacement.
 
 ---
 
-## ⚠️ Découverte annexe — `illinois_arb.so` à 17/20 sur `test_illinois_arb.py` (08/08/2026)
+## ✅ Découverte annexe RÉSOLUE — `illinois_arb.so` à 17/20 sur `test_illinois_arb.py` (08/08/2026)
 
 **Distinct de la piste d'optimisation ci-dessus — pas introduit par ce travail, préexistant
-dans la production actuelle.**
+dans la production actuelle. Confirmé SANS IMPACT sur le pipeline réel (voir résolution
+en bas de section).**
 
 En validant le prototype `illinois_refine_arb_lowprec` contre `test_illinois_arb.py`
 (20 premiers zéros LMFDB, tolérance 1e-8), découverte que **la production
@@ -115,13 +145,15 @@ fallback mpmath légitime en dessous, cf. `CLAUDE.md` racine).
 (prototype) reproduit ces 3 échecs **à l'identique bit-à-bit** avec `illinois_refine_arb`
 (production) — les deux implémentations sont rigoureusement équivalentes sur ce test.
 
-**À vérifier (pas fait dans cette session) :** est-ce que `compute_zeros_v15.py` gère déjà
-ce cas via un fallback séparé pour `t<300` dans le pipeline complet (probable, cohérent
-avec `T_SEUIL_ILLINOIS_C`), ou est-ce une régression passée inaperçue parce que
-`test_illinois_arb.py` n'est jamais exécuté en CI/pré-run ? Si le pipeline complet gère
-déjà `t<300` séparément, ce 17/20 est un faux problème (le test isolé n'exerce pas le
-même chemin que la production réelle) — mais mérite une vérification explicite avant de
-classer le sujet.
+**✅ Résolu (08/08 soir, run T=1000 puis T=10000) :** `compute_zeros_v15.py` route bien
+`t < T_SEUIL_PETIT_T = 65.0` via un chemin séparé (`arb_hardy_z` + `mpmath.fp.findroot`,
+pas `illinois_refine_arb`) — confirmé par les runs réels : **LMFDB 20/20 < 1e-9** à
+chaque fois (T=1000 et T=10000), y compris les 3 zéros `t<300` qui échouaient en appel
+isolé. Le 17/20 de `test_illinois_arb.py` est donc bien **un faux problème du test
+isolé** (il appelle `illinois_refine_arb` directement sur des brackets `t<65`, un chemin
+que le pipeline réel n'emprunte jamais) — pas une régression de production. Sujet classé,
+aucune action requise. Le docstring de `test_illinois_arb.py` reste néanmoins inexact
+(affirme 20/20) — correction mineure possible mais non prioritaire.
 
 ---
 
@@ -301,4 +333,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **8 août 2026** · profiling Phase C (perf + comparaison Arb/MPFR) · piste multi-IA abandonnée · T=5M v15 toujours en attente de décision · ~235 lignes*
+*Handoff.md · **8 août 2026 (soir)** · piste acb_dirichlet_hardy_z 64 bits VALIDÉE run réel T=10000 (×1,98) · intégration production en attente · T=5M v15 toujours en attente de décision · ~260 lignes*

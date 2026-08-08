@@ -2444,5 +2444,102 @@ décision T=5M v15 (toujours en attente depuis le 06/08).
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 · ~2 450 lignes*
+## Session du 8 août 2026 (soir) — Validation run réel : acb_dirichlet_hardy_z 64 bits, gain ×1,98 confirmé
+
+Suite directe de la session du matin (profiling `perf` + découverte du levier
+`acb_dirichlet_hardy_z`, voir entrée précédente). Objectif : passer du chiffre synthétique
+(300 brackets) à une validation sur run réel, sans toucher à la production, puis choisir
+la précision et documenter séparément la découverte annexe du 17/20.
+
+### Vendoring des headers FLINT 3.3.1
+
+`apt install libflint-dev` ne fournit que la version 3.0.1 — ABI incompatible avec la
+`.so` réellement chargée par `illinois_arb.so` (FLINT **3.3.1** exact, confirmé via le
+symbole `flint_version` lu en mémoire). Récupération des sources officielles
+(`github.com/flintlib/flint` tag `v3.3.1`), `./configure` local (nécessite `m4`, installé
+par hprzeta via `sudo apt install -y m4` dans un terminal réel — le préfixe `!` du chat
+n'a pas de tty pour saisir un mot de passe, contrairement à un terminal direct) pour
+générer `flint.h`/`flint-config.h` corrects (`FLINT_BITS=64` confirmé). Extraction
+minimale par fermeture transitive réelle (`gcc -M` sur le prototype) : 23 headers,
+276 Ko, au lieu des ~800+ de FLINT complet. Vérifié exempt de tout chemin absolu
+machine-spécifique avant commit. Committé `Riemann_Lab_C` `95ea6ff`
+(`c_modules/flint-headers-3.3.1/`, README.md avec provenance/licence LGPL).
+
+### Prototype et balayage de précision (300 brackets)
+
+`illinois_refine_arb_lowprec` : même architecture 2 phases que la production, Phase 2
+utilise `acb_dirichlet_hardy_z(res, t, G, chi, len, prec)` (précision fixe explicite,
+UN SEUL calcul, pas de boucle d'escalade) au lieu de `arb_fpwrap_cdouble_hardy_z`
+(escalade 64→8192 bits visant ~1e-16, confirmée depuis le code source FLINT
+`src/arb_fpwrap/fpwrap.c` dans la session du matin). Pattern d'init `dirichlet_group_t`/
+`dirichlet_char_t` (q=1, caractère principal = zêta pure) confirmé sur le test officiel
+FLINT `acb_dirichlet/test/t-hardy_z.c`.
+
+Balayage sur les 300 brackets (`c_modules/brackets.json`) : à partir de **48 bits**,
+résultat identique bit-à-bit à la production (gain ×8,82) ; à **64 bits**, identique
+aussi (gain ×5,75). En dessous de 48 bits, dégradation mesurable (mais toujours <1e-8).
+
+### Décision précision — 64 bits (hprzeta, 08/08 soir)
+
+Argumentaire présenté : 64 bits coïncide avec `WP_INITIAL` de `arb_fpwrap` lui-même
+(point de comparaison naturel), marge ~7 décimales au-dessus du besoin théorique ~40 bits
+(tol=1e-12) contre ~2,4 décimales à 48 bits. hprzeta a tranché pour 64 bits — le delta de
+gain (×8,82 vs ×5,75) jugé secondaire face au risque d'un cas limite non couvert par
+l'échantillon de 300 brackets.
+
+### Validation run réel — isolation stricte de la production
+
+Consigne explicite hprzeta : ne rien toucher en production avant validation complète.
+Fichiers créés (tous nouveaux, aucune modification de fichier existant) :
+- `c_modules/illinois_arb_lowprec.c`/`.so` — précision exposée en paramètre runtime
+- `compute_zeros_v15_test_lowprec.py` — copie quasi à l'identique du worker de
+  `compute_zeros_v15.py`, diff minimal marqué `### LOWPREC ###` dans le code, dossier de
+  sortie distinct (`calculs/v15_LOWPREC_TEST_*`)
+
+Smoke test T=1000 (0,7s, 20/20 LMFDB, Turing COMPLET) puis run réel **T=10000**
+(workflow turbo standard, `zeta_turbo_on.sh`/`off.sh` — sudoers NOPASSWD dédiés,
+exécution directe sans intervention manuelle) :
+
+| | Production (`illinois_arb.so`) | Test lowprec (64 bits) |
+|---|---|---|
+| Zéros trouvés | 10 142 | 10 142 (identiques) |
+| Turing-Backlund | ✅ COMPLET | ✅ COMPLET |
+| LMFDB (20 premiers) | 20/20 < 1e-9 | 20/20 < 1e-9 |
+| Durée run | 20,2 s | **10,2 s** |
+| Vitesse | 501,12 z/s | **992,13 z/s** |
+
+**Gain bout-en-bout mesuré : ×1,98** — moins que le ×5,75 des 300 brackets isolés, parce
+que la phase Illinois ne représente que 76,9 % du temps mur du run réel (profil détaillé
+production : 124,44s cumulés / 10 130 appels = 12,28 ms/appel) ; le reste (détection
+`scan_arb`, petits t, Turing, overhead multiprocessing) est identique entre les deux runs
+et ne bénéficie pas de l'optimisation. Run de production T=10000 lancé en comparaison
+directe via `compute_zeros_v15.py --t-min 14 --t-max 10000` (invoqué tel quel, pas
+modifié) pour garantir une comparaison à conditions strictement identiques.
+
+Vérification finale : `git status` confirmé vide sur `illinois_arb.c`, `illinois_arb.so`,
+`compute_zeros_v15.py` — aucune modification de production.
+
+### Découverte annexe résolue — 17/20 sur `test_illinois_arb.py`
+
+En validant le prototype, découverte que la production `illinois_arb.so` elle-même
+obtient 17/20 (pas 20/20 comme documenté) sur `test_illinois_arb.py` — 3 échecs à
+`t<300` (14,13/21,02/25,01), reproduits à l'identique bit-à-bit par le prototype (donc
+pas un bug introduit aujourd'hui). Résolu par les runs réels T=1000/T=10000 : le pipeline
+`compute_zeros_v15.py` route déjà `t<65` via `arb_hardy_z`+`mpmath.fp.findroot`, jamais
+via `illinois_refine_arb` directement — LMFDB 20/20 confirmé sur les deux runs. Le 17/20
+est un faux problème du test isolé (exerce un chemin que la production n'emprunte
+jamais), pas une régression. Docstring de `test_illinois_arb.py` reste imprécis
+(affirme 20/20) — correction mineure non prioritaire.
+
+### État en fin de session
+
+`illinois_arb.c`/`illinois_arb.so`/`compute_zeros_v15.py` de production **non modifiés**.
+Prototype validé mais pas encore intégré — décision d'intégration (Makefile + remplacement
++ recompilation + revalidation + commit) laissée à une prochaine session. Fichiers de
+test (`compute_zeros_v15_test_lowprec.py`, `illinois_arb_lowprec.c`/`.so`) encore non
+commités dans le repo à ce stade.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (soir) · ~2 535 lignes*
 
