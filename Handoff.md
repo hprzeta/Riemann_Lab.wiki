@@ -2,11 +2,13 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **8 août 2026** — profiling réel `illinois_arb.so` (perf record) + comparaison
-> Arb vs MPFR pur (Arb 11,9× plus rapide ET ~4 ordres de grandeur plus précis) ; piste
-> multi-IA (DeepSeek/Claude/Kimi via API) explorée puis **abandonnée** (coût API non
-> justifié) — `multi_ia_query.py` retiré. Chantier T=5M v15 (06/08) toujours en attente
-> de décision, voir plus bas.
+> Mis à jour : **8 août 2026** — piste `acb_dirichlet_hardy_z` à précision fixe validée
+> sur 300 brackets synthétiques (gain ×5,75 à ×8,82 selon précision, résultat identique
+> bit-à-bit à la production ≥48 bits) ; **intégration en production PAS ENCORE FAITE**
+> (validation Turing-Backlund sur run réel + choix de précision en attente). Découverte
+> annexe distincte : `illinois_arb.so` est à 17/20 sur `test_illinois_arb.py`, pas 20/20
+> comme documenté (voir section dédiée). Piste multi-IA abandonnée (coût API). Chantier
+> T=5M v15 (06/08) toujours en attente de décision, voir plus bas.
 
 ---
 
@@ -35,16 +37,91 @@
   crédit API non justifié pour l'usage actuel. Script + `.env` retirés (commit `dcffa49`,
   aucune clé n'a jamais été commitée — historique git vérifié propre).
 
+### Suite investiguée (08/08/2026, après-midi/soir) — mécanisme `arb_fpwrap` compris et piste chiffrée
+
+Investigation menée directement dans une session claude.ai (pas d'API tierce, conforme à
+la décision d'abandon multi-IA ci-dessus) :
+
+- **Mécanisme réel de `arb_fpwrap_cdouble_hardy_z` confirmé depuis le code source FLINT**
+  (`src/arb_fpwrap/fpwrap.c`, version exacte de la `.so` runtime identifiée : **FLINT
+  3.3.1** via le symbole `flint_version`) : boucle d'escalade `wp=64` puis doublement
+  (64→128→256→…→8192 bits max avec `flags=0`), recalcul COMPLET à chaque niveau, jusqu'à
+  certifier une précision **~1e-16** (accuracy « double complet ») — largement plus que
+  notre besoin réel (**tolérance 1e-12, ~40 bits**). `flags=0` (déjà utilisé en
+  production) est la variante la MOINS chère de l'API `fpwrap` — **aucun gain possible en
+  jouant sur `flags` seul**, cette piste précise est une impasse confirmée.
+- **Levier réel identifié et testé** : fonction bas niveau `acb_dirichlet_hardy_z(res, t,
+  G, chi, len, prec)` — précision **fixe explicite, UN SEUL calcul, pas d'escalade**.
+  Nécessite `dirichlet_group_t`/`dirichlet_char_t` (init une fois par worker, q=1 =
+  caractère principal = zêta pure, pattern confirmé sur le test officiel FLINT
+  `acb_dirichlet/test/t-hardy_z.c`).
+- **Headers FLINT 3.3.1 vendorisés** (`c_modules/flint-headers-3.3.1/`, commit `95ea6ff`,
+  Riemann_Lab_C) — 23 headers (276 Ko) extraits par fermeture transitive réelle
+  (`gcc -M`), PAS via `apt` (`libflint-dev` système = 3.0.1, ABI incompatible avec la
+  `.so` runtime 3.3.1 pour `dirichlet_group_t`/`dirichlet_char_t`, types activement
+  modifiés entre versions FLINT — risque de corruption mémoire silencieuse).
+- **Prototype `illinois_refine_arb_lowprec` écrit et testé** (scratchpad de session, PAS
+  ENCORE dans le repo — en attente de la décision de précision ci-dessous) : même
+  architecture 2-phases que la production, Phase 2 utilise `acb_dirichlet_hardy_z` à
+  précision fixe au lieu de `arb_fpwrap`. Balayage sur les 300 brackets (`c_modules/
+  brackets.json`) :
+
+  | precision | ms/appel | gain vs production | écart vs production |
+  |---|---|---|---|
+  | 24 bits | 0,254 | 11,95× | dégradé (3,1e-09) |
+  | 32 bits | 0,284 | 10,69× | dégradé (1,0e-12) |
+  | 40 bits | 0,330 | 9,20× | dégradé (2,3e-15) |
+  | **48 bits** | **0,345** | **8,82×** | **0,000 — identique bit-à-bit** |
+  | 53 bits | 0,426 | 7,14× | identique |
+  | **64 bits** | **0,529** | **5,75×** | **identique** |
+  | 128 bits | 2,518 | 1,21× | identique |
+
+  À partir de **48 bits**, résultat rigoureusement identique à la production sur les 300
+  brackets synthétiques (t~500-150000). Pas encore de gain confirmé à l'échelle d'un run
+  réel — voir plan de validation ci-dessous.
+
+**⚠️ `illinois_arb.c` de PRODUCTION N'A PAS ÉTÉ MODIFIÉ.** Décision explicite hprzeta
+(08/08 soir) : ne rien intégrer avant (1) un plan de validation Turing-Backlund sur un
+run réel de taille significative (pas seulement les 300 brackets synthétiques), et (2)
+un choix argumenté entre 48 bits (gain max, ×8,82) et 64 bits (marge de sécurité, ×5,75).
+
 ### Prochaine action prioritaire
 
-Poursuivre l'optimisation de `illinois_arb.c` (Phase 2, appel `arb_fpwrap_cdouble_hardy_z`)
-**directement via audit de code avec Claude dans une session claude.ai** (pas d'API tierce).
-Piste concrète à investiguer : `arb_fpwrap_cdouble_hardy_z` est appelé avec `flags=0`
-(précision automatique avec certificat rigoureux) — voir si un budget de précision plus
-bas (le résultat final ne nécessite que ~1e-12, pas un certificat formel) permettrait de
-réduire le coût GMP/mag_* sans perdre la précision déjà validée (LMFDB < 1e-10, Turing
-complet). S'appuyer sur `c_modules/perf_harness.py` + `compare_arb_vs_mpfr.py` pour
-mesurer tout changement.
+1. Choisir la précision (48 vs 64 bits) — argumentaire à trancher avec hprzeta.
+2. Plan de validation : intégrer `illinois_refine_arb_lowprec` dans une copie de test de
+   `compute_zeros_v15.py` (pas la version de production), lancer un run réel (T=10 000 ou
+   T=100 000, via `scripts/zeta_turbo_on.sh` + `zeta_run.sh` comme d'habitude), vérifier
+   Turing-Backlund COMPLET + LMFDB ≥19/20 <1e-10 avant tout remplacement de
+   `illinois_arb.c` en production.
+3. Une fois validé : mettre à jour le Makefile (`-I c_modules/flint-headers-3.3.1`),
+   remplacer `Z_arb` dans `illinois_arb.c`, recompiler, revalider, committer.
+
+---
+
+## ⚠️ Découverte annexe — `illinois_arb.so` à 17/20 sur `test_illinois_arb.py` (08/08/2026)
+
+**Distinct de la piste d'optimisation ci-dessus — pas introduit par ce travail, préexistant
+dans la production actuelle.**
+
+En validant le prototype `illinois_refine_arb_lowprec` contre `test_illinois_arb.py`
+(20 premiers zéros LMFDB, tolérance 1e-8), découverte que **la production
+`illinois_arb.so` elle-même obtient 17/20**, pas 20/20 comme l'affirme le docstring du
+test et la documentation de session antérieure. Les 3 échecs (`t=14,13` / `21,02` /
+`25,01`, erreurs 2,8e-08 à 7,0e-08) sont exactement les zéros à **t < 300** — cohérent
+avec le seuil déjà documenté `T_SEUIL_ILLINOIS_C = 300.0` (RS a besoin de N≥7 termes,
+fallback mpmath légitime en dessous, cf. `CLAUDE.md` racine).
+
+**Confirmation que ce n'est pas un bug introduit aujourd'hui :** `illinois_refine_arb_lowprec`
+(prototype) reproduit ces 3 échecs **à l'identique bit-à-bit** avec `illinois_refine_arb`
+(production) — les deux implémentations sont rigoureusement équivalentes sur ce test.
+
+**À vérifier (pas fait dans cette session) :** est-ce que `compute_zeros_v15.py` gère déjà
+ce cas via un fallback séparé pour `t<300` dans le pipeline complet (probable, cohérent
+avec `T_SEUIL_ILLINOIS_C`), ou est-ce une régression passée inaperçue parce que
+`test_illinois_arb.py` n'est jamais exécuté en CI/pré-run ? Si le pipeline complet gère
+déjà `t<300` séparément, ce 17/20 est un faux problème (le test isolé n'exerce pas le
+même chemin que la production réelle) — mais mérite une vérification explicite avant de
+classer le sujet.
 
 ---
 
