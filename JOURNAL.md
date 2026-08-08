@@ -2373,5 +2373,76 @@ Agent Skills), ou run T=5M avec v15 pour investigation des 96 manquants du run T
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-06 (nuit) · ~2 377 lignes*
+## Session du 8 août 2026 — Profiling réel illinois_arb.c + piste multi-IA explorée puis abandonnée
+
+Contexte : run T=5M v15 arrêté le 06/08 (voir `Handoff.md`), décision de suite non
+tranchée. En parallèle, reprise de l'optimisation Phase C avec des chiffres réels plutôt
+que des estimations.
+
+### Profiling `perf record` sur `illinois_refine_arb`
+
+Harnais de benchmark construit (`c_modules/gen_brackets.py`, `c_modules/perf_harness.py`) :
+300 brackets réels via `mpmath.siegelz` (dps=15, suffisant pour la détection de signe),
+150 en zone `t∈[500,5000]` (branche Phase 2 = 2 Newton) et 150 en zone
+`t∈[50000,150000]` (branche Phase 2 = 1 Newton, `SEUIL_1NEWTON=20000`). `perf record`
+lancé en root (`perf_event_paranoid=4` sur cette machine → sudo requis, pas de règle
+NOPASSWD dédiée) : 7 500 appels réels, 4000 Hz, 85 232 échantillons.
+
+Résultat : **91% du temps total dans GMP+FLINT** (libgmp 37,50% self + libflint 53,53%
+self), exclusivement via `arb_fpwrap_cdouble_hardy_z` (Phase 2 — n'est appelée que 1 à 2
+fois par zéro). Notre propre code (`illinois_arb.so` — Phase 1 cache `Z_rs_double`) ne
+coûte que 0,20% du temps mesuré. Fonction individuelle la plus chaude :
+`__gmpn_mul_basecase_coreisbr` à 16,67% à elle seule. ~3,5% cumulés dans le bookkeeping
+des bornes d'erreur Arb (`mag_add`/`mag_div`/`mag_mul`/`mag_set_ui`).
+
+### Comparaison Arb vs MPFR pur — piste MPFR écartée
+
+Script `c_modules/compare_arb_vs_mpfr.py` : mêmes 300 brackets passés à
+`illinois_refine_arb` (Arb/FLINT) et `illinois_refine` (MPFR pur, PREC=170 bits, réévalue
+`Z_mpfr` à chaque itération de la sécante au lieu de 1-2 fois). Résultat sans ambiguïté :
+
+- `illinois_refine_arb` : 2,95 ms/appel — erreur moyenne 4,6e-11 vs `mpmath` dps=35
+- `illinois_refine` (MPFR pur) : 35,05 ms/appel — erreur moyenne 9,5e-5 vs `mpmath` dps=35
+
+**Arb est 11,88× plus rapide ET ~4 ordres de grandeur plus précis.** Le biais vient de la
+formule (RS tronquée C0+C1), pas de la précision arithmétique — passer en MPFR pur à haute
+précision n'élimine pas ce biais structurel. **Piste écartée définitivement**, à ne pas
+reproposer dans une future session d'optimisation.
+
+Outils + dataset (`brackets.json`, 300 brackets réutilisables) commités
+`Riemann_Lab_C` commit `4df0738`, poussé.
+
+### Piste multi-IA (DeepSeek/Claude/Kimi via API) — explorée puis abandonnée
+
+`scripts/multi_ia_query.py` créé (commit `d4a1d15`) : orchestrateur parallèle interrogeant
+Claude (Anthropic), DeepSeek et Kimi (Moonshot) via leurs API respectives, avec les
+résultats du profiling ci-dessus comme contexte de la question posée. Deux tentatives :
+
+1. `ANTHROPIC_API_KEY`/`KIMI_API_KEY` absentes de `.env` (attendu, Kimi déjà abandonné pour
+   incompatibilité x86_64/Waydroid) — DeepSeek configurée mais échec `402 Insufficient
+   Balance`.
+2. Après rechargement du compte DeepSeek par hprzeta : **échec identique** `402
+   Insufficient Balance` — cause non éclaircie (délai de propagation du paiement, ou solde
+   crédité sur un compte/solde différent de celui utilisé par l'API).
+
+**Décision hprzeta (08/08/2026) : abandon de la piste multi-IA.** Coût en crédit API non
+justifié pour l'usage actuel — l'audit de code Phase C peut se faire directement via une
+session Claude Code (claude.ai), sans passer par une API tierce facturée à l'usage.
+
+Démontage effectué :
+- `scripts/multi_ia_query.py` supprimé (commit `dcffa49`, `Riemann_Lab_C`, poussé)
+- `.env` supprimé en local (seul consommateur = script retiré, aucun autre usage détecté)
+- Rapports d'échec `pdf/optimisation/Voie_b_5/md_to_claude/multi_ia_*.md` (gitignorés)
+  supprimés (clutter local, ne contenaient que des messages d'erreur, aucune clé)
+- **Audit de sécurité effectué avant suppression** : `.env` n'a jamais été tracé par git
+  (aucune branche, tout l'historique), aucun motif de clé API trouvé dans `git log --all
+  -p`, `.gitignore` intact (`.env`, `.env.local`) — aucune fuite constatée
+
+**Prochaine reprise :** optimisation `arb_fpwrap_cdouble_hardy_z` (piste flags/précision
+réduite, voir `Handoff.md` § REPRENDRE ICI) via audit direct avec Claude, ou reprise de la
+décision T=5M v15 (toujours en attente depuis le 06/08).
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 · ~2 450 lignes*
 

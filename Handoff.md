@@ -2,11 +2,53 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **6 août 2026 (nuit)** — run T=5M v15 arrêté manuellement (PC2 jamais abouti, 23h20 sans progression), PC1 sauvegardé (6,75M zéros)
+> Mis à jour : **8 août 2026** — profiling réel `illinois_arb.so` (perf record) + comparaison
+> Arb vs MPFR pur (Arb 11,9× plus rapide ET ~4 ordres de grandeur plus précis) ; piste
+> multi-IA (DeepSeek/Claude/Kimi via API) explorée puis **abandonnée** (coût API non
+> justifié) — `multi_ia_query.py` retiré. Chantier T=5M v15 (06/08) toujours en attente
+> de décision, voir plus bas.
 
 ---
 
-## 📍 REPRENDRE ICI — Run T=5M v15 arrêté manuellement (06/08/2026)
+## 📍 REPRENDRE ICI — Profiling Phase C + abandon piste multi-IA (08/08/2026)
+
+### Ce qui a été fait
+
+- **`perf record` réel sur `illinois_refine_arb`** (300 brackets représentatifs, 2 zones
+  t~[500,5000] 2-Newton / t~[50000,150000] 1-Newton, 85 232 échantillons @4000Hz) :
+  **91% du temps dans GMP+FLINT** (via `arb_fpwrap_cdouble_hardy_z`, Phase 2), dont
+  `__gmpn_mul_basecase_coreisbr` seul à **16,67%**, ~3,5% cumulés dans le bookkeeping
+  des bornes d'erreur Arb (`mag_add`/`mag_div`/`mag_mul`/`mag_set_ui`). Notre propre code
+  (`illinois_arb.so`, Phase 1 cache RS) ne coûte que **0,20%** — confirmation chiffrée
+  que l'architecture 2-phases est bien conçue.
+- **Comparaison `illinois_refine_arb` (Arb/FLINT) vs `illinois_refine` (MPFR pur, 170
+  bits)** sur les mêmes 300 brackets : Arb **11,88× plus rapide** (2,95 ms/appel vs 35,05
+  ms/appel) **ET ~4 ordres de grandeur plus précis** (erreur 4,6e-11 vs 9,5e-5 vs mpmath
+  dps=35 — biais structurel de la RS tronquée en MPFR pur, même à haute précision).
+  → **Piste "MPFR pur" écartée définitivement**, ne pas la re-proposer.
+- Outils commités (`Riemann_Lab_C`, commit `4df0738`) : `c_modules/gen_brackets.py`,
+  `c_modules/perf_harness.py`, `c_modules/compare_arb_vs_mpfr.py`,
+  `c_modules/brackets.json` (300 brackets réutilisables).
+- **Piste multi-IA (DeepSeek/Claude/Kimi via API) abandonnée** : `scripts/multi_ia_query.py`
+  créé (commit `d4a1d15`) puis testé — Claude/Kimi sans clé configurée, DeepSeek en échec
+  `402 Insufficient Balance` même après rechargement du compte. Décision hprzeta : coût en
+  crédit API non justifié pour l'usage actuel. Script + `.env` retirés (commit `dcffa49`,
+  aucune clé n'a jamais été commitée — historique git vérifié propre).
+
+### Prochaine action prioritaire
+
+Poursuivre l'optimisation de `illinois_arb.c` (Phase 2, appel `arb_fpwrap_cdouble_hardy_z`)
+**directement via audit de code avec Claude dans une session claude.ai** (pas d'API tierce).
+Piste concrète à investiguer : `arb_fpwrap_cdouble_hardy_z` est appelé avec `flags=0`
+(précision automatique avec certificat rigoureux) — voir si un budget de précision plus
+bas (le résultat final ne nécessite que ~1e-12, pas un certificat formel) permettrait de
+réduire le coût GMP/mag_* sans perdre la précision déjà validée (LMFDB < 1e-10, Turing
+complet). S'appuyer sur `c_modules/perf_harness.py` + `compare_arb_vs_mpfr.py` pour
+mesurer tout changement.
+
+---
+
+## 🔶 Chantier parallèle — Run T=5M v15 arrêté (06/08/2026, décision non tranchée)
 
 ### État — décision non tranchée sur la suite
 
@@ -79,7 +121,7 @@ avant de lancer `zeta-distribute`. `nohup`/`setsid` ne protègent **pas** d'un v
 | Incident alimentation PC1 | ✅ Corrigé — `CriticalPowerAction=PowerOff` (UPower), secteur vérifié branché |
 | Surveillance | ⚫ Arrêtée (TaskStop) |
 | Doc | ✅ `Guide-Linux-Commandes.md` §19-20 + `JOURNAL.md` (04-06/08) + `logs/suivi_run_T5M.md` |
-| multi_ia_query.py | ✅ Créé et testé (Claude/DeepSeek/Kimi) — clés API réelles pas encore fournies |
+| multi_ia_query.py | ❌ Retiré (08/08) — coût API non justifié, voir section « Profiling Phase C » ci-dessus |
 
 ---
 
@@ -182,4 +224,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **6 août 2026 (nuit)** · run T=5M v15 arrêté manuellement (PC2 jamais abouti, 23h20) · PC1 sauvegardé (6,75M zéros) · décision de suite à prendre · ~200 lignes*
+*Handoff.md · **8 août 2026** · profiling Phase C (perf + comparaison Arb/MPFR) · piste multi-IA abandonnée · T=5M v15 toujours en attente de décision · ~235 lignes*
