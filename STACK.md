@@ -264,6 +264,7 @@ npx flowise start   # http://localhost:3000
 - [x] **Run T=5 000 000 terminé** (04/07/2026, PC1 turbo, ~38h) — **10 016 377 / 10 016 473 zéros · 96 manquants** · cause : paires proches non détectées par grille Z_double
 - [x] **v14 — Cache RS statique log_n/isqrt_n** — gain ×1.10 · T=100k 7.7 min · commit `d4b3611` ✅
 - [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20k** — gain ×1.93 vs v13 · T=100k 4.4 min · **Condition Obj2 atteinte ✅** · commit `adf5d2a`
+- [x] **v16 — Z_arb à précision fixe (acb_dirichlet_hardy_z, 64 bits)** — gain ×2.75 vs v15 · T=100k **1.6 min** · LMFDB 20/20 · Turing COMPLET · commit `00abe5c` (08/08/2026)
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
 - [ ] Rapport `analyse_problemes_v13_v15.md` + PDF dans `pdf/optimisation/`
 
@@ -277,12 +278,21 @@ npx flowise start   # http://localhost:3000
 - [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20 000** — `#define SEUIL_1NEWTON 20000.0` ✅
   - biais_RS(20k) ≈ 6.4e-7 → erreur 1 Newton ≈ 4e-13 < tol · 87% des zéros T=100k bénéficient
   - **Condition Obj2 atteinte le 2026-07-04 : T=100k = 4.4 min < 5 min ✅**
-- [ ] **v16 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
-- [ ] Rapport `analyse_problemes_v13_v15.md` + PDF · investigation 96 manquants T=5M au prochain run v15
+- [x] **v16 — Z_arb à précision fixe** (`acb_dirichlet_hardy_z`, 64 bits, sans escalade) ✅
+  - `arb_fpwrap_cdouble_hardy_z(flags=0)` escalade en interne 64→8192 bits visant ~1e-16
+    (confirmé depuis le code source FLINT 3.3.1) — surdimensionné vs tol=1e-12 (~40 bits)
+  - Headers FLINT 3.3.1 vendorisés en source (`c_modules/flint-headers-3.3.1/`) —
+    `apt libflint-dev` = 3.0.1, ABI incompatible (`dirichlet_group_t`/`dirichlet_char_t`)
+  - Validé run réel T=10000 (prototype isolé) puis T=100000 (intégré) avant adoption —
+    Turing COMPLET + LMFDB 20/20 aux deux échelles
+  - **T=100k : 4.4 → 1.6 min (×2.75)** · **T=10000 : 20.2 → 10.2s (×1.98)**
+- [ ] **v17 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
+- [ ] Rapport `analyse_problemes_v13_v15.md` + PDF · investigation 96 manquants T=5M au prochain run v16
 - [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
 ### Objectif 2 — agent IA autonome (**DÉMARRAGE — condition Obj1 atteinte le 04/07/2026**)
-- [x] **Condition préalable : T=100k < 5 min** — atteinte le 04/07/2026 avec v15 (4.4 min) ✅
+- [x] **Condition préalable : T=100k < 5 min** — atteinte le 04/07/2026 avec v15 (4.4 min),
+      **améliorée le 08/08/2026 avec v16 (1.6 min)** ✅
 - [ ] Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → Subagents → Agent Skills.
 - [ ] MCP → connexion GitHub / wiki.
 - [ ] Agent capable de : publier sur `hprzeta.github.io/Riemann_Lab/`, générer les
@@ -366,16 +376,22 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | **v13 PC1 seul** | **8.50 min ✅** | **×1.04 vs v12** | **138 069** | **T_SEUIL_PETIT_T 200→65 · TOL_ARB 1e-9→1e-12 · scan_arb C** | `77efd10` |
 | **v13 distribué PC1+PC2** | **8.50 min mur ✅** | **×20 000+ vs v1** | **138 069** | **zeta_distribute.py · pivot N(T) marge −15% · Turing COMPLET** | `98de98e` |
 | **v14 (cache log_n/isqrt_n)** | **7.7 min ✅** | **×1.10 vs v13** | **138 069** | **Cache RS statique 33 KB · init post-fork · Phase 2 inchangée (2 Newton early-exit)** | `d4b3611` |
-| **v15 (SEUIL_1NEWTON=20k) ⭐** | **4.4 min ✅** | **×1.93 vs v13 · ×28 600+ vs v1** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
+| **v15 (SEUIL_1NEWTON=20k)** | **4.4 min ✅** | **×1.93 vs v13 · ×28 600+ vs v1** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
+| **v16 (Z_arb précision fixe 64 bits) ⭐** | **1.6 min ✅** | **×2.75 vs v15 · ×78 650+ vs v1** | **138 069** | **`acb_dirichlet_hardy_z` fixe 64 bits (vs `arb_fpwrap` escalade ~1e-16) · LMFDB 20/20 · Turing COMPLET** | `00abe5c` |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*
 *v10 : W=8 forcé sur i7-7500U (2 cœurs physiques, 4 logiques). Gain ×1.12 > ×0.99 benchmark v8 — car Brent grand t (~64 ms/appel) dilue l'overhead HT du context-switch.*
+*v16 : gain mesuré à deux échelles — ×1.98 à T=10000 (20.2→10.2s), ×2.75 à T=100000 (4.4→1.6 min).
+La phase Illinois pèse une part croissante du temps mur à mesure que T augmente, d'où un gain
+supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour le détail complet
+(mécanisme arb_fpwrap, comparaison MPFR pur écartée, validation run réel avant intégration).*
 
 **Gain global v1 → v9 mesuré sans turbo : ×4 300** (21h → 28 min)
 **Gain global v1 → v9 avec turbo : ×4 500** (21h → 26.6 min)
 **Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
 **Gain global v1 → v13 distribué PC1+PC2 : ×20 000+** (21h → 8.5 min mur)
-**Gain global v1 → v15 (PC1 local) : ×28 600+** (21h → 4.4 min) — **Condition Objectif 2 atteinte ✅ le 2026-07-04**
+**Gain global v1 → v15 (PC1 local) : ×28 600+** (21h → 4.4 min) — Condition Objectif 2 atteinte le 2026-07-04
+**Gain global v1 → v16 (PC1 local) : ×78 650+** (21h → 1.6 min) — **Condition Objectif 2 largement dépassée ✅ le 2026-08-08**
 
 ---
 

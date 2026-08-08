@@ -2,18 +2,17 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **8 août 2026 (soir)** — piste `acb_dirichlet_hardy_z` à précision fixe
-> **VALIDÉE sur run réel T=10000** (précision retenue : 64 bits) : Turing-Backlund
-> COMPLET, LMFDB 20/20, résultats identiques à la production, **gain ×1,98 mesuré
-> bout-en-bout** (20,2s → 10,2s, 501→992 zéros/s). `illinois_arb.c` de production
-> **toujours pas modifié** — intégration (Makefile + remplacement + commit) en attente
-> de décision hprzeta. Découverte annexe (17/20 sur `test_illinois_arb.py`) **résolue** :
-> confirmé sans impact sur le pipeline réel (voir section dédiée). Piste multi-IA
-> abandonnée (coût API). Chantier T=5M v15 (06/08) toujours en attente de décision.
+> Mis à jour : **8 août 2026 (nuit)** — **v16 INTÉGRÉE EN PRODUCTION** :
+> `illinois_arb.c` utilise désormais `acb_dirichlet_hardy_z` à précision fixe 64 bits
+> (remplace `arb_fpwrap`). Revalidé à T=100000 : Turing COMPLET, LMFDB 20/20,
+> **gain ×2,75** (4,4 min → 1,6 min) — Objectif 2 largement dépassé. Commit `00abe5c`
+> + `STACK.md`/skills synchronisés. Découverte annexe (17/20 sur `test_illinois_arb.py`)
+> résolue, sans impact production. Piste multi-IA abandonnée (coût API). Chantier T=5M
+> v15 (06/08) toujours en attente de décision (accéléré par v16 si repris).
 
 ---
 
-## 📍 REPRENDRE ICI — Profiling Phase C + abandon piste multi-IA (08/08/2026)
+## 📍 REPRENDRE ICI — v16 intégrée en production (Z_arb précision fixe) + abandon multi-IA (08/08/2026)
 
 ### Ce qui a été fait
 
@@ -115,15 +114,41 @@ production **non modifiés** (`git status` vérifié vide sur ces 3 fichiers) :
   bénéficie pas de l'optimisation. **×1,98 est le chiffre honnête à retenir pour
   Objectif 2** (pas le ×5,75, qui isolait artificiellement la seule phase Illinois).
 
-### Prochaine action prioritaire
+### ✅ INTÉGRÉ EN PRODUCTION — v16 (08/08/2026, décision hprzeta : « décide si on intègre »)
 
-Décider si/quand intégrer en production : mettre à jour le Makefile
-(`-I c_modules/flint-headers-3.3.1`), remplacer `Z_arb` par la version 64 bits dans
-`illinois_arb.c`, recompiler `illinois_arb.so`, revalider (LMFDB + Turing sur au moins
-T=10000, idéalement T=100000 pour re-mesurer Objectif 2), committer. Fichiers de test
-(`compute_zeros_v15_test_lowprec.py`, `illinois_arb_lowprec.c/.so`) encore non commités
-dans le repo — à committer avec l'intégration ou séparément si hprzeta veut garder une
-trace du prototype validé avant remplacement.
+Décision : **oui, intégrer**, en suivant le protocole de validation standard du projet
+(même exigence que v12→v15 : T=100k COMPLET + LMFDB 20/20 avant d'adopter une version).
+
+- `illinois_arb.c` modifié en place (convention du projet — v12→v15 déjà toutes dans ce
+  fichier) : `Z_arb` réécrit avec `acb_dirichlet_hardy_z` + `dirichlet_group_t`/`chi`
+  trivial (init statique par worker), précision fixe 64 bits.
+- `Makefile` : `-I flint-headers-3.3.1` ajouté à la cible `illinois_arb.so`.
+- `compute_zeros_v16.py` créé (nouveau fichier, convention du projet — un fichier par
+  version), copie de v15 avec docstring mis à jour.
+- **Revalidé à T=100000** (le vrai protocole d'acceptation Objectif 2, au-delà du
+  T=10000 du prototype) :
+
+  | | v15 (référence) | **v16 (intégré)** |
+  |---|---|---|
+  | Zéros trouvés | 138 069 | **138 069 / 138 069** (exact, Weyl) |
+  | Durée | 4,4 min | **1,6 min (98,1s)** |
+  | Vitesse | 517 z/s | **1407 z/s** |
+  | Turing-Backlund | COMPLET | ✅ **COMPLET** |
+  | LMFDB | 20/20 | ✅ **20/20 < 1e-9** |
+
+  **Gain réel à T=100k : ×2,75** (supérieur au ×1,98 mesuré à T=10000 — la phase Illinois
+  pèse une part croissante du temps mur à mesure que T augmente). **Objectif 2 (T=100k
+  < 5 min) largement dépassé : 1,6 min.**
+
+- Commit `00abe5c` (`Riemann_Lab_C`, illinois_arb.c + Makefile + compute_zeros_v16.py),
+  `STACK.md` + skills (`phase-c-illinois`, `riemann-lab`) mis à jour et synchronisés
+  (règle de double mise à jour, `c_modules/CLAUDE.md`).
+- Fichiers de prototype (`compute_zeros_v15_test_lowprec.py`, `illinois_arb_lowprec.c/.so`,
+  commit `eea9d9f`) conservés comme trace de la validation isolée, désormais historiques.
+
+**Prochaine action prioritaire :** aucune sur ce chantier — clos. Reprises possibles :
+décision T=5M (toujours ouverte, voir ci-dessous, désormais accélérée par v16), ou
+`v17 — Odlyzko-Schönhage` (piste long terme, non commencée, voir `STACK.md`).
 
 ---
 
@@ -333,4 +358,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **8 août 2026 (soir)** · piste acb_dirichlet_hardy_z 64 bits VALIDÉE run réel T=10000 (×1,98) · intégration production en attente · T=5M v15 toujours en attente de décision · ~260 lignes*
+*Handoff.md · **8 août 2026 (nuit)** · v16 intégrée en production (Z_arb précision fixe, T=100k 4,4→1,6 min, ×2,75) · commit `00abe5c` · T=5M v15 toujours en attente de décision · ~285 lignes*

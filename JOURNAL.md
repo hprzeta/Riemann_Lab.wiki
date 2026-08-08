@@ -2541,5 +2541,84 @@ commités dans le repo à ce stade.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (soir) · ~2 535 lignes*
+---
+
+## Session du 8 août 2026 (nuit) — v16 intégrée en production : Z_arb à précision fixe
+
+Suite directe de la validation du prototype (entrée précédente, ×1,98 sur run réel
+T=10000). Question posée par hprzeta : « décide si on intègre le prototype en
+production. » Décision prise : **oui**, en suivant le protocole de validation standard
+du projet (T=100k COMPLET + LMFDB 20/20, comme pour chaque version v12→v15 avant elle).
+
+### Intégration
+
+`illinois_arb.c` modifié en place (convention du projet — v12 à v15 sont toutes dans ce
+même fichier, versionnées par commentaire/commit, pas par renommage) :
+- `Z_arb` réécrit : `acb_dirichlet_hardy_z(res, s, G, chi, 1, 64)` au lieu de
+  `arb_fpwrap_cdouble_hardy_z(&res, arg, 0)`
+- Nouveau `init_dirichlet_trivial()` (groupe/caractère q=1, statique par worker, pattern
+  identique à `init_rs_cache()`)
+- `#define PREC_BITS_ARB 64`
+- En-tête de fichier mis à jour (bloc v16 ajouté avant le bloc v14 existant)
+
+`Makefile` : cible `illinois_arb.so` — ajout de `-I flint-headers-3.3.1`.
+
+`compute_zeros_v16.py` créé (convention du projet : un fichier par version) — copie de
+`compute_zeros_v15.py`, renommage systématique des symboles (`worker_v16`,
+`calculer_zeros_v16`, etc. via `sed`) puis réécriture manuelle du docstring d'en-tête
+pour décrire le vrai changement v16 (le docstring v15 mécaniquement renommé décrivait à
+tort `SEUIL_1NEWTON`, inchangé depuis v15).
+
+### Validation — sanity checks puis T=100000 (le vrai protocole d'acceptation)
+
+1. `test_illinois_arb.py` relancé sur le nouveau `illinois_arb.so` : 17/20 identique au
+   baseline connu (cas `t<300`, non représentatif du pipeline réel — voir découverte
+   annexe de la session précédente), aucune régression détectée.
+2. Smoke test `compute_zeros_v16.py --t-max 1000` : 20/20 LMFDB, Turing COMPLET.
+3. **Run réel T=100000** (workflow turbo standard, `zeta_turbo_on.sh`/`off.sh` — sudoers
+   NOPASSWD, exécution directe) — comparaison avec la référence v15 connue (`STACK.md`) :
+
+   | | v15 (référence documentée) | v16 (ce run) |
+   |---|---|---|
+   | Zéros | 138 069 | **138 069 / 138 069** (exact, formule de Weyl) |
+   | Durée | 4,4 min | **1,6 min (98,1s)** |
+   | Vitesse | 517 z/s | **1407 z/s** |
+   | Turing-Backlund | COMPLET | ✅ COMPLET |
+   | LMFDB | 20/20 | ✅ 20/20 < 1e-9 |
+
+   **Gain mesuré : ×2,75** — supérieur au ×1,98 mesuré à T=10000 (la phase Illinois,
+   seule à bénéficier de l'optimisation, pèse une part croissante du temps mur total à
+   mesure que T augmente ; profil détaillé du run : `arb_C` 334,81s cumulés / 138 061
+   appels = 2,43 ms/appel, contre 12,28 ms/appel en v15 — cohérent avec les mesures de la
+   session précédente sur 300 brackets isolés).
+
+### Documentation synchronisée (règle de double mise à jour, `c_modules/CLAUDE.md`)
+
+- `STACK.md` : nouvelle ligne v16 dans les 2 tableaux de versions (T=100k), section
+  Phase C, section Objectif 2. Renommage de la piste long-terme « v16 — Odlyzko-
+  Schönhage » en **v17** (collision de nom évitée). Gain global v1→v16 recalculé
+  (×28 600 × 2,75 ≈ ×78 650, dérivé du multiplicateur v15 déjà établi × le ratio
+  v15→v16 mesuré).
+- Skills `phase-c-illinois` et `riemann-lab` (+ `references/Bibliotheques.md`,
+  `references/Formules_zeta.md`) : nouvelle section v16 dans chacun, synchronisée sur
+  les 3 emplacements (`~/.claude/skills/`, `.claude/skills/` du repo, `skills_export/`)
+  — 2 des 3 versionnés et commités.
+
+### Commits
+
+- `00abe5c` (`Riemann_Lab_C`) : `illinois_arb.c` + `Makefile` + `compute_zeros_v16.py`
+- `b45e27f` (`Riemann_Lab_C`) : sync skills (8 fichiers, 2 emplacements versionnés)
+- Wiki : `STACK.md` + `Handoff.md` + cette entrée `JOURNAL.md`
+
+### État en fin de session
+
+v16 est désormais **la version de production active**. Prototype (`illinois_arb_lowprec.c/
+.so`, `compute_zeros_v15_test_lowprec.py`, commit `eea9d9f`) conservé comme trace
+historique de la validation isolée. Chantier clos. Reprises possibles : décision T=5M
+(toujours ouverte depuis le 06/08, désormais accélérée par v16 si le run est retenté),
+ou `v17 — Odlyzko-Schönhage` (piste long terme, non commencée).
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (nuit) · ~2 610 lignes*
 
