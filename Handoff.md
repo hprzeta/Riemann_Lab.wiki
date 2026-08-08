@@ -2,16 +2,19 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **8 août 2026 (nuit)** — **v16 INTÉGRÉE EN PRODUCTION** :
-> `illinois_arb.c` utilise désormais `acb_dirichlet_hardy_z` à précision fixe 64 bits
-> (remplace `arb_fpwrap`). Revalidé à T=100000 : Turing COMPLET, LMFDB 20/20,
-> **gain ×2,75** (4,4 min → 1,6 min) — Objectif 2 largement dépassé. Commit `00abe5c`
-> + `STACK.md`/skills synchronisés. Découverte annexe (17/20 sur `test_illinois_arb.py`)
-> résolue, sans impact production. Piste multi-IA abandonnée (coût API). **4 branches
-> synchronisées** (`main`/`Riemann_Lab_IA`/`Riemann_Lab_Test` mergées depuis
-> `Riemann_Lab_C`, merges propres sans conflit, `illinois_arb.c` vérifié identique MD5
-> sur les 4). Chantier T=5M v15 (06/08) toujours en attente de décision (accéléré par
-> v16 si repris).
+> Mis à jour : **8 août 2026 (nuit)** — **v16 EN PRODUCTION, DOCUMENTATION PUBLIQUE
+> ENTIÈREMENT PUBLIÉE.** `illinois_arb.c` utilise `acb_dirichlet_hardy_z` à précision
+> fixe 64 bits (remplace `arb_fpwrap`), revalidé T=100000 : Turing COMPLET, LMFDB
+> 20/20, **gain ×2,75** (4,4 min → 1,6 min) — Objectif 2 largement dépassé, commit
+> `00abe5c`. **Site public** (`docs/index.html`, `Riemann_Lab_IA`) mis à jour avec les
+> chiffres v16 sur tous les tableaux/cartes. **Rapport de synthèse v1→v16** rédigé
+> (`.md` + PDF, 8 pages) et **poussé sur Proton Drive**. Guides wiki enrichis
+> (`Guide-Linux-Commandes.md` §21-22 perf/FLINT, `Bibliotheques.md` §18,
+> `Bonnes-Pratiques-Claude-Code.md` § workflow validation production). **4 branches
+> synchronisées à deux reprises** (intégration v16 puis publication site/doc) —
+> `main`/`Riemann_Lab_IA`/`Riemann_Lab_Test`/`Riemann_Lab_C` toutes à jour, merges
+> propres sans conflit. Piste multi-IA abandonnée (coût API). Chantier T=5M v15
+> (06/08) toujours en attente de décision (accéléré par v16 si repris).
 
 ---
 
@@ -149,9 +152,43 @@ Décision : **oui, intégrer**, en suivant le protocole de validation standard d
 - Fichiers de prototype (`compute_zeros_v15_test_lowprec.py`, `illinois_arb_lowprec.c/.so`,
   commit `eea9d9f`) conservés comme trace de la validation isolée, désormais historiques.
 
-**Prochaine action prioritaire :** aucune sur ce chantier — clos. Reprises possibles :
-décision T=5M (toujours ouverte, voir ci-dessous, désormais accélérée par v16), ou
-`v17 — Odlyzko-Schönhage` (piste long terme, non commencée, voir `STACK.md`).
+### ✅ Documentation publique mise à jour (08/08/2026, nuit) — publication complète
+
+Suite à l'intégration, demande hprzeta de mettre à jour toute la documentation
+publique/externe (pas seulement le code et le wiki interne) :
+
+- **Site GitHub Pages** (`docs/index.html`, `Riemann_Lab_IA`) : tous les chiffres v15
+  remplacés par v16 (badge hero, tableau T=100k, 5 cartes stats, grille progression
+  v1→v16, tableau algorithme détaillé, 3 cartes de synthèse, vitesse cluster PC1,
+  footer) — vérifié qu'aucune mention orpheline de « version actuelle = v15 » ne
+  subsiste (seules les lignes historiques v15 dans les tableaux, correctement
+  attribuées, restent).
+- **Guides wiki** : `Guide-Linux-Commandes.md` §21 (`perf record`/`report` — sudo
+  paranoid=4, piège segfault `ctypes.c_char_p` vs `char[]`) et §22 (compiler FLINT
+  depuis les sources — `./configure`, dépendance `m4`, extraction headers minimale
+  via `gcc -M`). `Bonnes-Pratiques-Claude-Code.md` : nouvelle section « Workflow de
+  validation avant intégration production » (isolation stricte → run réel modeste →
+  décision explicite → intégration convention projet → revalidation protocole
+  standard) — capture la méthode suivie pour v16 comme pratique réutilisable.
+- **`Bibliotheques.md`** (page wiki publique, distincte de la copie skill) §18 :
+  mécanisme `arb_fpwrap` documenté en détail, `acb_dirichlet_hardy_z`, nouvelle
+  dépendance headers FLINT vendorisés, choix de précision, résultats.
+- **Rapport de synthèse `analyse_problemes_v1_v16.md` + PDF** (8 pages, généré via
+  `scripts/build_pdf_riemann.sh`, format aligné sur les rapports précédents) :
+  trajectoire complète v1→v16 (chaque transition majeure résumée, v15→v16 développée
+  en détail), tableau récapitulatif global, section Questions ouvertes. **Poussé sur
+  Proton Drive** (`protondrive:hprzeta/Riemann_Lab/backup/pdf/optimisation/`, même
+  emplacement que les rapports précédents).
+- Commits : `591033d` (`Riemann_Lab_IA` — site + PDF), `2bc997c` (wiki — guides +
+  Bibliotheques + rapport source). **4 branches re-synchronisées** une seconde fois
+  ce soir (après l'intégration v16, puis après cette publication) — `main` `14fb00a`,
+  `Riemann_Lab_Test` `9ad2982`, `Riemann_Lab_C` `51205e2`, toutes à jour avec
+  `Riemann_Lab_IA`.
+
+**Prochaine action prioritaire :** aucune sur ce chantier — clos, code ET
+documentation publique à jour. Reprises possibles : décision T=5M (toujours ouverte,
+voir ci-dessous, désormais accélérée par v16), ou `v17 — Odlyzko-Schönhage` (piste
+long terme, non commencée, voir `STACK.md`).
 
 ---
 
@@ -361,4 +398,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **8 août 2026 (nuit)** · v16 intégrée en production (Z_arb précision fixe, T=100k 4,4→1,6 min, ×2,75) · commit `00abe5c` · T=5M v15 toujours en attente de décision · ~285 lignes*
+*Handoff.md · **8 août 2026 (nuit)** · v16 en production + documentation publique entièrement publiée (site, guides, rapport v1→v16 PDF sur Proton Drive) · commits `00abe5c`/`591033d`/`2bc997c` · T=5M v15 toujours en attente de décision · ~315 lignes*

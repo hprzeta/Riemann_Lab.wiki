@@ -2653,5 +2653,80 @@ de désynchronisation en attente.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (nuit) · ~2 645 lignes*
+---
+
+## Session du 8 août 2026 (nuit, suite) — Publication documentation publique v16
+
+Demande hprzeta : mettre à jour l'ensemble de la documentation publique et le site
+suite à l'intégration v16, en un seul bloc sans validation intermédiaire (sauf
+blocage réel).
+
+### Site GitHub Pages (`docs/index.html`, branche `Riemann_Lab_IA`)
+
+Audit complet des mentions v15 (badge hero, texte d'étape, titre section
+performances, tableau T=100k, 5 cartes stats turing/lmfdb/phase2/commit/gain, titre
++ grille 12 cartes + tableau détaillé + 3 cartes de synthèse de la section
+« Progression v1→vN », vitesse cluster PC1, note piste T=5M, footer). Toutes les
+valeurs "version courante" remplacées par v16 (1.6 min, 1407 z/s, ×2.75 vs v15,
+×78 650+ vs v1, commit `00abe5c`) ; les lignes v15 historiques sont conservées mais
+démotées visuellement (perte du style "actif" ✦/gras/bordure dorée) et correctement
+attribuées comme version précédente, pas courante.
+
+### Guides wiki
+
+- `Guide-Linux-Commandes.md` §21-22 : commandes réellement utilisées cette session
+  — `perf record`/`report` (piège `perf_event_paranoid=4`, le préfixe `!` du chat
+  n'a pas de tty pour sudo — nécessite un terminal réel côté hprzeta ; piège segfault
+  `ctypes.c_char_p.in_dll` sur un symbole `char[]`, doit utiliser
+  `(ctypes.c_char * N).in_dll`) et compilation FLINT depuis les sources (`./configure`,
+  dépendance cachée `m4`, extraction de la fermeture transitive minimale des headers
+  via `gcc -M` plutôt que copier les 800+ headers de FLINT complet).
+- `Bonnes-Pratiques-Claude-Code.md` : nouvelle section capturant le protocole en 6
+  étapes suivi pour v16 (chiffrer avant de proposer → prototyper en isolation stricte
+  → valider sur run réel modeste → décision explicite → intégrer selon la convention
+  du projet → revalider au protocole standard avant d'adopter) — vaut comme leçon
+  réutilisable pour tout futur remplacement touchant le cœur du calcul de production.
+- `Bibliotheques.md` (page wiki publique — distincte de la copie dans
+  `.claude/skills/riemann-lab/references/`, déjà mise à jour lors de l'intégration)
+  §18 : mécanisme `arb_fpwrap` détaillé, `acb_dirichlet_hardy_z`, dépendance headers
+  FLINT vendorisés, tableau de choix de précision, résultats de validation.
+
+### Rapport de synthèse v1→v16
+
+Format aligné sur `analyse_problemes_v13_v15.md` (lu en premier pour respecter la
+structure : sections par problème/cause/solution, tableaux avant/après/gain,
+section Questions ouvertes, en-tête/pied de page standard). Nouveau document
+`analyse_problemes_v1_v16.md` : résumé exécutif + trajectoire globale (tableau des
+9 étapes majeures v1→v16), sections condensées v1→v14 (renvoyant vers les rapports
+dédiés existants pour le détail), section v14→v15 à détail moyen, et **section
+v15→v16 entièrement développée** (diagnostic perf record, piste MPFR pur écartée
+avec chiffres, mécanisme `acb_dirichlet_hardy_z`, dépendance FLINT, choix de
+précision, validation 2 étapes T=10000/T=100000), tableau récapitulatif global
+14 versions, questions ouvertes, table des rapports détaillés par transition.
+
+PDF généré via `scripts/build_pdf_riemann.sh` (xelatex + DejaVu, script déjà établi
+pour tous les rapports `analyse_problemes_*` précédents) — 8 pages, sans erreur.
+Poussé sur Proton Drive (`protondrive:hprzeta/Riemann_Lab/backup/pdf/optimisation/`,
+même emplacement que les rapports existants, confirmé par `rclone lsf` avant de
+pousser). Note : le premier appel `rclone lsd` de la session a affiché un `NOTICE`
+« 401 Invalid access token » puis a quand même renvoyé un listing valide — pas
+d'action nécessaire, auto-résolu (probablement un refresh de token en cours).
+
+### Commits et sync
+
+- `591033d` (`Riemann_Lab_IA`) : `docs/index.html` + `pdf/optimisation/
+  analyse_problemes_v1_v16.pdf`
+- `2bc997c` (wiki `master`) : guides + `Bibliotheques.md` + rapport source `.md`
+- **4 branches re-synchronisées** (2ᵉ fois de la soirée, après celle de
+  l'intégration v16 elle-même) : `main` `14fb00a`, `Riemann_Lab_Test` `9ad2982`,
+  `Riemann_Lab_C` `51205e2` — tous mergés depuis `Riemann_Lab_IA`, sans conflit.
+
+### État en fin de session
+
+Code ET documentation publique (site, wiki, guides, rapport PDF) reflètent l'état
+v16. Aucune action restante sur ce chantier.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (nuit, suite) · ~2 710 lignes*
 
