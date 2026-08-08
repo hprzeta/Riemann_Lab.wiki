@@ -705,6 +705,48 @@ Sans benchmark, v7 n'aurait jamais trouvé le bon levier.
 
 ---
 
+## 🚦 Workflow de validation avant intégration en production (leçon v16, 08/08/2026)
+
+**Contexte :** remplacement de `arb_fpwrap_cdouble_hardy_z` par `acb_dirichlet_hardy_z`
+dans `illinois_arb.c` — un changement touchant le cœur du calcul de production. Le
+déroulé de cette session illustre un protocole réutilisable pour tout changement
+similaire (nouvelle dépendance, nouveau mécanisme, gain mesuré mais pas encore prouvé
+à l'échelle réelle).
+
+### Les étapes, dans l'ordre
+
+1. **Chiffrer avant de proposer** — `perf record` réel, pas une intuition. Le vrai
+   goulot (escalade de précision `arb_fpwrap` visant ~1e-16, surdimensionné vs le
+   besoin réel 1e-12) n'apparaît qu'en lisant le code source de la dépendance, pas en
+   devinant depuis la doc.
+2. **Prototyper en isolation stricte** — nouveau fichier `.c`/`.so` distinct, nouveau
+   script Python distinct, **jamais toucher au fichier de production** pendant cette
+   phase. `git status` vérifié vide sur les fichiers de production à chaque étape.
+3. **Valider sur un run réel modeste** avant de demander une décision — pas seulement
+   des micro-benchmarks synthétiques (300 brackets isolés a *surestimé* le gain réel
+   de ×5,75 à ×1,98 mesuré sur un vrai run T=10000 — la part relative de la phase
+   optimisée n'est pas la même en isolation qu'en contexte réel).
+4. **Poser explicitement la question de décision** à hprzeta (« décide si on intègre »)
+   plutôt que d'intégrer unilatéralement dès qu'un gain est mesuré — un changement de
+   dépendance (ici : headers FLINT vendorisés) engage le projet au-delà du gain de
+   vitesse.
+5. **Intégrer en suivant la convention établie du projet**, pas une convention
+   inventée pour l'occasion — ici, fichier `.c` modifié en place + nouveau
+   `compute_zeros_vN.py` (le pattern déjà utilisé pour v12→v15).
+6. **Revalider au protocole standard AVANT de déclarer la version adoptée** — le
+   critère d'acceptation d'une nouvelle version Phase C dans ce projet est fixe
+   (T=100k, Turing COMPLET, LMFDB 20/20 — voir `STACK.md`), pas le run modeste de
+   l'étape 3. Le gain mesuré à grande échelle a d'ailleurs été *meilleur* que celui du
+   run modeste (×2,75 à T=100k vs ×1,98 à T=10000) — les deux sens d'écart sont
+   possibles, d'où l'intérêt de ne jamais sauter cette étape.
+
+**Pourquoi ça compte :** sans les étapes 2-3, un gain synthétique aurait pu être
+intégré directement en production sans preuve qu'il tient à l'échelle réelle — dans
+un sens comme dans l'autre. Le coût de ce protocole (deux runs de validation au lieu
+d'un) est negligeable comparé au risque d'un remplacement de production non prouvé.
+
+---
+
 ## ⚙️ OpenBSD/pf et réseau — Pièges et leçons (2026-06-15)
 
 > Leçons tirées de la configuration du bastion VPN PC4 (`zeta-secure`, OpenBSD 7.9/i386).
@@ -879,4 +921,4 @@ peut diverger silencieusement si l'un des deux est mis à jour sans l'autre.
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · 23 juin 2026 (§ Maintenance périodique — tokens expirés) · 882 lignes*
+*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · 23 juin 2026 (§ Maintenance périodique — tokens expirés) · 8 août 2026 (§ Workflow de validation avant intégration production — leçon v16) · ~925 lignes*

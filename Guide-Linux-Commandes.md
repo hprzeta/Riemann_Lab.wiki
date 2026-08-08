@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04 (wg_auto.sh — bascule WireGuard maison/déplacement)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-08 (§21 perf record/report, §22 compilation FLINT depuis les sources)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -948,3 +948,127 @@ Alias `~/.bashrc` : `zeta-backup-status='cd ~/projet_zeta && source zeta_env/bin
 Gère un PC3 injoignable proprement (timeout SSH 6-20s selon la commande, `ok=False`
 propagé sans lever d'exception) — affiche `PC3 injoignable` / `PC3 INJOIGNABLE
 (timeout SSH)` au lieu de planter.
+
+---
+
+## 21. perf record / perf report — profiling réel d'un module C (2026-08-08)
+
+### Pourquoi
+
+Avant d'optimiser `illinois_arb.c` (piste v16), profiler avec de vrais chiffres
+plutôt que deviner où va le temps. `perf` (linux-tools) donne une répartition par
+fonction/bibliothèque directement sur le `.so` compilé, sans instrumentation.
+
+### `perf_event_paranoid` — sudo requis, pas de raccourci
+
+```bash
+cat /proc/sys/kernel/perf_event_paranoid   # 4 sur zeta-lab = perf réservé root
+```
+
+Niveau 4 (Ubuntu récent) : `perf record` échoue pour un utilisateur normal, même
+avec `sudo -n` (pas de règle NOPASSWD dédiée dans `/etc/sudoers.d/zeta_turbo`).
+**Le préfixe `!` de Claude Code ne peut PAS saisir de mot de passe sudo** (pas de
+tty) — la commande doit être lancée par hprzeta **directement dans un terminal réel**
+(le prompt `[sudo] Mot de passe :` s'affiche normalement dans ce cas).
+
+### Commande type
+
+```bash
+sudo perf record -F 4000 -g -o sortie.data -- python3 harnais.py
+sudo chown $(whoami):$(whoami) sortie.data   # rendre le fichier lisible sans sudo ensuite
+
+perf report -i sortie.data --stdio --sort=overhead,symbol -g none   # flat, par fonction
+perf report -i sortie.data --stdio --sort=dso -g none               # par bibliothèque
+```
+
+- `-F 4000` : fréquence d'échantillonnage (Hz) — 4000 est largement suffisant pour
+  des appels de l'ordre de la milliseconde.
+- Le harnais Python doit boucler suffisamment longtemps (~15-20s) pour accumuler
+  assez d'échantillons — un run trop court donne un profil bruité/vide.
+- `perf report` sur un binaire lié à de grosses bibliothèques (ici `libflint`,
+  `libgmp`) peut prendre plusieurs minutes la première fois (résolution de symboles)
+  — normal, pas un blocage.
+
+### Lecture d'un symbole global `char[]` en ctypes — piège segfault
+
+Pour lire une version/chaîne exposée comme variable globale C (pas une fonction) :
+
+```python
+# ❌ crash (segfault) : flint_version est un tableau char[], pas un char*
+ver = ctypes.c_char_p.in_dll(lib, "flint_version")
+
+# ✅ correct : lire les octets bruts à l'adresse du symbole comme un tableau
+arr = (ctypes.c_char * 32).in_dll(lib, "flint_version")
+print(bytes(arr))   # b'3.3.1\x00...'
+```
+
+`c_char_p.in_dll` traite la valeur au symbole comme un **pointeur** vers une chaîne
+et le déréférence — si le symbole est en réalité le buffer lui-même (`char v[32]`),
+ça lit un pointeur invalide (les premiers octets de la chaîne interprétés comme une
+adresse) → segfault immédiat.
+
+---
+
+## 22. Compiler FLINT depuis les sources — headers pour un ABI runtime précis (2026-08-08)
+
+### Pourquoi
+
+`apt install libflint-dev` installe une version figée par la distribution (3.0.1
+sur Ubuntu 24.04) qui peut être **plus ancienne** que la bibliothèque réellement
+chargée en runtime par un paquet Python (ex. `python-flint` bundlant FLINT 3.3.1).
+Pour des types de structure activement modifiés entre versions (`dirichlet_group_t`,
+`dirichlet_char_t`), compiler contre des headers d'une mauvaise version = risque de
+**corruption mémoire silencieuse** (mauvais offsets de champs), pas juste un mauvais
+résultat numérique. Solution : récupérer les headers de la version EXACTE utilisée
+au runtime, directement depuis les sources.
+
+### Identifier la version runtime exacte
+
+```bash
+nm -D chemin/vers/libflint*.so | grep flint_version   # symbole "D" = donnée, pas fonction
+# cf. §21 ci-dessus pour la lecture correcte en ctypes
+```
+
+### Récupération + configuration minimale (pas besoin de compiler toute la lib)
+
+```bash
+curl -sL -o flint-X.Y.Z.tar.gz \
+  "https://github.com/flintlib/flint/releases/download/vX.Y.Z/flint-X.Y.Z.tar.gz"
+tar xzf flint-X.Y.Z.tar.gz && cd flint-X.Y.Z
+
+# ./configure génère flint.h/flint-config.h (FLINT_BITS, etc.) sans lancer la
+# compilation complète — seuls ces 2 fichiers générés + les headers statiques du
+# dépôt sont nécessaires pour compiler CONTRE la .so déjà présente sur le système.
+./configure --with-gmp-include=/usr/include/x86_64-linux-gnu \
+            --with-gmp-lib=/usr/lib/x86_64-linux-gnu \
+            --with-mpfr-include=/usr/include \
+            --with-mpfr-lib=/usr/lib/x86_64-linux-gnu
+```
+
+**Dépendance cachée : `m4`** (souvent absent d'une installation Ubuntu minimale) —
+`./configure` échoue tard (« checking for suitable m4 ») sans lui :
+
+```bash
+sudo apt install -y m4   # à lancer dans un terminal réel, même remarque sudo que §21
+```
+
+### Extraire uniquement les headers réellement nécessaires
+
+FLINT complet expose des centaines de headers (théorie des nombres, algèbre —
+bien au-delà de ce qu'utilise un module qui n'a besoin que de `acb`/`arb`/`dirichlet`).
+Extraire la fermeture transitive réelle plutôt que tout copier :
+
+```bash
+gcc -Iflint-X.Y.Z/src -M mon_fichier.c | tr ' \\' '\n\n' \
+  | grep "^$(pwd)/flint-X.Y.Z/src" | sort -u
+```
+
+`-M` liste toutes les dépendances d'inclusion sans compiler — donne la liste exacte
+des `.h` à copier (23 fichiers / 276 Ko dans le cas `illinois_arb.c`, contre 800+
+pour FLINT complet). Vérifier ensuite qu'aucun chemin absolu machine-spécifique ne
+s'est glissé dans les fichiers générés (`flint.h`, `flint-config.h`) avant de les
+committer :
+
+```bash
+grep -l "/home/\|/tmp/" headers_extraits/*.h   # doit être vide
+```

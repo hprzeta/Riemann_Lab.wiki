@@ -778,4 +778,136 @@ int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
 à $t \approx 65$ (LMFDB 14/20). Voir [[Formules_zeta]] §30.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · 4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅) · **6 juillet 2026 (§17 dédupliqué — dérivation SEUIL_1NEWTON renvoyée vers Formules_zeta §30, source canonique)** · ~755 lignes*
+
+## §18 — v16 : Z_arb à précision fixe — `acb_dirichlet_hardy_z` remplace `arb_fpwrap` (2026-08-08)
+
+### Le problème avec `arb_fpwrap_cdouble_hardy_z`
+
+`arb_fpwrap_cdouble_hardy_z(flags=0)` (utilisé v12→v15, voir §17 ci-dessus) n'est
+pas un appel à précision fixe : en interne (confirmé en lisant le code source FLINT
+3.3.1, `src/arb_fpwrap/fpwrap.c`), il exécute une **boucle d'escalade** :
+
+```c
+for (wp = 64; ; wp *= 2) {          /* 64 -> 128 -> 256 -> ... -> 8192 bits (flags=0) */
+    func(arb_res, arb_x, wp);       /* recalcul COMPLET à chaque niveau */
+    if (arb_accurate_enough_d(arb_res, flags)) return FPWRAP_SUCCESS;
+    if (wp >= double_wp_max(flags)) return FPWRAP_UNABLE;
+}
+```
+
+Le critère d'arrêt `arb_accurate_enough_d` vise une précision certifiée **~1e-16**
+(un `double` complet) — largement plus que le besoin réel du pipeline
+(`TOL_ARB = 1e-12`, soit ~40 bits utiles). `perf record` sur `illinois_refine_arb`
+(300 appels réels, 4000 Hz) a confirmé le coût : **91 % du temps dans GMP+FLINT**,
+uniquement via cette fonction — dont `__gmpn_mul_basecase_coreisbr` (multiplication
+bignum brute) à lui seul **16,67 %**.
+
+**Piste écartée en cours de route :** `flags` n'a pas de valeur permettant de
+réduire ce budget — `flags=0` (déjà utilisé) est déjà la variante la moins chère de
+l'API `fpwrap` (`FPWRAP_ACCURATE_PARTS`/`FPWRAP_CORRECT_ROUNDING` ne font
+qu'augmenter le coût). Jouer sur `flags` seul est une impasse.
+
+### La solution — fonction bas niveau à précision fixe
+
+FLINT expose `acb_dirichlet_hardy_z` à un niveau plus bas, avec précision **fixe
+explicite**, sans boucle d'escalade :
+
+```c
+void acb_dirichlet_hardy_z(acb_ptr res, const acb_t t,
+    const dirichlet_group_t G, const dirichlet_char_t chi,
+    slong len, slong prec);   /* UN SEUL calcul, à prec bits, pas de re-essai */
+```
+
+Contrairement à `arb_fpwrap`, cette fonction nécessite `dirichlet_group_t`/
+`dirichlet_char_t` — même pour la fonction zêta pure, il faut initialiser le
+« caractère principal » du groupe trivial modulo 1 (q=1) :
+
+```c
+static dirichlet_group_t g_G;
+static dirichlet_char_t  g_chi;
+static int g_dirichlet_ready = 0;
+
+static void init_dirichlet_trivial(void) {
+    if (g_dirichlet_ready) return;
+    dirichlet_group_init(g_G, 1);
+    dirichlet_char_init(g_chi, g_G);
+    dirichlet_char_index(g_chi, g_G, 0);   /* caractère principal mod 1 = zêta pure */
+    g_dirichlet_ready = 1;
+}
+
+#define PREC_BITS_ARB 64   /* coïncide avec WP_INITIAL de arb_fpwrap */
+
+static double Z_arb(double t) {
+    init_dirichlet_trivial();
+    acb_t s, res;
+    acb_init(s); acb_init(res);
+    acb_set_d(s, t);
+    acb_dirichlet_hardy_z(res, s, g_G, g_chi, 1, (slong)PREC_BITS_ARB);
+    double result = arf_get_d(arb_midref(acb_realref(res)), ARF_RND_NEAR);
+    acb_clear(s); acb_clear(res);
+    return result;
+}
+```
+
+Pattern d'initialisation confirmé sur le test officiel FLINT
+`acb_dirichlet/test/t-hardy_z.c` (self-consistency test).
+
+### Nouvelle dépendance de build — headers FLINT vendorisés en source
+
+`acb_dirichlet_hardy_z` nécessite les types internes FLINT (`arb_t`, `acb_t`,
+`dirichlet_group_t`...), donc de vrais headers C — pas seulement une déclaration
+`extern` comme pour `arb_fpwrap` (interface volontairement simplifiée en
+`double`/`struct` opaque).
+
+**`apt install libflint-dev` ne convient pas** : la version système est **3.0.1**,
+alors que la `.so` réellement chargée en runtime (bundlée par le paquet Python
+`python-flint`) est **3.3.1** — vérifié via le symbole `flint_version` (`nm -D` +
+lecture mémoire, voir `Guide-Linux-Commandes.md` §21). `dirichlet_group_t` et
+`dirichlet_char_t` sont des types **activement modifiés entre versions FLINT** :
+compiler avec des headers 3.0.1 contre une `.so` 3.3.1 risquerait une **corruption
+mémoire silencieuse** (mauvais offsets de champs de structure), pas juste un
+mauvais résultat numérique.
+
+**Solution :** headers récupérés depuis les sources officielles FLINT (tag `v3.3.1`),
+`./configure` local pour générer `flint.h`/`flint-config.h` corrects (nécessite `m4`,
+voir `Guide-Linux-Commandes.md` §22), puis extraction de la seule fermeture
+transitive réellement utilisée (`gcc -M`) — **23 headers, 276 Ko**, au lieu des
+800+ de FLINT complet. Vendorisés dans `c_modules/flint-headers-3.3.1/` (provenance
+et licence LGPL documentées dans son `README.md`), utilisés uniquement à la
+compilation — l'édition de liens se fait contre la `.so` déjà présente dans
+l'environnement Python, pas une nouvelle bibliothèque.
+
+### Choix de la précision — 64 bits
+
+| Précision | Gain vs `arb_fpwrap` (300 brackets) | Écart vs `arb_fpwrap` |
+|---|---|---|
+| 48 bits | ×8,82 | 0 — identique bit-à-bit |
+| **64 bits** | **×5,75** | **0 — identique bit-à-bit** |
+| 128 bits | ×1,21 | identique |
+
+64 bits retenu plutôt que 48 : coïncide avec `WP_INITIAL` de `arb_fpwrap` lui-même
+(point de comparaison naturel), marge ~7 décimales au-dessus du besoin théorique
+~40 bits (tol=1e-12) contre ~2,4 décimales à 48 bits — jugé plus sûr face à un cas
+limite non couvert par l'échantillon de brackets testés.
+
+### Validation et résultats (protocole standard Objectif 2, voir §17)
+
+**Piste MPFR pur testée et écartée avant celle-ci** — `illinois_refine` (PREC=170
+bits, sans Arb, réévalue `Z_mpfr` à chaque itération de la sécante) : **11,88× plus
+lent** ET **~4 ordres de grandeur moins précis** que la version Arb (biais
+structurel de la formule RS tronquée, même à haute précision). Ne pas reproposer
+cette piste.
+
+Validation en 2 étapes avant tout changement de production (prototype isolé sur
+run réel T=10000, puis intégration revalidée à T=100000) :
+
+| Version | Temps | Vitesse | Algorithme Phase 2 |
+|---|---|---|---|
+| v15 | 4.4 min | 517 z/s | SEUIL_1NEWTON=20k, `arb_fpwrap` |
+| **v16** | **1.6 min** | **1407 z/s** | v15 + `acb_dirichlet_hardy_z` 64 bits fixe |
+
+**Gain v15→v16 : ×2,75** (T=100 000, 138 069/138 069 zéros, Turing-Backlund COMPLET,
+LMFDB 20/20). **Objectif 2 (T=100k < 5 min) largement dépassé.**
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · 4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅) · 6 juillet 2026 (§17 dédupliqué — dérivation SEUIL_1NEWTON renvoyée vers Formules_zeta §30, source canonique) · **8 août 2026 (§18 v16 — Z_arb précision fixe acb_dirichlet_hardy_z, headers FLINT vendorisés, Obj2 amélioré à 1.6 min)** · ~890 lignes*
