@@ -2,36 +2,43 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **9 août 2026 (session complète)** — **Harmonisation des fichiers
-> dupliqués + enrichissement du site public (liens explicatifs), colonne Analyse
-> passée à 100% PDF SANS AUCUNE EXCEPTION, tous les liens du tableau v1→v16
-> vérifiés un par un.** Recensement complet des fichiers en plusieurs copies
-> (wiki/`docs`/`.claude/skills`/`skills_export`/racine) : fusion de `Formules_zeta.md`
-> (§31 v16 ajouté, manquant côté wiki), propagation des versions à jour partout,
-> suppression de 3 fichiers orphelins (`JOURNAL.md` racine — contenu unique fusionné
-> dans le wiki avant suppression —, `handoff/Handoff.md` hors-git, `docs/
-> phase-c-illinois-SKILL.md` mal placé) **+ 2 doublons PDF orphelins trouvés a
-> posteriori dans `docs/pdf/`** (octet pour octet identiques à des fichiers déjà
-> corrects dans `pdf/optimisation/`, supprimés). **Règle permanente ajoutée** (ce
-> fichier + `STACK.md`) : vérifier la synchro des copies avant de travailler dessus.
-> **Site public enrichi** : colonne « Formule principale » du tableau v1→v16 rendue
-> cliquable (14 liens vers les sections `Formules_zeta`/`Bibliotheques` du wiki) +
-> nouvelle colonne « Analyse » (10 liens vers les rapports `analyse_problemes_vN_
-> vN+1`). **3 liens morts détectés et corrigés** (v2→v3, v3→v4 — pages wiki jamais
-> créées ; puis colonne entière repassée en liens PDF sur décision hprzeta pour
-> fiabilité). **Dernière exception résorbée** : `analyse_problemes_v7_v8.pdf`
-> **généré** (conversion du rapport wiki via `scripts/build_pdf_riemann_CM.sh`,
-> LuaTeX, même moteur que les 9 autres) après correction d'un piège LaTeX (flèche
-> Unicode dans un `\lstinline`) — **colonne Analyse 100% PDF, 0 exception**.
-> **Vérification exhaustive finale** : les 24 liens du tableau (14 Formule principale
-> + 10 Analyse) testés individuellement — ancres wiki comparées aux `href="#..."`
-> réels de GitHub (pas juste "la page existe"), PDF vérifiés HTTP 200 + en-tête
-> `%PDF` + taille en octets exacte. **4 branches + wiki synchronisées et vérifiées en
-> ligne (3 cycles complets)**, toutes poussées sans conflit ; build GitHub Pages
-> confirmé et site re-fetché en direct après chaque cycle. Commits clés :
-> `d99d7a1`, `b336590`, `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`,
-> `9a66372` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32` (wiki).
-> Aucune action bloquante en cours — chantier définitivement clos.
+> Mis à jour : **9 août 2026 (session complète, clôturée)** — **Harmonisation des
+> fichiers dupliqués + enrichissement du site public (liens explicatifs), colonne
+> Analyse passée à 100% PDF SANS AUCUNE EXCEPTION, tous les liens du tableau v1→v16
+> vérifiés un par un, 2 erreurs factuelles corrigées (v8), ligne v6 manquante
+> ajoutée — tableau désormais 15 lignes complètes.** Recensement complet des
+> fichiers en plusieurs copies (wiki/`docs`/`.claude/skills`/`skills_export`/racine) :
+> fusion de `Formules_zeta.md` (§31 v16 ajouté, manquant côté wiki), propagation des
+> versions à jour partout, suppression de 3 fichiers orphelins (`JOURNAL.md` racine
+> — contenu unique fusionné dans le wiki avant suppression —, `handoff/Handoff.md`
+> hors-git, `docs/phase-c-illinois-SKILL.md` mal placé) **+ 2 doublons PDF orphelins
+> trouvés a posteriori dans `docs/pdf/`** (octet pour octet identiques à des
+> fichiers déjà corrects dans `pdf/optimisation/`, supprimés). **Règle permanente
+> ajoutée** (ce fichier + `STACK.md`) : vérifier la synchro des copies avant de
+> travailler dessus. **Site public enrichi** : colonne « Formule principale » du
+> tableau v1→v16 rendue cliquable + nouvelle colonne « Analyse » (rapports
+> `analyse_problemes_vN_vN+1`, **100% en PDF, 0 exception** — dernière, `v7→v8`,
+> résorbée par génération du PDF depuis le wiki via `scripts/build_pdf_riemann_CM.
+> sh`). **3 liens morts détectés et corrigés** (v2→v3, v3→v4 — pages wiki jamais
+> créées ; colonne entière repassée en PDF sur décision hprzeta pour fiabilité).
+> **2 erreurs factuelles trouvées et corrigées sur la ligne v8** (vérification
+> demandée des colonnes Algorithme clé/Gain contre `STACK.md`/`Formules_zeta.md`) :
+> « 64→80 bits » → **« 116→80 bits »** (confirmé par 2 sources), Gain « — » →
+> **« ×1.06 vs v7 »** (documenté mais absent du site). **Ligne v6 manquante ajoutée**
+> (vérification demandée des colonnes Temps/Ver. : v4 et v11 légitimement absents
+> — v4 défaillant, v11 jamais implémenté — mais v6 était un jalon réel et validé,
+> déjà référencé par la ligne v7 « ×4.2 vs v6 » sans exister lui-même) — le PDF
+> `analyse_problemes_v6_v7.pdf` (pré-existant, c'est le fichier dont le doublon
+> `docs/pdf/` avait été nettoyé plus tôt) sert enfin de lien Analyse. **Vérification
+> exhaustive** : les 24 puis 26 liens du tableau testés individuellement — ancres
+> wiki comparées aux `href="#..."` réels de GitHub, PDF vérifiés HTTP 200 + en-tête
+> `%PDF` + taille en octets exacte ; Temps recoupé zéros/durée pour 14 lignes,
+> concordant partout. **4 branches + wiki synchronisées et vérifiées en ligne (5
+> cycles complets)**, toutes poussées sans conflit ; build GitHub Pages confirmé et
+> site re-fetché en direct après chaque cycle. Commits clés : `d99d7a1`, `b336590`,
+> `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
+> `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
+> `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
 
 ---
 
@@ -132,6 +139,34 @@
   individuellement — ancres wiki vérifiées par comparaison exacte aux `href="#..."`
   de GitHub, PDF vérifiés HTTP 200 + en-tête `%PDF` + taille en octets exacte.
   Aucun lien mort restant.
+- **Vérification des colonnes Algorithme clé / Gain** (demande hprzeta) contre
+  `STACK.md` (table Progression T=100k) et `Formules_zeta.md` §24 : 13/14 lignes
+  exactes, **2 erreurs trouvées sur v8** — Algorithme clé disait « 64→80 bits »
+  au lieu de « **116→80 bits** » (confirmé par `Formules_zeta.md:1369` ET
+  `STACK.md:391`, même formulation « ×1.06 vs 116 bits ») ; Gain affichait « — »
+  alors que `STACK.md:391` documente explicitement « ×1.06 vs v7 » (aucune raison
+  de le masquer, v10/v13 affichent des gains tout aussi faibles). Corrigé sur
+  confirmation hprzeta. Commit `17c54cf`, 5ᵉ cycle de sync 4 branches
+  (`5df1c27..43bd611` main, `d49fc89..7bec9de` Test).
+- **Vérification des colonnes Temps / Ver.** (demande hprzeta) : Temps 14/14
+  exactes (recoupement zéros÷durée pour v7-v16, confirmation croisée 4 sources
+  indépendantes pour v15/v16 — 517 z/s et 1407 z/s exacts, pas de simple arrondi).
+  Ver. : 3 versions absentes du tableau — `v4` (défaillant, 5 erreurs
+  architecturales documentées, immédiatement remplacé par v4.1 : exclusion
+  légitime) et `v11` (**aucune trace nulle part** dans le wiki — planifié
+  « cache scan→Brent » mais jamais implémenté, directement remplacé par v12 :
+  exclusion légitime) sont des exclusions justifiées ; mais **`v6` était un
+  jalon réel et validé** (`STACK.md:389` — 130 min, 138 069 zéros, 0 manquant ✅,
+  commit `b676e88`, même lignée que v7/v8 selon `STACK.md:227`) — révélé par le
+  fait que la ligne v7 référence déjà « ×4.2 vs v6 » sans que v6 existe dans le
+  tableau. **Ligne v6 ajoutée** entre v5 et v7 (sur confirmation hprzeta), lien
+  Formule principale vers `Formules_zeta` §23 (STEP adaptatif, seule section
+  documentant `STEP=0.010`), lien Analyse vers `pdf/optimisation/
+  analyse_problemes_v6_v7.pdf` — **le fichier même dont le doublon `docs/pdf/`
+  avait été nettoyé plus tôt dans la session**, jamais utilisé jusqu'ici faute
+  de ligne v6. Testé HTTP 200 + `%PDF` + taille exacte. Tableau désormais **15
+  lignes**. Commit `56bd559`, 6ᵉ cycle de sync 4 branches
+  (`43bd611..e984349` main, `7bec9de..c59d7ce` Test).
 
 ### Prochaine action
 
