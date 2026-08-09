@@ -275,12 +275,18 @@ npx flowise start   # http://localhost:3000
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
 - [x] Rapport `analyse_problemes_v13_v15.md` + PDF dans `pdf/optimisation/` — confirmés existants (vérifié 09/08/2026, réutilisés dans la colonne Analyse du site)
 - [x] **Site public — colonnes « Formule principale » et « Analyse »** sur le tableau
-      v1→v16 (09/08/2026) : 14 liens vers sections `Formules_zeta`/`Bibliotheques`
-      (ancres vérifiées en direct, comparées aux `href="#..."` réels GitHub) + 10
+      v1→v16 (09/08/2026) : 15 liens vers sections `Formules_zeta`/`Bibliotheques`
+      (ancres vérifiées en direct, comparées aux `href="#..."` réels GitHub) + 11
       liens vers les rapports `analyse_problemes_vN_vN+1`, **100% en PDF public**
       (`pdf/optimisation/`) — `analyse_problemes_v7_v8.pdf` généré depuis le wiki
-      (`scripts/build_pdf_riemann_CM.sh`), plus aucune exception wiki. 24 liens
+      (`scripts/build_pdf_riemann_CM.sh`), plus aucune exception wiki. 26 liens
       testés individuellement (HTTP 200, ancres/`%PDF`/taille exacte confirmés) ✅
+- [x] **Tableau v1→v16 du site — ligne v6 ajoutée + correction v8** (09/08/2026) :
+      vérification des colonnes Algorithme clé/Gain/Temps/Ver. contre ce fichier —
+      v8 corrigé (« 116→80 bits » au lieu de « 64→80 », gain « ×1.06 vs v7 »
+      restauré) ; ligne `v6` manquante ajoutée (130 min, 0 manquant, commit
+      `b676e88` — voir table T=100k ci-dessous) car déjà référencée par la ligne
+      v7 (« ×4.2 vs v6 ») sans exister elle-même. Tableau du site : **15 lignes** ✅
 - [x] 2 doublons PDF orphelins (`docs/pdf/analyse_v6_v7.pdf`, `analyse_v8_v9.pdf`) —
       identiques (MD5) à des fichiers déjà corrects dans `pdf/optimisation/`,
       supprimés (doublon manqué au recensement initial du Chantier 1, 09/08/2026)
@@ -485,4 +491,4 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · **9 août 2026 — harmonisation des fichiers dupliqués (Formules_zeta §31, 3+2 orphelins supprimés dont 2 doublons docs/pdf/) + colonnes Formule principale/Analyse sur le site public (100% liens PDF, 0 exception après génération de analyse_problemes_v7_v8.pdf), règle permanente « fichiers dupliqués » ajoutée, 24 liens du tableau v1→v16 vérifiés un par un, 4 branches + wiki resynchronisées (4 cycles) et vérifiées en ligne** · STACK.md (hprzeta)*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · **9 août 2026 — harmonisation des fichiers dupliqués (Formules_zeta §31, 3+2 orphelins supprimés dont 2 doublons docs/pdf/) + colonnes Formule principale/Analyse sur le site public (100% liens PDF, 0 exception après génération de analyse_problemes_v7_v8.pdf), 2 erreurs factuelles corrigées sur v8 (116→80 bits, gain ×1.06), ligne v6 manquante ajoutée (tableau du site : 15 lignes), règle permanente « fichiers dupliqués » ajoutée, 26 liens du tableau v1→v16 vérifiés un par un, 4 branches + wiki resynchronisées (6 cycles) et vérifiées en ligne** · STACK.md (hprzeta)*
