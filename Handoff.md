@@ -2,30 +2,36 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **9 août 2026 (suite)** — **Harmonisation des fichiers dupliqués +
-> enrichissement du site public (liens explicatifs), colonne Analyse repassée
-> 100% PDF.** Recensement complet des fichiers en plusieurs copies
+> Mis à jour : **9 août 2026 (session complète)** — **Harmonisation des fichiers
+> dupliqués + enrichissement du site public (liens explicatifs), colonne Analyse
+> passée à 100% PDF SANS AUCUNE EXCEPTION, tous les liens du tableau v1→v16
+> vérifiés un par un.** Recensement complet des fichiers en plusieurs copies
 > (wiki/`docs`/`.claude/skills`/`skills_export`/racine) : fusion de `Formules_zeta.md`
 > (§31 v16 ajouté, manquant côté wiki), propagation des versions à jour partout,
 > suppression de 3 fichiers orphelins (`JOURNAL.md` racine — contenu unique fusionné
 > dans le wiki avant suppression —, `handoff/Handoff.md` hors-git, `docs/
-> phase-c-illinois-SKILL.md` mal placé). **Règle permanente ajoutée** (ce fichier +
-> `STACK.md`) : vérifier la synchro des copies avant de travailler dessus. **Site
-> public enrichi** : colonne « Formule principale » du tableau v1→v16 rendue cliquable
-> (14 liens vers les sections `Formules_zeta`/`Bibliotheques` du wiki, ancres vérifiées
-> en direct) + nouvelle colonne « Analyse » (10 liens vers les rapports
-> `analyse_problemes_vN_vN+1`). **2 liens morts détectés et corrigés** (v2→v3, v3→v4 —
-> pointaient vers des pages wiki jamais créées). **Changement de stratégie demandé par
-> hprzeta** : colonne Analyse repassée à 100% liens PDF (`pdf/optimisation/`, dépôt
-> public) plutôt que wiki, pour fiabilité — 9/10 liens migrés et testés (HTTP 200,
-> en-tête `%PDF`, taille en octets identique au fichier local) ; seule exception
-> documentée : `v7→v8` n'existe qu'en page wiki (aucun PDF nulle part), conservé en
-> lien wiki sur décision hprzeta. **4 branches + wiki synchronisées et vérifiées en
-> ligne (2 cycles complets)** : `Riemann_Lab_C` → `Riemann_Lab_IA` (ff) → `main`
-> (merge) → `Riemann_Lab_Test` (merge), toutes poussées sans conflit ; build GitHub
-> Pages confirmé et site re-fetché en direct après chaque cycle. Commits clés :
-> `d99d7a1`, `b336590`, `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6` (`Riemann_Lab_C`) ·
-> `fb18bcc`, `e7985fb` (wiki). Aucune action bloquante en cours — chantier clos.
+> phase-c-illinois-SKILL.md` mal placé) **+ 2 doublons PDF orphelins trouvés a
+> posteriori dans `docs/pdf/`** (octet pour octet identiques à des fichiers déjà
+> corrects dans `pdf/optimisation/`, supprimés). **Règle permanente ajoutée** (ce
+> fichier + `STACK.md`) : vérifier la synchro des copies avant de travailler dessus.
+> **Site public enrichi** : colonne « Formule principale » du tableau v1→v16 rendue
+> cliquable (14 liens vers les sections `Formules_zeta`/`Bibliotheques` du wiki) +
+> nouvelle colonne « Analyse » (10 liens vers les rapports `analyse_problemes_vN_
+> vN+1`). **3 liens morts détectés et corrigés** (v2→v3, v3→v4 — pages wiki jamais
+> créées ; puis colonne entière repassée en liens PDF sur décision hprzeta pour
+> fiabilité). **Dernière exception résorbée** : `analyse_problemes_v7_v8.pdf`
+> **généré** (conversion du rapport wiki via `scripts/build_pdf_riemann_CM.sh`,
+> LuaTeX, même moteur que les 9 autres) après correction d'un piège LaTeX (flèche
+> Unicode dans un `\lstinline`) — **colonne Analyse 100% PDF, 0 exception**.
+> **Vérification exhaustive finale** : les 24 liens du tableau (14 Formule principale
+> + 10 Analyse) testés individuellement — ancres wiki comparées aux `href="#..."`
+> réels de GitHub (pas juste "la page existe"), PDF vérifiés HTTP 200 + en-tête
+> `%PDF` + taille en octets exacte. **4 branches + wiki synchronisées et vérifiées en
+> ligne (3 cycles complets)**, toutes poussées sans conflit ; build GitHub Pages
+> confirmé et site re-fetché en direct après chaque cycle. Commits clés :
+> `d99d7a1`, `b336590`, `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`,
+> `9a66372` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32` (wiki).
+> Aucune action bloquante en cours — chantier définitivement clos.
 
 ---
 
@@ -96,6 +102,36 @@
   merge `main` (`ef488c9..a6984f2`) → merge `Riemann_Lab_Test` (`494bb3d..6c4809f`),
   aucun conflit. Build GitHub Pages suivi jusqu'à `status: built` (commit `c1519f6`)
   puis site re-fetché : 9 liens PDF confirmés présents, seul `v7→v8` reste en wiki.
+- **Vérification des liens depuis `Formules_zeta`/`Bibliotheques`** (demande hprzeta) :
+  les 16 ancres de la colonne Formule principale comparées directement aux
+  `href="#..."` réels générés par GitHub sur les deux pages (pas seulement "la page
+  existe"). Piège méthodologique repéré et évité : les vrais `id` HTML portent un
+  préfixe `user-content-` que GitHub résout côté client — chercher un `id` sans ce
+  préfixe donne un faux négatif. Les 16 ancres confirmées exactes.
+- **2 doublons orphelins trouvés dans `docs/pdf/`** (hprzeta a signalé une fausse
+  alerte de "PDF manquants" ; vérification MD5 a montré que `docs/pdf/analyse_v6_v7.
+  pdf` et `docs/pdf/analyse_v8_v9.pdf` étaient des copies octet pour octet
+  identiques à des fichiers déjà présents et déjà utilisés sous le bon nom dans
+  `pdf/optimisation/` — `v8→v9` n'avait jamais été cassé, et `v6→v7` n'a pas de
+  ligne dans le tableau). Doublon manqué au recensement initial du Chantier 1 —
+  supprimés (`docs/pdf/` maintenant vide et retiré). Commit `467508f`, 3ᵉ cycle de
+  sync 4 branches (`a6984f2..a2b68ea` main, `6c4809f..99100ab` Test).
+- **Génération de `analyse_problemes_v7_v8.pdf`** (demande explicite hprzeta —
+  convertir le wiki plutôt que garder l'exception) : `scripts/build_pdf_riemann_CM.
+  sh` (LuaTeX + Computer Modern, moteur identique aux 9 autres rapports, confirmé
+  via `pdfinfo Producer`). Piège rencontré : un caractère `→` dans un span de code
+  inline (`` `prec_fast=64 bits → 1 limbe` ``) faisait planter LuaLaTeX
+  (`\lstinline` ne gère pas les flèches Unicode en mode verbatim) — corrigé en `->`
+  uniquement dans une copie temporaire utilisée pour la conversion, source wiki
+  non modifiée. PDF placé dans `pdf/optimisation/` (pas `docs/`, cohérent avec les
+  9 autres), lien basculé du wiki vers ce PDF. **Colonne Analyse : 100% PDF, 0
+  exception restante.** Commit `9a66372`, 4ᵉ cycle de sync 4 branches
+  (`a2b68ea..5df1c27` main, `99100ab..d49fc89` Test).
+- **Vérification exhaustive finale** (demande hprzeta, ligne par ligne v1→v16) :
+  les 24 liens du tableau (14 Formule principale + 10 Analyse) testés
+  individuellement — ancres wiki vérifiées par comparaison exacte aux `href="#..."`
+  de GitHub, PDF vérifiés HTTP 200 + en-tête `%PDF` + taille en octets exacte.
+  Aucun lien mort restant.
 
 ### Prochaine action
 
