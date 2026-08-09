@@ -1640,4 +1640,17 @@ int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
 une erreur $\sim 1{,}75 \times 10^{-6}$ à $t \approx 65$ → score LMFDB 14/20.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · **4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15)** · ~1 630 lignes*
+
+## §31 — Z_arb à précision fixe (v16, 2026-08-08)
+
+Le seuil `SEUIL_1NEWTON` et la logique du §30 restent **inchangés** en v16 —
+seule l'évaluation de $Z_{\text{arb}}(t)$ dans la boucle Newton change : au lieu de
+`arb_fpwrap_cdouble_hardy_z` (qui escalade en interne 64→8192 bits jusqu'à certifier
+~1e-16), Phase 2 appelle désormais `acb_dirichlet_hardy_z` à précision **fixe 64 bits**,
+un seul calcul. Le biais $\delta \approx 0{,}305 \cdot t^{-5/4}$ (Phase 1, Z_rs) et
+l'erreur après Newton restent gouvernés par la même analyse — seule la précision
+*interne* de l'appel à $Z_{\text{arb}}$ change, pas la précision *cible* du résultat
+final (tol=1e-12 inchangée, validée LMFDB 20/20 à T=100k).
+
+---
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · **8 août 2026 (§31 Z_arb précision fixe v16)** · ~1 650 lignes*

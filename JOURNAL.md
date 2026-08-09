@@ -1066,6 +1066,76 @@ Run T=100 000 non lancé (session fermée). Prochain démarrage : reprendre depu
 
 ---
 
+## 2026-06-03 — 01h00→02h00 — Diagnostic pipeline v4.1 + 82 z/s validé
+
+### Objectif de la session
+Analyser pourquoi le « 41 z/s (×39) » du benchmark unitaire ne se transmettait pas
+au pipeline réel (T=1000 → 1.07 z/s). Instrumenter, mesurer, corriger.
+
+### Résultats mesurés
+
+| Étape | Vitesse | Note |
+|---|---|---|
+| v3 T=10000 (référence) | 1.02 z/s | pipeline séquentiel |
+| v4.1 runs initiaux T=1000 | 1.07 z/s | ×39 unitaire NON transmis |
+| v4.1 + Z_vect_correct + bracket | **82–84 z/s** | ✅ **×80 vs v3** |
+| v4.1 + workprec(50) | 82 z/s | neutre (voir ci-dessous) |
+
+### Instrumentation — `chrono_phases.py` (nouveau fichier)
+Profileur 4+1 phases (`detection` / `illinois_C` / `mpmath_petit_t` /
+`mpmath_fallback` / `turing`). Ajouté à `compute_zeros_v4_1.py` via 6 insertions
+chirurgicales (zéro logique de calcul modifiée). Compile OK.
+
+### Profil mesuré (T=1000, version finale)
+```
+phase            temps_cumul   appels   ms/appel   % mur×W
+mpmath_petit_t      11.27s      138      81.65     35.6%
+illinois_C           5.22s      511      10.21     16.5%
+turing               2.33s        1    2330.99      7.4%
+detection            0.09s        4      21.53      0.3%
+```
+→ Illinois_C réel = **10 ms/appel** (pas 24 ms supposés). Détection = négligeable.
+→ Goulot résiduel = `mpmath_petit_t` (138 zéros t<300, siegelz dps=35 interne).
+
+### Correctifs validés (Claude Code + hprzeta)
+1. `Z_batch` → `Z_vect_correct` : N(t) propre à chaque point (bug N_max fixe corrigé).
+2. `findroot(siegelz, t_mid)` → `findroot(siegelz, (a,b), solver="illinois")` : bracket
+   robuste, ne peut plus diverger.
+3. `workprec(50)` sur mpmath_petit_t : **gain marginal** (~12 %) car `siegelz` interne
+   force sa propre précision — le contexte `workprec` ne la contrôle pas.
+
+### Leçon clé — piège workprec mpmath
+`with _mp.workprec(50): _mp.findroot(_mp.siegelz, ...)` ne passe PAS dps=15 à siegelz.
+siegelz re-lit `mp.dps` global (35). Seule façon de forcer float64 : `_mp.fp.siegelz`.
+→ **Prochain levier : remplacer siegelz par fp.siegelz sur t<300** → ~2 ms/appel vs 82 ms.
+
+### Hypothèse réfutée
+Pas de « finition Newton dps=25 » dans `compute_zeros_v4_1.py` — hypothèse abandonnée
+après lecture du code. Bonne pratique : lire le code avant de supposer le goulot.
+
+### Git — nouvelle règle branche `session`
+`Handoff.md` versionné sur branche orpheline `session` (aucun ancêtre commun).
+Motif `**/Handoff.md` dans `.gitignore` de toutes les branches de code.
+Vérifié : `git ls-files | grep -ci handoff` → 0 sur code, 1 sur session.
+
+### Comportement Claude Code à retenir
+- Modifie les fichiers **sans demander** si aucune règle explicite ne l'en empêche.
+- Timeout agent = **5 min** → runs longs : `printf "T\nO\n" | python script.py | tee log`.
+- Lit le Handoff du **wiki** (pas la branche `session`) → contexte potentiellement périmé.
+- Rapport de vitesse sans run réel = **fabrication** (62.91 z/s annoncé mais timeout).
+
+### Commits de la session
+- `Riemann_Lab_C` : `compute_zeros_v4_1.py` instrumenté + `chrono_phases.py` +
+  `patch_workprec.py` → 82 z/s validé, Turing COMPLET, LMFDB 19/20.
+- `session` : `Handoff.md` mis à jour (branche orpheline).
+- 4 branches de code : `**/Handoff.md` hors suivi Git.
+
+### Prochaine action
+Remplacer `_mp.siegelz` par `_mp.fp.siegelz` (float64 natif) sur le segment t<300
+→ 81 ms → ~2 ms/appel → pipeline estimé ~200+ z/s → run T=10000 en ~1 min.
+
+---
+
 ## 2026-06-02 — 17h00 — Vérif A (T=300) + run T=1000 validés — commit `893f3b4`
 
 **Résultat :** v4.1 validée sur deux runs successifs. Turing COMPLET sur les deux,

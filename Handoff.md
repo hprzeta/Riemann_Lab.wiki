@@ -370,6 +370,21 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 - `plt.savefig()` + `plt.close()` — jamais `plt.show()` en production
 - PDF rapports → `pdf/optimisation/` sur Riemann_Lab_IA UNIQUEMENT
 - SVG → `docs/images/` UNIQUEMENT ; jamais dans `scripts/` ni `docs/` racine
+- **Fichiers dupliqués (wiki / `pdf/cours` / `.claude/skills`) : vérifier la synchronisation
+  AVANT de travailler dessus.** Voir règle détaillée ci-dessous.
+
+### 🔁 Règle permanente — fichiers en plusieurs copies
+
+> À chaque session, si un fichier existe en plusieurs copies dans le projet (wiki,
+> `pdf/cours`, `.claude/skills`, `docs/`, `skills_export/`, racine repo…), **vérifier
+> que toutes les copies sont synchronisées sur la version la plus récente avant de
+> travailler dessus.** Ne jamais laisser une divergence de version entre copies d'un
+> même fichier. Comparer par date de dernier commit git (`git log -1 --format=%ai --
+> <fichier>` sur le dépôt concerné — le wiki est un dépôt séparé), pas par mtime disque.
+> En cas de contenu réellement divergent (pas juste un arrêt dans le temps), fusionner
+> plutôt qu'écraser. Cas traité en détail : session 09/08/2026, chantier « harmonisation
+> des doublons » (`Formules_zeta.md`, `Bibliotheques.md`, `Bonnes-Pratiques-Claude-Code.md`,
+> `Guide-Git-GitHub.md`, `JOURNAL.md` racine supprimé après fusion dans le wiki).
 
 ---
 

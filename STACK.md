@@ -26,6 +26,13 @@
 1. **Numérique** — calculer les 10 000 premiers zéros non-triviaux de ζ(s) sur Re(s)=½ ✅ (10 142).
 2. **Recherche** — agent IA autonome de recherche mathématique collaborant avec des IA universitaires.
 
+> 🔁 **Règle permanente — fichiers dupliqués.** Certains fichiers de référence existent
+> en plusieurs copies dans le projet (wiki, `pdf/cours`, `.claude/skills/riemann-lab/references`,
+> `docs/`, `skills_export/`, racine repo). À chaque session, avant de travailler sur l'un
+> d'eux, vérifier que toutes les copies sont synchronisées sur la version la plus récente
+> (comparer par date de dernier commit git, pas par mtime disque — le wiki est un dépôt
+> séparé). Ne jamais laisser deux copies diverger. Détail → `Handoff.md` § Contraintes actives.
+
 ---
 
 ## 🌿 Branches Git
