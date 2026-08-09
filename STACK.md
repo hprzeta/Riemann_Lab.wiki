@@ -273,7 +273,12 @@ npx flowise start   # http://localhost:3000
 - [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20k** — gain ×1.93 vs v13 · T=100k 4.4 min · **Condition Obj2 atteinte ✅** · commit `adf5d2a`
 - [x] **v16 — Z_arb à précision fixe (acb_dirichlet_hardy_z, 64 bits)** — gain ×2.75 vs v15 · T=100k **1.6 min** · LMFDB 20/20 · Turing COMPLET · commit `00abe5c` (08/08/2026)
 - [ ] Wiki — Partie 2 (Z(t), zéros non-triviaux).
-- [ ] Rapport `analyse_problemes_v13_v15.md` + PDF dans `pdf/optimisation/`
+- [x] Rapport `analyse_problemes_v13_v15.md` + PDF dans `pdf/optimisation/` — confirmés existants (vérifié 09/08/2026, réutilisés dans la colonne Analyse du site)
+- [x] **Site public — colonnes « Formule principale » et « Analyse »** sur le tableau
+      v1→v16 (09/08/2026) : 14 liens vers sections `Formules_zeta`/`Bibliotheques`
+      (ancres vérifiées en direct) + 10 liens vers les rapports `analyse_problemes_vN_
+      vN+1`, tous en PDF public (`pdf/optimisation/`) sauf `v7→v8` (page wiki, aucun
+      PDF existant) ✅
 
 ### Phase C — accélération Illinois
 - [x] Appliquer + valider Option B (`illinois_refine` fa/fb depuis Python) — T=10 000 ✅
@@ -294,7 +299,9 @@ npx flowise start   # http://localhost:3000
     Turing COMPLET + LMFDB 20/20 aux deux échelles
   - **T=100k : 4.4 → 1.6 min (×2.75)** · **T=10000 : 20.2 → 10.2s (×1.98)**
 - [ ] **v17 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
-- [ ] Rapport `analyse_problemes_v13_v15.md` + PDF · investigation 96 manquants T=5M au prochain run v16
+- [x] Rapport `analyse_problemes_v13_v15.md` + PDF — confirmés existants (09/08/2026)
+- [ ] Investigation 96 manquants T=5M au prochain run v16 (partie du point ci-dessus
+      encore ouverte)
 - [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
 ### Objectif 2 — agent IA autonome (**DÉMARRAGE — condition Obj1 atteinte le 04/07/2026**)
@@ -473,4 +480,4 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · STACK.md (hprzeta)*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · **9 août 2026 — harmonisation des fichiers dupliqués (Formules_zeta §31, 3 orphelins supprimés) + colonnes Formule principale/Analyse sur le site public (100% liens PDF sauf v7→v8), règle permanente « fichiers dupliqués » ajoutée, 4 branches + wiki resynchronisées (2 cycles) et vérifiées en ligne** · STACK.md (hprzeta)*
