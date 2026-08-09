@@ -2,25 +2,30 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **9 août 2026** — **Harmonisation des fichiers dupliqués + enrichissement
-> du site public (liens explicatifs).** Recensement complet des fichiers en plusieurs
-> copies (wiki/`docs`/`.claude/skills`/`skills_export`/racine) : fusion de
-> `Formules_zeta.md` (§31 v16 ajouté, manquant côté wiki), propagation des versions à
-> jour partout, suppression de 3 fichiers orphelins (`JOURNAL.md` racine — contenu
-> unique fusionné dans le wiki avant suppression —, `handoff/Handoff.md` hors-git,
-> `docs/phase-c-illinois-SKILL.md` mal placé). **Règle permanente ajoutée** (ce fichier
-> + `STACK.md`) : vérifier la synchro des copies avant de travailler dessus. **Site
+> Mis à jour : **9 août 2026 (suite)** — **Harmonisation des fichiers dupliqués +
+> enrichissement du site public (liens explicatifs), colonne Analyse repassée
+> 100% PDF.** Recensement complet des fichiers en plusieurs copies
+> (wiki/`docs`/`.claude/skills`/`skills_export`/racine) : fusion de `Formules_zeta.md`
+> (§31 v16 ajouté, manquant côté wiki), propagation des versions à jour partout,
+> suppression de 3 fichiers orphelins (`JOURNAL.md` racine — contenu unique fusionné
+> dans le wiki avant suppression —, `handoff/Handoff.md` hors-git, `docs/
+> phase-c-illinois-SKILL.md` mal placé). **Règle permanente ajoutée** (ce fichier +
+> `STACK.md`) : vérifier la synchro des copies avant de travailler dessus. **Site
 > public enrichi** : colonne « Formule principale » du tableau v1→v16 rendue cliquable
 > (14 liens vers les sections `Formules_zeta`/`Bibliotheques` du wiki, ancres vérifiées
 > en direct) + nouvelle colonne « Analyse » (10 liens vers les rapports
 > `analyse_problemes_vN_vN+1`). **2 liens morts détectés et corrigés** (v2→v3, v3→v4 —
-> pointaient vers des pages wiki jamais créées, remplacés par des liens directs vers
-> les PDF sur GitHub, testés HTTP 200). **4 branches + wiki synchronisées et vérifiées
-> en ligne** : `Riemann_Lab_C` → `Riemann_Lab_IA` (ff) → `main` (merge) →
-> `Riemann_Lab_Test` (merge), toutes poussées sans conflit ; build GitHub Pages
-> confirmé (commit `e1ffb58`, site vérifié en direct). Commits clés : `d99d7a1`,
-> `b336590`, `16b08d1`, `e981a60`, `e1ffb58` (`Riemann_Lab_C`) · `fb18bcc` (wiki).
-> Aucune action bloquante en cours — chantier clos.
+> pointaient vers des pages wiki jamais créées). **Changement de stratégie demandé par
+> hprzeta** : colonne Analyse repassée à 100% liens PDF (`pdf/optimisation/`, dépôt
+> public) plutôt que wiki, pour fiabilité — 9/10 liens migrés et testés (HTTP 200,
+> en-tête `%PDF`, taille en octets identique au fichier local) ; seule exception
+> documentée : `v7→v8` n'existe qu'en page wiki (aucun PDF nulle part), conservé en
+> lien wiki sur décision hprzeta. **4 branches + wiki synchronisées et vérifiées en
+> ligne (2 cycles complets)** : `Riemann_Lab_C` → `Riemann_Lab_IA` (ff) → `main`
+> (merge) → `Riemann_Lab_Test` (merge), toutes poussées sans conflit ; build GitHub
+> Pages confirmé et site re-fetché en direct après chaque cycle. Commits clés :
+> `d99d7a1`, `b336590`, `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6` (`Riemann_Lab_C`) ·
+> `fb18bcc`, `e7985fb` (wiki). Aucune action bloquante en cours — chantier clos.
 
 ---
 
@@ -66,7 +71,7 @@
   délibérément inexistante. Remplacés par des liens directs vers les PDF sur GitHub
   (dépôt public, `blob/main/pdf/optimisation/...`, testés HTTP 200). Les 8 autres
   liens de la colonne Analyse ont été testés un par un et confirmés valides.
-- **Synchronisation des 4 branches + wiki, vérifiée en ligne** :
+- **Synchronisation des 4 branches + wiki, vérifiée en ligne (1er cycle)** :
   `Riemann_Lab_C` (`d99d7a1`→`e1ffb58`, 5 commits) poussé, puis fast-forward vers
   `Riemann_Lab_IA` (`591033d..e1ffb58`), merge propre vers `main` (`14fb00a..ef488c9`),
   merge propre vers `Riemann_Lab_Test` (`9ad2982..494bb3d`) — aucun conflit sur les 3
@@ -74,6 +79,23 @@
   jusqu'à `status: built` puis site public re-fetché en direct pour confirmer la
   présence réelle de la colonne Analyse (14 `formula-link` + 10 `analyse-link`
   comptés dans le HTML servi).
+- **Changement de stratégie « colonne Analyse » demandé par hprzeta** (même session,
+  après retour terrain sur le lien mort v2→v3) : uniquement des liens PDF, plus de
+  liens wiki, pour fiabilité — un lien wiki peut sembler exister alors que GitHub
+  redirige silencieusement vers Home. Vérification préalable : les PDF ne sont
+  accessibles publiquement que via le dépôt GitHub public (`pdf/optimisation/`,
+  poussé sur les 4 branches) — pas de lien Proton Drive public (Proton Drive = backup
+  privé `rclone` uniquement), pas de copie systématique dans `docs/`. 9 des 10 rapports
+  liés existent en PDF → migrés vers `github.com/.../blob/main/pdf/optimisation/
+  NOM.pdf`, chacun testé individuellement (HTTP 200, en-tête `%PDF`, taille en octets
+  identique au fichier local). **Exception : `v7→v8` n'existe qu'en page wiki**
+  (jamais généré en PDF) — flaggé avant d'agir, hprzeta a tranché : garder le lien
+  wiki pour ce seul cas plutôt que supprimer l'info ou en générer un artificiellement.
+- **Synchronisation des 4 branches + wiki, vérifiée en ligne (2ᵉ cycle)** :
+  `Riemann_Lab_C` (`c1519f6`) → fast-forward `Riemann_Lab_IA` (`e1ffb58..c1519f6`) →
+  merge `main` (`ef488c9..a6984f2`) → merge `Riemann_Lab_Test` (`494bb3d..6c4809f`),
+  aucun conflit. Build GitHub Pages suivi jusqu'à `status: built` (commit `c1519f6`)
+  puis site re-fetché : 9 liens PDF confirmés présents, seul `v7→v8` reste en wiki.
 
 ### Prochaine action
 
