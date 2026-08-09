@@ -2,23 +2,89 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **8 août 2026 (nuit)** — **v16 EN PRODUCTION, DOCUMENTATION PUBLIQUE
-> ENTIÈREMENT PUBLIÉE.** `illinois_arb.c` utilise `acb_dirichlet_hardy_z` à précision
-> fixe 64 bits (remplace `arb_fpwrap`), revalidé T=100000 : Turing COMPLET, LMFDB
-> 20/20, **gain ×2,75** (4,4 min → 1,6 min) — Objectif 2 largement dépassé, commit
-> `00abe5c`. **Site public** (`docs/index.html`, `Riemann_Lab_IA`) mis à jour avec les
-> chiffres v16 sur tous les tableaux/cartes. **Rapport de synthèse v1→v16** rédigé
-> (`.md` + PDF, 8 pages) et **poussé sur Proton Drive**. Guides wiki enrichis
-> (`Guide-Linux-Commandes.md` §21-22 perf/FLINT, `Bibliotheques.md` §18,
-> `Bonnes-Pratiques-Claude-Code.md` § workflow validation production). **4 branches
-> synchronisées à deux reprises** (intégration v16 puis publication site/doc) —
-> `main`/`Riemann_Lab_IA`/`Riemann_Lab_Test`/`Riemann_Lab_C` toutes à jour, merges
-> propres sans conflit. Piste multi-IA abandonnée (coût API). Chantier T=5M v15
-> (06/08) toujours en attente de décision (accéléré par v16 si repris).
+> Mis à jour : **9 août 2026** — **Harmonisation des fichiers dupliqués + enrichissement
+> du site public (liens explicatifs).** Recensement complet des fichiers en plusieurs
+> copies (wiki/`docs`/`.claude/skills`/`skills_export`/racine) : fusion de
+> `Formules_zeta.md` (§31 v16 ajouté, manquant côté wiki), propagation des versions à
+> jour partout, suppression de 3 fichiers orphelins (`JOURNAL.md` racine — contenu
+> unique fusionné dans le wiki avant suppression —, `handoff/Handoff.md` hors-git,
+> `docs/phase-c-illinois-SKILL.md` mal placé). **Règle permanente ajoutée** (ce fichier
+> + `STACK.md`) : vérifier la synchro des copies avant de travailler dessus. **Site
+> public enrichi** : colonne « Formule principale » du tableau v1→v16 rendue cliquable
+> (14 liens vers les sections `Formules_zeta`/`Bibliotheques` du wiki, ancres vérifiées
+> en direct) + nouvelle colonne « Analyse » (10 liens vers les rapports
+> `analyse_problemes_vN_vN+1`). **2 liens morts détectés et corrigés** (v2→v3, v3→v4 —
+> pointaient vers des pages wiki jamais créées, remplacés par des liens directs vers
+> les PDF sur GitHub, testés HTTP 200). **4 branches + wiki synchronisées et vérifiées
+> en ligne** : `Riemann_Lab_C` → `Riemann_Lab_IA` (ff) → `main` (merge) →
+> `Riemann_Lab_Test` (merge), toutes poussées sans conflit ; build GitHub Pages
+> confirmé (commit `e1ffb58`, site vérifié en direct). Commits clés : `d99d7a1`,
+> `b336590`, `16b08d1`, `e981a60`, `e1ffb58` (`Riemann_Lab_C`) · `fb18bcc` (wiki).
+> Aucune action bloquante en cours — chantier clos.
 
 ---
 
-## 📍 REPRENDRE ICI — v16 intégrée en production (Z_arb précision fixe) + abandon multi-IA (08/08/2026)
+## 📍 REPRENDRE ICI — Harmonisation doublons + liens explicatifs site v1→v16 (09/08/2026)
+
+### Ce qui a été fait
+
+- **Recensement des fichiers dupliqués** dans tout le projet (pas seulement
+  `Formules_zeta.md`/`Bibliotheques.md`) : wiki, `docs/`, `.claude/skills/riemann-lab/
+  references/`, `skills_export/`, `pdf/optimisation/`, racine repo. 12 groupes de
+  doublons identifiés, dont 3 orphelins (à supprimer) et 2 brouillons distincts
+  (renommés plutôt que fusionnés à tort).
+- **Fusion `Formules_zeta.md`** : le wiki avait l'historique complet §18→§30 mais pas
+  la section v16 ; ajout du §31 (`acb_dirichlet_hardy_z` précision fixe), puis
+  propagation de la version fusionnée vers `docs/`, `.claude/skills/`, `skills_export/`.
+  `Bibliotheques.md` était déjà à jour côté wiki (§18 v16 présent) → simple propagation.
+- **Suppressions** (après vérification qu'aucun contenu unique n'était perdu) :
+  `JOURNAL.md` racine (la seule section absente du wiki — diagnostic pipeline v4.1
+  du 03/06 — a été réintégrée dans `Riemann_Lab.wiki/JOURNAL.md` avant suppression,
+  conformément à la règle CLAUDE.md « JOURNAL.md vit uniquement dans le wiki ») ;
+  `handoff/Handoff.md` (orphelin hors-git, périmé depuis le 13/06, le canonique est
+  `~/riemann_handoff/Handoff.md`) ; `docs/phase-c-illinois-SKILL.md` (skill mal placé
+  dans le dossier du site public, périmé).
+- **Règle permanente « fichiers dupliqués »** ajoutée dans ce fichier (§ Contraintes
+  actives, ci-dessous) et dans `STACK.md` (§ Contexte général).
+- **Site public (`docs/index.html`)** — tableau de progression v1→v16 :
+  - Colonne **« Formule principale »** : chaque terme clé (Z(t), Illinois bracket,
+    N(T), `arb_fpwrap`, cache RS, `SEUIL_1NEWTON`, `acb_dirichlet_hardy_z`, etc.) est
+    désormais un lien discret (`.formula-link`, soulignement pointillé) vers la
+    section pertinente de `Formules_zeta.md` ou `Bibliotheques.md` sur le wiki public
+    — 14 liens, ancres vérifiées une par une en direct (pas devinées).
+  - Nouvelle colonne **« Analyse »** : lien vers le rapport `analyse_problemes_vN_
+    vN+1` correspondant à la transition depuis chaque version, quand il existe
+    (10 liens) ; « — » sinon, pas de lien mort inventé (v1→v2, v12→v13, v14→v15,
+    v15→v16 sans rapport dédié). `v13` pointe vers `analyse_problemes_v13_v15`
+    (couvre aussi v14). `v16` pointe vers le rapport de synthèse global `v1_v16`.
+- **Bug détecté par hprzeta puis corrigé** : les liens v2→v3 et v3→v4 pointaient vers
+  des pages wiki (`analyse_problemes_v2_v3_phase0`, `analyse_problemes_v3_v4`) qui
+  n'ont **jamais existé sur le wiki** (uniquement en PDF dans `pdf/optimisation/`,
+  confirmé via `git ls-tree origin/master`). GitHub redirige silencieusement une page
+  wiki inexistante vers la page Home (HTTP 200, pas d'erreur visible) — piège détecté
+  en comparant le `<title>` de chaque page testée à celui d'une page témoin
+  délibérément inexistante. Remplacés par des liens directs vers les PDF sur GitHub
+  (dépôt public, `blob/main/pdf/optimisation/...`, testés HTTP 200). Les 8 autres
+  liens de la colonne Analyse ont été testés un par un et confirmés valides.
+- **Synchronisation des 4 branches + wiki, vérifiée en ligne** :
+  `Riemann_Lab_C` (`d99d7a1`→`e1ffb58`, 5 commits) poussé, puis fast-forward vers
+  `Riemann_Lab_IA` (`591033d..e1ffb58`), merge propre vers `main` (`14fb00a..ef488c9`),
+  merge propre vers `Riemann_Lab_Test` (`9ad2982..494bb3d`) — aucun conflit sur les 3
+  merges. Wiki poussé séparément (`fb18bcc`, `master`). Build GitHub Pages suivi
+  jusqu'à `status: built` puis site public re-fetché en direct pour confirmer la
+  présence réelle de la colonne Analyse (14 `formula-link` + 10 `analyse-link`
+  comptés dans le HTML servi).
+
+### Prochaine action
+
+Aucune sur ce chantier — clos, code ET site public à jour et vérifiés en ligne.
+Reprises possibles : décision T=5M v15 (toujours ouverte, voir chantier ci-dessous,
+accélérée par v16 si repris), ou `v17 — Odlyzko-Schönhage` (piste long terme, non
+commencée, voir `STACK.md`).
+
+---
+
+## ✅ v16 intégrée en production (Z_arb précision fixe) + abandon multi-IA (08/08/2026)
 
 ### Ce qui a été fait
 
