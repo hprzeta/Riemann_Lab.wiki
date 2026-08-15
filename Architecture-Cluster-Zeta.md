@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses zeta_monitor.py §17)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses PC1/PC3 zeta_monitor.py §17)
 
 # 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
@@ -670,10 +670,10 @@ Le dict `MACHINES` de `scripts/zeta_monitor.py` fixe, par machine, la couleur du
 
 | Machine | Couleur curses |
 |---|---|
-| PC1 `zeta-lab` | cyan |
+| PC1 `zeta-lab` | magenta |
 | PC2 `zeta-calc-second` | jaune (inchangé) |
-| PC3 `zeta-backup` | bleu |
-| PC4 `zeta-secure` | vert |
+| PC3 `zeta-backup` | cyan |
+| PC4 `zeta-secure` | vert (inchangé) |
 
 ### zeta_tmux.sh — session cluster 4 panneaux
 
@@ -715,6 +715,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses zeta_monitor.py §17)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses PC1/PC3 zeta_monitor.py §17)
 
 *Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-15 · ~720 lignes*
