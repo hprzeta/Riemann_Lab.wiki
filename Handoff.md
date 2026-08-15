@@ -2,7 +2,22 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **9 août 2026 (session complète, clôturée)** — **Harmonisation des
+> Mis à jour : **16 août 2026 (session courte, clôturée)** — **Fusion dans
+> `Guide-Linux-Commandes.md` des commandes de la session d'administration à distance
+> du 15/08/2026** (`~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md` :
+> SSH+doas non-interactif, syspatch/pkg_add OpenBSD, apt PC2/PC3, vérification des
+> users du cluster, désactivation auto-login, prompt ksh PS1, aide-mémoire vi, arrêt
+> de process par tty, extinction/reboot OpenBSD, navigation consoles virtuelles).
+> Contenu intégré **sans duplication** dans les sections existantes (§4 SSH — piège
+> TTY doas/sudo ; §6 OpenBSD — Patches/Paquets enrichis + 4 nouvelles sous-sections
+> prompt ksh/tty/extinction/consoles) et **3 nouvelles sections créées** (§23 apt
+> PC2/PC3, §24 users cluster + auto-login, §25 vi) ; 3 lignes ajoutées au tableau
+> « Leçons importantes apprises ». Diff vérifié avant commit (244 insertions, aucune
+> suppression). En-tête/pied de page du guide resynchronisés (1316 lignes exactes).
+> Commit `166b7ba` (wiki/master) poussé sur `origin/master`. Fichier temporaire
+> supprimé après confirmation de la fusion.
+>
+> Session précédente (9 août 2026, clôturée) — **Harmonisation des
 > fichiers dupliqués + enrichissement du site public (liens explicatifs), colonne
 > Analyse passée à 100% PDF SANS AUCUNE EXCEPTION, tous les liens du tableau v1→v16
 > vérifiés un par un, 2 erreurs factuelles corrigées (v8), ligne v6 manquante
@@ -42,7 +57,53 @@
 
 ---
 
-## 📍 REPRENDRE ICI — Harmonisation doublons + liens explicatifs site v1→v16 (09/08/2026)
+## 📍 REPRENDRE ICI — Fusion Guide-Linux-Commandes.md (15-16/08/2026)
+
+### Ce qui a été fait
+
+- Lu `~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md` (10 sous-thèmes
+  issus d'une session d'administration à distance du 15/08/2026 : SSH+doas piège
+  TTY, OpenBSD syspatch/pkg_add, apt PC2/PC3, users cluster vs `hprzeta`,
+  désactivation auto-login, prompt ksh PS1, aide-mémoire vi, `pkill -t` par
+  console, `shutdown -p`/`reboot` OpenBSD, consoles virtuelles) et le
+  `Guide-Linux-Commandes.md` actuel du wiki.
+- **Fusionné sans duplication** dans les sections existantes appropriées :
+  - §4 SSH : nouvelle sous-section « SSH à distance avec doas/sudo — piège du
+    TTY » (`ssh -t` obligatoire, piège `ssh doas host "..."` interprété comme
+    hostname).
+  - §6 OpenBSD : enrichi « Droits et sudo » (renvoi croisé vers §4), « Patches de
+    sécurité » (`syspatch -l` historique, distinction avec `-c`), « Paquets »
+    (`pkg_add -u -n` dry-run, `pkg_add -u`) ; **4 nouvelles sous-sections**
+    ajoutées en fin de §6 : Prompt ksh (`PS1`, piège apostrophe AZERTY), Arrêter
+    un process lié à une console (`pkill -t ttyC0`), Extinction/redémarrage
+    propre (piège pile CMOS morte PC3/PC4), Consoles virtuelles.
+  - Tableau « Leçons importantes apprises » : 3 nouvelles lignes (doas/hostname,
+    apostrophe AZERTY, CMOS morte).
+- **3 nouvelles sections numérotées créées** en fin de guide : §23 (apt — mise à
+  jour à distance PC2/PC3), §24 (Cluster — users locaux vs `hprzeta`,
+  désactivation auto-login), §25 (vi — aide-mémoire minimal).
+- Aucun contenu existant supprimé, format du guide conservé (blocs bash,
+  tableaux, notes ⚠️/💡).
+- En-tête et pied de page du guide resynchronisés : MAJ 2026-08-15, **1316
+  lignes** (recompté via `wc -l` après fusion).
+- Diff vérifié avant commit (`git diff --stat` → 244 insertions, 2 lignes
+  modifiées, 0 suppression).
+- Commit `166b7ba` (« docs(guide-linux): fusion commandes session 15/08 »),
+  poussé sur `origin/master` (dépôt wiki, pas le dépôt de code).
+- Fichier temporaire `~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md`
+  supprimé après confirmation de la fusion.
+
+### Prochaine action
+
+Aucune sur ce chantier — clos. Reprises possibles (inchangées depuis la session
+précédente) : décision sur la suite du run T=5M v15 (voir chantier
+« Run T=5M v15 arrêté » ci-dessous), `v17 — Odlyzko-Schönhage` (piste long terme,
+non commencée, voir `STACK.md`), ou Anthropic Skilljar (Claude Code 101 → MCP
+intro/avancé → Subagents → Agent Skills, pas commencé).
+
+---
+
+## ✅ Harmonisation doublons + liens explicatifs site v1→v16 (09/08/2026)
 
 ### Ce qui a été fait
 
@@ -572,4 +633,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **8 août 2026 (nuit)** · v16 en production + documentation publique entièrement publiée (site, guides, rapport v1→v16 PDF sur Proton Drive) · commits `00abe5c`/`591033d`/`2bc997c` · T=5M v15 toujours en attente de décision · ~315 lignes*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · 636 lignes*
