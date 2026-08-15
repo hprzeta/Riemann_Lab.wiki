@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-06
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-16
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,71 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-08-16 — Fusion Guide-Linux-Commandes.md (commandes session admin distante du 15/08) — commit `166b7ba`
+
+**Contexte :** un fichier `~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md`
+contenait 10 sous-thèmes de commandes découvertes lors d'une session d'administration
+à distance du cluster le 15/08/2026 (SSH+doas vers PC4 `zeta-secure`, mise à jour
+OpenBSD, mise à jour Debian/Ubuntu PC2/PC3, gestion des users, arrêt/démarrage de
+PC4). Demande hprzeta : fusionner ce contenu dans `Guide-Linux-Commandes.md` (guide
+vivant du wiki) sans dupliquer les sections existantes.
+
+### Fusion réalisée
+
+- **§4 SSH** — nouvelle sous-section « SSH à distance avec doas/sudo — piège du
+  TTY » : `doas`/`sudo` en mode interactif nécessitent un pseudo-terminal ; sur une
+  commande SSH non-interactive, `ssh -t <host> "doas <commande>"` est obligatoire
+  (sinon `doas: a tty is required`). Piège de syntaxe documenté :
+  `ssh doas host "..."` est interprété par SSH comme un hostname `doas`, pas comme
+  une commande — `doas` doit toujours être à l'intérieur des guillemets.
+- **§6 OpenBSD** — sous-sections existantes enrichies :
+  - « Droits et sudo » : renvoi croisé vers §4 pour le piège TTY.
+  - « Patches de sécurité » : ajout de `syspatch -l` (historique des patches déjà
+    installés) avec distinction claire face à `syspatch -c` (ce qui reste à
+    appliquer — vide = système à jour).
+  - « Paquets » : ajout de `pkg_add -u -n` (simulation de mise à jour globale,
+    dry-run) et `pkg_add -u` (application).
+  - **4 nouvelles sous-sections** ajoutées en fin de §6 : *Prompt ksh —
+    personnalisation PS1* (syntaxe `$(commande)` propre à ksh, piège clavier
+    AZERTY — la touche 7 produit `è` au lieu de l'apostrophe `'` nécessaire au
+    shell, provoquant `no closing quote`) ; *Arrêter un process lié à une
+    console* (`doas pkill -t ttyC0`, nettoyage d'une ligne ajoutée dans
+    `/etc/rc.local`) ; *Extinction / redémarrage propre* (`doas shutdown -p
+    now`/`+2`, `doas reboot`) ; *Consoles virtuelles* (`Ctrl+Alt+F1/F2/F3`).
+- **Tableau « Leçons importantes apprises »** : 3 nouvelles lignes (piège
+  `ssh doas host`, apostrophe AZERTY dans `PS1` ksh, pile CMOS morte).
+- **3 nouvelles sections numérotées créées** en fin de guide (pas de section
+  correspondante existante) :
+  - **§23 — apt : mise à jour système à distance (PC2/PC3)** : `apt update &&
+    apt list --upgradable` puis `apt upgrade -y` via `ssh -t`. Note : PC3
+    (Ubuntu 14.04, Python 3.5.2 — cf. §15) déjà à jour lors du test du 15/08,
+    aucun risque pour le fix f-string de `zeta_monitor.py`.
+  - **§24 — Cluster : users locaux vs `hprzeta`, désactivation auto-login** :
+    boucle `for h in ... ; do ssh $h whoami; done` pour vérifier le user de
+    connexion sur les 4 machines ; rappel des users locaux d'origine par
+    machine (`emmabuntus` PC2, `pjexosql` PC3, aucun identifié sur PC4) —
+    `hprzeta` doit rester identique partout (dépendance de tout le tooling
+    cluster) ; procédure de désactivation de l'auto-login GDM3/LightDM sur PC2.
+  - **§25 — vi : aide-mémoire minimal** (`G`, `o`, `dd`, `:wq`, `:q!`).
+- Aucun contenu existant supprimé ; format du guide conservé (blocs bash,
+  tableaux, notes ⚠️/💡).
+
+### Vérification et publication
+
+- Diff vérifié avant commit (`git diff --stat` → 244 insertions, 2 lignes
+  modifiées, 0 suppression).
+- En-tête et pied de page du guide resynchronisés : MAJ 2026-08-15, **1316
+  lignes** (recompté via `wc -l` après fusion, guide passé de 1074 à 1316
+  lignes).
+- Commit `166b7ba` (« docs(guide-linux): fusion commandes session 15/08 »),
+  poussé sur `origin/master` (dépôt wiki séparé).
+- Fichier temporaire `~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md`
+  supprimé après confirmation de la fusion.
+- `Handoff.md` mis à jour dans la foulée (commit `136bb4b`) : nouveau pointeur
+  `📍 REPRENDRE ICI`, ancien chantier du 09/08 rétrogradé en `✅` clos.
+
 ---
 
 ## 2026-08-06 (nuit) — Run T=5M v15 arrêté manuellement (PC2 jamais abouti, 23h20 sans progression) + multi_ia_query.py créé
