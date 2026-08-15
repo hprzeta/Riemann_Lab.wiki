@@ -1,5 +1,5 @@
 > **Fichier :** Diagnostic-WireGuard-Hotspot.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-05
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16
 
 # Diagnostic — Blocage WireGuard sur hotspot mobile ✅ RÉSOLU
 
@@ -142,6 +142,12 @@ cluster LAN (PC2/PC3) fonctionne en déplacement via l'endpoint IPv6. Endpoint
 en IPv4 par ce forfait mobile reste, lui, non résolu (contournement : endpoint IPv6
 à chaque déplacement avec ce forfait précis).
 
+## 10. Note (16/08/2026) — captures d'écran retrouvées et archivées
+
+Les captures d'écran liées au diagnostic WireGuard/zeta-vpn, initialement portées
+disparues, ont été retrouvées et archivées dans
+`~/projet_zeta/docs/archive/wireguard_screenshots/` (local uniquement, hors dépôt Git).
+
 ## Voir aussi
 
 - [[JOURNAL]] — historique daté, append-only
@@ -149,4 +155,4 @@ en IPv4 par ce forfait mobile reste, lui, non résolu (contournement : endpoint 
 - [[Guide-Linux-Commandes]] — §18, commandes réseau
 
 ---
-*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 152 lignes*
+*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 158 lignes*
