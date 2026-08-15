@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses zeta_monitor.py §17)
 
 # 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
@@ -660,6 +660,21 @@ if len(p) >= 5 and p[0] == 'CPU:':
     cpu  = 100.0 - idle
 ```
 
+### Couleurs curses du dashboard (labels machine)
+
+> ⚠️ Système **distinct** des « Couleurs tmux par machine » ci-dessus (celles-là
+> colorent le fond des panneaux `zeta_tmux.sh`, pas les labels du dashboard curses).
+
+Le dict `MACHINES` de `scripts/zeta_monitor.py` fixe, par machine, la couleur du texte
+`curses` utilisée pour le label (`PC1 · zeta-lab`, etc.) affiché dans le TUI :
+
+| Machine | Couleur curses |
+|---|---|
+| PC1 `zeta-lab` | cyan |
+| PC2 `zeta-calc-second` | jaune (inchangé) |
+| PC3 `zeta-backup` | bleu |
+| PC4 `zeta-secure` | vert |
+
 ### zeta_tmux.sh — session cluster 4 panneaux
 
 Script `scripts/zeta_tmux.sh` — crée (ou reprend) la session tmux `zeta-cluster` :
@@ -700,6 +715,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-04 (correction IP PC2 .94 → .52)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses zeta_monitor.py §17)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-07-04 · ~705 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-15 · ~720 lignes*
