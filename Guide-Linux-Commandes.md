@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-08 (§21 perf record/report, §22 compilation FLINT depuis les sources)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (§23 apt à distance PC2/PC3, §24 users cluster + auto-login, §25 vi ; enrichissements SSH/doas §4 et OpenBSD §6)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -130,6 +130,30 @@ scp fichier.txt hprzeta@[IP_PC3]:~/destination/
 scp hprzeta@[IP_PC3]:~/fichier.txt ./local/
 ```
 
+### SSH à distance avec doas/sudo — piège du TTY
+
+`doas` (OpenBSD) et `sudo` en mode interactif ont besoin d'un pseudo-terminal pour
+demander le mot de passe. Sur une commande SSH non-interactive, il faut forcer le
+TTY avec `-t` :
+
+```bash
+ssh zeta-secure "doas syspatch -c"
+# → doas: a tty is required
+
+ssh -t zeta-secure "doas syspatch -c"    # ✅ TTY forcé
+```
+
+> ⚠️ Erreur de syntaxe à éviter : `ssh doas zeta-secure "..."` — SSH interprète `doas`
+> comme un hostname, pas comme une commande à exécuter côté distant. `doas`/`sudo`
+> doit toujours être **à l'intérieur** de la commande entre guillemets, jamais avant
+> le nom d'hôte.
+
+Pattern général :
+```bash
+ssh -t <alias_machine> "doas <commande>"
+ssh -t <alias_machine> "sudo <commande>"
+```
+
 ---
 
 ## 5. WireGuard
@@ -185,22 +209,37 @@ echo 'permit persist hprzeta' > /etc/doas.conf
 # persist = pas de re-demande pendant un moment
 ```
 
+> 💡 Exécution via SSH non-interactif : voir §4 « SSH à distance avec doas/sudo —
+> piège du TTY » (nécessite `ssh -t`).
+
 ### Patches de sécurité
 ```bash
-# Lister les patches disponibles
+# Lister les patches EN ATTENTE (dry-run, rien n'est modifié)
 doas syspatch -c
 
 # Appliquer les patches
 doas syspatch
 
+# Historique des patches déjà installés (rempli après usage, normal)
+doas syspatch -l
+
 # Si patch noyau → reboot obligatoire
 doas reboot
 ```
+
+> 💡 `syspatch -l` = historique (toujours rempli après usage). `syspatch -c` = ce qui
+> reste à appliquer (vide = système à jour). Ne pas confondre les deux.
 
 ### Paquets
 ```bash
 # Installer un paquet
 doas pkg_add nom_paquet
+
+# Simuler la mise à jour de tous les paquets (dry-run, rien n'est modifié)
+doas pkg_add -u -n
+
+# Appliquer la mise à jour de tous les paquets
+doas pkg_add -u
 
 # Chercher un paquet
 pkg_info -Q mot_cle
@@ -261,6 +300,85 @@ doas sysctl net.inet.ip.forwarding=1
 # ⚠️ net.inet6.ip6.accept_rtadv n'existe PAS sous OpenBSD
 # (c'est FreeBSD/NetBSD) — SLAAC est géré nativement
 ```
+
+### Prompt ksh — personnalisation PS1 (PC4)
+
+Le shell par défaut d'OpenBSD est `ksh` (pas `bash`), et n'interprète pas les
+séquences `\u`, `\h`, `\w` de bash. Utiliser la syntaxe ksh avec substitution de
+commande :
+
+```bash
+doas vi ~/.profile
+```
+
+Ajouter en fin de fichier :
+```sh
+PS1='$(whoami)@$(hostname -s):$(pwd)\$ '
+```
+
+Recharger sans redémarrer :
+```bash
+. ~/.profile
+```
+
+> ⚠️ **Piège clavier AZERTY** : l'apostrophe droite `'` (nécessaire pour le shell) est
+> sur la **touche 4** (sans Shift). La touche 7 produit `è` — un caractère accentué
+> qui ne ferme pas la chaîne shell → erreur `no closing quote`. Toujours vérifier
+> visuellement que le caractère est un simple bâton vertical `'`, pas un accent.
+
+### Arrêter un process lié à une console (tty)
+
+Pour stopper depuis une autre machine une boucle qui tourne sur la console physique
+`ttyC0` de PC4 :
+
+```bash
+ssh -t zeta-secure "doas pkill -t ttyC0"
+```
+
+Vérification :
+```bash
+ssh zeta-secure "ps aux | grep sleep"
+```
+
+Pour supprimer une ligne ajoutée dans `/etc/rc.local` (empêcher qu'elle revienne au
+prochain boot) :
+```bash
+ssh -t zeta-secure "doas sed -i '/while true; do clear/d' /etc/rc.local"
+ssh zeta-secure "tail -5 /etc/rc.local"   # vérifier que la ligne a disparu
+```
+
+### Extinction / redémarrage propre
+
+```bash
+# Extinction immédiate (power off réel)
+ssh -t zeta-secure "doas shutdown -p now"
+
+# Avec délai et message
+ssh -t zeta-secure "doas shutdown -p +2 'Extinction de zeta-secure dans 2 min'"
+
+# Redémarrage
+ssh -t zeta-secure "doas reboot"
+```
+
+> ⚠️ **Pile CMOS morte sur PC3 et PC4** (Dell Dimension 4500 / E2140, matériel
+> ancien) : au redémarrage, écran `CMOS Checksum Bad` / `Press F1 to continue` — un
+> `reboot` ou `shutdown` lancé à distance **ne suffit pas** à faire redémarrer la
+> machine seule, il faut intervenir physiquement (`F1`) pour valider le boot. Pas de
+> contournement logiciel trouvé à ce jour sur le BIOS AMI de PC4 (`Quick Boot` /
+> `Silent Boot` disponibles mais sans effet sur ce blocage — `Silent Boot` doit
+> rester **désactivé** pour voir le message d'erreur). Solution durable :
+> remplacement de la pile CMOS (CR2032) sur les deux machines.
+
+### Consoles virtuelles
+
+```
+Ctrl+Alt+F1   # console 1 (ttyC0, par défaut au boot)
+Ctrl+Alt+F2   # console 2 (ttyC1)
+Ctrl+Alt+F3   # console 3 (ttyC2)
+```
+
+Chaque console garde son état indépendamment (utile pour laisser un heartbeat visuel
+tourner sur une console pendant qu'on travaille sur une autre).
 
 ---
 
@@ -638,6 +756,9 @@ if len(p) >= 5:
 | `PYTHONNOUSERSITE` absent | PC3 Ubuntu 14.04 : `distutils-precedence.pth` corrompt le path | Préfixer : `PYTHONNOUSERSITE=1 python3 ...` |
 | CPU OpenBSD via `/proc/stat` | `/proc` n'existe pas sous OpenBSD → `FileNotFoundError` | Utiliser `top -b -n 1` + awk, `len(p) >= 5` pour parser |
 | `len(p) >= 7` pour parser `top` OpenBSD | OpenBSD `top -b -n 1` produit ~10 champs (moins que Linux) | Utiliser `len(p) >= 5` ; idle = dernier champ (`p[-1]`) |
+| `ssh doas host "..."` | SSH interprète `doas` comme un hostname, pas une commande | `doas` doit être à l'intérieur des guillemets : `ssh -t host "doas ..."` |
+| Apostrophe AZERTY dans `PS1` ksh | Touche 7 produit `è` accentué au lieu de `'` → `no closing quote` | Vérifier visuellement le caractère : bâton vertical `'`, pas un accent |
+| `reboot`/`shutdown` à distance sur PC3/PC4 | Pile CMOS morte → écran `CMOS Checksum Bad`, bloque au redémarrage | Intervention physique (`F1`) obligatoire ; remplacer la pile CR2032 |
 
 ---
 
@@ -1072,3 +1193,124 @@ committer :
 ```bash
 grep -l "/home/\|/tmp/" headers_extraits/*.h   # doit être vide
 ```
+
+---
+
+## 23. apt — Mise à jour système à distance (Debian/Ubuntu, PC2/PC3)
+
+### Consultation avant d'installer
+
+```bash
+ssh -t zeta-calc-second "sudo apt update && apt list --upgradable"
+ssh -t zeta-backup      "sudo apt update && apt list --upgradable"
+```
+
+### Application
+
+```bash
+ssh -t zeta-calc-second "sudo apt upgrade -y"
+ssh -t zeta-backup      "sudo apt upgrade -y"
+```
+
+> Note session 15/08/2026 : PC3 (Ubuntu 14.04, Python 3.5.2 — cf. §15) a répondu
+> **0 mise à jour, 0 installé, 0 à enlever** — système déjà à jour, Python inchangé
+> après vérification (`python3 --version` → toujours 3.5.2, aucun risque pour le fix
+> f-string de `zeta_monitor.py`).
+
+---
+
+## 24. Cluster — Users locaux vs hprzeta, désactivation auto-login
+
+### Vérifier le user de connexion sur chaque machine du cluster
+
+```bash
+for h in zeta-lab zeta-calc-second zeta-backup zeta-secure; do
+  echo "=== $h ==="
+  ssh $h whoami
+done
+```
+
+Version pas-à-pas (PC1 en local, pas de SSH sur lui-même) :
+
+```bash
+echo "=== PC1 (local) ===" && whoami
+echo "=== PC2 ===" && ssh zeta-calc-second whoami
+echo "=== PC3 ===" && ssh zeta-backup whoami
+echo "=== PC4 ===" && ssh zeta-secure whoami
+```
+
+> 📌 Rappel cluster : chaque machine a un **user local d'origine** (propre à
+> l'installation de la distro) en plus du user `hprzeta` créé pour le cluster :
+> - PC2 : user local `emmabuntus` (distro Emmabuntüs)
+> - PC3 : user local `pjexosql`
+> - PC4 : pas de user local distinct identifié à ce jour (OpenBSD, install manuelle)
+>
+> `hprzeta` reste identique sur les 4 machines — ne pas le renommer par machine,
+> tout le cluster (`~/.ssh/config`, `zeta_monitor.py`, `zeta_tmux.sh`, cron de
+> backup, chemins `/home/hprzeta/...`) suppose ce nom unique partout.
+
+### Désactiver l'auto-login (Debian/Ubuntu, PC2)
+
+Identifier le display manager actif :
+```bash
+cat /etc/X11/default-display-manager
+```
+
+Changer le mot de passe du user local :
+```bash
+# En local sur la machine
+passwd
+
+# À distance depuis PC1 (avec sudo)
+ssh zeta-calc-second
+sudo passwd emmabuntus
+```
+
+Désactiver l'auto-login — si GDM3 :
+```bash
+sudo nano /etc/gdm3/custom.conf
+```
+Chercher et commenter/désactiver :
+```ini
+AutomaticLoginEnable = true
+AutomaticLogin = emmabuntus
+```
+
+Désactiver l'auto-login — si LightDM :
+```bash
+sudo nano /etc/lightdm/lightdm.conf
+```
+Chercher et commenter :
+```ini
+autologin-user=emmabuntus
+```
+
+Vérification après reboot :
+```bash
+sudo reboot
+```
+Au redémarrage, un écran de connexion doit apparaître (au lieu du login automatique).
+
+---
+
+## 25. vi — Aide-mémoire minimal
+
+| Action | Touche(s) |
+|---|---|
+| Aller à la fin du fichier | `G` (mode normal) |
+| Aller à une ligne précise (ex. 11) | `11G` |
+| Ouvrir une nouvelle ligne en dessous + passer en insertion | `o` |
+| Sortir du mode insertion | `Échap` |
+| Supprimer la ligne courante (mode normal) | `dd` |
+| Sauvegarder et quitter | `:wq` puis `Entrée` |
+| Quitter sans sauvegarder | `:q!` |
+
+> Le `~` en début de ligne dans vi = ligne vide, pas de contenu. Ce n'est pas une
+> erreur.
+
+> Règle à retenir : `dd`, `G`, les flèches sont des commandes **mode normal**. En
+> cas de doute sur le mode courant, appuyer sur `Échap` d'abord (ramène toujours en
+> mode normal sans risque), puis relancer la commande voulue.
+
+---
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-15 · 1316 lignes*
