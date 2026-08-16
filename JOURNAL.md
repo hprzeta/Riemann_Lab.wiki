@@ -2956,5 +2956,14 @@ ssh zeta-secure "sysctl hw.sensors"
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 2 960 lignes*
+## 2026-08-16 — Migration matérielle PC4 : Dell Dimension 4500 → Compaq CQ58
+
+Suite au 2ᵉ crash matériel du jour (voir entrée ci-dessus), l'ancien PC4 est mis
+de côté et remplacé par un portable Compaq CQ58 (Celeron B830 dual-core) — même
+hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
+(installation OpenBSD, restauration config, bugs résolus) : [[Migration-PC4-Compaq-CQ58-20260816]].
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 2 969 lignes*
 

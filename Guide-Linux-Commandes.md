@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -66,7 +66,7 @@ lsb_release -a         # infos distribution (si installé)
 ### OpenBSD
 ```bash
 uname -a               # seule commande nécessaire
-# Exemple : OpenBSD zeta-secure 7.9 GENERIC#329 i386
+# Exemple : OpenBSD 'zeta-secure'.local 7.9 GENERIC.MP#449 amd64
 # /etc/os-release n'existe pas sous OpenBSD
 ```
 

@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses PC1/PC3 zeta_monitor.py §17)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (fiche PC4 mise à jour — migration matérielle Dell Dimension 4500 → Compaq CQ58, §10 + §17)
 
 # 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
@@ -17,7 +17,7 @@ Internet (4G / WiFi externe)
       ▼ UDP 51820 IPv6 — [DDNS_PC4]
 ┌─────────────────────────────────────┐
 │  PC4 — zeta-secure ([IP_PC4])  │
-│  OpenBSD 7.9 i386 — Bastion VPN    │
+│  OpenBSD 7.9 amd64 — Bastion VPN   │
 │  WireGuard wg0 : [WG_PC4]/24      │
 └──────────────┬──────────────────────┘
                │ LAN [LAN]
@@ -377,12 +377,16 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 ## 10. PC4 — zeta-secure (bastion VPN / pare-feu OpenBSD)
 
 > Ajouté le 2026-06-15 — PC4 n'est pas un nœud de calcul mais le gardien du périmètre réseau.
+> **Migration matérielle le 2026-08-16** (Dell Dimension 4500 → Compaq CQ58, suite à 2 crashes
+> matériels isolés le même jour) — détail complet : [[Migration-PC4-Compaq-CQ58-20260816]].
 
 | Composant | Détail |
 |-----------|--------|
-| Modèle | Dell Dimension 4500 · i386 |
-| OS | OpenBSD 7.9 / i386 |
-| CPU | Intel Pentium 4 @2.4GHz · 32 bits |
+| Modèle | Compaq CQ58 Notebook PC · amd64 |
+| OS | OpenBSD 7.9 / amd64 |
+| CPU | Intel Celeron B830 @1.80GHz · dual-core · 64 bits |
+| RAM | 4 GB |
+| Disque | Hitachi 698 Go (`sd0`) |
 | IP locale | **[IP_PC4]** (`re0`) ✅ |
 | IP VPN | **[WG_PC4]** (concentrateur WireGuard `wg0`) |
 | User | `hprzeta` |
@@ -390,7 +394,7 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 | Alias SSH | `zeta-secure` |
 | DDNS | `[DDNS_PC4]` (AAAA mis à jour toutes les 5 min) |
 | Rôle | Bastion VPN · pare-feu pf · point d'entrée externe |
-| Statut | ✅ Opérationnel depuis 2026-06-15 |
+| Statut | ✅ Opérationnel depuis 2026-08-16 (nouveau matériel) |
 
 ---
 
@@ -640,7 +644,7 @@ Script Python sur PC1 (`scripts/zeta_monitor.py`) qui interroge les 4 machines e
 | PC1 `zeta-lab` | Ubuntu 24.04 | `/proc/stat` natif | — | ✅ |
 | PC2 `zeta-calc-second` | Debian 12 | `/proc/stat` natif | — | ✅ |
 | PC3 `zeta-backup` | Ubuntu 14.04 (Python 3.5.2) | `/proc/stat` via `top` batch | `PYTHONNOUSERSITE=1` + `.format()` | ✅ |
-| PC4 `zeta-secure` | OpenBSD 7.9 i386 | `top -b -n 1` (awk NF-1) | `len(p) >= 5`, idle=`p[-1]` | ✅ |
+| PC4 `zeta-secure` | OpenBSD 7.9 amd64 | `top -b -n 1` (awk NF-1) | `len(p) >= 5`, idle=`p[-1]` | ✅ |
 
 **Fixes appliqués dans `zeta_monitor.py` (session 2026-06-16) :**
 - PC3 : f-strings remplacés par `.format()` (Python 3.5 ne supporte pas f-strings)
@@ -715,6 +719,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (couleurs curses PC1/PC3 zeta_monitor.py §17)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (fiche PC4 mise à jour — migration matérielle Dell Dimension 4500 → Compaq CQ58, §10 + §17)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-15 · ~720 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 724 lignes*
