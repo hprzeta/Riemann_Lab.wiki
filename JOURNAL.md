@@ -2863,5 +2863,98 @@ v16. Aucune action restante sur ce chantier.
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-08 (nuit, suite) · ~2 710 lignes*
+## 2026-08-16 — Incident : crash matériel isolé PC4
+
+### Constat initial
+
+PC4 trouvé **éteint** au matin du 16/08, sans intervention connue. PC2 et PC3 (même
+prise/circuit électrique) trouvés **allumés et sans interruption**.
+
+### Investigation menée
+
+#### 1. Élimination des pistes évidentes
+
+| Piste | Vérification | Résultat |
+|---|---|---|
+| Arrêt volontaire (moi) | `doas grep 'Aug 15 2[0-3]:' /var/log/messages` | ❌ Exclu — dernier reboot manuel tracé à 20:15:14 (`reboot: rebooted by hprzeta`), log continue proprement jusqu'à 20:58:52 |
+| Coupure secteur générale | `ssh zeta-calc-second/zeta-backup "last -x"` | ❌ Exclu — PC2 : cycle `shutdown`/`reboot` propre 19:21-19:22 ; PC3 : idem 17:13-17:14 ; aucun `crash` cette nuit sur les deux |
+| Panne récurrente connue | `ssh zeta-secure "last \| grep -i crash"` | ❌ Exclu — 1 seul crash dans l'historique disponible, événement isolé (à comparer avec PC2 qui a 5 crashes documentés sur l'année) |
+
+#### 2. Confirmation de la nature de l'arrêt
+
+Au boot suivant (`08:22:52`), le noyau signale :
+```
+WARNING: / was not properly unmounted
+```
+Signature typique d'une **coupure brutale** (secteur, faux contact, alimentation) — un
+`shutdown`/`halt` logiciel démonte proprement le disque et ne produit pas ce warning.
+
+#### 3. Fenêtre temporelle du crash
+
+- Dernière ligne de log avant coupure : `Aug 15 20:58:52` (fin d'un `reorder_kernel`
+  après `pkg_add -u`)
+- Reprise du log au reboot suivant : `Aug 16 08:22:52`
+- **Durée d'interruption : ~11h24**
+- Confirmé par `last` : `hprzeta ttyC1 Sat Aug 15 20:18 - crash (12:04)`
+
+#### 4. Capteurs matériels
+
+```bash
+ssh zeta-secure "sysctl hw.sensors"
+```
+→ **Vide**. Chipset Intel 82845 (2002) trop ancien, aucun capteur température/tension
+exposé à l'OS — pas de monitoring hardware possible côté logiciel sur cette machine.
+
+### Conclusion
+
+Cause probable : **matérielle, isolée à PC4** (alimentation ATX vieillissante — 24 ans,
+Dell Dimension 4500 — ou faux contact spécifique à cette machine/prise), indépendante
+d'une coupure secteur générale puisque PC2/PC3 sur le même circuit n'ont montré aucune
+anomalie. Premier événement de ce type observé sur PC4 à ce jour.
+
+> ℹ️ Rappel contexte : un arrêt similaire de PC4 s'était déjà produit le **2 août 2026**
+> (intervention du voisin pour redémarrer physiquement la machine). Ce jour-là, `wtmp`
+> montrait un crash simultané sur **PC3 et PC4** (`wtmp begins Sun Aug 2 17:24:14 2026`
+> identique sur les deux machines), sans crash sur PC2 — pattern différent de celui du
+> 15/08 (PC4 seul cette fois). Les deux incidents ne semblent donc pas avoir exactement
+> la même cause : coupure plus large le 02/08, panne isolée à PC4 le 15/08.
+
+### Actions de suivi
+
+- [ ] Surveiller la fréquence : si un 3ᵉ événement survient, forte présomption
+      d'alimentation (PSU) ou de carte mère en fin de vie
+- [ ] Envisager remplacement préventif de l'alimentation ATX de PC4 (composant standard,
+      faible coût)
+- [ ] Vérifier physiquement le branchement/la prise dédiée à PC4 (faux contact possible)
+- [ ] Pas de monitoring hardware automatisable sur cette machine (voir §4) — seule la
+      détection `zeta_monitor.py` (machine down) reste disponible, sans diagnostic de
+      cause
+
+### Commandes de diagnostic utilisées (référence)
+
+```bash
+# Vérifier les reboots manuels tracés dans une plage horaire
+ssh -t zeta-secure "doas grep 'Aug 15 2[0-3]:' /var/log/messages"
+
+# Historique des boots/arrêts sur les autres machines du cluster (Linux)
+ssh zeta-calc-second "uptime && last -x | head -20"
+ssh zeta-backup "uptime && last -x | head -20"
+
+# Historique des crashes sur OpenBSD (syntaxe différente de Linux — pas de -x)
+ssh zeta-secure "last | grep -i crash"
+
+# Chercher le warning caractéristique d'un arrêt brutal
+ssh -t zeta-secure "doas grep -B10 'not properly unmounted' /var/log/messages"
+
+# Vérifier la présence de capteurs matériels
+ssh zeta-secure "sysctl hw.sensors"
+```
+
+### Voir aussi
+
+- [[Architecture-Cluster-Zeta]] — fiche PC4, historique WireGuard
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 2 960 lignes*
 

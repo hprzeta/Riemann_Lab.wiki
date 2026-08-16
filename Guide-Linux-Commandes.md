@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-15 (§23 apt à distance PC2/PC3, §24 users cluster + auto-login, §25 vi ; enrichissements SSH/doas §4 et OpenBSD §6)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -379,6 +379,37 @@ Ctrl+Alt+F3   # console 3 (ttyC2)
 
 Chaque console garde son état indépendamment (utile pour laisser un heartbeat visuel
 tourner sur une console pendant qu'on travaille sur une autre).
+
+### Diagnostic d'un arrêt brutal — logs et capteurs matériels (2026-08-16)
+
+```bash
+# Chercher le warning caractéristique d'un arrêt non propre (coupure secteur, crash)
+doas grep 'not properly unmounted' /var/log/messages
+
+# Chercher les événements sur une plage horaire précise (ex. 20h-23h le 15 août)
+doas grep 'Aug 15 2[0-3]:' /var/log/messages
+
+# Historique des boots/arrêts/crashes
+last                    # OpenBSD — pas d'option -x
+last -x                 # Linux (Debian/Ubuntu) — ajoute les événements shutdown/reboot au wtmp
+
+# Diagnostic rapide combiné (uptime + 20 dernières entrées)
+uptime && last -x | head -20      # Linux
+uptime && last | head -20         # OpenBSD (sans -x)
+
+# Capteurs matériels (température, tension, ventilateurs) — si le chipset les expose
+sysctl hw.sensors
+```
+
+> ⚠️ **`last` sans `-x` sous OpenBSD** : OpenBSD ne supporte pas l'option `-x` de
+> `last` (spécifique à util-linux/GNU sur Linux). Sur OpenBSD, `last` seul suffit à
+> voir les cycles boot/shutdown/crash ; sur Linux, `-x` est nécessaire pour inclure
+> les événements système (`shutdown`, `runlevel`) dans la sortie, sinon seules les
+> sessions utilisateur apparaissent.
+
+> ℹ️ `sysctl hw.sensors` peut renvoyer une sortie **vide** sur du matériel ancien
+> (chipsets pré-2005, ex. Intel 82845) — aucun capteur exposé à l'OS, pas de
+> monitoring hardware logiciel possible sur ces machines.
 
 ---
 
@@ -1313,4 +1344,4 @@ Au redémarrage, un écran de connexion doit apparaître (au lieu du login autom
 > mode normal sans risque), puis relancer la commande voulue.
 
 ---
-*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-15 · 1316 lignes*
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 1347 lignes*
