@@ -158,21 +158,34 @@ réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
 | Étape | Machine source | Heure | Destination | Commande |
 |---|---|---|---|---|
 | 1 — rsync local→Acer | `zeta-lab` (cron 01h50) | 01h50 | `pjexosql@[IP_PC3]:~/backup/` | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/` |
-| 2 — rclone Acer→cloud | `zeta-backup` (cron 02h00) | 02h00 | `protondrive:hprzeta/Riemann_Lab/backup/` | `/usr/bin/rclone copy ~/backup/` |
+| 2 — rclone Acer→cloud | `zeta-backup` (cron 02h00) | 02h00 | `protondrive:hprzeta/Riemann_Lab/backup/` | `~/bin/rclone copy ~/backup/` (v1.73.5) |
 
 - Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique `zeta-lab → zeta-backup`
 - Répertoires sauvegardés : `logs/` · `wiki/` · `pdf/`
+- Log rclone : `~/rclone_cron.log` (hors de `~/backup/` depuis le 16/08/2026 — voir ci-dessous)
 
-> ⚠️ **Fiabilité — étape 2 (rclone→cloud) en échec systématique, découvert 05/08/2026.**
-> `zeta_backup_status.py` (voir ci-dessous) a mesuré **7/7 jours en échec** sur PC3 :
-> crash Go répété (`fatal error: found bad pointer`), aucune ligne `Transferred:` de
-> succès dans tout l'historique de `~/backup/rclone_cron.log` (50 000+ lignes) — la
-> synchronisation ProtonDrive ne fonctionne peut-être pas depuis longtemps. Cause
-> probable non confirmée : `rclone_cron.log` fait partie de son propre périmètre
-> sauvegardé et grossit pendant la copie, sur un PC3 32 bits (i686) à mémoire limitée
-> (3 GB DDR2). L'étape 1 (rsync local→PC3) atterrit correctement (fichiers reçus
-> confirmés). **Non investigué — priorité pour une prochaine session.** Détail →
-> `JOURNAL.md` 05/08/2026.
+> ✅ **Fiabilité — étape 2 (rclone→cloud) CORRIGÉE le 16/08/2026 (2 causes, jamais fonctionné depuis le 15/06/2026).**
+> `zeta_backup_status.py` avait mesuré 7/7 jours en échec récents ; investigation complète
+> a remonté tout l'historique du log (`~/backup/rclone_cron.log`, 56 628 lignes) et montré
+> **0 succès depuis le tout premier run (15/06/2026)** — pas juste un problème récent.
+> **Cause n°1 (chronique, 100% des runs)** : `rclone_cron.log` était écrit **à l'intérieur**
+> du dossier copié (`~/backup/rclone_cron.log`), donc rclone tentait de copier ce fichier
+> pendant qu'il grossissait → `Failed to copy: can't copy - source file is being updated`
+> à chaque run, qui laissait un upload « draft » orphelin côté Proton Drive, provoquant en
+> cascade des `422 fichier existe déjà` (556 occurrences en 2 mois) et `a draft exist`
+> (124 occurrences). **Corrigé** : log déplacé vers `~/rclone_cron.log`, hors du périmètre
+> sauvegardé. **Cause n°2 (intermittente, ~1 run sur 3, 38 occurrences en 2 mois)** :
+> `fatal error: found bad pointer in Go heap` — bug mémoire du runtime Go, rclone v1.74.3
+> était compilé avec go1.26.x dont le nouveau *Green Tea GC* (expérimental, devenu défaut
+> en Go 1.26, `GOEXPERIMENT` = flag de compilation, pas désactivable au runtime) — connu
+> pour des instabilités sur architectures 32 bits (386), exactement le cas de PC3
+> (i686). **Corrigé** : downgrade vers rclone v1.73.5 (dernier correctif encore sur
+> go1.25.9, avant le changement de GC par défaut), installé dans `~/bin/rclone`
+> (permissions utilisateur seules, pas de sudo nécessaire — `/usr/bin/rclone` système
+> resté intact). **Testé manuellement en conditions réelles** : 2 runs consécutifs,
+> `rc=0`, 0 erreur, 2ᵉ run `nothing to transfer` (1749/1749 checks OK). Confirmation
+> définitive attendue au prochain déclenchement cron automatique (17/08 02h00). Détail
+> complet → `JOURNAL.md` 16/08/2026, commit code `65e64f4`.
 
 ### Scripts & diagrammes
 
@@ -494,4 +507,4 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · **9 août 2026 — harmonisation des fichiers dupliqués (Formules_zeta §31, 3+2 orphelins supprimés dont 2 doublons docs/pdf/) + colonnes Formule principale/Analyse sur le site public (100% liens PDF, 0 exception après génération de analyse_problemes_v7_v8.pdf), 2 erreurs factuelles corrigées sur v8 (116→80 bits, gain ×1.06), ligne v6 manquante ajoutée (tableau du site : 15 lignes), règle permanente « fichiers dupliqués » ajoutée, 26 liens du tableau v1→v16 vérifiés un par un, 4 branches + wiki resynchronisées (6 cycles) et vérifiées en ligne** · **16 août 2026 — `Guide-Linux-Commandes.md` enrichi de 3 nouvelles sections (§23 apt PC2/PC3, §24 users cluster + auto-login, §25 vi) et de commandes SSH/doas (§4) + OpenBSD (§6 : prompt ksh, tty, extinction, consoles) issues de la session admin à distance du 15/08 ; commit wiki `166b7ba`** · **16 août 2026 (suite) — migration matérielle PC4 : Dell Dimension 4500 → Compaq CQ58 (Celeron B830 dual-core, 4 GB, amd64) suite à 2 crashes matériels isolés le même jour, même hostname/IP/rôle, tableau cluster + fiche `Architecture-Cluster-Zeta.md` §10 mis à jour** · STACK.md (hprzeta)*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · **9 août 2026 — harmonisation des fichiers dupliqués (Formules_zeta §31, 3+2 orphelins supprimés dont 2 doublons docs/pdf/) + colonnes Formule principale/Analyse sur le site public (100% liens PDF, 0 exception après génération de analyse_problemes_v7_v8.pdf), 2 erreurs factuelles corrigées sur v8 (116→80 bits, gain ×1.06), ligne v6 manquante ajoutée (tableau du site : 15 lignes), règle permanente « fichiers dupliqués » ajoutée, 26 liens du tableau v1→v16 vérifiés un par un, 4 branches + wiki resynchronisées (6 cycles) et vérifiées en ligne** · **16 août 2026 — `Guide-Linux-Commandes.md` enrichi de 3 nouvelles sections (§23 apt PC2/PC3, §24 users cluster + auto-login, §25 vi) et de commandes SSH/doas (§4) + OpenBSD (§6 : prompt ksh, tty, extinction, consoles) issues de la session admin à distance du 15/08 ; commit wiki `166b7ba`** · **16 août 2026 (suite) — migration matérielle PC4 : Dell Dimension 4500 → Compaq CQ58 (Celeron B830 dual-core, 4 GB, amd64) suite à 2 crashes matériels isolés le même jour, même hostname/IP/rôle, tableau cluster + fiche `Architecture-Cluster-Zeta.md` §10 mis à jour** · **16 août 2026 (fin de soirée) — pipeline backup rclone PC3→ProtonDrive réparé (2 causes trouvées : log auto-copié pendant sa croissance + crash Go greenteagc sur 386, jamais fonctionné depuis le 15/06 — commit `65e64f4`)** · STACK.md (hprzeta)*

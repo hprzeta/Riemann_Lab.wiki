@@ -10,6 +10,75 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-08-16 — 17h41 — Backup rclone PC3→ProtonDrive réparé : jamais fonctionné depuis le 15/06, 2 causes trouvées et corrigées — commit `65e64f4`
+
+**Contexte :** hprzeta pensait le problème réparé et a demandé de tester, sinon
+d'investiguer le crash rclone documenté depuis le 05/08 (`zeta_backup_status.py`,
+7/7 jours en échec).
+
+### Test — résultat KO
+
+`zeta_backup_status.py` a confirmé 7/7 jours en échec, y compris la nuit même
+(16/08, 02h00). Pas réparé.
+
+### Investigation — découverte majeure
+
+En remontant tout l'historique de `~/backup/rclone_cron.log` sur PC3 (56 628
+lignes) : **0 succès depuis le tout premier run, 15/06/2026** — le job n'a
+jamais fonctionné une seule fois en 2 mois, bien avant la fenêtre « 7/7 jours »
+suivie depuis le 05/08.
+
+**Cause n°1 (chronique, 100% des runs)** — le crontab écrivait le log du rclone
+*à l'intérieur* du dossier qu'il copiait :
+```
+0 2 * * * /usr/bin/rclone copy /home/pjexosql/backup/ protondrive:... >> /home/pjexosql/backup/rclone_cron.log 2>&1
+```
+`rclone` essayait donc de copier son propre fichier de log pendant qu'il
+grossissait → `Failed to copy: can't copy - source file is being updated`
+chaque nuit sans exception, laissant un upload « draft » orphelin côté Proton
+Drive, ce qui provoquait en cascade des `422 fichier existe déjà` (556
+occurrences en 2 mois) et `a draft exist` (124 occurrences) sur les tentatives
+suivantes.
+
+**Cause n°2 (intermittente, ~1 run sur 3, 38 occurrences en 2 mois)** —
+`fatal error: found bad pointer in Go heap (incorrect use of unsafe or cgo?)`,
+un crash mémoire du runtime Go. `rclone v1.74.3` (binaire installé le 13/06,
+jamais mis à jour depuis) est compilé avec `go1.26.4`, où le nouveau *Green Tea
+GC* est devenu le ramasse-miettes **par défaut** — fonctionnalité encore
+récente, historiquement associée à des instabilités sur architectures 32 bits
+(recherche web : issues golang/go sur 386, dont une explicitement titrée
+« on 386 FreeBSD »). Or PC3 tourne en `386/i686` (Ubuntu 16.04, noyau
+4.4.0-210). `GOEXPERIMENT=nogreenteagc` existe mais c'est un flag de
+**compilation**, pas une variable d'environnement runtime — impossible à
+désactiver sans recompiler rclone.
+
+### Correctif appliqué et testé
+
+1. **Log sorti du périmètre sauvegardé** : déplacé `~/backup/rclone_cron.log` →
+   `~/rclone_cron.log` sur PC3 (historique préservé), crontab mis à jour.
+2. **Downgrade rclone** : testé empiriquement plusieurs binaires 386 réels
+   (téléchargement direct + lecture de `go/version`) pour trouver la bascule
+   Go 1.25→1.26 : entre v1.73.0 (go1.25.6) et v1.74.0 (go1.26.2). Installé
+   **v1.73.5** (go1.25.9, dernier correctif encore sur Go 1.25) dans
+   `~/bin/rclone` — pas `/usr/bin/rclone` (root, `pjexosql` n'a pas de sudo
+   non-interactif sur PC3) : aucune élévation de privilège nécessaire,
+   binaire système laissé intact.
+3. **Test réel** (commande exacte du cron, lancée à la main) : 1er run `rc=0`,
+   quelques `422`/`429` (nettoyage des drafts orphelins accumulés en 2 mois),
+   **aucun crash Go**. 2ᵉ run immédiat : `nothing to transfer`, 1749/1749
+   checks OK, 0 erreur, 34.5s.
+4. `scripts/zeta_backup_status.py` mis à jour pour suivre le log à son nouvel
+   emplacement (`PC3_RCLONE_LOG`).
+
+**Confirmation définitive** attendue au prochain déclenchement cron
+automatique (17/08, 02h00) — les tests ci-dessus ont été lancés manuellement,
+pas via le cron lui-même.
+
+Commit code `65e64f4` (`Riemann_Lab_C`). Détail complet dans `STACK.md` §
+Infrastructure backup.
+
+---
+
 ## 2026-08-16 — Fusion Guide-Linux-Commandes.md (commandes session admin distante du 15/08) — commit `166b7ba`
 
 **Contexte :** un fichier `~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md`
@@ -2965,5 +3034,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 2 969 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 3 038 lignes*
 
