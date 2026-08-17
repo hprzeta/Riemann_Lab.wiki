@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-16
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-17
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,53 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-08-17 — 02h20 — Backup rclone PC3→ProtonDrive : les 2 causes du 16/08 tiennent, mais échec cette nuit pour une 3ᵉ raison non identifiée
+
+**Contexte :** vérification programmée automatiquement pour la nuit suivant le
+correctif du 16/08 (log sorti de `~/backup/` + downgrade rclone 1.73.5), afin de
+confirmer que le cron automatique de 02h00 réussirait enfin.
+
+**Résultat du cron 02h00 :** `zeta_backup_status.py --date 2026-08-17` → **ÉCHEC**.
+
+**Les 2 causes corrigées la veille tiennent** — vérifié explicitement dans le log
+de cette nuit :
+- Aucune ligne `Failed to copy: can't copy - source file is being updated`
+  (cause n°1 — log auto-copié).
+- Aucun `fatal error: found bad pointer in Go heap` (cause n°2 — crash Green Tea
+  GC sur 386).
+
+**Nouveau symptôme, cause non identifiée :** le process a tourné normalement
+(401 auto-résolu, plusieurs `422 fichier existe déjà` — attendu, nettoyage de
+drafts orphelins en cours) puis **s'est arrêté net à 02h00:33**, en plein
+backoff `429 Too many requests`, **sans aucune ligne de sortie/erreur finale**
+(ni `NOTICE: Failed to copy`, ni `Transferred:`, rien).
+
+**Pistes investiguées et écartées :**
+- OOM killer : aucune trace dans `dmesg`/`syslog`, 4,8 Go RAM disponibles au
+  moment du check.
+- Reboot : `uptime` continu depuis le 15/08 17h10, aucune interruption.
+- Session systemd tuant les process cron (hypothèse `KillUserProcesses` +
+  absence de linger pour `pjexosql`) : **invalidée après vérification** —
+  `/etc/pam.d/cron` inclut `common-session-noninteractive`, qui n'appelle PAS
+  `pam_systemd.so` sur cette machine. Les jobs cron ne créent pas de session
+  logind ici, donc pas de kill lié à la fin de session.
+- Espace disque : 178 Go libres, non en cause.
+
+**Aucune cause trouvée.** Le process a disparu sans trace exploitable dans les
+logs système consultables sans root.
+
+**Relance manuelle immédiate (02h21)** : `rc=0`, silencieux, aucune erreur —
+confirme que l'état est **à jour sur Proton Drive** malgré l'échec du cron
+automatique. Pas de perte de données, juste un run automatique manqué.
+
+**Aucun correctif appliqué** — pas de piste solide identifiée, symptôme non
+reproduit à la demande. **À surveiller sur les prochaines nuits** : si ça se
+reproduit, ce sera un 3ᵉ problème distinct des 2 déjà corrigés, à investiguer
+plus en profondeur (accès root probablement nécessaire pour des logs plus
+complets, ou instrumentation du process au prochain déclenchement).
+
 ---
 
 ## 2026-08-16 — 17h41 — Backup rclone PC3→ProtonDrive réparé : jamais fonctionné depuis le 15/06, 2 causes trouvées et corrigées — commit `65e64f4`
@@ -3034,5 +3081,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 3 038 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-17 · 3 085 lignes*
 
