@@ -10,6 +10,78 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-08-17 — Audit complétude backup PC1→PC3 : 3 tâches (cron rsync innocenté, crontab durcie proposée, PDF cours obsolètes listés) — rien committé/installé/lancé
+
+**Contexte :** suite à l'audit de complétude PC1↔PC3 (logs/pdf/wiki) demandé la veille,
+qui semblait montrer wiki/ et logs/ figés depuis 16/08 17h44-19h37 (ni l'un ni l'autre
+des 2 cron 01h50 connus) — hprzeta a demandé 3 tâches, avec pour priorité absolue de
+ne rien faire qui ralentisse le run T=5M v16 en cours (4 cœurs 100%, ETA ~24h).
+
+### Tâche 1 — Le cron 01h50 fonctionne-t-il ? → OUI, correction de l'audit de la veille
+
+**L'audit précédent était erroné sur ce point précis.** Comparaison `mtime` (préservé
+par `rsync -a` depuis la source — ce que l'audit avait pris à tort pour « heure de
+synchro ») vs `ctime` (heure réelle d'écriture sur PC3, non falsifiable par rsync) :
+
+| Fichier | mtime (= état source) | ctime (écriture réelle PC3) |
+|---|---|---|
+| `wiki/JOURNAL.md` | 16/08 17:44:53 | **17/08 01:50:03** |
+| `wiki/.git/index`, `.git/COMMIT_EDITMSG` | 16/08 17:45:05 | **17/08 01:50:05** |
+| `pdf/cours/Bibliotheques.pdf` | 05/07 13:44 | **06/07 01:50:17** (1ʳᵉ synchro, jamais retouché depuis — source inchangée) |
+
+Le cron écrit bien sur PC3 à 01h50:0x précisément, les 2 nuits vérifiées. Un fichier
+dont la source n'a pas changé depuis 17h44 la veille est *censé* garder ce mtime après
+une synchro réussie à 01h50 — ce n'était pas un échec, juste une mauvaise lecture des
+mtimes par l'audit initial.
+
+**Vérifications complémentaires, toutes positives :**
+- `systemctl status cron` : actif en continu depuis le boot (15/08 11h13), 0 redémarrage.
+- `uptime`/`journalctl` : PC1 allumé sans interruption depuis le 15/08 11h13, aucun
+  suspend/hibernate.
+- `~/.bash_history` : aucune trace de rsync manuel vers PC3 (seules entrées rsync
+  trouvées : vers PC2, ou anciens clonages disque sans rapport).
+
+**Anomalie réelle, non résolue :** `logs/run_T5000000_20260816_193542.log` a bien
+`ctime=17/08 01:50:01` (écrit par ce cron) mais son **contenu correspond à l'état du
+fichier à 19h36 la veille** (1726 octets), pas à son état réel 6h+ plus tard. Seul
+fichier activement modifié en continu pendant la fenêtre de synchro parmi les 3 legs —
+la tâche 2 (logging par leg) donnera de la visibilité réelle au prochain run.
+
+### Tâche 2 — Crontab durcie proposée (PAS installée, en attente de validation hprzeta)
+
+Fragilité identifiée : les 3 `rsync` du crontab sont chaînés par `&&` — si `logs/`
+bloque ou échoue, `wiki/` et `pdf/` ne partent jamais. Combiné à `-aq` **sans aucune
+redirection de sortie** dans le crontab original, toute erreur était silencieusement
+perdue (pas la faute de `-q` en soi, qui ne filtre que les messages non-erreur — la
+vraie cause du silence total était l'absence de `>> log 2>&1`).
+
+Correctif proposé : `&&` → blocs indépendants par `;`, log de sortie
+`~/rsync_cron.log` (**hors de `logs/`/`wiki/`/`pdf/`** — piège rclone du 16/08 évité
+dès le départ), timestamp + `rc=$?` avant/après chaque leg. `--timeout=120` proposé en
+option (protège contre un leg bloqué sous forte charge CPU sans se déclencher à tort
+sur un simple ralentissement) — **pas appliqué, en attente d'accord explicite**.
+
+### Tâche 3 — PDF `pdf/cours/` obsolètes : 3 à régénérer, liste prête (rien lancé)
+
+| Source `.md` | Modifié le | PDF | Généré le | Écart |
+|---|---|---|---|---|
+| `Guide-Linux-Commandes.md` | 16/08 17:07 | `Guide-Linux-Commandes.pdf` | 05/07 13:44 | 42 j |
+| `Formules_zeta.md` | 09/08 16:04 | `Formules_zeta.pdf` | 05/07 13:44 | 35 j |
+| `Bibliotheques.md` | 08/08 20:45 | `Bibliotheques.pdf` | 05/07 13:44 | 34 j |
+
+Les 6 `niveau-N-*.md` (curriculum) sont inchangés depuis le 06/06 — leurs PDF (05/07)
+sont plus récents, **à jour, aucun regen nécessaire**. Moteur confirmé via `pdfinfo`
+(`Producer: xdvipdfmx`) : **`build_pdf_riemann.sh`** (xelatex), pas la variante
+`_CM.sh` (lualatex). Piège flèche Unicode dans un span de code inline vérifié sur les
+3 fichiers (recherche précise, pas de faux positif inter-spans) : **aucun cas trouvé**,
+sources utilisables telles quelles. Commandes prêtes, non exécutées (LuaTeX/XeLaTeX
+coûteux en CPU, à lancer après la fin du run T=5M).
+
+**Aucune commande lourde exécutée sur PC1** pendant cet audit (uniquement lecture de
+logs, `stat`, `grep`) — run T=5M non impacté.
+
+---
+
 ## 2026-08-17 — 02h20 — Backup rclone PC3→ProtonDrive : les 2 causes du 16/08 tiennent, mais échec cette nuit pour une 3ᵉ raison non identifiée
 
 **Contexte :** vérification programmée automatiquement pour la nuit suivant le
@@ -3081,5 +3153,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-17 · 3 085 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-17 · 3 157 lignes*
 
