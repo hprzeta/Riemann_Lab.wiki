@@ -921,4 +921,33 @@ peut diverger silencieusement si l'un des deux est mis à jour sans l'autre.
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · 23 juin 2026 (§ Maintenance périodique — tokens expirés) · 8 août 2026 (§ Workflow de validation avant intégration production — leçon v16) · ~925 lignes*
+## 🧠 Conduite des prompts — 6 leçons de l'investigation du déficit v13/v16 (18/08/2026)
+
+*Tirées de l'analyse du déficit de zéros T=5M — voir [[prompts_claude_2026-08-18]]
+pour le recueil complet des prompts et [[analyse_math_deficit_2026-08-18]] pour les
+démonstrations associées.*
+
+1. **Toujours faire chiffrer avant de lancer.** Une estimation de coût donnée sans
+   vérification ("~1h par run") s'est révélée fausse d'un facteur 2 — corrigée en
+   lisant les débits réels des logs existants avant tout nouveau calcul.
+2. **Un test A/B ne vaut que si la fenêtre est discriminante.** Une première fenêtre
+   de test avait un espacement minimal 79× plus grand que le pas testé : aucune
+   grille n'y était en danger, un résultat "identique" était garanti d'avance et
+   n'apportait aucune information. **Toujours calculer $s_{\min}$ de la fenêtre
+   avant de lancer un test de résolution.**
+3. **Demander la lecture de code avant le calcul.** Six questions de lecture de code
+   posées avant tout nouveau test ont rapporté plus d'information que plusieurs
+   heures de runs A/B qui ont suivi.
+4. **Exiger la distinction PROUVÉ / MESURÉ / CONJECTURE** à chaque réponse — c'est ce
+   qui a permis de détecter qu'un chiffre présenté comme un déficit n'était en
+   réalité qu'une estimation jamais validée par la méthode de référence du projet.
+5. **Lancer Claude Code dans `tmux`**, jamais dans le terminal intégré VS Code :
+   `tmux new -s claude`, détacher par `Ctrl+B` puis `D`. Une session perdue = tout
+   le contexte à réinjecter manuellement au prompt suivant.
+6. **Ne jamais faire `Ctrl+Z`.** Cela suspend le process sans le terminer ;
+   récupération possible par `fg` **immédiatement, dans le même terminal** — une
+   fois ce terminal fermé, le contexte est perdu (cf. incident du 18/08).
+
+---
+
+*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · 23 juin 2026 (§ Maintenance périodique — tokens expirés) · 8 août 2026 (§ Workflow de validation avant intégration production — leçon v16) · **18 août 2026 (§ conduite des prompts — 6 leçons investigation déficit)** · 954 lignes*
