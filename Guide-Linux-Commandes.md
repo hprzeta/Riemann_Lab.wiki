@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-18 (§26 post-mortem crash machine — journalctl --list-boots, smartctl, upower, dmesg, systemd-inhibit) · 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -1344,4 +1344,50 @@ Au redémarrage, un écran de connexion doit apparaître (au lieu du login autom
 > mode normal sans risque), puis relancer la commande voulue.
 
 ---
-*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 1347 lignes*
+
+## 26. Post-mortem d'un crash machine — commandes employées (18/08/2026)
+
+*Utilisées pour diagnostiquer le crash PC1 du 18/08 (03h12) et évaluer la fiabilité
+d'une machine avant un run long. Résultat de ce diagnostic : [[JOURNAL]] du 18/08.*
+
+```bash
+# Historique des boots/reboots connus du journal systemd persistant
+journalctl --list-boots
+
+# Occupation disque du journal (repère un journal quasi vide = pas persistant longtemps)
+journalctl --disk-usage
+
+# Vérifier si le stockage persistant est actif et depuis quand
+ls -ld /var/log/journal/                    # dossier parent
+ls -la /var/log/journal/*/                  # sous-dossier machine-id — sa date de
+                                             # création = début réel de la persistance,
+                                             # PAS forcément celle du dossier parent
+systemd-analyze cat-config systemd/journald.conf | grep -i storage
+
+# Historique des reboots (Linux — voir §24 pour la variante OpenBSD sans -x)
+last -x reboot
+
+# Santé disque SMART — nécessite root
+sudo smartctl -a /dev/sda | grep -A20 "SMART Attributes"
+sudo smartctl -H /dev/sda                   # résumé PASSED/FAILED uniquement
+
+# État et historique de la batterie
+upower -e | grep BAT
+upower -i $(upower -e | grep BAT)
+
+# Erreurs matérielles/thermiques dans le tampon noyau — nécessite root,
+# et ne couvre QUE le boot courant (tampon volatile, remis à zéro à chaque démarrage)
+sudo dmesg | grep -iE "thermal|mce|hardware error|critical|ACPI Error"
+
+# Empêcher toute extinction/veille système pendant un calcul long
+systemd-inhibit --what=shutdown:sleep:idle --mode=block <commande longue>
+```
+
+**Piège découvert le 18/08 :** un dossier `/var/log/journal` peut exister depuis
+longtemps (créé par un paquet) sans que le journal soit réellement persistant — le
+sous-dossier `<machine-id>` à l'intérieur ne se crée qu'au premier boot où
+`systemd-journald` bascule réellement en stockage disque. Vérifier la date du
+**sous-dossier**, pas seulement celle du dossier parent.
+
+---
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 (§26 — post-mortem crash machine) · 1393 lignes*
