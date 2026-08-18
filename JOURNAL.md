@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-17
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-18
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,281 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-08-18 — 20h00 — Analyse mathématique complète du déficit — documents `analyse_math_deficit` et `prompts_claude`, guides propagés
+
+**Contexte :** clôture formelle de l'investigation du déficit de zéros (entrées 12h00,
+18h00, 19h00 ci-dessous). hprzeta a produit deux documents de référence :
+[[analyse_math_deficit_2026-08-18]] (démonstrations complètes : loi en STEP³,
+argument de monotonie, les deux formules d'attendu, variance de Selberg, test de
+forme L(t)³, rendement du rescan) et [[prompts_claude_2026-08-18]] (recueil des
+prompts + leçons de conduite de session).
+
+### Vérification numérique des calculs (mpmath + dérivation analytique fermée)
+
+- `∫L(t)⁴dt` sur `[14, 5×10⁶]` : **1,2982×10¹¹** — conforme à la valeur proposée
+  (1,2980×10¹¹, écart < 0,02%).
+- `∫L(t)⁴dt` sur `[14, 737 112]` (segment 0) : **1,00121×10¹⁰** — conforme
+  (1,0011×10¹⁰, écart < 0,01%).
+- `M(STEP=0,010)` = **91,3** zéros — conforme, accord à moins de 5% avec les 96
+  manquants de v13.
+
+### Écart trouvé — l'hypothèse de clôture historique ne tient pas
+
+Hypothèse testée : l'explication "paires enjambées" (voir entrée du 4 juillet
+ci-dessous) était vraie à l'époque où le pipeline tournait à `STEP=0,010` fixe, puis
+transportée par inertie documentaire jusqu'à devenir fausse. **Réfutée** : le commit
+`a0e6e41` (04/07, à l'origine de cette explication) fixe déjà `MARGE_SECURITE=2.0`
+dans la formule **adaptative** (`STEP≈0,00157`), pas un pas fixe. Le pipeline à
+`STEP=0,010` avait été abandonné le 17/06, soit 17 jours avant l'écriture de
+l'explication. **L'explication était déjà fausse le jour où elle a été écrite** —
+pas seulement devenue fausse plus tard.
+
+### Guides propagés (5 fichiers, diffs revus avant application)
+
+- [[Formules_zeta]] §32 — résolution de grille et comptage (δ(t), loi GUE, formule
+  maîtresse M, N(T) développement complet, variance de Selberg).
+- [[STACK]] — ligne `v6 (STEP=0.010 fixe ⚠️ VESTIGE)`, note sur la formule adaptative
+  réelle et le suréchantillonnage ×17 à bas t.
+- [[Bibliotheques]] §19 — les deux estimateurs `N_exact`/`_n_zeros_expected` et leur
+  incompatibilité.
+- [[Bonnes-Pratiques-Claude-Code]] — 6 leçons de conduite de session (tmux, jamais
+  Ctrl+Z, chiffrer avant de lancer, vérifier s_min, lecture de code avant calcul,
+  exiger PROUVÉ/MESURÉ/CONJECTURE).
+- [[Guide-Linux-Commandes]] §26 — commandes de post-mortem crash machine.
+
+KaTeX vérifié sur les 3 fichiers contenant des formules avant publication (aucun
+`\operatorname`, aucun `\bigl`/`\bigr`, tous les `_` dans `\text{}` échappés).
+
+### Voir aussi
+
+- [[analyse_math_deficit_2026-08-18]] — démonstrations complètes
+- [[prompts_claude_2026-08-18]] — recueil des prompts et leçons
+- Entrées du 18/08 ci-dessous (12h00, 18h00, 19h00) — chronologie complète de
+  l'investigation
+
+---
+
+## 2026-08-18 — 19h00 — Validation Turing exacte windowée sur les CSV du test A/B — déficit de fond confirmé (+8/200k), indépendant de MARGE_SECURITE
+
+**Contexte :** suite à la correction du récit du 02/08 (entrée 18h00), le CSV `_principal`
+du run v16 réel s'est révélé inexistant (le mécanisme de sauvegarde n'existait pas encore
+au moment du crash — correction déjà appliquée dans l'entrée 18h00). Alternative : appliquer
+la formule exacte de Riemann-von Mangoldt (`N_exact(T) = ⌊θ(T)/π⌋+1+round(S(T))`,
+`turing_validation.py`) — pas l'estimateur de Weyl grossier `_n_zeros_expected` — aux CSV
+déjà en main du test A/B du 18/08 (`[4,8M;5M]`, MARGE=2.0 et 10.0, déjà prouvés
+bit-identiques entre les deux réglages).
+
+### Résultat
+
+| Fenêtre | Calculés | Attendus (exact θ+S) | Déficit |
+|---|---|---|---|
+| `[4 800 000 ; 4 900 000)` | 215 756 | 215 760 | **+4** |
+| `[4 900 000 ; 5 000 000)` | 216 081 | 216 085 | **+4** |
+| **Total `[4,8M ; 5M)`** | 431 837 | 431 845 | **+8** |
+
+Contrairement au comptage naïf (0 différence trouvée précédemment entre les deux
+fenêtres testées séparément avec l'estimateur global bogué sur les runs CLI
+`--t-min` non nul), cette méthode correctement windowée détecte un **déficit non nul**.
+
+### Contrôle de robustesse — le résultat n'est pas un artefact numérique
+
+`S(T)` a été recalculé aux 3 bornes avec `n_sigma` = 50/100/200/400 (résolution
+d'intégration de l'argument de ζ) : **valeur identique à 4 décimales dans tous les
+cas** (ex. `S(4 900 000) = -0.3091` invariant). Revérifié aussi avec `dps=50` au lieu
+de 35 : identique. Le déficit +4/+4 n'est donc **pas** dû à une résolution
+insuffisante de `S_T()`, malgré l'avertissement du docstring ("fiabilité documentée
+`T<10⁶`", ici `T≈5×10⁶` — la marge de sécurité s'avère tenir au-delà de sa plage
+testée à l'origine).
+
+### Interprétation
+
+Ce déficit (+8 sur 431 837, soit ~1,9×10⁻⁵) est du même ordre de grandeur que le
+déficit *grossier* du segment 7 du run réel v16 (+14 sur 1 252 047, ~1,1×10⁻⁵) — la
+même zone de T. Comme MARGE=2.0 et MARGE=10.0 donnent des CSV strictement
+identiques dans cette zone, **ce déficit de fond affecte les deux réglages de façon
+identique** — cohérent avec la conclusion de l'entrée 18h00 (`MARGE_SECURITE`
+innocenté) et avec le fait que les segments 2-7 étaient déjà quasi identiques entre
+v13 et v16. **Ce déficit de fond, à haut T, n'est probablement pas la cause de
+l'écart 96→177** — celui-ci reste concentré dans les segments 0-1 (bas T), jamais
+testés par cette méthode faute de données. Test lancé sur ces segments dans la
+foulée (voir entrée suivante).
+
+### Voir aussi
+
+- [[Handoff]] — section « REPRISE ICI ».
+
+---
+
+## 2026-08-18 — 18h00 — Correction : l'explication "paires enjambées par la grille" (récit du 02/08) est invalidée — aucun commit, investigation pure
+
+**Contexte :** suite au post-mortem du run T=5M v16 (177 manquants avant crash, cf. entrée
+12h00 ci-dessous), tentative de trancher si `MARGE_SECURITE` (2.0 dans v13 → 10.0 dans
+v16) explique l'écart avec les 96 manquants de v13. Deux tests A/B directs (MARGE=2.0 vs
+10.0, `compute_zeros_v16.py` avec `--skip-rescan`, fenêtres `[4,9M;5M]` puis
+`[4,8M;4,9M]`, cette dernière englobant `T≈4 862 705` — la zone précise où
+l'investigation du 02/08 affirmait que MARGE=3.0 échouait) donnent des résultats
+**strictement identiques dans les deux configurations** : 431 837 zéros au total, 0
+différence, y compris dans la zone du 02/08 (confirmé par un scan indépendant 5× plus
+fin que MARGE=10, `arb_hardy_z`, qui retrouve exactement les mêmes zéros).
+
+### Calcul théorique — ferme définitivement la piste résolution de grille
+
+Nombre de paires enjambées attendu sous la loi GUE des petits écarts, intégré sur
+`[14, 5 000 000]` :
+- STEP=0,000314 (v16, MARGE=10) → **M ≈ 0,003 zéro**
+- STEP=0,00157 (v13, MARGE=2) → **M ≈ 0,33 zéro**
+
+Observé : 177 et 96 — soit respectivement **~5×10⁴ fois** et **~3×10² fois** la
+prédiction théorique. **Ni les 177 ni les 96 ne sont des paires de zéros proches
+enjambées par la grille de scan.** L'explication inscrite au JOURNAL depuis v13
+("paires de zéros proches dont les signes se compensent") est **fausse** pour ces deux
+cas précis — à corriger dans toute documentation qui la reprend telle quelle
+(`Formules_zeta.md`, skills, `STACK.md` si applicable).
+
+### Découverte plus importante en cours de route : les deux déficits ne sont pas comparables
+
+Lecture des journaux d'exécution réels (pas de nouveau calcul) :
+- **v13 (27-29/06)** : `valider_turing()` a tourné jusqu'au bout du run. Verdict réel,
+  journalisé : ❌ INCOMPLET, **96 zéros manquants confirmés par la méthode exacte**
+  (θ(T)/π + 1 + S(T), pas par l'estimateur grossier). Le 96 est donc **validé**.
+- **v16 (16-17/08)** : recherche exhaustive de `"VALIDATION TURING-BACKLUND"` dans
+  les 563 953 lignes du log réel → **0 occurrence**. Le run a été tué par le crash
+  PC1 (03h12) exactement au point `"8 segment(s) en déficit → rescan parallèle..."`,
+  **avant** d'atteindre `valider_turing()`. **Le "177" n'a jamais été validé par la
+  méthode de référence du projet** — c'est uniquement la sortie de
+  `_n_zeros_expected()`, un estimateur de Weyl tronqué (sans les termes correctifs de
+  Stirling ni la correction S(T)), utilisé en interne pour décider quels segments
+  rescanner, jamais recoupé par le calcul exact pour ce run.
+
+### Distribution du déficit par segment — la vraie anomalie
+
+| Segment | Bornes (t) | v13 (réel, validé) | v16 (réel, non validé) |
+|---|---|---|---|
+| 0 | [14, 737 112] | +18 | **+51** |
+| 1 | [737 112, 1 391 397] | +9 | **+49** |
+| 2 | [1 391 397, 2 020 448] | +10 | +16 |
+| 3–7 | [2 020 448, 5 000 000] | 13/10/9/14/14 | 13/10/9/14/14 |
+
+Les segments 2 à 7 sont quasi identiques entre les deux versions (le code de
+segmentation, comptage et fusion est d'ailleurs **prouvé bit-identique** par diff
+direct entre `compute_zeros_v13.py` et `compute_zeros_v16.py` — aucune différence
+fonctionnelle). Toute l'augmentation du déficit (96→177) est concentrée à plus de 90%
+dans les segments 0 et 1 (bas T) — une signature incompatible avec un mécanisme
+dépendant de T (grille, GUE, ou autre), qui prédirait l'inverse (déficit croissant
+avec T, pas concentré en bas de plage).
+
+### Conclusion
+
+`MARGE_SECURITE` est innocenté — ni pour v13 ni pour v16. L'origine réelle du déficit
+v16 reste ouverte, concentrée sur les segments 0-1 ; piste non testée à date : le
+détecteur C partagé `scan_arb.c` a été modifié entre le run v13 (avant commit
+`d4b3611`, cache log_n/isqrt_n) et le run v16 (après) — jamais comparé binaire contre
+binaire.
+
+**Correction (18/08, plus tard le même jour)** : suggestion initiale de relancer
+`valider_turing()` sur le CSV `_principal` du run v16 — **erronée**. Vérifié :
+`calculs/v16_T5000000_20260816_193618/` est vide. Le mécanisme `_principal` (commit
+`2f2047a`) a été ajouté *après* l'incident ; il n'existait pas au moment du run réel,
+qui n'a donc jamais rien écrit sur disque (cf. entrée 12h00 — 31h37 perdues, rien
+récupérable). Le run T=5M v16 réel reste donc définitivement **non vérifiable** :
+ni ses zéros ni son verdict Turing-Backlund ne pourront jamais être obtenus a
+posteriori. Seule option restante pour trancher la complétude de v16 : un nouveau
+run T=5M complet (~21h) avec le code corrigé, ou une validation Turing correctement
+windowée sur les échantillons `[4,8M;5M]` déjà en main (données du test A/B du même
+jour) en utilisant la formule exacte θ(T)+S(T), pas l'estimateur de Weyl grossier.
+
+### Voir aussi
+
+- [[Handoff]] — section « REPRISE ICI ».
+
+---
+
+## 2026-08-18 — 12h00 — Run T=5M v16 : résultat perdu (crash pendant rescan) — post-mortem + correctifs — commit `2f2047a`/`a391beb`
+
+**Contexte :** run T=5M v16 lancé le 16/08 19h35 sur PC1 seul (PC2 écarté : FLINT
+système 2.9.0 vs 3.3.1 requis pour v16). Segmentation adaptative sur 8 workers,
+`[14, 5 000 000]`, N attendu ≈ 10 016 474 zéros.
+
+### Bilan du run principal — succès
+
+Terminé le 17/08 à 17h14, en 21h38 (1298,5 min), soit **128,56 z/s**. **10 016 297 /
+10 016 474 zéros trouvés** (déficit de 177), **99,9% via `arb_C`** (précision native
+FLINT/Arb, quasiment aucun fallback). Résultat conforme aux attentes du pipeline v16.
+
+### Incident — résultat intégralement perdu
+
+À 17h14, `rescan_segments_deficit()` démarre automatiquement : re-scan à step/2 sur
+la **largeur complète** des 8 segments (pas seulement les zones en déficit), via
+`Pool.map()` **synchrone**. Aucun CSV n'avait encore été écrit à ce stade.
+
+Le 18/08 à **03h12**, PC1 s'éteint — arrêt qui apparaît propre côté log système,
+cause non identifiée (voir Bloc B ci-dessous, journal non persistant à l'époque des
+faits). Une cascade de **6 reboots courts entre 06h19 et 06h30** suit, non expliquée.
+
+**Conséquence : les 10 016 297 zéros du run principal, pourtant complets et valides
+en RAM depuis 17h14 la veille, n'ont jamais été écrits sur disque.** 31h37
+d'exécution cumulée (run + début de rescan), rien de récupérable.
+
+**Cause racine :** `sauvegarder_csv()` n'était appelé qu'**après** le retour de
+`rescan_segments_deficit()` dans `compute_zeros_v16.py` — un rescan interrompu
+entraînait donc la perte du run principal lui-même, alors que celui-ci était déjà
+terminé et exploitable.
+
+**Précédent identique (v13, T=5M, 27-29/06)** : même stratégie de rescan intégral,
+~18,8h de calcul pour **+1 zéro net sur 96 manquants** — rendement ~1%, déjà
+documenté comme peu rentable, jamais corrigé avant cet incident.
+
+**Anomalie non résolue à date** : le déficit v16 (177 zéros manquants) est
+quasiment le double du déficit v13 (96 zéros manquants) pour le même intervalle
+`T=5M`. Cause non tranchée — investigation en cours (test empirique v15 vs v16 à
+T=100k).
+
+### Correctifs appliqués — branche `Riemann_Lab_C`
+
+- **`2f2047a`** — `compute_zeros_v16.py` : le CSV principal est désormais écrit
+  immédiatement après le run principal, **avant** tout appel à
+  `rescan_segments_deficit()` (livrable autonome, survit à un rescan interrompu).
+  Chaque worker écrit en plus son propre CSV de checkpoint dès sa fin
+  (`Pool.map` → `Pool.imap_unordered`) : un arrêt à mi-parcours du run principal
+  laisse désormais les segments déjà terminés exploitables au lieu de tout
+  perdre. Nouveau flag `--skip-rescan` pour lancer le run principal seul.
+- **`a391beb`** — `scripts/zeta_run.sh` pointait encore sur `compute_zeros_v13.py`
+  depuis juin (jamais mis à jour malgré l'usage réel de v16 depuis le 16/08) →
+  corrigé. Ajout de `systemd-inhibit --what=shutdown:sleep:idle --mode=block`
+  autour du calcul, pour empêcher toute extinction/veille système pendant un run.
+
+### Bloc B — fiabilité matérielle de PC1 pour un run de 21h : INDÉTERMINÉ
+
+Diagnostic mené sans créer de règle sudoers dédiée (commandes root lancées à la
+main par hprzeta) :
+
+- Journal systemd non persistant avant le boot du 18/08 08h19 — `journalctl
+  --list-boots` ne remonte pas avant cette heure, **aucune trace du crash 03h12
+  ni de la cascade 06h19-06h30, irrécupérable**.
+- `/var/log/apt/history.log` : dernière MAJ le 15/08 (firmware, pas de noyau),
+  3 jours avant le crash — probablement non causal.
+- Batterie : 753 cycles, capacité 70,2% (usure notable) — état instantané
+  seulement, rien sur l'état réel à 03h12.
+- `smartctl`/`dmesg` : nécessitent root, résultat en attente.
+
+Conclusion acceptée telle quelle : **indéterminé**, la piste la plus plausible
+restant une batterie usée (arrêt propre suivi d'une cascade de reboots courts).
+
+### Sécurité — trouvé au passage, traité dans la foulée
+
+`docs/archive/zeta-secure-backup.tgz` (non tracké) contenait une clé privée
+WireGuard de PC4 en clair. Déplacé hors du repo
+(`~/riemann_handoff/secrets_local/`), `.gitignore` de `Riemann_Lab_C` corrigé.
+Recherche exhaustive dans tout l'historique git (toutes branches, tous blobs) :
+**jamais commitée**, aucune fuite. Reste à propager le `.gitignore` aux 3 autres
+branches et à régénérer la clé WireGuard + le token DuckDNS de PC4 par précaution.
+
+### Voir aussi
+
+- [[Handoff]] — section « REPRISE ICI » pour l'état courant et la suite.
+
 ---
 
 ## 2026-08-17 — Audit complétude backup PC1→PC3 : 3 tâches (cron rsync innocenté, crontab durcie proposée, PDF cours obsolètes listés) — rien committé/installé/lancé
@@ -2438,6 +2713,10 @@ traverse deux pas STEP consécutifs (les signes se compensent). Le rescan STEP/2
 n'y remédie que partiellement (+1 zéro net sur 96). Investigation reportée au prochain
 run T=5M avec v15.
 
+> ⚠️ **Correction du 18/08/2026** — cette explication est **quantitativement invalidée**
+> (calcul GUE : 2 à 5 ordres de grandeur d'écart avec le déficit observé). Voir l'entrée
+> du 18/08 ci-dessus et [[analyse_math_deficit_2026-08-18]] pour la démonstration complète.
+
 ### v14 — Cache log_n/isqrt_n (commit d4b3611)
 
 Modification de `illinois_arb.c` et `scan_arb.c` : cache statique
@@ -3153,5 +3432,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-17 · 3 157 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 3 436 lignes*
 
