@@ -1,11 +1,36 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-18 (§26 post-mortem crash machine — journalctl --list-boots, smartctl, upower, dmesg, systemd-inhibit) · 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-22 (référence rapide correspondance Linux↔OpenBSD ; §27 diagnostic réseau WireGuard/IPv6 ; §1/§5/§6 enrichis) · 2026-08-18 (§26 post-mortem crash machine — journalctl --list-boots, smartctl, upower, dmesg, systemd-inhibit) · 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
 > 📖 **Guide vivant.** Chaque nouvelle commande utilisée dans le projet est ajoutée ici.
 > Couvre Linux (Ubuntu/Debian) et OpenBSD (PC4 zeta-secure).
 > Mis à jour à chaque session où de nouvelles commandes sont découvertes.
+
+---
+
+## ⭐ Référence rapide — Table de correspondance Linux ↔ OpenBSD
+
+> **À consulter en premier.** Source d'erreur n° 1 récurrente sur PC4 (`command not
+> found`) : réflexe d'utiliser une commande Linux sur OpenBSD. Détail de chaque
+> commande dans les sections correspondantes ci-dessous.
+
+| Objectif | Linux (PC1/PC2/PC3) | OpenBSD (PC4) |
+|---|---|---|
+| Élévation de privilèges | `sudo` | `doas` |
+| Lister les interfaces | `ip link show` | `ifconfig` |
+| Adresses d'une interface | `ip addr show <if>` | `ifconfig <if>` |
+| Table de routage | `ip route show` | `route -n show` / `netstat -rn` |
+| Cache de voisinage | `ip neigh` | `ndp -a` / `arp -a` |
+| Vider le cache de voisinage | `ip neigh flush all` | `ndp -c` / `arp -da` |
+| Services | `systemctl` | `rcctl` |
+| Journaux | `journalctl` | `/var/log/messages`, `dmesg` (pas de journal binaire) |
+| Historique boots/reboots | `last -x` (ajoute shutdown/reboot) | `last` (suffit seul, pas d'option `-x`) |
+| Tâches planifiées | `systemctl list-timers` ou `crontab` | `crontab` uniquement |
+| Pare-feu | `iptables` / `nftables` | `pfctl` |
+| Forwarding IPv4 | `net.ipv4.ip_forward` | `net.inet.ip.forwarding` |
+| Téléchargement HTTP | `curl`, `wget` | `ftp -o` (client HTTP intégré) |
+| `sed -i` | `-i` seul suffit (GNU sed) | `-i ''` avec extension obligatoire (BSD sed) — voir §13 |
 
 ---
 
@@ -30,7 +55,28 @@ ip route
 
 # Voir les IPs + interfaces en une ligne
 ip -4 addr | grep inet | awk '{print $2, $NF}'
+
+# Lister les interfaces (existence, MAC) sans afficher les adresses
+ip link show
+ip link show wg0             # → "Device \"wg0\" does not exist." si absente
+
+# IPv6 globales uniquement (exclut fe80 lien-local)
+ip -6 addr show scope global
+ip -6 addr show wlp2s0 && ip -6 route show default
+
+# Vider le cache de voisinage (équivalent ARP/NDP)
+sudo ip neigh flush all
 ```
+
+**Lecture d'une sortie `ip -6 addr` :**
+
+| Marqueur | Signification |
+|---|---|
+| `scope link` + `fe80::` | Adresse lien-local, non routable sur Internet |
+| `scope global` | Adresse publique |
+| `temporary` | Adresse de confidentialité RFC 4941, tourne régulièrement |
+| `mngtmpaddr` | Adresse « mère » qui engendre les temporaires |
+| `valid_lft 517sec` | Durée de validité restante — se renouvelle à chaque RA |
 
 ### OpenBSD (PC4 zeta-secure)
 ```bash
@@ -50,6 +96,38 @@ ifconfig re0 | grep "inet6" | grep -v "fe80\|temporary"
 # Voir les routes
 netstat -rn
 ```
+
+**Lecture d'une sortie `ifconfig` OpenBSD :**
+
+| Marqueur | Signification |
+|---|---|
+| `autoconf` | Adresse obtenue par SLAAC |
+| `temporary` | Adresse de confidentialité |
+| `deprecated` | Encore valide en réception, plus utilisée en émission |
+| `pltime` / `vltime` | Durées preferred / valid, en secondes |
+
+> **Distinction utile** — une adresse `autoconf` **sans** `temporary` est stable
+> (RFC 7217) : elle ne change que si le préfixe **ou l'interface physique**
+> change. C'est celle à publier dans le DNS. Voir [[Diagnostic-WireGuard-Hotspot]]
+> §2 pour un cas réel où un changement d'interface (migration matérielle) a
+> suffi à faire changer cette adresse malgré un préfixe `/64` inchangé.
+
+### Test de joignabilité et lecture du TTL
+
+```bash
+ping  -c 3 [IP_PC4]                                  # IPv4
+ping6 -c 3 [IPV6]       # IPv6
+
+# Adresse publique vue depuis l'extérieur
+curl -s4 https://api.ipify.org ; echo
+curl -s6 --max-time 5 https://api64.ipify.org ; echo     # --max-time évite de bloquer si pas d'IPv6
+```
+
+| TTL observé | Interprétation |
+|---|---|
+| `ttl=64` | Hôte Linux, joint directement (0 saut) |
+| `ttl=63` | Hôte Linux, **1 routeur traversé** — preuve que le forwarding fonctionne |
+| `ttl=255` | Hôte BSD ou équipement réseau, joint directement |
 
 ---
 
@@ -166,8 +244,20 @@ sudo wg-quick up wg0
 # Arrêter le tunnel
 sudo wg-quick down wg0
 
+# Cycle complet avec observation du handshake
+sudo wg-quick down wg0 ; sudo wg-quick up wg0 ; sleep 10 ; sudo wg show
+
 # Voir l'état du tunnel
 sudo wg show
+
+# Inspecter la config sans révéler la clé privée
+sudo grep -iE "PublicKey|Endpoint|AllowedIPs" /etc/wireguard/wg0.conf
+
+# Forcer l'endpoint en IPv6 sans modifier le fichier (test temporaire)
+sudo wg set wg0 peer <CLE_PUBLIQUE_DU_PAIR> \
+     endpoint [[IPV6]]:51820
+# ⚠️ Crochets obligatoires autour d'une adresse IPv6 suivie d'un :port,
+# sans quoi le : est ambigu.
 
 # Corriger un fichier de config corrompu (NBSP mobiles)
 sudo sed -i 's/\xc2\xa0/ /g' /etc/wireguard/wg0.conf
@@ -193,6 +283,17 @@ doas wg set wg0 peer CLE_PUBLIQUE \
 doas wg set wg0 peer CLE_PUBLIQUE \
   allowed-ips [RESEAU_WG],[LAN]
 ```
+
+### Lecture de `wg show`
+
+| Champ | Ce qu'il indique |
+|---|---|
+| `endpoint: 93.1.105.194:51820` | Résolution en **IPv4** — vérifier le DNS (`A` périmé ?) |
+| `endpoint: [2a02:...]:51820` | Résolution en **IPv6** |
+| *(pas de ligne `latest handshake`)* | **Aucun** échange établi |
+| `latest handshake: 7 seconds ago` | Tunnel opérationnel (contrôle uniquement — ne garantit pas le transport de données, cf. [[Diagnostic-WireGuard-Hotspot]] §7) |
+| `transfer: 0 B received, N KiB sent` | Émission seule → blocage sur le trajet retour |
+| *(sortie totalement vide)* | Aucune interface WireGuard active — vérifier avec `ip link show wg0` |
 
 ---
 
@@ -253,6 +354,11 @@ pkg_info
 # Voir les règles actives
 doas pfctl -sr
 
+# Filtrer sur un critère
+doas pfctl -sr | grep -iE "51820|wireguard|wg|block"
+doas pfctl -sr | grep -i icmp6
+doas pfctl -sr | grep -i nat-to
+
 # Vérifier syntaxe avant chargement
 doas pfctl -nf /etc/pf.conf
 
@@ -266,6 +372,9 @@ doas pfctl -s info
 doas pfctl -e    # enable
 doas pfctl -d    # disable (ATTENTION : plus de pare-feu !)
 ```
+
+> ⚠️ `pfctl -sn` (règles NAT) est **obsolète** sur OpenBSD moderne : les règles
+> `nat-to` sont intégrées aux règles normales, visibles via `-sr`.
 
 ### Réseau OpenBSD
 ```bash
@@ -790,6 +899,10 @@ if len(p) >= 5:
 | `ssh doas host "..."` | SSH interprète `doas` comme un hostname, pas une commande | `doas` doit être à l'intérieur des guillemets : `ssh -t host "doas ..."` |
 | Apostrophe AZERTY dans `PS1` ksh | Touche 7 produit `è` accentué au lieu de `'` → `no closing quote` | Vérifier visuellement le caractère : bâton vertical `'`, pas un accent |
 | `reboot`/`shutdown` à distance sur PC3/PC4 | Pile CMOS morte → écran `CMOS Checksum Bad`, bloque au redémarrage | Intervention physique (`F1`) obligatoire ; remplacer la pile CR2032 |
+| `ping6` vers PC4 silencieux | pf autorise `routeradv`/`neighbradv`/`redir` mais pas `echoreq` | Ne pas conclure d'une panne — vérifier `pfctl -sr \| grep icmp6` avant |
+| `nc -u ... succeeded` | UDP sans connexion : « succeeded » dès qu'aucun ICMP d'erreur ne revient, même sur port filtré | Tester depuis l'extérieur du LAN, jamais depuis le même `/64` que la cible |
+| `pfctl -sn` pour voir le NAT | Obsolète — les règles `nat-to` sont intégrées aux règles normales | Utiliser `pfctl -sr` |
+| Règle IPv6 manuelle de la box périmée | Ne suit pas automatiquement un changement d'adresse IPv6 de PC4 (contrairement au `AAAA` DuckDNS) | Comparer `dig +short AAAA <domaine>` avec la règle box à chaque nouvelle panne — voir [[Diagnostic-WireGuard-Hotspot]] §2 |
 
 ---
 
@@ -1390,4 +1503,108 @@ sous-dossier `<machine-id>` à l'intérieur ne se crée qu'au premier boot où
 **sous-dossier**, pas seulement celle du dossier parent.
 
 ---
-*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 (§26 — post-mortem crash machine) · 1393 lignes*
+
+## 27. Diagnostic réseau WireGuard/IPv6 à distance — session 22/08/2026
+
+*Complète §1/§5/§6 ci-dessus. Contexte complet et causes racines :
+[[Diagnostic-WireGuard-Hotspot]].*
+
+### Résolution DNS
+
+```bash
+# Enregistrement A (IPv4) uniquement
+dig +short A [DDNS_PC4]
+
+# Enregistrement AAAA (IPv6) uniquement
+dig +short AAAA [DDNS_PC4]
+
+# Les deux d'affilée
+dig +short A [DDNS_PC4] ; dig +short AAAA [DDNS_PC4]
+```
+
+> Une sortie vide pour `A` et une adresse pour `AAAA` = le nom résout
+> exclusivement en IPv6 — état recherché depuis la suppression volontaire de
+> l'enregistrement `A` périmé (voir [[Diagnostic-WireGuard-Hotspot]] §5.5).
+> `dig` et `host -t AAAA` (§8 ci-dessus) sont équivalents ; `dig +short` est
+> plus rapide à lire en script.
+
+### SSH — interpréter un échec
+
+```bash
+ssh hprzeta@[WG_PC4]                                          # via le tunnel
+ssh -i ~/.ssh/id_acer -o IdentitiesOnly=yes hprzeta@[IP_PC2]   # clé explicite
+```
+
+| Message | Cause probable |
+|---|---|
+| `Connection timed out` | Paquets perdus : pare-feu, routage absent, ou route vers une interface morte |
+| `Connection refused` | Hôte joint, mais rien n'écoute sur le port 22 |
+| `Broken pipe` | Session existante coupée (changement de réseau, tunnel démonté) |
+| `The authenticity of host ... can't be established` | Première connexion via cette adresse |
+
+> **Détail rassurant** — si le message ajoute `This host key is known by the
+> following other names/addresses:`, la clé du serveur est déjà connue sous une
+> autre adresse. C'est la même machine, jointe par un chemin différent.
+> Répondre `yes` sans risque.
+
+### Tests trompeurs à ne pas reproduire
+
+**`nc -u` sur un port UDP ne prouve rien :**
+```bash
+nc -u -v -w2 -6 [IPV6] 51820
+# → "succeeded!" ... qui ne prouve rien
+```
+En UDP il n'y a pas de connexion : `nc` affiche « succeeded » dès qu'aucun ICMP
+d'erreur ne revient dans le délai — un port filtré silencieusement produit le
+même résultat qu'un port ouvert. Vérifier en plus que le test part bien de
+**l'extérieur** du LAN : un paquet lancé depuis le même `/64` que la cible
+n'atteint jamais l'interface WAN de la box, donc ne traverse aucun pare-feu
+périmétrique.
+
+**`ping6` vers PC4 échoue même quand tout va bien :** voir §1 (TTL) et
+`pfctl -sr | grep -i icmp6` (§6) avant d'interpréter un silence — les règles
+pf de PC4 autorisent `routeradv`/`neighbradv`/`neighbrsol`/`redir` mais pas
+`echoreq`.
+
+**Monter un tunnel depuis le réseau domestique** — voir §18 (`wg_auto.sh`,
+`nm-dispatcher`) : aucun test de tunnel n'est possible depuis le LAN
+domestique, le dispatcher coupe `wg0` automatiquement.
+```bash
+sudo wg-quick up wg0
+# → "wg0 already exists"  : réseau externe, le tunnel tient
+# → interface détruite     : réseau domestique, le dispatcher a coupé
+```
+
+### Séquence de vérification complète
+
+Après toute modification touchant l'accès distant :
+
+```bash
+# ── Étape 1 : sur le LAN — appliquer les changements (box, PC4) ──
+# ── Étape 2 : basculer sur un partage de connexion mobile ──
+# ── Étape 3 : sur PC1, hors réseau domestique ──
+
+curl -s6 --max-time 5 https://api64.ipify.org ; echo   # l'IPv6 sort-elle ?
+dig +short AAAA [DDNS_PC4]                # le DNS est-il à jour ?
+sudo wg-quick down wg0 ; sudo wg-quick up wg0
+sleep 10
+sudo wg show                                           # handshake ?
+ping -c 2 [WG_PC4]                                    # PC4 via le tunnel
+ping -c 2 [IP_PC2]                                 # PC2 via le routage PC4
+ssh hprzeta@[WG_PC4]                                  # accès complet
+```
+
+| Étage qui échoue | Où chercher |
+|---|---|
+| Pas d'IPv6 publique sur PC1 | Le réseau d'accès (hotspot) est IPv4 seul |
+| `AAAA` absent ou obsolète | Updater DuckDNS sur PC4 |
+| Pas de handshake | Règle IPv6 de la box, ou pf sur PC4 |
+| `[WG_PC4]` muet | Configuration WireGuard côté serveur |
+| `[IP_PC2]` muet | `net.inet.ip.forwarding` ou `nat-to` sur PC4 |
+
+> ⚠️ Inverser les étapes 2 et 3 produit un faux négatif (le dispatcher coupe
+> `wg0`). Ne jamais modifier la configuration réseau de la box **via le
+> tunnel** : une erreur coupe l'accès jusqu'au retour physique sur le LAN.
+
+---
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-22 (§27 — diagnostic réseau WireGuard/IPv6, référence rapide correspondance Linux↔OpenBSD) · 1610 lignes*
