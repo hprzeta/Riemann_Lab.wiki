@@ -317,7 +317,7 @@ restauré, absent de `find / -iname "duck.sh"`), et `crontab -l` vide.
 Retrouvé via historique de conversation (session du 15/06, [[Diagnostic-WireGuard-Hotspot]]) :
 ```
 Domaine : [DDNS_PC4]
-Token   : [TOKEN_RETIRE]
+Token   : <TOKEN>
 ```
 > ⚠️ Token exposé en clair lors de cette restauration — à régénérer sur le
 > dashboard DuckDNS par prudence après coup.
@@ -330,7 +330,7 @@ doas mkdir -p /etc/duckdns
 doas tee /etc/duckdns/duck.sh > /dev/null << 'EOF'
 #!/bin/sh
 IP6=$(ifconfig re0 | awk '/inet6/ && !/fe80/ && !/temporary/ {print $2; exit}')
-ftp -o /var/log/duckdns.log "https://www.duckdns.org/update?domains=[DDNS_NOM]&token=[TOKEN_RETIRE]&ip=&ipv6=${IP6}"
+ftp -o /var/log/duckdns.log "https://www.duckdns.org/update?domains=[DDNS_NOM]&token=<TOKEN>&ip=&ipv6=${IP6}"
 EOF
 doas chmod 700 /etc/duckdns/duck.sh
 doas chown root:wheel /etc/duckdns/duck.sh
