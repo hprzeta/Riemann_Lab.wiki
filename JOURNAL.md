@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-18
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-23
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,167 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-08-23 — Session réseau et remise en état : IP fixe PC2/PC3, DHCP box réduit, nettoyage PC2 (CTparental, comptes hérités) — rien committé pour l'instant
+
+**Contexte :** session de suivi de l'incident WireGuard/IPv6 du 22/08 (voir
+[[Diagnostic-WireGuard-Hotspot]]). Cinq objectifs : IP fixe PC3, DNS harmonisé sur
+les 4 nœuds, suppression des IPv6 temporaires de PC4, désinstallation du contrôle
+parental CTparental sur PC2, suppression des comptes hérités de PC2. Détail complet
+dans `RAPPORT-SESSION-RESEAU-20260823-v2.md` (local, non versionné — contient des
+adresses MAC et l'IPv6 publique).
+
+### Box SFR — plage DHCP réduite
+
+Impossible de créer une réservation DHCP pour PC3 (`[IP_PC3]`) : la box refuse
+la saisie même pour la MAC déjà propriétaire de l'IP (table d'équipements en
+cache, non rafraîchie — le menu déroulant affichait encore `zêta-saut` au lieu de
+`zeta-backup`). Solution retenue : réduire la plage DHCP de `[IP_LAN]→253` à
+`[IP_LAN]→253`, ce qui rend toute réservation inutile. Zone `.2→.99`
+désormais réservée aux IP fixes du cluster.
+
+**Effet de bord :** sauvegarder la section *Service DHCP* de la box fait rebondir
+le bridge LAN (~3 s de coupure filaire, PC1 en Wi-Fi épargné) — à ne jamais faire
+pendant un run ou un `rsync`.
+
+### PC2 (`zeta-calc-second`) et PC3 (`zeta-backup`) — IP fixe
+
+Passage en `Manual` via NetworkManager (connexions renommées
+`zeta-calc-second-LAN2` et `zeta-backup-LAN3`), DNS harmonisé sur
+`109.0.66.10` / `109.0.66.20`. Piège rencontré sur PC2 : un `nmcli con reload`
+seul ne suffit pas à appliquer un profil modifié — il faut `nmcli con up`.
+
+### PC2 — désinstallation de CTparental (machine de récupération Emmaüs)
+
+PC2 s'est révélé être une machine récupérée chez Emmaüs, préconfigurée avec le
+contrôle parental `CTparental` (ruleset nftables de 20 146 lignes — blacklist
+université de Toulouse). Aucun risque pour SSH identifié avant désinstallation
+(policy `accept` partout, port 22 non filtré). Désinstallation via
+`CTparental -u` (le script se termine en erreur mais fait l'essentiel ; finalisé
+à la main) : nftables → 0 ligne, `dnscrypt-proxy` purgé, dépôt APT du média live
+(`file:/run/live/medium`, `[trusted=yes]`) neutralisé. ~516 Mo libérés au total.
+Effet indésirable : le désinstalleur a aussi supprimé `dnsutils` (réinstallé).
+
+**Comptes hérités identifiés :** `emmabuntus` (1000, admin distro — contenait un
+`projet_zeta` de 124 Mo, `config/` et `scripts/` récupérés, `src` confirmé moins
+avancé que la version `hprzeta`), `fille` (1004), `garçon` (1005) — anciens
+propriétaires. Archive de sécurité créée
+(`recup-emmabuntus-src-20260823.tar.gz`) avant toute suppression. **Suppression
+effective non encore lancée** — prévue après confirmation de l'archive (§7.3 du
+rapport source).
+
+### PC4 (`zeta-secure`) — nettoyage
+
+IPv6 temporaires désactivées (`inet6 autoconf -temporary` dans
+`/etc/hostname.re0` — `AUTOCONF6TEMP` n'était pas exploité par `duck.sh`, qui
+filtre déjà correctement, mais la source du risque est supprimée).
+`resolvd` désactivé (réécrivait `/etc/resolv.conf` à chaque RA de la box) au
+profit d'un DNS statique `109.0.66.10` / `109.0.66.20`.
+
+### Incohérence documentaire corrigée
+
+Le wiki [[Architecture-Cluster-Zeta]] §11 affichait une adresse IPv6 de PC4
+périmée (`...ad39:37b9:a638:126c`), jamais mise à jour depuis la migration
+matérielle du 16/08 ni l'incident du 22/08. Corrigée vers l'adresse courante
+(`...3fee:331d:c08b:1956`), cohérente avec la règle box
+`WireGuard-ipV6-Newpc4` (vérifiée **Activée**, correspondance confirmée
+23/08/2026).
+
+### Reste à faire (rapport source §12)
+
+- Suppression effective des comptes `fille`/`garçon`/`emmabuntus` sur PC2
+- Vérifier le 24/08 ~18h que le bail résiduel de PC3 a expiré dans la box
+- PC2 : MAJ Thunderbird, tri de `recup-emmabuntus-*`, décision pare-feu local
+- Uniformiser `IdentitiesOnly yes` dans `~/.ssh/config` (PC1)
+
+### Voir aussi
+
+- [[Architecture-Cluster-Zeta]] — fiches PC2/PC3/PC4 mises à jour, §15 Leçons
+  apprises complétée
+- [[Diagnostic-WireGuard-Hotspot]] — incident du 22/08, non affecté par cette
+  session (règle box inchangée)
+
+---
+
+## 2026-08-18 — 22h30 — Test A/B segments 0-1 (bas T) : PREMIÈRE différence réelle entre MARGE=2.0 et MARGE=10.0, mais qui viole la monotonie attendue
+
+**Contexte :** dernier test A/B de la journée, sur `[14, 1 391 397]` (segments 0-1, là où
+le déficit réel v13→v16 était concentré : +18→+51 et +9→+49). Contrairement aux deux
+tests précédents (`[4,8M;5M]`, `[4,9M;5M]`), qui donnaient des résultats strictement
+identiques entre les deux marges, **celui-ci diverge**.
+
+### Résultat
+
+| | MARGE=2.0 | MARGE=10.0 |
+|---|---|---|
+| Zéros trouvés | 2 504 087 | **2 504 024** |
+| Durée | 47,9 min | 185,6 min |
+
+**MARGE=10.0 (grille 5× plus fine) trouve 63 zéros de MOINS que MARGE=2.0** —
+contraire à l'argument de monotonie (une grille plus fine devrait trouver autant ou
+plus, jamais moins, une grille de pas h/k étant un raffinement strict d'une grille de
+pas h).
+
+### Comparaison zéro à zéro — asymétrique, pas une simple perte
+
+Alignement par plus proche voisin (tolérance 1e-4, largement au-dessus du bruit
+numérique habituel ~1e-7) :
+- **70 zéros** présents dans MARGE=2.0, absents de MARGE=10.0
+- **7 zéros** présents dans MARGE=10.0, absents de MARGE=2.0
+- Net : -63, conforme au différentiel de comptage
+
+Répartition par worker (aucune troncature — chaque worker de MARGE=10.0 atteint bien
+sa borne finale des deux côtés) :
+
+| Worker | Bornes (t) | MARGE=2.0 | MARGE=10.0 | déficit |
+|---|---|---|---|---|
+| 0 | [14, 208 959] | 313 016 | 313 015 | 1 |
+| 1 | [208 959, 391 759] | 313 012 | 313 003 | 9 |
+| 2 | [391 759, 566 789] | 313 007 | 312 999 | 8 |
+| 3 | [566 789, 737 113] | 313 008 | 312 996 | 12 |
+| 4 | [737 113, 904 093] | 313 009 | 312 992 | 17 |
+| 5 | [904 093, 1 068 499] | 313 012 | 313 009 | 3 |
+| 6 | [1 068 499, 1 230 820] | 313 011 | 313 003 | 8 |
+| 7 | [1 230 820, 1 391 397] | 313 012 | 313 007 | 5 |
+
+Pertes dispersées sur les 8 workers, pas concentrées — signature différente de tout ce
+qui a été observé jusqu'ici dans la session.
+
+### Hypothèses vérifiées et écartées
+
+- **`max_brackets` (buffer scan_arb.c)** — écarté. Chaque worker MARGE=10.0 atteint sa
+  borne de fin exacte (dernier `t` à ~0,5 unité de la borne théorique) : aucun signe de
+  troncature anticipée du buffer.
+- **Dérive flottante cumulative sur `t`** — écarté par lecture de code
+  (`scan_arb.c` : `k` est un `long`, `t_curr = t_min + (double)k * step` recalculé
+  depuis `t_min` à chaque itération, pas d'accumulation). Précision résiduelle de `t`
+  (~3×10⁻¹⁰ à cette hauteur) six ordres de grandeur plus fine que STEP — pas limitant.
+
+### Hypothèse ouverte, non confirmée
+
+Le test de détection (`z_prev * z_curr < 0.0` dans `scan_arb.c`) repose sur le signe
+brut de `Z_double`, dont le biais numérique propre est documenté (~10⁻³ à 10⁻⁷ selon
+*t*, [[Formules_zeta]] §30). Si le vrai `Z(t)` près d'un zéro est plus petit que ce
+biais, le signe calculé peut devenir sensible aux points d'échantillonnage exacts —
+qui diffèrent entre les deux marges. Ce serait un bruit de phase asymétrique, pas une
+perte de résolution monotone — cohérent avec le motif observé (pertes dans les deux
+sens, dispersées). **Non vérifié** — nécessiterait un scan indépendant très fin sur un
+échantillon des 77 zéros divergents.
+
+### Portée
+
+Ce résultat ne remet pas en cause les conclusions déjà établies aujourd'hui (le
+déficit historique 96→177 reste inexpliqué par ce mécanisme, l'écart mesuré ici — 63
+zéros sur 2,5M, ~2,5×10⁻⁵ — est trop petit et de mauvais signe pour l'expliquer) mais
+c'est la **première preuve empirique reproductible** que `MARGE_SECURITE` a un effet
+mesurable quelque part dans le pipeline, quoique dans une direction et une ampleur
+inattendues. Piste à creuser dans une session dédiée.
+
+### Voir aussi
+
+- [[Handoff]] — section « REPRISE ICI ».
+
 ---
 
 ## 2026-08-18 — 20h00 — Analyse mathématique complète du déficit — documents `analyse_math_deficit` et `prompts_claude`, guides propagés
@@ -3432,5 +3593,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 3 436 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-23 · 3 597 lignes*
 

@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (fiche PC4 mise à jour — migration matérielle Dell Dimension 4500 → Compaq CQ58, §10 + §17)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-23 (session réseau — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
 
 # 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
@@ -64,6 +64,8 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 ──▶ tout le LAN
 | DD | SATA 80 Go + IDE 500 Go |
 | Réseau | Intel 82567LM-3 · **1 Gbit/s** filaire · `enp0s25` |
 | IP locale | **[IP_PC2]** ✅ |
+| Méthode IP | Fixe — NetworkManager `manual` (connexion `zeta-calc-second-LAN2`), depuis 23/08/2026 |
+| DNS | `109.0.66.10` / `109.0.66.20` (résolveurs SFR, harmonisés 23/08/2026) |
 | User | `hprzeta` |
 | Hostname | `zeta-calc-second` |
 | Alias SSH | `zeta-calc-second` |
@@ -81,6 +83,8 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 ──▶ tout le LAN
 | DD | 250 Go Hitachi |
 | Réseau | Realtek RTL810xE · **100 Mbit/s** · `enp1s0` |
 | IP locale | **[IP_PC3]** ✅ |
+| Méthode IP | Fixe — NetworkManager `manual` (connexion `zeta-backup-LAN3`), depuis 23/08/2026 |
+| DNS | `109.0.66.10` / `109.0.66.20` (résolveurs SFR, harmonisés 23/08/2026) |
 | User | `hprzeta` |
 | Hostname | `zeta-backup` |
 | Alias SSH | `zeta-backup` |
@@ -395,6 +399,8 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 | DDNS | `[DDNS_PC4]` (AAAA mis à jour toutes les 5 min) |
 | Rôle | Bastion VPN · pare-feu pf · point d'entrée externe |
 | Statut | ✅ Opérationnel depuis 2026-08-16 (nouveau matériel) |
+| IPv6 temporaires | Désactivées (`inet6 autoconf -temporary` dans `/etc/hostname.re0`), 23/08/2026 |
+| Résolution DNS | `resolvd` désactivé, DNS statique `109.0.66.10` / `109.0.66.20` (23/08/2026) |
 
 ---
 
@@ -437,11 +443,19 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 | Type | Adresse | Usage |
 |------|---------|-------|
 | Locale-lien | `fe80::240:f4ff:fecc:36a0` | Interne uniquement |
-| Globale SLAAC | `[IPV6]` | Endpoint public ✅ |
-| Temporary | (ignorée) | Ignorer pour un usage serveur |
+| Globale SLAAC | `[IPV6]` | Endpoint public ✅ (courante, corrigée 23/08/2026) |
+| Temporary | Désactivées depuis 23/08/2026 (`inet6 autoconf -temporary`) | — |
 
-> L'adresse globale SLAAC se renouvelle périodiquement (~12 min `pltime`, ~2 h `vltime`).
-> `duck.sh` extrait en temps réel l'adresse non-temporary et met à jour le DDNS toutes les 5 min.
+> ⚠️ **Correction 23/08/2026** — cette section affichait une adresse périmée
+> (`...ad39:37b9:a638:126c`), obsolète depuis la migration matérielle du 16/08/2026.
+> Toujours vérifier la valeur courante avec `dig +short AAAA [DDNS_PC4]`
+> avant de s'y fier — voir [[Diagnostic-WireGuard-Hotspot]] pour le mode de
+> défaillance associé (règle box qui ne suit pas ce changement automatiquement).
+>
+> L'adresse globale SLAAC se renouvelle périodiquement (`pltime`/`vltime` mesurés
+> à ≈460 s le 23/08/2026 — remplace l'estimation précédente de ~12 min/~2 h, qui
+> n'était pas mesurée). `duck.sh` extrait en temps réel l'adresse non-temporary et
+> met à jour le DDNS toutes les 5 min.
 
 ---
 
@@ -568,6 +582,10 @@ Cron : `*/5 * * * * /etc/duckdns/duck.sh` — vérifié avec `crontab -l`.
 | SLAAC OpenBSD bloqué par pf | `inet6 autoconf` dans `/etc/hostname.re0` mais aucune adresse globale | Ajouter `pass in ... icmp6-type {routeradv,...}` dans `pf.conf` |
 | `rx=0` persistant WireGuard Android | Le paquet part (tx croissant) mais n'arrive jamais | Chercher du côté des pare-feu intermédiaires (box), pas du client |
 | Adresse SLAAC temporary | DDNS pointe sur une adresse qui change toutes les quelques minutes | Filtrer avec `awk '!/temporary/'` dans `duck.sh` |
+| Rebond du bridge LAN (box) | Sauvegarder la section *Service DHCP* de la box coupe les ports filaires ~3 s | Ne jamais le faire pendant un calcul, un job MPI ou un `rsync` ; le Wi-Fi (PC1) n'est pas affecté |
+| `nmcli con reload` ≠ `con up` | Un profil NetworkManager modifié (ou son fichier) ne s'applique pas tout seul | `sudo nmcli con up <nom>` — sur une connexion déjà active, recharge sans couper le lien |
+| Traduction automatique du navigateur | Sur l'interface box traduite en FR, chaque `zeta` saisi devenait `zêta` (accent invalide en nom d'hôte) | Basculer l'interface box en `EN` et désactiver la traduction de page avant toute saisie sur une interface d'administration |
+| Colonne « Hôte » de `LAN → Équipements` | Affiche « Pas de nom » pour PC2/PC4 en IP fixe | Structurel : alimentée par l'option DHCP 12, qu'une machine en IP fixe n'envoie jamais — pas un réglage manquant |
 
 ---
 
@@ -719,6 +737,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16 (fiche PC4 mise à jour — migration matérielle Dell Dimension 4500 → Compaq CQ58, §10 + §17)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-23 (session réseau — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 724 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-23 · 742 lignes*
