@@ -10,7 +10,7 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
-## 2026-08-23 — Session réseau et remise en état : IP fixe PC2/PC3, DHCP box réduit, nettoyage PC2 (CTparental, comptes hérités) — rien committé pour l'instant
+## 2026-08-23 — Session réseau et remise en état : IP fixe PC2/PC3, DHCP box réduit, nettoyage PC2 (CTparental, comptes hérités) — commits `9ad3f41` (wiki) / `9734011` (.gitignore, Riemann_Lab_C)
 
 **Contexte :** session de suivi de l'incident WireGuard/IPv6 du 22/08 (voir
 [[Diagnostic-WireGuard-Hotspot]]). Cinq objectifs : IP fixe PC3, DNS harmonisé sur
@@ -55,8 +55,9 @@ Effet indésirable : le désinstalleur a aussi supprimé `dnsutils` (réinstall�
 avancé que la version `hprzeta`), `fille` (1004), `garçon` (1005) — anciens
 propriétaires. Archive de sécurité créée
 (`recup-emmabuntus-src-20260823.tar.gz`) avant toute suppression. **Suppression
-effective non encore lancée** — prévue après confirmation de l'archive (§7.3 du
-rapport source).
+effectuée et vérifiée le 23/08/2026** — seul `hprzeta` (1003) subsiste comme
+compte humain sur PC2, `/home/` ne contient plus que `hprzeta` et `lost+found`
+(§7.3 du rapport source, marquée faite).
 
 ### PC4 (`zeta-secure`) — nettoyage
 
@@ -77,7 +78,6 @@ matérielle du 16/08 ni l'incident du 22/08. Corrigée vers l'adresse courante
 
 ### Reste à faire (rapport source §12)
 
-- Suppression effective des comptes `fille`/`garçon`/`emmabuntus` sur PC2
 - Vérifier le 24/08 ~18h que le bail résiduel de PC3 a expiré dans la box
 - PC2 : MAJ Thunderbird, tri de `recup-emmabuntus-*`, décision pare-feu local
 - Uniformiser `IdentitiesOnly yes` dans `~/.ssh/config` (PC1)
