@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-23 (session réseau — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
 
 # 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
 
@@ -30,9 +30,14 @@ Ubuntu i7  second Debian  Ubuntu 14.04 i686   CGNAT IPv4
 Orchestr.  Core2Duo       backup+log          WAN=10.153.x
 WG:[WG_PC1]              (log pending)
 
-Téléphone ([WG_TEL]) ──WireGuard IPv6──▶ PC4 ──▶ tout le LAN
-PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 ──▶ tout le LAN
+Téléphone ([WG_TEL])   ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──ProxyJump──▶ PC2/PC3
+PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──ProxyJump──▶ PC2/PC3
 ```
+
+> **MAJ 30/08/2026** — le tunnel ne route que `[RESEAU_WG]` (rebond pur par
+> le bastion, cf. [[Diagnostic-WireGuard-Hotspot]] §8) : PC2/PC3 sont atteints
+> par `ProxyJump` SSH via PC4, jamais par une route LAN injectée dans le
+> tunnel.
 
 ---
 
@@ -737,6 +742,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-23 (session réseau — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-23 · 742 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-30 · 747 lignes*

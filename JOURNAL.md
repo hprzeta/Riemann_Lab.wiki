@@ -10,6 +10,75 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-09-05 — 20h49 — Accès distant en déplacement : fausse piste opérateur mobile, vraie cause Proton VPN, `wg_auto.sh` v2 — commit `23dce34`
+
+**Contexte :** accès distant au cluster injoignable en déplacement (hotspot mobile
+`Port_Armel`). Diagnostic mené par étapes successives, avec un revirement de
+décision en cours de session — documenté ici tel quel, y compris la fausse piste,
+car la leçon méthodologique compte autant que la correction finale.
+
+### 1. Neutralisation puis restauration de `wg_auto.sh`
+
+Le matin, `wg_auto.sh` (bascule auto maison/déplacement + auto-réparation +
+notify-send, en place depuis le 30/08) a été neutralisé sur demande, avec
+`wg-quick@wg0.service` désactivé et le dispatcher NetworkManager
+`99-wg-auto` rendu non exécutable, suite à un spam de notifications
+"tunnel MORT / échec réparation". hprzeta est revenu sur cette décision dans la
+foulée : l'accès distant automatique fonctionnait depuis le portable au travail
+et devait être conservé. Restauration complète à l'état du 30/08 (`wg_auto.sh.bak-20260905`,
+backup pris avant neutralisation), réactivation du service et du dispatcher.
+
+### 2. Diagnostic IPv6 — fausse piste initiale
+
+Test du tunnel depuis le hotspot (`Port_Armel`, confirmé par le wiki comme étant
+le hotspot mobile lui-même, pas un réseau distinct) : `ping [WG_PC4]` en échec,
+aucune IPv6 globale sur `wlp2s0` (`ip -6 addr` ne montrait que du `fe80::`
+lien-local), DNS `AAAA` de `[DDNS_PC4]` pourtant cohérent et à jour.
+Hypothèse retenue à ce stade : absence d'IPv6 côté opérateur mobile. Un
+redémarrage complet du partage de connexion (déconnexion/reconnexion Wi-Fi
+confirmée dans les logs noyau, nouveau bail IPv4 obtenu) n'a rien changé —
+toujours aucune IPv6 globale ensuite. **Hypothèse invalidée par ce test, mais
+la cause réelle n'a été découverte qu'après**, par hprzeta lui-même.
+
+### 3. Cause racine réelle — Proton VPN
+
+hprzeta a identifié que **Proton VPN**, actif sur le portable (invisible depuis
+PC1), bloquait l'IPv6 — comportement anti-fuite classique des VPN commerciaux.
+Preuve : coupure de Proton → IPv6 globale immédiatement présente
+(`[IPV6]`), handshake WireGuard réussi, `ping [WG_PC4]` → 0 % perte,
+~58 ms. Le hotspot fournissait l'IPv6 depuis le début ; la piste "opérateur
+mobile" était fausse. Détail complet et preuve par élimination :
+[[Diagnostic-WireGuard-Hotspot]] §9.
+
+### 4. Correctif — `wg_auto.sh` v2 (garde IPv6)
+
+Le spam de notifications de la soirée ne venait pas d'un bug du script : il
+réparait fidèlement un tunnel structurellement injoignable (pas d'IPv6, donc
+pas de handshake possible par construction) sans savoir que la cause était un
+VPN tiers. Ajout d'une garde en tête du bloc déplacement : si aucune IPv6
+globale, sortie silencieuse (pas de `wg-quick`, pas de `notify-send`, une seule
+ligne de log). Diff montré et validé avant application, backup
+`wg_auto.sh.bak-20260905-avant-v2` créé, comportement vérifié (tunnel déjà OK →
+silencieux en `--quiet`, notif unique sinon ; pas d'IPv6 → silencieux). Committé
+sur `Riemann_Lab_C` : `23dce34 fix(scripts): wg_auto.sh — auto-réparation
+handshake + garde IPv6 avant notif/action`.
+
+### 5. Documentation wiki
+
+Nouveau guide de référence [[Guide-WireGuard-Acces-Distant]] (page publique,
+placeholders `<...>`, TL;DR + niveaux débutant→expert + procédure de dépannage +
+commandes). [[Diagnostic-WireGuard-Hotspot]] complété (§9, table des occurrences,
+"Voir aussi") plutôt que dupliqué. [[Guide-Linux-Commandes]] §28 ajouté
+(commandes de diagnostic IPv6 vs VPN tiers). [[STACK]] : avertissement Proton VPN
+ajouté à la fiche cluster.
+
+### Voir aussi
+
+- [[Guide-WireGuard-Acces-Distant]] — procédure de référence à jour
+- [[Diagnostic-WireGuard-Hotspot]] §9 — détail complet de l'incident
+
+---
+
 ## 2026-09-05 — Diagnostic lecture seule run MARGE=10.0 (déjà résolu 18/08, Handoff en retard) + diff binaire réel `scan_arb.c` v13/v16 — piste confirmée mais partielle
 
 **Contexte :** reprise de l'Objectif 1 (calcul des zéros) après une parenthèse infra (session
@@ -3666,5 +3735,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-08-23 · 3 597 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-05 · 3 739 lignes*
 

@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-22 (référence rapide correspondance Linux↔OpenBSD ; §27 diagnostic réseau WireGuard/IPv6 ; §1/§5/§6 enrichis) · 2026-08-18 (§26 post-mortem crash machine — journalctl --list-boots, smartctl, upower, dmesg, systemd-inhibit) · 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-05 (§28 diagnostic IPv6 vs VPN tiers Proton) · 2026-08-22 (référence rapide correspondance Linux↔OpenBSD ; §27 diagnostic réseau WireGuard/IPv6 ; §1/§5/§6 enrichis) · 2026-08-18 (§26 post-mortem crash machine — journalctl --list-boots, smartctl, upower, dmesg, systemd-inhibit) · 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -1607,4 +1607,50 @@ ssh hprzeta@[WG_PC4]                                  # accès complet
 > tunnel** : une erreur coupe l'accès jusqu'au retour physique sur le LAN.
 
 ---
-*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-08-22 (§27 — diagnostic réseau WireGuard/IPv6, référence rapide correspondance Linux↔OpenBSD) · 1610 lignes*
+
+## 28. Diagnostic IPv6 vs VPN tiers (Proton) — session 05/09/2026
+
+*Complète §27. Contexte complet et cause racine : [[Diagnostic-WireGuard-Hotspot]]
+§9, procédure de référence : [[Guide-WireGuard-Acces-Distant]].*
+
+Le 05/09/2026, l'accès distant semblait cassé (aucune IPv6 globale en
+déplacement) alors que le hotspot fournissait bien l'IPv6 depuis le début —
+un VPN tiers (Proton VPN) actif sur le portable la bloquait. Commandes de
+diagnostic utilisées, dans l'ordre :
+
+```bash
+# 1. IPv6 globale présente ? (exclut fe80:: lien-local, toujours présent)
+ip -6 addr show scope global
+# équivalent : ip -6 addr show | grep -v fe80
+
+# 2. Route par défaut IPv6 ?
+ip -6 route show default
+
+# 3. Sortie IPv6 réellement fonctionnelle ?
+ping6 -c2 2001:4860:4860::8888
+
+# 4. Endpoint toujours résolu correctement côté DuckDNS ?
+dig +short AAAA [DDNS_PC4]
+
+# 5. Seul test valide du tunnel lui-même (PC4 ne répond jamais à un ping6 direct) :
+sudo wg show wg0
+ping -c2 [WG_PC4]
+```
+
+> **Piège** : un `ping6` échoue de la même façon que le réseau soit vraiment
+> sans IPv6 **ou** qu'un VPN tiers la bloque en local. Les deux premières
+> commandes (`ip -6 addr`/`route`) ne distinguent pas ces deux cas non plus —
+> seule l'observation « ça marchait avant sur ce même réseau » (ou couper le
+> VPN et retester immédiatement) permet de trancher. Ne pas conclure trop vite
+> à un problème d'opérateur mobile sans avoir d'abord vérifié qu'aucun VPN
+> commercial (Proton, Mullvad, NordVPN, etc.) n'est actif.
+
+### Garde ajoutée dans `wg_auto.sh` (v2)
+
+Pour éviter que le script de bascule automatique ne spamme des notifications
+en tentant de réparer un tunnel injoignable par construction (pas d'IPv6),
+une garde a été ajoutée en tête du bloc déplacement — voir [[Diagnostic-WireGuard-Hotspot]]
+§9 et [[Guide-WireGuard-Acces-Distant]] §3.4 pour le détail et le diff complet.
+
+---
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-09-05 (§28 — diagnostic IPv6 vs VPN tiers, session Proton VPN du 05/09) · 1656 lignes*

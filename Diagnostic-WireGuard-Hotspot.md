@@ -1,14 +1,19 @@
 > **Fichier :** Diagnostic-WireGuard-Hotspot.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-22
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-05
 
 # Diagnostic — Panne récurrente d'accès distant WireGuard ⚠️ INCIDENT RÉCURRENT
 
-## 1. Résumé — deux occurrences distinctes
+> 📘 **Procédure de dépannage à jour** : [[Guide-WireGuard-Acces-Distant]] (créé le
+> 05/09/2026, intègre le cas VPN tiers §9 ci-dessous). Ce fichier-ci reste le
+> **journal détaillé des incidents** (causes racines, correctifs, chronologie) ;
+> pour la marche à suivre en cas de panne, se référer d'abord au guide.
 
-Le même symptôme (« aucun accès distant au cluster ») s'est produit deux fois,
-pour **deux causes racines différentes**. Les deux modes de défaillance sont
-désormais identifiés et documentés séparément ci-dessous (§2 et §3), avec un
-troisième mode plus ancien (§4, juillet) qui reste possible mais moins probable
+## 1. Résumé — quatre occurrences distinctes
+
+Le même symptôme (« aucun accès distant au cluster ») s'est produit plusieurs fois,
+pour des **causes racines différentes**. Les modes de défaillance sont
+désormais identifiés et documentés séparément ci-dessous (§2 à §5 et §9), avec un
+mode plus ancien (§4, juillet) qui reste possible mais moins probable
 statistiquement.
 
 | Occurrence | Symptôme | Cause racine | Statut |
@@ -16,12 +21,15 @@ statistiquement.
 | Juillet 2026 (05/07) | Handshake OK, aucune donnée ne passe | `AllowedIPs` vide pour le peer PC1 sur PC4 | ✅ Résolu — voir §4 |
 | Août 2026 (22/08) | Aucun handshake du tout | Règle IPv6 de la box pointant vers une adresse PC4 périmée | ✅ Résolu — voir §5.3 |
 | Août 2026 (22/08) | Handshake OK, PC2/PC3 injoignables (PC4 seul répond) | `net.inet.ip.forwarding=0` sur PC4 | ✅ Résolu — voir §5.4 |
+| Août 2026 (30/08) | Retour de déplacement : `wg0` monté sans IP, PC2/PC3 injoignables | 4 causes cumulées (boot prématuré, script de reprise non fiable, collision de sous-réseau, IP LAN en dur) | ✅ Résolu — voir §8 |
+| Septembre 2026 (05/09) | En déplacement : aucune IPv6 globale (`fe80::` seul), donc aucun handshake | VPN tiers (Proton VPN) qui interceptait/bloquait l'IPv6 côté client | ✅ Résolu — voir §9 |
 
-> **Le mode §2 (règle IPv6 périmée) est le plus probable en cas de nouvelle
-> panne.** Il se reproduira à chaque fois que l'identifiant d'interface ou le
-> préfixe IPv6 de PC4 change côté box — c'est un mode de défaillance structurel
-> de cette architecture, pas un incident isolé. **Toujours le vérifier en
-> premier** (procédure §6).
+> **En déplacement, vérifier d'abord un VPN tiers actif (§9) ; à la maison,
+> le mode §2 (règle IPv6 box périmée) reste le plus probable.** Ce dernier se
+> reproduira à chaque fois que l'identifiant d'interface ou le préfixe IPv6 de
+> PC4 change côté box — c'est un mode de défaillance structurel de cette
+> architecture, pas un incident isolé. Procédure de dépannage à jour, dans
+> l'ordre : [[Guide-WireGuard-Acces-Distant]] §4.
 
 ---
 
@@ -307,10 +315,19 @@ Bascule automatique par `nm-dispatcher` selon le SSID : réseau domestique →
 
 ## 6. Procédure de vérification standard (à faire en premier)
 
-En cas de nouvelle panne d'accès distant, tester **dans cet ordre** — le mode
-de défaillance §2 est statistiquement le plus probable :
+En cas de nouvelle panne d'accès distant, tester **dans cet ordre** :
 
-1. **Comparer DNS et règle box** (cause §2) :
+1. **Tester la santé réelle du tunnel** (cause §8, à tester en priorité après
+   un déplacement ou un redémarrage) :
+   ```sh
+   ping -c2 [WG_PC4]
+   ```
+   Un `wg show` qui semble sain (interface présente, handshake récent) ne
+   prouve rien si `wg0` n'a pas d'adresse IP — voir §8. En cas d'échec :
+   `sudo wg-quick down wg0 && sudo wg-quick up wg0`.
+
+2. **Comparer DNS et règle box** (cause §2, la plus probable en usage
+   sédentaire à la maison) :
    ```sh
    # Sur PC1
    dig +short AAAA [DDNS_PC4]
@@ -318,15 +335,15 @@ de défaillance §2 est statistiquement le plus probable :
    Comparer avec l'adresse de destination de la règle
    `WireGuard-ipV6-Newpc4` dans l'interface box
    (`[IP_BOX] → Sécurité → Réseau → Réseau v6`). Si elles diffèrent →
-   mettre la règle à jour manuellement. C'est la panne à suspecter en premier.
+   mettre la règle à jour manuellement.
 
-2. **Vérifier le forwarding sur PC4** (cause §3), si le handshake réussit mais
+3. **Vérifier le forwarding sur PC4** (cause §3), si le handshake réussit mais
    que seul PC4 répond :
    ```sh
    doas sysctl net.inet.ip.forwarding   # doit valoir 1
    ```
 
-3. **Vérifier `AllowedIPs`** (cause §4), si le handshake réussit mais
+4. **Vérifier `AllowedIPs`** (cause §4), si le handshake réussit mais
    qu'aucune donnée ne passe même avec forwarding actif :
    ```sh
    doas wg show wg0
@@ -380,10 +397,132 @@ souci pendant que le trafic applicatif réel restait bloqué. Toujours valider
 avec un test de données réel (ping applicatif, SSH), jamais avec le seul
 `wg show` / `latest handshake`.
 
+**e) `No route to host` sur toute IP `192.168.1.x` en déplacement ne signifie
+pas une panne cluster.** PC1 est simplement hors du réseau maison. Premier
+réflexe : `ip route | grep default` ; si la passerelle diffère de celle du LAN
+maison, passer par le tunnel (cf. §8).
+
+**f) Un handshake vivant ne garantit ni une adresse IP sur l'interface, ni des
+routes correctes** — variante du principe (d) pour une autre cause : en §8,
+`wg0` avait un handshake actif mais aucune adresse. Toujours valider avec un
+test de données réel, jamais avec `wg show` seul.
+
+**g) `AllowedIPs` avec `[LAN]` collisionne dès que le réseau
+d'accueil utilise la même plage** (cas fréquent : Free, SFR, Livebox par
+défaut). Un bastion en rebond pur (`[RESEAU_WG]` seul, cf. §8 E3) l'évite
+définitivement.
+
+**h) `wg-quick` au démarrage d'une machine Wi-Fi part souvent avant que le
+réseau soit prêt.** Ajouter une dépendance explicite (`network-online.target`)
+évite de rejouer l'échec à chaque redémarrage (§8, E1).
+
+---
+
+## 8. Mode de défaillance n°4 — tunnel non résilient en déplacement (retour, boot, collision LAN)
+
+### Contexte
+
+Le 30/08/2026, PC1 était en déplacement, connecté derrière un routeur tiers
+utilisant **également** le sous-réseau `[LAN]` (plage très répandue
+chez les box grand public). Symptôme : nœuds fixes injoignables en SSH direct
+(`No route to host`), moniteur cluster en échec sur tous les nœuds distants.
+
+### Diagnostic
+
+Ce n'est **pas** une panne du cluster : les adresses `192.168.1.x` visées sont
+celles du LAN maison. Sur un réseau d'accueil qui utilise la même plage,
+`ssh [IP_PC2]` cherche la machine sur le réseau **local courant** — elle
+n'y est pas. Premier réflexe : comparer la passerelle par défaut
+(`ip route | grep default`) à celle du LAN maison ; si elle diffère, passer
+par le tunnel WireGuard, pas par les IP LAN.
+
+Le tunnel montrait un handshake récent (`sudo wg show`), mais l'interface
+`wg0` n'avait **aucune adresse IP** — montée à moitié.
+
+### 4 erreurs cumulées
+
+| # | Erreur | Cause | Conséquence |
+|---|---|---|---|
+| **E1** | `wg0` monté sans IP au démarrage | `wg-quick@wg0` lancé au boot avant que le Wi-Fi soit connecté → l'endpoint `<hostname>.duckdns.org` n'était pas résolvable → l'unité échoue après avoir créé l'interface | Tunnel à moitié mort au retour de déplacement |
+| **E2** | Le script de reprise automatique ne réparait pas | Il testait la **présence** de l'interface (`wg show wg0`), jamais sa **santé** (handshake réel) | Le tunnel cassé n'était jamais relancé automatiquement |
+| **E3** | Collision `[LAN]` | `AllowedIPs` incluait `[LAN]` → `wg-quick` ajoute une route qui avale la passerelle locale sur tout LAN d'accueil utilisant la même plage | Coupe l'Internet IPv4 local en déplacement ; échec de `wg-quick up` au boot |
+| **E4** | SSH et moniteur sur IP LAN en dur | Les scripts de connexion visaient directement les IP `192.168.1.x` des nœuds fixes | Volets SSH et moniteur en échec en déplacement |
+
+### Correctifs appliqués
+
+- **Test de santé plutôt que de présence** : le script de reprise automatique
+  teste désormais un `ping` vers l'IP du bastion côté tunnel (`[WG_PC4]`) ;
+  en cas d'échec, il relance `wg-quick down` puis `up` et re-teste.
+- **`AllowedIPs` réduit à `[RESEAU_WG]` seul** (rebond pur par le bastion) :
+  le tunnel ne transporte plus que le sous-réseau VPN. PC2/PC3 sont atteints
+  **à travers** le bastion, jamais par une route LAN directe injectée dans le
+  tunnel — élimine la collision, quel que soit le réseau d'accueil.
+- **Moniteur et session tmux via `ProxyJump`** : les nœuds non-bastion sont
+  contactés par `ssh -J <utilisateur>@[WG_PC4] ...` plutôt que par IP LAN
+  directe ; le bastion reste joignable en direct sur `[WG_PC4]`. Détection
+  automatique du contexte (tunnel up/down) pour choisir la bonne route.
+- **Démarrage après le réseau** : `After=network-online.target` +
+  `Wants=network-online.target` sur l'unité `wg-quick@wg0`, pour éviter un
+  montage tenté avant que l'endpoint DDNS soit résolvable.
+
+---
+
+## 9. Mode de défaillance n°5 (05/09/2026) — VPN tiers (Proton) intercepte l'IPv6 côté client
+
+### Contexte
+
+En déplacement (hotspot mobile), `ip -6 addr` ne montrait qu'une adresse `fe80::`
+lien-local — aucune IPv6 globale, donc aucun handshake WireGuard possible
+(l'endpoint DuckDNS est IPv6 seul). Piste initialement soupçonnée : opérateur
+mobile sans IPv6. **Fausse piste** — un redémarrage complet du partage de
+connexion (déconnexion/reconnexion réelle, confirmée dans les logs noyau) n'a
+rien changé : toujours aucune IPv6 globale ensuite.
+
+### Cause racine
+
+**Proton VPN**, actif sur le portable, interceptait la connexion et bloquait
+l'IPv6 (comportement anti-fuite classique des VPN commerciaux). Le hotspot
+fournissait bien l'IPv6 depuis le début.
+
+**Preuve par élimination** :
+```
+Proton ACTIF  : ip -6 addr show | grep -v fe80  → rien · ping6 externe → injoignable
+Proton COUPÉ  : ip -6 addr show | grep -v fe80  → 2a02:...:.../64 global · ping6 → OK
+                sudo wg-quick up wg0 ; ping [WG_PC4] → 0% perte, ~58 ms
+```
+Seul changement entre les deux états : Proton VPN coupé. Handshake immédiat.
+
+### Effet de bord — spam de notifications
+
+Pendant la période sans IPv6 (Proton actif), le dispatcher réseau redéclenchait
+`wg_auto.sh` à chaque event, qui tentait de réparer un tunnel structurellement
+injoignable (pas d'IPv6) → boucle "tunnel MORT → réparation → échec" toutes les
+~10 secondes. Ce n'était pas un bug du script : il réparait fidèlement un
+symptôme (pas de handshake) dont la vraie cause (Proton) lui était invisible.
+
+### Correctif appliqué
+
+`wg_auto.sh` v2 : garde IPv6 globale avant toute tentative de réparation ou
+notification en déplacement (détail complet : [[Guide-WireGuard-Acces-Distant]]
+§3.4). Committé le 05/09/2026 sur `Riemann_Lab_C`
+(`fix(scripts): wg_auto.sh — auto-réparation handshake + garde IPv6 avant
+notif/action`). Backups conservés : `wg_auto.sh.bak-20260905` (état 30/08),
+`wg_auto.sh.bak-20260905-avant-v2`.
+
+### Leçon
+
+Un test répété qui échoue de la même façon ne prouve pas la même cause à
+chaque fois. « Ça marchait avant sur ce même hotspot » était le bon indice —
+la variable qui avait changé n'était pas le réseau mais un logiciel tiers
+actif sur le client, invisible depuis PC1 sans vérification explicite.
+
 ---
 
 ## Voir aussi
 
+- [[Guide-WireGuard-Acces-Distant]] — procédure de dépannage à jour (TL;DR,
+  niveaux débutant→expert, commandes de référence), à consulter en premier
+  en cas de nouvelle panne
 - [[Migration-PC4-Compaq-CQ58-20260816]] — migration matérielle à l'origine du
   changement d'adresse IPv6 de PC4 (déclencheur probable de l'occurrence
   d'août, §2)
@@ -391,7 +530,7 @@ avec un test de données réel (ping applicatif, SSH), jamais avec le seul
   bastion de PC4
 - [[JOURNAL]] — historique daté, append-only
 - [[STACK]] — outils, roadmap, matériel, formation
-- [[Guide-Linux-Commandes]] — §18, commandes réseau
+- [[Guide-Linux-Commandes]] — §18, §27-§28, commandes réseau
 
 ---
-*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-08-22 · 397 lignes*
+*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-09-05 · 536 lignes*
