@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-08-23
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-05
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,79 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-09-05 — Diagnostic lecture seule run MARGE=10.0 (déjà résolu 18/08, Handoff en retard) + diff binaire réel `scan_arb.c` v13/v16 — piste confirmée mais partielle
+
+**Contexte :** reprise de l'Objectif 1 (calcul des zéros) après une parenthèse infra (session
+réseau du 23/08, rangement branches du 30/08). Consigne explicite de hprzeta : diagnostic
+**en lecture seule uniquement**, rien à relancer ni tuer. Objectif final inchangé :
+comprendre l'écart 96 (v13) → 177 (v16) zéros manquants sur T=5M.
+
+### 1. Statut du run MARGE=10.0 segments 0-1 `[14, 1 391 397]` — mort, et déjà résolu
+
+Le Handoff indiquait ce run comme "statut inconnu depuis le 18/08". Vérification en 4 axes
+indépendants (`pgrep`/`ps`, `tmux ls`, `systemd-inhibit --list`, logs) : **aucun process actif,
+aucune session tmux de calcul, aucun verrou système** — run définitivement arrêté.
+
+En réalité, ce test A/B était déjà allé jusqu'au bout et **avait été rapporté dans ce
+JOURNAL le 18/08 à 22h30** (voir entrée correspondante ci-dessous) : MARGE=2.0 → 2 504 087
+zéros, MARGE=10.0 → 2 504 024 (−63, comparaison 70/7 zéros divergents). Le Handoff n'avait
+simplement jamais été resynchronisé avec cette information après le 18/08 — pas une
+anomalie de calcul, une dette de documentation.
+
+Les dossiers de résultats (`calculs/margeB2`, `margeB10`, `margeC2`, `margeC10`,
+`seg01_marge2`, `seg01_marge10`) restent introuvables (disparition déjà constatée le 19/08,
+cause jamais élucidée) — confirmé toujours absents ce jour. Seuls les chiffres agrégés du
+JOURNAL survivent ; aucun CSV brut disponible pour creuser plus loin les 77 zéros
+divergents.
+
+### 2. Diff binaire réel `scan_arb.c`/`.so` entre v13 et v16 — la piste laissée ouverte le 18/08
+
+Le 18/08 (entrée 18h00) identifiait comme piste non testée : *« le détecteur C partagé
+`scan_arb.c` a été modifié entre le run v13 (avant commit `d4b3611`) et le run v16 (après)
+— jamais comparé binaire contre binaire. »* Traité cette session.
+
+**Méthode** : `scan_arb.so` s'est avéré versionné dans git aux côtés du `.c` — comparaison
+binaire réelle possible (pas une simple hypothèse de diff source). v13 (run 27-29/06) a
+tourné avec l'état du commit `7914fa3` (26/06) ; v16 (run 16-17/08) avec l'état du commit
+`d4b3611` (04/07, inchangé depuis). **Binaires confirmés distincts** (SHA-256 différents,
+16 104 vs 16 216 octets).
+
+**Changement fonctionnel trouvé** : `d4b3611` (« cache log_n/isqrt_n RS ») remplace, dans la
+boucle Riemann-Siegel de `Z_double()`, une division directe `x / sqrt(n)` par une
+multiplication par un inverse précalculé et mis en cache `x * (1.0/sqrt(n))`. En IEEE-754,
+`a/b` et `a*(1/b)` ne garantissent pas le même résultat au dernier bit — bruit de quelques
+ULP introduit sur **chaque** évaluation de Z(t) sur tout le run (le cache couvre N≤2100,
+soit T≤~27M, donc actif sur l'intégralité de `[14, 5M]`, pas seulement à bas T). Le reste du
+diff est cosmétique (constante `PI` explicite au lieu de `acos(-1.0)`, commentaires) — aucun
+autre écart de comportement.
+
+**Portée** : ce mécanisme correspond précisément à l'hypothèse de bruit de phase du signe
+`Z_double` évoquée le 18/08 22h30 (biais numérique documenté ~10⁻³ à 10⁻⁷ selon *t*,
+[[Formules_zeta]] §30) — désormais rattachée à une ligne de code et un commit précis, alors
+qu'elle n'était qu'une conjecture non vérifiée jusqu'ici.
+
+**Limite non résolue** : ce bruit s'applique uniformément sur toute la plage T (division vs
+multiplication réciproque, actif partout), alors que le déficit anormal (96→177) reste
+concentré à >90 % dans les segments 0-1 (bas T) — les segments 2-7 étant quasi identiques
+entre v13 et v16. **Ce candidat ne suffit donc pas seul à expliquer la concentration
+observée** ; il reste une cause partielle plausible, pas une clôture du dossier.
+
+### Prochaine action proposée (non lancée, en attente d'accord hprzeta)
+
+Test A/B ciblé binaire `7914fa3` (division directe, comportement v13) vs `d4b3611` (cache
+réciproque, comportement v16) sur les segments 0-1 exacts du run T=5M, pour mesurer si le
+retour à la division directe change le compte de zéros — trancherait la contribution réelle
+de ce candidat.
+
+### Voir aussi
+
+- [[Handoff]] local (`~/riemann_handoff/Handoff.md`) — section « REPRISE ICI », entrée
+  05/09/2026.
+- Entrées du 18/08 ci-dessous (12h00, 18h00, 19h00, 20h00, 22h30) — chronologie complète de
+  l'investigation du déficit.
+
 ---
 
 ## 2026-08-23 — Session réseau et remise en état : IP fixe PC2/PC3, DHCP box réduit, nettoyage PC2 (CTparental, comptes hérités) — commits `9ad3f41` (wiki) / `9734011` (.gitignore, Riemann_Lab_C)
