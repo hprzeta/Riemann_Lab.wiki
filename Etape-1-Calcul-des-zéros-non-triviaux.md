@@ -3,7 +3,7 @@
 ## Objectif
 Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite critique $\text{Re}(s)=\frac{1}{2}$.
 
-> **Contexte :** Résultats du script [compute_zeros_v1.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/calculs/compute_zeros_v1.py) exécuté dans Terminal (Python 3.12).
+> **Contexte :** Résultats du script [compute_zeros_v1.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/docs/archive/python_obsoletes/compute_zeros_v1.py) exécuté dans Terminal (Python 3.12).
 
 > **Configuration :** [Paramètres de lancement](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/config/zeros_config.yaml)
 
@@ -36,8 +36,8 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 | 206 | 432.1386417346 | 1.10e-10 |
 
 ### Fichiers générés
-- [`zeros_zeta_final.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/csv/T1000_V1/zeros_zeta_final.csv)– Résultats complets
-- [`zeros_intermediaire.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/csv/T1000_V1/zeros_intermediaire.csv)– Sauvegarde à 200 zéros
+- [`zeros_zeta_final.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/docs/archive/csv_anciens/zeros_zeta_final.csv)– Résultats complets
+- [`zeros_intermediaire.csv`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/docs/csv/T1000_V1/zeros_intermediaire.csv)– Sauvegarde à 200 zéros
 - [`zeros_zeta.log`](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/logs/T1000_V1/zeros_zeta.log) – Logs d'exécution
 
 ## Problèmes identifiés
@@ -67,7 +67,7 @@ Certains changements de signe ne correspondent pas à de vrais zéros.
 
 ## Version optimisée 2 — `compute_zeros_v2.py` ✅ Résolu
 
-> **Contexte :** Résultats du script [compute_zeros_v2.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/src/calculs/compute_zeros_v2.py) — méthode Z de Hardy + Illinois. T_MAX = 10 000, Python 3.12, mpmath 50 décimales.
+> **Contexte :** Résultats du script [compute_zeros_v2.py](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/main/docs/archive/python_obsoletes/compute_zeros_v2.py) — méthode Z de Hardy + Illinois. T_MAX = 10 000, Python 3.12, mpmath 50 décimales.
 
 ### Diagnostic — cause réelle du crash v1
 

@@ -113,7 +113,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 |---|---|---|---|---|---|---|---|
 | `zeta-lab` | Machine principale | Intel i7 · 4 cœurs | 16 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Calcul + orchestration |
 | `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_PC2] | — | Gigabit ETH | Nœud calcul auxiliaire |
-| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | Pentium E2140 1.6 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH | Relais backup → ProtonDrive |
+| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH | Relais backup → ProtonDrive |
 | **`zeta-secure`** | **Compaq CQ58 Notebook PC — bastion VPN/pare-feu** | **Celeron B830 · 2C · 1.8 GHz** | **4 GB** | **[IP_PC4]** | **[WG_PC4]** | **ETH · OpenBSD 7.9 amd64** | **Point d'entrée VPN externe ✅** |
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
@@ -418,10 +418,10 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | **v10 (W=8 forcé)** | **23.7 min (turbo)** | **×1.12 vs v9** | **138 069** | **W=8 forcé — Brent grand t dilue overhead HT** | `c9fad76` |
 | **v12 (Illinois hybride 2-phases)** | **8.8 min (turbo) ✅ mesuré** | **×2.69 vs v10 · ×16.9 benchmark** | **~138 080** | **Z_rs_double Phase 1 (0.015 ms) + 2 Newton Z_arb Phase 2** | `f0e8430` |
 | **v13 PC1 seul** | **8.50 min ✅** | **×1.04 vs v12** | **138 069** | **T_SEUIL_PETIT_T 200→65 · TOL_ARB 1e-9→1e-12 · scan_arb C** | `77efd10` |
-| **v13 distribué PC1+PC2** | **8.50 min mur ✅** | **×20 000+ vs v1** | **138 069** | **zeta_distribute.py · pivot N(T) marge −15% · Turing COMPLET** | `98de98e` |
+| **v13 distribué PC1+PC2** | **8.50 min mur ✅** | **×148 vs v1** | **138 069** | **zeta_distribute.py · pivot N(T) marge −15% · Turing COMPLET** | `98de98e` |
 | **v14 (cache log_n/isqrt_n)** | **7.7 min ✅** | **×1.10 vs v13** | **138 069** | **Cache RS statique 33 KB · init post-fork · Phase 2 inchangée (2 Newton early-exit)** | `d4b3611` |
-| **v15 (SEUIL_1NEWTON=20k)** | **4.4 min ✅** | **×1.93 vs v13 · ×28 600+ vs v1** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
-| **v16 (Z_arb précision fixe 64 bits) ⭐** | **1.6 min ✅** | **×2.75 vs v15 · ×78 650+ vs v1** | **138 069** | **`acb_dirichlet_hardy_z` fixe 64 bits (vs `arb_fpwrap` escalade ~1e-16) · LMFDB 20/20 · Turing COMPLET** | `00abe5c` |
+| **v15 (SEUIL_1NEWTON=20k)** | **4.4 min ✅** | **×1.93 vs v13 · ×286 vs v1** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
+| **v16 (Z_arb précision fixe 64 bits) ⭐** | **1.6 min ✅** | **×2.75 vs v15 · ×787.5 vs v1** | **138 069** | **`acb_dirichlet_hardy_z` fixe 64 bits (vs `arb_fpwrap` escalade ~1e-16) · LMFDB 20/20 · Turing COMPLET** | `00abe5c` |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*
 *v10 : W=8 forcé sur i7-7500U (2 cœurs physiques, 4 logiques). Gain ×1.12 > ×0.99 benchmark v8 — car Brent grand t (~64 ms/appel) dilue l'overhead HT du context-switch.*
@@ -441,12 +441,16 @@ La phase Illinois pèse une part croissante du temps mur à mesure que T augment
 supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour le détail complet
 (mécanisme arb_fpwrap, comparaison MPFR pur écartée, validation run réel avant intégration).*
 
-**Gain global v1 → v9 mesuré sans turbo : ×4 300** (21h → 28 min)
-**Gain global v1 → v9 avec turbo : ×4 500** (21h → 26.6 min)
-**Gain global v1 → v10 avec turbo : ×5 040** (21h → 23.7 min)
-**Gain global v1 → v13 distribué PC1+PC2 : ×20 000+** (21h → 8.5 min mur)
-**Gain global v1 → v15 (PC1 local) : ×28 600+** (21h → 4.4 min) — Condition Objectif 2 atteinte le 2026-07-04
-**Gain global v1 → v16 (PC1 local) : ×78 650+** (21h → 1.6 min) — **Condition Objectif 2 largement dépassée ✅ le 2026-08-08**
+**Gain global v1 → v9 mesuré sans turbo : ×45** (21h → 28 min)
+**Gain global v1 → v9 avec turbo : ×47.4** (21h → 26.6 min)
+**Gain global v1 → v10 avec turbo : ×53.2** (21h → 23.7 min)
+**Gain global v1 → v13 distribué PC1+PC2 : ×148** (21h → 8.5 min mur)
+**Gain global v1 → v15 (PC1 local) : ×286** (21h → 4.4 min) — Condition Objectif 2 atteinte le 2026-07-04
+**Gain global v1 → v16 (PC1 local) : ×787.5** (21h → 1.6 min) — **Condition Objectif 2 largement dépassée ✅ le 2026-08-08**
+
+> ⚠️ Correction 06/09/2026 : les valeurs précédentes (×4 300 à ×78 650+) étaient
+> erronées d'un facteur ~100 (erreur de calcul, jamais ×N réel). Valeurs ci-dessus
+> recalculées directement à partir des temps mesurés (21h / X min).
 
 ---
 

@@ -702,7 +702,7 @@ Voir [[analyse_problemes_v10_v12]] pour l'analyse complète.
 
 ---
 
-## §17 — v13→v15 : cache RS statique + Phase 2 adaptative (2026-07-04)
+## §17bis — v13→v15 : cache RS statique + Phase 2 adaptative (2026-07-04)
 
 ### Cache log_n / isqrt_n (v14)
 

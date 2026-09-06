@@ -83,7 +83,7 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──Pro
 |-----------|--------|
 | Modèle | Compaq Presario SG3210FR · carte mère ECS Livermore8 |
 | OS | Ubuntu 14.04 LTS — kernel 4.4.0-210 i686 32-bit |
-| CPU | Intel Pentium E2140 · 2C · 1.6 GHz · 64 bits |
+| CPU | AMD Athlon II X2 215 · 2C · 2.7 GHz · 64 bits |
 | RAM | 3 Go DDR2 667 MHz · 2 slots pleins · pas d'upgrade |
 | DD | 250 Go Hitachi |
 | Réseau | Realtek RTL810xE · **100 Mbit/s** · `enp1s0` |

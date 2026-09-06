@@ -5,16 +5,16 @@
 
 > Journal complet de la migration matérielle du bastion VPN, suite à 2 crashes
 > matériels isolés sur l'ancien PC4 en moins de 16h (voir
-> [[Entree-JOURNAL-20260816-crash-PC4]]). Document de référence à consulter en
-> cas de nouvelle migration/réinstallation du bastion. Lié à
-> [[Architecture-Cluster-Zeta]], [[Ajout-Guide-Linux-Commandes-20260815]] et
+> [[JOURNAL]], entrée du 16/08/2026 « Incident : crash matériel isolé PC4 »). Document
+> de référence à consulter en cas de nouvelle migration/réinstallation du bastion. Lié à
+> [[Architecture-Cluster-Zeta]], [[Guide-Linux-Commandes]] et
 > [[Diagnostic-WireGuard-Hotspot]].
 
 ---
 
 ## 1. Contexte — pourquoi cette migration
 
-**Investigation du 16/08 matin** (détail complet : [[Entree-JOURNAL-20260816-crash-PC4]]) :
+**Investigation du 16/08 matin** (détail complet : [[JOURNAL]], entrée du 16/08/2026) :
 - PC4 trouvé éteint, `WARNING: / was not properly unmounted` au boot → coupure brutale
 - Éliminé : pas un arrêt volontaire, pas une coupure secteur générale (PC2/PC3 sur
   la même prise n'ont rien eu), pas un crash récurrent connu (1er du genre)
@@ -187,7 +187,7 @@ exit
 doas whoami   # doit répondre "root"
 ```
 
-### Prompt personnalisé (ksh — cf. [[Ajout-Guide-Linux-Commandes-20260815]] §6)
+### Prompt personnalisé (ksh — cf. [[Guide-Linux-Commandes]] §6)
 Restauré via l'archive de sauvegarde (voir §6), mais **non actif tant que
 `~/.profile` n'est pas rechargé** dans la session courante :
 ```bash
@@ -267,7 +267,7 @@ perdu entre les deux invocations.
 
 ### 7.3 — Correction
 Fusionner en une seule ligne (édition `vi`, voir aide-mémoire
-[[Ajout-Guide-Linux-Commandes-20260815]] §7) :
+[[Guide-Linux-Commandes]] §7) :
 ```
 wgpeer [CLE_PUB_TEL] wgaip [WG_TEL]/32
 ```
@@ -458,9 +458,9 @@ python3 ~/projet_zeta/scripts/zeta_monitor.py
 
 ## Voir aussi
 
-- [[Entree-JOURNAL-20260816-crash-PC4]] — diagnostic complet des 2 crashes
+- [[JOURNAL]] — entrée du 16/08/2026, diagnostic complet des 2 crashes
 - [[Architecture-Cluster-Zeta]] — fiche machine à mettre à jour avec le nouveau matériel
-- [[Ajout-Guide-Linux-Commandes-20260815]] — commandes SSH/doas/OpenBSD/vi de référence
+- [[Guide-Linux-Commandes]] — commandes SSH/doas/OpenBSD/vi de référence
 - [[Diagnostic-WireGuard-Hotspot]] — historique IPv6/DuckDNS, clés et secrets WireGuard
 - [[Guide-Linux-Commandes]]
 
