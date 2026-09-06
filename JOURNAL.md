@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-05
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-06
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,73 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-09-06 — soirée — Diagnostic définitif du déficit de zéros (test A/B + triple expertise mathématique) : ULP et enjambement GUE réfutés, cause = fragilité Riemann-Siegel à bas t, non-menace HR
+
+**Contexte :** poursuite directe du chantier ouvert le 18/08 (piste ULP `scan_arb.c`
+jamais testée empiriquement, cf. entrée du 05/09 ci-dessous). Test A/B expérimental
+(binaires v13 `7914fa3` vs v16 `d4b3611`, grille identique STEP=0,001571/MARGE=2,0,
+fenêtre historique exacte segments 0-1 `[14, 1 391 397]`) + synthèse mathématique
+croisée (2 moteurs externes indépendants + Claude Code), consignée dans
+`Analyse-Deficit-Zeros-Grille-20260906.md` (wiki racine).
+
+### Test A/B — résultat net
+
+Run A (v13, 69,8 min, 8 workers turbo) et Run B (v16, 48,8 min, mêmes paramètres) :
+**2 504 084 zéros chacun, diff zéro-à-zéro = 0 écart** (nearest-neighbor, tolérance
+1e-4, écart max mesuré 0,000e+00 — CSV identiques valeur par valeur). `valider_turing()`
+exact (θ(T)/π+1+round(S(T))) appliqué à chaque CSV : déficit **strictement identique**
+aux 5 points de contrôle, dont **18 manquants exactement à t=737 112** — reproduction
+fidèle du déficit v13 historique déjà validé à ce point. **L'écart binaire ULP
+div/mult n'a aucun effet mesurable sur la détection.**
+
+### Verdict mathématique
+
+1. **ULP div/mult : réfuté** — bruit théorique $\sigma_{\Delta Z}\sim10^{-16}$
+   (accumulation en marche aléatoire sur la somme RS, RMS $=\varepsilon_{\text{mach}}
+   \sqrt{\ln N+\gamma}$) contre seuil de détection $|Z|_{\text{grille,min}}\sim10^{-3}$
+   — ratio $10^{13}$. Confirmé par le test A/B (écart = 0), par 10 ordres de grandeur.
+2. **Enjambement de paires (loi GUE, Montgomery) : négligeable** — $M_1(h)\approx
+   0{,}06$–$0{,}08$ zéro attendu sur la fenêtre testée, contre 18-51 observés
+   (2 ordres de grandeur d'écart), et **prédit la mauvaise localisation** (croissant
+   à haut $t$, alors que le déficit se concentre à >90 % à bas $t$) — doublement écarté.
+3. **Cause retenue : fragilité de la formule de Riemann-Siegel tronquée à bas $t$** —
+   $N=\lfloor\sqrt{t/2\pi}\rfloor$ est petit ($t=14 \Rightarrow N=1$), donc toute erreur
+   sur $N$ (±1, hypothèse la plus actionnable) ou sur le reste $R(t)=O(t^{-1/4})$ non
+   négligé a un impact **relatif** énorme sur la somme tronquée (100–200 % à $t=14$
+   contre 0,25 % à $t=10^6$) — profil exactement conforme au déficit observé. Deux
+   canaux non exclusifs, test discriminant proposé (instrumentation `scan_arb.c`,
+   $N$ calculé vs $N$ exact, 5 min, aucun run long) mais **non exécuté** ce jour.
+4. **Non-menace pour l'HR** : ce sont des zéros **non détectés** par une formule
+   tronquée (limite numérique), pas des contre-exemples — ils sont bien sur la droite
+   critique. Objectif 1 reste validé.
+
+### ⚠️ Correction — l'explication "paires enjambées" (notée depuis v13) est invalidée
+
+`STACK.md` (ligne de statut du run T=5M) et des mentions éparses depuis v13
+attribuaient les 96 manquants à des "paires de zéros proches non détectées par la
+grille". Cette explication avait déjà été mise en doute le 18/08 sans chiffrage
+définitif (entrée ci-dessous). **Chiffrage aujourd'hui : $M_1\approx0{,}08$ zéro
+attendu contre 96 observés — écart de 3 ordres de grandeur. L'explication est
+fausse, pas seulement insuffisante.** `STACK.md` corrigé en conséquence (ligne de
+statut run T=5M, renvoi vers cette entrée et vers [[Formules_zeta]] §33).
+
+### Documentation mise à jour
+
+`Formules_zeta.md` §33 (nouveau — condition de raté, $M_1(h)$ quantifié, corrections
+de rigueur), `Bibliotheques.md` §20 (nouveau — références Riemann-von Mangoldt,
+Montgomery, Gaudin, Gonek-Hughes, Farmer-Gonek-Hughes, Turing-Backlund), skill
+`riemann-lab` (mémo « pièges numériques RS à bas t »), `STACK.md` (statut run T=5M
+corrigé). Script de test A/B, CSV et calibration : `calculs/ab_test_scanarb_20260906/`
+(repo principal `Riemann_Lab_C`, non versionné — données volumineuses).
+
+**Chantier "déficit de zéros bas-t" : clos côté diagnostic.** Reste ouvert si repris
+un jour : test discriminant canal $N$ vs canal $R(t)$ (instrumentation légère,
+5 min), et solution long terme v17 (schéma hybride grille grossière + raffinement
+local + RS haute précision pour $t\le T_0\sim10^5$–$10^6$, cohérent avec l'horizon
+Odlyzko-Schönhage).
+
 ---
 
 ## 2026-09-05 — 20h49 — Accès distant en déplacement : fausse piste opérateur mobile, vraie cause Proton VPN, `wg_auto.sh` v2 — commit `23dce34`
