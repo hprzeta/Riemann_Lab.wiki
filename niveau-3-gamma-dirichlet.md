@@ -248,11 +248,11 @@ print("Graphique sauvegardé : niveau3_dirichlet.png")
 
 La **transformée de Mellin** d'une fonction $f$ est :
 
-$$\mathcal{M}[f](s) = \int_0^{\infty} f(t) t^{s-1} dt$$
+$$\mathcal{M}[f]{}(s) = \int_0^{\infty} f(t) t^{s-1} dt$$
 
 C'est exactement la définition de $\Gamma$ pour $f(t) = e^{-t}$ :
 
-$$\Gamma(s) = \mathcal{M}[e^{-t}](s) = \int_0^{\infty} e^{-t} t^{s-1} dt$$
+$$\Gamma(s) = \mathcal{M}[e^{-t}]{}(s) = \int_0^{\infty} e^{-t} t^{s-1} dt$$
 
 ### 3.2 Lien fondamental entre Γ et ζ
 

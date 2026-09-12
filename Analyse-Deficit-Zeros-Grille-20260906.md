@@ -29,15 +29,13 @@ $$
 
 Phase de Riemann-Siegel :
 $$
-\theta(t) = \arg\Gamma\left(\tfrac14 + \tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi
- \approx \tfrac{t}{2}\ln\tfrac{t}{2\pi} - \tfrac{t}{2} - \tfrac{\pi}{8} + \tfrac{1}{48t} + \cdots
+\theta(t) = \arg\Gamma\left(\tfrac14 + \tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi \approx \tfrac{t}{2}\ln\tfrac{t}{2\pi} - \tfrac{t}{2} - \tfrac{\pi}{8} + \tfrac{1}{48t} + \cdots
 $$
 > ⚠️ Correction de notation (Kimi) : $\arg\Gamma$ est un abus léger ; la forme standard est $\text{Im}\log\Gamma(\tfrac14+\tfrac{it}{2})$.
 
 Formule de Riemann-Siegel (terme principal) :
 $$
-Z(t) \approx 2\sum_{n=1}^{N} n^{-1/2}\cos\big(\theta(t) - t\ln n\big) + R(t),
-\qquad N=\left\lfloor\sqrt{t/2\pi}\right\rfloor,\quad R(t)=O(t^{-1/4}).
+Z(t) \approx 2\sum_{n=1}^{N} n^{-1/2}\cos\big(\theta(t) - t\ln n\big) + R(t), \qquad N=\left\lfloor\sqrt{t/2\pi}\right\rfloor,\quad R(t)=O(t^{-1/4}).
 $$
 
 Détection : sur la grille $t_k = t_0 + k h$ (pas $h=\text{STEP}$),
@@ -52,9 +50,7 @@ $$
 
 **La différence entre binaires** (seule) :
 $$
-\textbf{v13 : } \frac{\cos(\cdot)}{\sqrt{n}}\ \text{(1 arrondi)}
-\qquad
-\textbf{v16 : } \cos(\cdot)\times \underbrace{\tfrac{1}{\sqrt n}}_{\text{précalculé}}\ \text{(2 arrondis)}.
+\textbf{v13 : } \frac{\cos(\cdot)}{\sqrt{n}}\ \text{(1 arrondi)} \qquad \textbf{v16 : } \cos(\cdot)\times \underbrace{\tfrac{1}{\sqrt n}}_{\text{précalculé}}\ \text{(2 arrondis)}.
 $$
 
 **Erreur différentielle par terme** ($\varepsilon = \varepsilon_{\text{mach}} \approx 2{,}22\times10^{-16}$) :
@@ -64,8 +60,7 @@ $$
 
 **Accumulation sur la somme** (marche aléatoire, phases indépendantes mod $2\pi$) :
 $$
-\sigma_{\Delta Z} = \sqrt{\sum_{n=1}^{N}\big(\varepsilon n^{-1/2}\big)^2}
-= \varepsilon\sqrt{H_N} \approx \varepsilon\sqrt{\ln N + \gamma}.
+\sigma_{\Delta Z} = \sqrt{\sum_{n=1}^{N}\big(\varepsilon n^{-1/2}\big)^2} = \varepsilon\sqrt{H_N} \approx \varepsilon\sqrt{\ln N + \gamma}.
 $$
 
 | $t$ | $N=\lfloor\sqrt{t/2\pi}\rfloor$ | $\sigma_{\Delta Z}$ |
@@ -77,8 +72,7 @@ $$
 
 **Seuil pour rater un zéro.** Près d'un zéro simple $\rho$, $Z(t)\approx Z'(\rho)(t-\rho)$. Au point de grille le plus défavorable :
 $$
-|Z|_{\text{grille,min}} \approx |Z'(\rho)|\cdot\frac{\text{STEP}}{2},
-\qquad |Z'(\rho)|_{\text{typ}} \sim \frac{1}{2\pi}\ln\frac{t}{2\pi} \approx 0{,}4\ln\frac{t}{2\pi}
+|Z|_{\text{grille,min}} \approx |Z'(\rho)|\cdot\frac{\text{STEP}}{2}, \qquad |Z'(\rho)|_{\text{typ}} \sim \frac{1}{2\pi}\ln\frac{t}{2\pi} \approx 0{,}4\ln\frac{t}{2\pi}
 $$
 (théorie de Gonek-Hughes). Numériquement, $|Z|_{\text{grille,min}}\sim 10^{-3}$.
 
@@ -94,20 +88,17 @@ Le bruit ULP est **$10^{13}$ fois trop petit** pour faire basculer un signe. Pr�
 
 Densité des zéros (Riemann-von Mangoldt, **théorème**) :
 $$
-\rho(t) = \frac{1}{2\pi}\ln\frac{t}{2\pi},
-\qquad \bar\delta(t) = \frac{1}{\rho(t)} = \frac{2\pi}{\ln(t/2\pi)}.
+\rho(t) = \frac{1}{2\pi}\ln\frac{t}{2\pi}, \qquad \bar\delta(t) = \frac{1}{\rho(t)} = \frac{2\pi}{\ln(t/2\pi)}.
 $$
 
 Sous **conjecture** de Montgomery (espacements normalisés $s=(\gamma_{j+1}-\gamma_j)/\bar\delta(t)$ suivant la statistique GUE, noyau de Gaudin) :
 $$
-p(s) \sim \frac{\pi^2}{3}s^2 \quad(s\to0),
-\qquad F(\alpha) = \int_0^\alpha p(s) ds \sim \frac{\pi^2}{9}\alpha^3.
+p(s) \sim \frac{\pi^2}{3}s^2 \quad(s\to0), \qquad F(\alpha) = \int_0^\alpha p(s) ds \sim \frac{\pi^2}{9}\alpha^3.
 $$
 
 Nombre attendu de paires d'espacement $< h$ :
 $$
-M_1(h) = \int_{T_{\min}}^{T_{\max}} \rho(t) F\left(\frac{h}{\bar\delta(t)}\right) dt
-\sim \frac{\pi^2}{9}\int \rho(t)\left(\frac{h\ln(t/2\pi)}{2\pi}\right)^{3} dt.
+M_1(h) = \int_{T_{\min}}^{T_{\max}} \rho(t) F\left(\frac{h}{\bar\delta(t)}\right) dt \sim \frac{\pi^2}{9}\int \rho(t)\left(\frac{h\ln(t/2\pi)}{2\pi}\right)^{3} dt.
 $$
 
 Application ($h=0{,}001571$, fenêtre $[14, 1{,}39\times10^6]$, $N\approx2{,}5\times10^6$) :
@@ -136,9 +127,7 @@ Deux canaux, non exclusifs, tous deux concentrés à bas $t$ :
 **(A) Hypothèse Kimi — erreur sur $N=\lfloor\sqrt{t/2\pi}\rfloor$ (la plus actionnable).**
 Une erreur de $\pm1$ sur $N$ a un impact relatif $\sim 1/N$ sur la somme :
 $$
-t=14:\ N=1 \Rightarrow \text{impact } 100\text{–}200\text{％},
-\qquad
-t=10^6:\ N=398 \Rightarrow \text{impact } 0{,}25\text{％}.
+t=14:\ N=1 \Rightarrow \text{impact } 100\text{–}200\text{％}, \qquad t=10^6:\ N=398 \Rightarrow \text{impact } 0{,}25\text{％}.
 $$
 Profil **exactement** celui du déficit observé (massif à bas $t$, nul à haut $t$).
 
@@ -160,7 +149,7 @@ Profil **exactement** celui du déficit observé (massif à bas $t$, nul à haut
 | Énoncé initial | Statut | Correction |
 |---|---|---|
 | erreur $\sim \sqrt{N}\cdot\varepsilon$ | ❌ imprécis | échelle des termes = $n^{-1/2}$, pas constante → erreur RMS $= \varepsilon\sqrt{\ln N}$ (quasi-constante $\sim10^{-16}$), **pas** $\sqrt{N} \varepsilon$ |
-| $|Z(t)|$ typique croît en $t^{1/4}$ | ⚠️ partiel | seuls les **maxima locaux** croissent en $t^{1/4}$ (conj. Farmer-Gonek-Hughes) ; la valeur **typique** est $O(\sqrt{\ln t})$ → l'argument « $|Z|$ petit à bas $t$ » est affaibli : c'est $N$ petit qui compte |
+| $\lvert Z(t)\rvert$ typique croît en $t^{1/4}$ | ⚠️ partiel | seuls les **maxima locaux** croissent en $t^{1/4}$ (conj. Farmer-Gonek-Hughes) ; la valeur **typique** est $O(\sqrt{\ln t})$ → l'argument « $\lvert Z\rvert$ petit à bas $t$ » est affaibli : c'est $N$ petit qui compte |
 | M2 « tangence » sur $Z$ exacte | ❌ inexact | n'existe pas pour $Z$ exacte (TVI) ; n'apparaît que sur $Z_{\text{RS}}$ approchée |
 | $\arg\Gamma$ | notation | forme standard : $\text{Im}\log\Gamma(\tfrac14+\tfrac{it}{2})$ |
 | $R(t)=O(t^{-1/4})$ | ✔ | mais constante implicite $\sim0{,}1$–$1$ ; non négligeable à bas $t$ |

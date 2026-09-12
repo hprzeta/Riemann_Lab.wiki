@@ -44,7 +44,7 @@ Résultat mesuré : 2 072 manquants ❌ — pire que v1 (356 avec paliers 0.1/0.
 
 STEP fixe 0.010 = gap_min/2 ≈ 0.019/2 :
 
-$$\text{STEP}_{\text{safe}} = 0.010 \leq \frac{\delta_{\min}}{2} \approx 0.0095$$
+$$\text{STEP} = 0.010 \leq \frac{\delta_{\min}}{2} \approx 0.0095$$
 
 Résultat : **0 manquant** sur 138 069 zéros. Contre-intuitivement, STEP=0.010 est plus rapide que δ/3 car il évite les faux positifs à retraiter (moins d'intervalles sans zéro).
 

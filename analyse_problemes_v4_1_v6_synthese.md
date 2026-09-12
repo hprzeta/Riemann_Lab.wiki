@@ -57,7 +57,7 @@ Le gap minimal mesuré ($\approx 0.019$ à $t \approx 66 678$) est ×11 inférie
 | Segmentation | 1/√t approximatif | N(T) par bissection |
 
 **Règle de sécurité STEP :**
-$$\text{STEP}_{\text{safe}} \leq \frac{\delta_{\min}}{2} \approx \frac{0.019}{2} \approx 0.0095 \quad \Rightarrow \quad \text{STEP} = 0.010$$
+$$\text{STEP} \leq \frac{\delta_{\min}}{2} \approx \frac{0.019}{2} \approx 0.0095 \quad \Rightarrow \quad \text{STEP} = 0.010$$
 
 Résultat : **138 069 zéros, 0 manquant, Turing COMPLET ✅** (run 10 juin ~20h41–22h34).
 

@@ -119,8 +119,9 @@ ce goulot par 7.5 → gain global ×3–5 sur le temps total.
 
 ## Plancher théorique
 
-$$T_{\text{plancher}} = \frac{N(T) \cdot n_{\text{iter,Illinois}} \cdot t_{\text{Illinois,C}}}{W}
-= \frac{138 000 \times 6 \times 85 \text{ms}}{8} \approx 8.8 \text{min}$$
+$$
+T_{\text{plancher}} = \frac{N(T) \cdot n_{\text{iter,Illinois}} \cdot t_{\text{Illinois,C}}}{W} = \frac{138 000 \times 6 \times 85 \text{ms}}{8} \approx 8.8 \text{min}
+$$
 
 Avec Illinois_C à 85 ms/appel (mesuré) et W=8. Le plancher absolu est ~9 min.
 

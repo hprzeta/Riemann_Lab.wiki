@@ -48,8 +48,8 @@ réduction rapide, puis en précision complète (116 bits) pour la convergence f
 
 | Phase | Itérations | Précision | Limbes mpfr | Objectif |
 |---|---|---|---|---|
-| 1 (rapide) | $i = 0 \dots 7$ | 64 bits | **1** | $|b-a| \to 10^{-4}$ |
-| 2 (précise) | $i \ge 8$ | 116 bits | 2 | $|b-a| \to 10^{-12}$ |
+| 1 (rapide) | $i = 0 \dots 7$ | 64 bits | **1** | $\lvert b-a\rvert \to 10^{-4}$ |
+| 2 (précise) | $i \ge 8$ | 116 bits | 2 | $\lvert b-a\rvert \to 10^{-12}$ |
 
 La transition est opérée par `mpfr_prec_round` qui élargit la représentation sans recalcul.
 

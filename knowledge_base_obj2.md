@@ -307,7 +307,7 @@ la conjecture de Birch-Swinnerton-Dyer, et les motifs de Grothendieck.
 
 | Équivalent | Énoncé |
 |---|---|
-| Cramér | $|\pi(x) - \text{li}(x)| = O(\sqrt{x}\ln x)$ |
+| Cramér | $\lvert\pi(x) - \text{li}(x)\rvert = O(\sqrt{x}\ln x)$ |
 | Robin | $\sigma(n) < e^\gamma n\ln\ln n$ pour $n > 5040$ |
 | Li | Les coefficients de Li $\lambda_n$ sont tous positifs |
 | Weil | Réinterprétation via les distributions |

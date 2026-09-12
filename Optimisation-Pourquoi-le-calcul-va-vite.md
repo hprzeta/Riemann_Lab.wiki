@@ -63,8 +63,9 @@ suite. La v5 était lente précisément parce qu'elle faisait ces appels un par 
 
 Pour calculer $Z(t)$, on utilise la **formule de Riemann-Siegel** :
 
-$$Z(t) \approx 2 \sum_{n=1}^{N} \frac{\cos\left(\theta(t) - t \ln n\right)}{\sqrt{n}} + R(t),
-\qquad N = \left\lfloor \sqrt{\tfrac{t}{2\pi}} \right\rfloor$$
+$$
+Z(t) \approx 2 \sum_{n=1}^{N} \frac{\cos\left(\theta(t) - t \ln n\right)}{\sqrt{n}} + R(t), \qquad N = \left\lfloor \sqrt{\tfrac{t}{2\pi}} \right\rfloor
+$$
 
 où $R(t)$ est un terme de reste (corrections $C_0, C_1, \ldots$).
 

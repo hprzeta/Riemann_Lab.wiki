@@ -586,8 +586,8 @@ graph TD
 |-------|-------------|------------|
 | Conjecture de Birch-Swinnerton-Dyer | Analogue de HR pour les courbes elliptiques | arXiv:math.NT |
 | Programme de Langlands | Unification des fonctions $L$ | LMFDB, arXiv |
-| Hypothèse de Lindelöf | $|\zeta(1/2+it)| = O(t^\varepsilon)$ | Plus faible que HR |
-| Moments de $\zeta$ | $\int_0^T |\zeta(1/2+it)|^{2k} dt$ | Connexion avec GUE |
+| Hypothèse de Lindelöf | $\lvert\zeta(1/2+it)\rvert = O(t^\varepsilon)$ | Plus faible que HR |
+| Moments de $\zeta$ | $\int_0^T \lvert\zeta(1/2+it)\rvert^{2k} dt$ | Connexion avec GUE |
 | Zéros de $\zeta$ et primalité | AKS, Miller-Rabin sous GRH | Théorie algorithmique |
 
 ---

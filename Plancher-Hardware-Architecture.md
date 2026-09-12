@@ -142,8 +142,7 @@ Plancher absolu i7-7500U avec v12 :
 ## 5. Pourquoi Arb coûte $O(\sqrt{t})$ — tableau complet
 
 $$
-Z(t) \approx 2 \sum_{n=1}^{N(t)} \frac{\cos(\theta(t) - t\ln n)}{\sqrt{n}} + R(t)
-\quad \text{avec} \quad N(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor
+Z(t) \approx 2 \sum_{n=1}^{N(t)} \frac{\cos(\theta(t) - t\ln n)}{\sqrt{n}} + R(t) \quad \text{avec} \quad N(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor
 $$
 
 | Valeur de $t$ | $N(t)$ | Durée par appel Arb | Coût par zéro (×10 iter) |
@@ -164,10 +163,7 @@ $$
 ### Étape 1 — Nombre de zéros
 
 $$
-N(1 000 000) \approx \frac{T}{2\pi}\ln\frac{T}{2\pi e}
-= \frac{1 000 000}{6.283} \times \ln\frac{1 000 000}{3.840}
-\approx 159 155 \times 12.47
-\approx \mathbf{1 500 000 \text{ zéros}}
+N(1 000 000) \approx \frac{T}{2\pi}\ln\frac{T}{2\pi e} = \frac{1 000 000}{6.283} \times \ln\frac{1 000 000}{3.840} \approx 159 155 \times 12.47 \approx \mathbf{1 500 000 \text{ zéros}}
 $$
 
 ### Étape 2 — Coût moyen à t~500 000
@@ -182,11 +178,7 @@ Avec ~10 itérations Illinois : $t_{\text{zéro}} \approx 10 \times 1.1 = \mathb
 ### Étape 3 — Temps total
 
 $$
-T_{\text{total}} = \frac{N_{\text{zéros}} \times t_{\text{zéro}}}{W}
-= \frac{1 500 000 \times 12 \text{ms}}{8}
-= \frac{18 000 \text{s}}{8}
-= 2 250 \text{s}
-\approx \mathbf{37–47 \text{h}}
+T_{\text{total}} = \frac{N_{\text{zéros}} \times t_{\text{zéro}}}{W} = \frac{1 500 000 \times 12 \text{ms}}{8} = \frac{18 000 \text{s}}{8} = 2 250 \text{s} \approx \mathbf{37–47 \text{h}}
 $$
 
 ```
@@ -208,9 +200,7 @@ Au lieu d'évaluer $Z(t)$ terme à terme ($O(\sqrt{t})$ par appel),
 OS évalue $Z(t)$ sur une **grille de $M$ points en bloc** via FFT :
 
 $$
-\text{Coût classique :} \quad M \times O(\sqrt{t})
-\qquad \text{vs} \qquad
-\text{OS :} \quad O\left(M \log^2 M\right)
+\text{Coût classique :} \quad M \times O(\sqrt{t}) \qquad \text{vs} \qquad \text{OS :} \quad O\left(M \log^2 M\right)
 $$
 
 ### Pourquoi c'est possible

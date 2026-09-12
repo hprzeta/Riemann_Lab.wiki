@@ -28,9 +28,9 @@ $$\frac{\theta(T)}{\pi} + 1 = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + \frac{7}{8} + 
 
 En dérivant, on obtient la **densité locale** puis l'**espacement moyen** entre zéros consécutifs à hauteur $t$ :
 
-$$\frac{dN}{dt} = \frac{1}{2\pi}\ln\frac{t}{2\pi}
-\qquad\Longrightarrow\qquad
-\boxed{\ \delta(t) = \frac{2\pi}{\ln(t/2\pi)}\ }$$
+$$
+\frac{dN}{dt} = \frac{1}{2\pi}\ln\frac{t}{2\pi} \qquad\Longrightarrow\qquad \boxed{\ \delta(t) = \frac{2\pi}{\ln(t/2\pi)}\ }
+$$
 
 On pose dans toute la suite $L(t) = \ln\left(t/2\pi\right)$, de sorte que $\delta(t) = 2\pi/L(t)$.
 
@@ -97,13 +97,15 @@ $$s_0(t) = \frac{\text{STEP}}{\delta(t)} = \frac{\text{STEP}\cdot L(t)}{2\pi}$$
 Le nombre attendu de paires enjambées sur $[T_{\min}, T_{\max}]$ s'obtient en intégrant la
 probabilité de la section 2 contre la densité de zéros $dN/dt = L(t)/2\pi$ :
 
-$$\mathcal{M} = \int_{T_{\min}}^{T_{\max}} \frac{L(t)}{2\pi}\cdot\frac{\pi^{2}}{9}
-\left(\frac{\text{STEP}\cdot L(t)}{2\pi}\right)^{3} dt$$
+$$
+\mathcal{M} = \int_{T_{\min}}^{T_{\max}} \frac{L(t)}{2\pi}\cdot\frac{\pi^{2}}{9} \left(\frac{\text{STEP}\cdot L(t)}{2\pi}\right)^{3} dt
+$$
 
 d'où la **formule maîtresse** :
 
-$$\boxed{\ \mathcal{M} = \frac{\pi^{2} \text{STEP}^{3}}{9 (2\pi)^{4}}
-\int_{T_{\min}}^{T_{\max}} L(t)^{4} dt\ }$$
+$$
+\boxed{\ \mathcal{M} = \frac{\pi^{2} \text{STEP}^{3}}{9 (2\pi)^{4}} \int_{T_{\min}}^{T_{\max}} L(t)^{4} dt\ }
+$$
 
 Avec $\int_{14}^{5\cdot10^{6}} L(t)^{4} dt = 1{,}2980\cdot10^{11}$ (quadrature numérique,
 `mpmath`, 30 décimales).
@@ -137,8 +139,9 @@ et que la grille y est déjà 25 000 fois plus fine que l'espacement moyen.
 
 **Statut : prouvé par lecture de code** (`_step_adaptatif`, identique en v13 et v16).
 
-$$\text{STEP} = \frac{\kappa \cdot \delta_{\text{moyen}} \cdot N(T)^{-1/3}}{\text{MARGE-SECURITE}},
-\qquad \kappa = 1{,}357$$
+$$
+\text{STEP} = \frac{\kappa \cdot \delta_{\text{moyen}} \cdot N(T)^{-1/3}}{\text{MARGE-SECURITE}}, \qquad \kappa = 1{,}357
+$$
 
 avec $\delta_{\text{moyen}} = 2\pi/\ln(T/2\pi e)$ et $N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e}$,
 évalués **une seule fois** sur le $T_{\max}$ global du run.
@@ -191,8 +194,9 @@ $$N_{\text{exact}}(T) = \left\lfloor \frac{\theta(T)}{\pi} \right\rfloor + 1 + \
 
 Elle utilise le développement complet de $\theta$ :
 
-$$\theta(T) = \frac{T}{2}\ln\frac{T}{2\pi} - \frac{T}{2} - \frac{\pi}{8}
-+ \frac{1}{48T} + \frac{7}{5760 T^{3}} + \cdots$$
+$$
+\theta(T) = \frac{T}{2}\ln\frac{T}{2\pi} - \frac{T}{2} - \frac{\pi}{8} + \frac{1}{48T} + \frac{7}{5760 T^{3}} + \cdots
+$$
 
 C'est la formule qui **fait foi**, appelée par `valider_turing()`.
 
@@ -349,8 +353,9 @@ pour un run principal de 31,9 h.
 
 **Gain théorique.** D'après la loi cubique, passer de STEP à STEP/2 récupère au mieux
 
-$$\mathcal{M}(\text{STEP}) - \mathcal{M}(\text{STEP}/2) = \mathcal{M}(\text{STEP})\left(1 - \tfrac18\right)
-= 0{,}875\ \mathcal{M}(\text{STEP})$$
+$$
+\mathcal{M}(\text{STEP}) - \mathcal{M}(\text{STEP}/2) = \mathcal{M}(\text{STEP})\left(1 - \tfrac18\right) = 0{,}875\ \mathcal{M}(\text{STEP})
+$$
 
 soit, pour v13, $0{,}875 \times 0{,}354 = \mathbf{0{,}31}$ zéro. **Gain mesuré en v13 : +1 zéro net
 pour 18,8 h.** L'accord entre prédiction et mesure est ici remarquable — et il confirme que le

@@ -135,8 +135,9 @@ $$|\tilde{t} - t_0| \approx \frac{\text{biais}(t)}{|Z'(t_0)|}$$
 
 Après 1 pas de Newton depuis $\tilde{t}$ :
 
-$$|x_1 - t_0| \approx \frac{(x_0 - t_0)^2 \cdot Z''(t_0)}{2 \cdot Z'(t_0)}
-\approx C^2 \cdot t^{-5/2} \approx 0.093 \cdot t^{-5/2}$$
+$$
+|x_1 - t_0| \approx \frac{(x_0 - t_0)^2 \cdot Z''(t_0)}{2 \cdot Z'(t_0)} \approx C^2 \cdot t^{-5/2} \approx 0.093 \cdot t^{-5/2}
+$$
 
 ### 3.2 Tableau biais et erreur Newton
 

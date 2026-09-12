@@ -77,8 +77,7 @@ Détecter les changements de signe de $Z(t)$ suffit pour localiser les zéros su
 ### 3.2 Formule de calcul optimisée (✅ Z_fast dans v3)
 
 $$
-Z(t) = \cos\theta(t) \cdot \text{Re}\left[\zeta\left(\tfrac{1}{2}+it\right)\right]
- - \sin\theta(t) \cdot \text{Im}\left[\zeta\left(\tfrac{1}{2}+it\right)\right]
+Z(t) = \cos\theta(t) \cdot \text{Re}\left[\zeta\left(\tfrac{1}{2}+it\right)\right] - \sin\theta(t) \cdot \text{Im}\left[\zeta\left(\tfrac{1}{2}+it\right)\right]
 $$
 
 Avantage : un seul appel à `zeta()` au lieu de deux.
@@ -100,15 +99,13 @@ $$
 Pour $t \to \infty$ (valable pour $t \geq 20$, erreur $< 10^{-15}$) :
 
 $$
-\theta(t) = \frac{t}{2}\ln\frac{t}{2\pi} - \frac{t}{2} - \frac{\pi}{8}
- + \frac{1}{48t} + \frac{7}{5760 t^3} - \frac{31}{80640 t^5} + O(t^{-7})
+\theta(t) = \frac{t}{2}\ln\frac{t}{2\pi} - \frac{t}{2} - \frac{\pi}{8} + \frac{1}{48t} + \frac{7}{5760 t^3} - \frac{31}{80640 t^5} + O(t^{-7})
 $$
 
 **Coefficients de Bernoulli** (origine des termes correctifs) :
 
 $$
-\frac{B_{2k}}{2k(2k-1) t^{2k-1}} :\quad
-\underbrace{\frac{1}{48t}}_{B_2=1/6} + \underbrace{\frac{7}{5760 t^3}}_{B_4=-1/30} - \underbrace{\frac{31}{80640 t^5}}_{B_6=1/42}
+\frac{B_{2k}}{2k(2k-1) t^{2k-1}} :\quad \underbrace{\frac{1}{48t}}_{B_2=1/6} + \underbrace{\frac{7}{5760 t^3}}_{B_4=-1/30} - \underbrace{\frac{31}{80640 t^5}}_{B_6=1/42}
 $$
 
 **Seuil de bascule** : `theta_rapide.py` utilise l'asymptotique pour $t \geq 20$ et mpmath exact sinon.
@@ -191,7 +188,7 @@ La somme tronquée à la correction $C_0 + C_1$ a une erreur résiduelle **struc
 (c'est une limite mathématique, **pas un bug**) :
 
 $$
-\text{erreur}_{\text{RS}} = O\left(t^{-3/2}\right) \quad\text{(décroît quand } t \text{ augmente)}
+\text{erreur}_{RS} = O\left(t^{-3/2}\right) \quad\text{(décroît quand } t \text{ augmente)}
 $$
 
 | Niveau de correction | Précision typique |
@@ -219,15 +216,13 @@ $Z_{\text{mpfr}}(\gamma_{\text{mpfr}}) = 0$, c.-à-d. $Z(\gamma_{\text{mpfr}}) =
 Le **développement de Taylor au premier ordre** autour du vrai zéro $\gamma$ (où $Z(\gamma)=0$) donne :
 
 $$
-0 = Z_{\text{mpfr}}(\gamma_{\text{mpfr}}) \approx Z'(\gamma) (\gamma_{\text{mpfr}} - \gamma) + R(\gamma)
-\quad\Longrightarrow\quad
-\boxed{ \big|\gamma_{\text{mpfr}} - \gamma\big| \approx \frac{|R(\gamma)|}{|Z'(\gamma)|} }
+0 = Z_{\text{mpfr}}(\gamma_{\text{mpfr}}) \approx Z'(\gamma) (\gamma_{\text{mpfr}} - \gamma) + R(\gamma) \quad\Longrightarrow\quad \boxed{ \big|\gamma_{\text{mpfr}} - \gamma\big| \approx \frac{|R(\gamma)|}{|Z'(\gamma)|} }
 $$
 
 **Lecture de la formule** — l'erreur de position est l'erreur d'amplitude **divisée par la
 pente** du croisement. Deux régimes :
 
-| Régime du croisement | Pente $|Z'(\gamma)|$ | Erreur de position |
+| Régime du croisement | Pente $\lvert Z'(\gamma)\rvert$ | Erreur de position |
 |---|---|---|
 | Croisement **raide** | grande | erreur faible (~$10^{-4}$) |
 | Croisement **plat** (zéro proche d'un extremum, ou paire de zéros proches) | petite | erreur amplifiée (jusqu'à ~$10^{-2}$) |
@@ -241,7 +236,7 @@ position de $10^{-4}$ à $10^{-2}$ selon le zéro : la variabilité vient de $|Z
 |---|---|---|
 | `illinois_mpfr.so` (RS tronquée $C_0+C_1$) | $350.424$ | racine de $Z_{\text{mpfr}}$ |
 | `mpmath.findroot(siegelz)` dps=50 | $350.408$ | vrai zéro de $Z$ |
-| **Écart** | $\mathbf{0.016}$ | $= |R|/|Z'|$ à $t\approx 350$ |
+| **Écart** | $\mathbf{0.016}$ | $= \lvert R\rvert/\lvert Z'\rvert$ à $t\approx 350$ |
 
 L'écart $0.016 \approx 1.6\times10^{-2}$ est cohérent : à $t=350$, $N=\lfloor\sqrt{350/2\pi}\rfloor = 7$
 termes, $|R(t)|\sim\tau^{-5/2}\sim 10^{-3}$, et le croisement est ici relativement plat.
@@ -344,10 +339,7 @@ Partant du point initial fourni par le C, $\varepsilon_0 = 1.7\times10^{-2}$ (§
 **double le nombre de chiffres exacts à chaque pas** :
 
 $$
-\varepsilon_0 = 1.7\times10^{-2}
- \to \varepsilon_1 \approx 3\times10^{-4}
- \to \varepsilon_2 \approx 1\times10^{-7}
- \to \varepsilon_3 \approx 1\times10^{-14}
+\varepsilon_0 = 1.7\times10^{-2} \to \varepsilon_1 \approx 3\times10^{-4} \to \varepsilon_2 \approx 1\times10^{-7} \to \varepsilon_3 \approx 1\times10^{-14}
 $$
 
 **3 pas suffisent** pour passer sous $10^{-10}$, soit ~6 évaluations contre ~27 pour Illinois.
@@ -427,9 +419,7 @@ Le coût d'une opération multi-précision croît comme $\text{dps}^2$. En passa
 $(25/30)^2 \approx 0.69$. Avec Newton (6 évaluations, ~300 ms/éval à dps=30 et $t\approx 9000$) :
 
 $$
-6 \times (300 \text{ms} \times 0.69) \approx 1.24\ \text{s/zéro}
- \Rightarrow \sim 0.8\ \text{z/s (1 worker)}
- \Rightarrow \sim 3.2\ \text{z/s} \times 4\ \text{workers}
+6 \times (300 \text{ms} \times 0.69) \approx 1.24\ \text{s/zéro} \Rightarrow \sim 0.8\ \text{z/s (1 worker)} \Rightarrow \sim 3.2\ \text{z/s} \times 4\ \text{workers}
 $$
 
 soit T=10000 en ~50 min. **Prédiction non confirmée** : la mesure donne ~0.4 z/s (§6.5.5).
@@ -633,9 +623,7 @@ Appliqué aux points de contrôle $T \in \{T_{10\text{％}}, T_{25\text{％}}, T
 La vérification numérique de HR sur $[0,T]$ par Turing-Backlund repose sur l'égalité :
 
 $$
-\underbrace{n_{\text{calc}}}_{\text{nombre de changements de signe de } Z(t) \text{ sur } [0,T]}
- = 
-\underbrace{N(T)}_{\tfrac{\theta(T)}{\pi} + 1 + S(T)\ \text{(comptage théorique)}}
+\underbrace{n_{\text{calc}}}_{\text{nombre de changements de signe de } Z(t) \text{ sur } [0,T]} = \underbrace{N(T)}_{\tfrac{\theta(T)}{\pi} + 1 + S(T)\ \text{(comptage théorique)}}
 $$
 
 Si cette égalité tient, alors $Z(t)$ possède exactement $N(T)$ zéros réels sur $[0,T]$ ;
@@ -838,8 +826,7 @@ Localiser **un** zéro précis n'est pas une opération atomique : c'est une cha
 **Niveau 1 — coût d'une évaluation $Z(t)$.** La somme de Riemann-Siegel (§5.1) a $N$ termes, et chaque opération multi-précision à $\text{dps}$ chiffres coûte $O(\text{dps}^2)$ :
 
 $$
-t_{\text{appel}} \propto N \cdot \text{dps}^2,
-\qquad N = \left\lfloor\sqrt{\tfrac{t}{2\pi}}\right\rfloor.
+t_{\text{appel}} \propto N \cdot \text{dps}^2, \qquad N = \left\lfloor\sqrt{\tfrac{t}{2\pi}}\right\rfloor.
 $$
 
 Conséquence directe : $t_{\text{appel}}$ **croît avec la hauteur $t$** (via $N \sim \sqrt{t}$).
@@ -847,10 +834,7 @@ Conséquence directe : $t_{\text{appel}}$ **croît avec la hauteur $t$** (via $N
 **Niveau 2 — coût d'un zéro.** L'affinage (sécante / Illinois, §6.1) est une **récurrence** : l'itération $k+1$ a besoin du résultat de l'itération $k$.
 
 $$
-c = b - Z_b \cdot \frac{b - a}{Z_b - Z_a}
-\qquad\Longrightarrow\qquad
-c_{\text{zéro}} \approx n_{\text{itér}} \cdot t_{\text{appel}},
-\quad n_{\text{itér}} \approx 27.
+c = b - Z_b \cdot \frac{b - a}{Z_b - Z_a} \qquad\Longrightarrow\qquad c_{\text{zéro}} \approx n_{\text{itér}} \cdot t_{\text{appel}}, \quad n_{\text{itér}} \approx 27.
 $$
 
 Il n'existe **aucun** parallélisme *à l'intérieur* d'un zéro.
@@ -906,9 +890,7 @@ $$
 La précision **absolue** requise à hauteur $\gamma$ impose un nombre minimal de chiffres significatifs :
 
 $$
-n_{\text{chiffres}} \gtrsim \log_{10}(\gamma) + 10
-\quad\Longrightarrow\quad
-\approx 14\ \text{à}\ \gamma \approx 9999.
+n_{\text{chiffres}} \gtrsim \log_{10}(\gamma) + 10 \quad\Longrightarrow\quad \approx 14\ \text{à}\ \gamma \approx 9999.
 $$
 
 On ne peut donc pas réduire $\text{dps}$ sous ~25 sans perdre le critère LMFDB ($< 10^{-10}$). Tout abaissement se valide sur un échantillon $t \approx 9900$, **jamais** sur T=1000.
@@ -1067,9 +1049,7 @@ L'évaluation de $Z_{\text{mpfr}}(t)$ en C reproduit la somme principale de Riem
 avec $N_{\text{RS}} = \lfloor\sqrt{t/2\pi}\rfloor$ termes à `PREC = 170 bits` ($\approx 51$ décimales) :
 
 $$
-t_{\text{appel}} \propto N_{\text{RS}}(t) \cdot \text{PREC}^2
-\qquad\text{avec}\quad
-N_{\text{RS}}(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor.
+t_{\text{appel}} \propto N_{\text{RS}}(t) \cdot \text{PREC}^2 \qquad\text{avec}\quad N_{\text{RS}}(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor.
 $$
 
 Comme $N_{\text{RS}} \sim \sqrt{t}$, le coût d'un appel croît **comme $\sqrt{t}$** à précision fixée.
@@ -1167,13 +1147,12 @@ L'erreur de **position** d'un zéro affiné par Illinois_C pur (sur $Z_{\text{mp
 $C_0 + C_1$) est donnée par le développement de Taylor au premier ordre (§5.6) :
 
 $$
-\boxed{ \big|\gamma_{\text{Illinois-C}} - \gamma_{\text{réf}}\big|
- \approx \frac{|R(\gamma)|}{|Z'(\gamma)|} }
+\boxed{ \big|\gamma_{\text{Illinois-C}} - \gamma_{\text{réf}}\big| \approx \frac{|R(\gamma)|}{|Z'(\gamma)|} }
 $$
 
 ### 22.2 Résultats chiffrés
 
-| Méthode d'affinage | Erreur amplitude RS $|R(\gamma)|$ | Erreur position typique | Critère LMFDB |
+| Méthode d'affinage | Erreur amplitude RS $\lvert R(\gamma)\rvert$ | Erreur position typique | Critère LMFDB |
 |---|---|---|---|
 | **Illinois_C pur** (Z_mpfr RS $C_0+C_1$) | $\sim 10^{-3}$ | $10^{-4}$ à $10^{-2}$ | ❌ |
 | **Illinois_C + polish** `mpmath.siegelz` | — | $< 10^{-10}$ | ✅ |
@@ -1184,7 +1163,7 @@ $$
 |---|---|---|
 | `illinois_refine` C/libmpfr (Z_mpfr $C_0+C_1$) | $350.424$ | — |
 | `mpmath.findroot(siegelz)` dps=50 | $350.408$ | $\gamma_{\text{réf}}$ |
-| **Écart** | **$0.016 \approx 1.6\times10^{-2}$** | $= |R|/|Z'|$ à $t\approx 350$ |
+| **Écart** | **$0.016 \approx 1.6\times10^{-2}$** | $= \lvert R\rvert/\lvert Z'\rvert$ à $t\approx 350$ |
 
 ### 22.3 Interprétation — comptage vs catalogue
 
@@ -1549,8 +1528,9 @@ via Turing/Backlund local, sans connaître les zéros des autres fenêtres.
 Pour éviter de manquer un zéro tombant sur une frontière, chaque worker scanne avec un
 recouvrement de $\pm 5 \times \text{STEP}(t) \approx \pm 0{,}05$ :
 
-$$\tilde{T}_{\text{start}} = T_{\text{start}} - 0{,}05, \quad
- \tilde{T}_{\text{end}} = T_{\text{end}} + 0{,}05$$
+$$
+\tilde{T}_{\text{start}} = T_{\text{start}} - 0{,}05, \quad \tilde{T}_{\text{end}} = T_{\text{end}} + 0{,}05
+$$
 
 Fusion des résultats : dédupliquer les doublons de la zone de recouvrement par :
 $$|t_i - t_j| < 10^{-8}$$
@@ -1611,15 +1591,17 @@ Pour $|Z'| \approx 1$ (ordre de grandeur typique), $|\tilde{t} - t_0| \approx \t
 Après la Phase 1, on dispose du pseudo-zéro $\tilde{t}$ à distance $d = \text{biais}(t)$ du vrai zéro.
 Un pas Newton avec $Z_{\text{arb}}$ exact en valeur et $Z_{\text{rs}}$ pour la dérivée donne :
 
-$$|\text{erreur après 1 Newton}| \approx d^2 \cdot \frac{|Z''(t_0)|}{2 |Z'(t_0)|^2}
- \approx \text{biais}(t)^2 \approx C^2 \cdot t^{-5/2}$$
+$$
+|\text{erreur après 1 Newton}| \approx d^2 \cdot \frac{|Z''(t_0)|}{2 |Z'(t_0)|^2} \approx \text{biais}(t)^2 \approx C^2 \cdot t^{-5/2}
+$$
 
 ### Seuil SEUIL_1NEWTON (v15)
 
 La condition $\text{erreur} < \text{tol} = 10^{-12}$ donne :
 
-$$C^2 \cdot t^{-5/2} < 10^{-12} \quad \Longleftrightarrow \quad t > \left(\frac{C^2}{10^{-12}}\right)^{2/5}
- \approx (0{,}093 \times 10^{12})^{0{,}4} \approx 16 000$$
+$$
+C^2 \cdot t^{-5/2} < 10^{-12} \quad \Longleftrightarrow \quad t > \left(\frac{C^2}{10^{-12}}\right)^{2/5} \approx (0{,}093 \times 10^{12})^{0{,}4} \approx 16 000
+$$
 
 Par marge de sécurité (×1.25 sur le seuil théorique), v15 utilise :
 
@@ -1661,18 +1643,18 @@ final (tol=1e-12 inchangée, validée LMFDB 20/20 à T=100k).
 En dérivant $N(T) = \theta(T)/\pi + 1$ (voir §1), on obtient la densité locale puis
 l'espacement moyen entre zéros consécutifs à hauteur $t$ :
 
-$$\frac{dN}{dt} = \frac{1}{2\pi}\ln\frac{t}{2\pi}
-\qquad\Longrightarrow\qquad
-\boxed{\ \delta(t) = \frac{2\pi}{L(t)}\ },\qquad L(t) := \ln\frac{t}{2\pi}$$
+$$
+\frac{dN}{dt} = \frac{1}{2\pi}\ln\frac{t}{2\pi} \qquad\Longrightarrow\qquad \boxed{\ \delta(t) = \frac{2\pi}{L(t)}\ },\qquad L(t) := \ln\frac{t}{2\pi}
+$$
 
 ### Loi GUE des petits écarts (Montgomery, 1973 — conjecture)
 
 Après normalisation $s = (\gamma_{n+1}-\gamma_n)/\delta(\gamma_n)$, la répulsion des
 zéros donne, au voisinage de zéro :
 
-$$p(s) \simeq \frac{\pi^{2}}{3} s^{2} \qquad (s \to 0)
-\qquad\Longrightarrow\qquad
-\boxed{\ \mathbb{P}(s < s_0) \simeq \frac{\pi^{2}}{9} s_0^{3}\ }$$
+$$
+p(s) \simeq \frac{\pi^{2}}{3} s^{2} \qquad (s \to 0) \qquad\Longrightarrow\qquad \boxed{\ \mathbb{P}(s < s_0) \simeq \frac{\pi^{2}}{9} s_0^{3}\ }
+$$
 
 C'est la décroissance **cubique** (pas linéaire, comme sous Poisson) qui rend un
 balayage par grille de pas constant viable en pratique.
@@ -1682,8 +1664,9 @@ balayage par grille de pas constant viable en pratique.
 À hauteur $t$, un écart brut inférieur à $\text{STEP}$ correspond à un écart normalisé
 $s_0(t) = \text{STEP}\cdot L(t)/(2\pi)$. En intégrant contre la densité $dN/dt$ :
 
-$$\boxed{\ \mathcal{M} = \frac{\pi^{2} \text{STEP}^{3}}{9 (2\pi)^{4}}
-\int_{T_{\min}}^{T_{\max}} L(t)^{4} dt\ }$$
+$$
+\boxed{\ \mathcal{M} = \frac{\pi^{2} \text{STEP}^{3}}{9 (2\pi)^{4}} \int_{T_{\min}}^{T_{\max}} L(t)^{4} dt\ }
+$$
 
 Validée par lecture de code (`_step_adaptatif`, `Riemann_Lab_C`) : $\mathcal{M}$ prédit
 $0{,}35$ zéro pour le run v13 (T=5M, $\text{STEP}=1{,}571\times10^{-3}$) et $0{,}003$
@@ -1695,11 +1678,13 @@ une hypothèse de perte par résolution, pas à l'expliquer** — voir [[Bibliot
 
 ### N(T) — développement complet
 
-$$N(T) = \frac{\theta(T)}{\pi} + 1 + S(T),\qquad
-S(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac12+iT\right)$$
+$$
+N(T) = \frac{\theta(T)}{\pi} + 1 + S(T),\qquad S(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac12+iT\right)
+$$
 
-$$\theta(T) = \frac{T}{2}\ln\frac{T}{2\pi} - \frac{T}{2} - \frac{\pi}{8}
-+ \frac{1}{48T} + \frac{7}{5760 T^{3}} + \cdots$$
+$$
+\theta(T) = \frac{T}{2}\ln\frac{T}{2\pi} - \frac{T}{2} - \frac{\pi}{8} + \frac{1}{48T} + \frac{7}{5760 T^{3}} + \cdots
+$$
 
 L'approximation grossière $N_{\text{Weyl}}(T) = \left\lfloor \dfrac{T}{2\pi}\ln\dfrac{T}{2\pi e}\right\rfloor$
 omet les termes $-\pi/8$, $+1/(48T)$ **et** $S(T)$ — voir [[Bibliotheques]] pour les
@@ -1707,8 +1692,9 @@ deux implémentations réelles du pipeline et leur incompatibilité.
 
 ### Variance de $S(T)$ (Selberg — théorème)
 
-$$\text{Var}\big(S(T)\big) \sim \frac{1}{2\pi^{2}}\ln\ln T
-\qquad\Longrightarrow\qquad \sigma_S(T{=}5{\times}10^6) \approx 0{,}372$$
+$$
+\text{Var}\big(S(T)\big) \sim \frac{1}{2\pi^{2}}\ln\ln T \qquad\Longrightarrow\qquad \sigma_S(T{=}5{\times}10^6) \approx 0{,}372
+$$
 
 $S(T)$ vaut typiquement $\pm 0{,}4$, rarement plus de $\pm 2$ — insuffisant pour
 expliquer un déficit de plusieurs dizaines d'unités à lui seul.
@@ -1740,8 +1726,9 @@ production.
 
 ### Taux d'enjambement $M_1(h)$ — quantifié et localisé (loi GUE, cf. §32)
 
-$$M_1(h) \approx \frac{\pi^2}{9}\int_{T_{\min}}^{T_{\max}} \rho(t)
-\left(\frac{h L(t)}{2\pi}\right)^{3} dt$$
+$$
+M_1(h) \approx \frac{\pi^2}{9}\int_{T_{\min}}^{T_{\max}} \rho(t) \left(\frac{h L(t)}{2\pi}\right)^{3} dt
+$$
 
 Appliqué à $h=0{,}001571$ sur $[14,\ 1{,}39\times10^6]$ ($N\approx2{,}5\times10^6$
 zéros) : $M_1 \approx 0{,}06$–$0{,}08$ zéro attendu — **négligeable de deux ordres
@@ -1755,7 +1742,7 @@ L'enjambement GUE est donc doublement écarté.
 | Énoncé initial | Statut | Forme correcte |
 |---|---|---|
 | Erreur ULP accumulée $\sim\sqrt{N}\cdot\varepsilon_{\text{mach}}$ | ❌ imprécis | Les termes de la somme RS décroissent en $n^{-1/2}$ (pas d'amplitude constante) → erreur RMS $=\varepsilon_{\text{mach}}\sqrt{\ln N+\gamma}$ (quasi constante $\sim10^{-16}$), **pas** $\sqrt{N} \varepsilon_{\text{mach}}$ |
-| $\lvert Z(t)\rvert$ typique croît en $t^{1/4}$ | ⚠️ partiel | Seuls les **maxima locaux** croissent en $t^{1/4}$ (conjecture Farmer-Gonek-Hughes, [[Bibliotheques]] §20) ; la valeur **typique** est $O(\sqrt{\ln t})$ — c'est $N=\lfloor\sqrt{t/2\pi}\rfloor$ petit à bas $t$ qui compte, pas $|Z|$ petit |
+| $\lvert Z(t)\rvert$ typique croît en $t^{1/4}$ | ⚠️ partiel | Seuls les **maxima locaux** croissent en $t^{1/4}$ (conjecture Farmer-Gonek-Hughes, [[Bibliotheques]] §20) ; la valeur **typique** est $O(\sqrt{\ln t})$ — c'est $N=\lfloor\sqrt{t/2\pi}\rfloor$ petit à bas $t$ qui compte, pas $\lvert Z\rvert$ petit |
 | $\arg\Gamma$ (notation) | notation | Forme standard : $\text{Im} \log\Gamma\left(\tfrac14+\tfrac{it}{2}\right)$ |
 
 ### Cause réelle — fragilité de Riemann-Siegel à bas $t$

@@ -58,7 +58,7 @@ Im
 | Addition | $(a+ib) + (c+id) = (a+c) + i(b+d)$ |
 | Multiplication | $(a+ib)(c+id) = (ac-bd) + i(ad+bc)$ |
 | Conjugué | $\bar{z} = a - ib$ |
-| Module | $|z|$ = $\sqrt{a^2 + b^2}$ |
+| Module | $\lvert z\rvert$ = $\sqrt{a^2 + b^2}$ |
 | Argument | $\theta = \arctan(b/a)$ |
 
 ### 1.3 Exemple à la main

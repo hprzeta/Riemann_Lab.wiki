@@ -50,9 +50,9 @@ Benchmark détaillé : `src/benchmark/affinage_arb.py` (commit `074aef0`), 200 p
 
 La densité des zéros de $\zeta$ sur la droite critique croît avec $t$ :
 
-$$\rho(t) = \frac{dN}{dt} \approx \frac{1}{2\pi} \ln\frac{t}{2\pi}
-\quad \Longrightarrow \quad
-\delta(t) = \frac{2\pi}{\ln(t/2\pi)}$$
+$$
+\rho(t) = \frac{dN}{dt} \approx \frac{1}{2\pi} \ln\frac{t}{2\pi} \quad \Longrightarrow \quad \delta(t) = \frac{2\pi}{\ln(t/2\pi)}
+$$
 
 Un STEP fixe $s$ rate les zéros si $s > \delta(t)/2$, c'est-à-dire si un bracket
 $[t, t+s]$ contient deux zéros (changement de signe double, indétectable).
