@@ -616,7 +616,7 @@ Appliqué aux points de contrôle $T \in \{T_{10\text{％}}, T_{25\text{％}}, T
 
 ### 11.1 Comptage vs position — pourquoi Vérif A réussit alors que Vérif B échoue
 
-> **Idée centrale (leçon Vérif B v4.1)** : *vérifier HR jusqu'à $T$* et *cataloguer les
+> **Idée centrale (leçon Vérif B v4.1)** : *vérifier HR jusqu'à* $T$ *et cataloguer les
 > positions précises des zéros* sont **deux objectifs distincts** qui ne demandent pas la
 > même chose. La méthode de Turing valide le **nombre** de zéros, jamais leur position.
 
