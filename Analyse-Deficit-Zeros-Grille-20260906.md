@@ -190,7 +190,7 @@ Cohérent avec l'horizon Odlyzko-Schönhage.
 
 3. **Skill math du projet** (`riemann-lab`) — ajouter un mémo « pièges numériques RS à bas $t$ » : la fragilité vient de $N$ petit ($t=14\Rightarrow N=1$), pas de $\lvert Z\rvert$ petit ; l'ULP est toujours négligeable ($10^{-16}$ vs seuil $10^{-3}$) ; l'enjambement GUE est négligeable ($M_1\sim0{,}1$).
 
-4. **[[JOURNAL]]** — entrée datée 06/09 : verdict (ULP réfuté, enjambement réfuté, cause = fragilité RS bas-$t$ , non-menace HR), et **corriger** l'ancienne explication « paires enjambées » notée depuis v13 (invalidée : $M_1\approx0{,}08$).
+4. **[[JOURNAL]]** — entrée datée 06/09 : verdict (ULP réfuté, enjambement réfuté, cause = fragilité RS bas $t$, non-menace HR), et **corriger** l'ancienne explication « paires enjambées » notée depuis v13 (invalidée : $M_1\approx0{,}08$).
 
 5. **KaTeX** (rappel projet) : échapper `_` en `\_` dans `\text{...}`, `%` en `\%` en mode math. Pages wiki à la **racine**. Resync en-tête + pied de page (date + nb lignes) de chaque fichier modifié.
 
