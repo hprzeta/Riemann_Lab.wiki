@@ -389,7 +389,7 @@ Levier : **abaisser le seuil petit-t** et **rescanner les segments en déficit**
 |---|---|---|
 | `T_SEUIL_PETIT_T` | 200 | **65** |
 | `TOL_ARB` | — | **1e-12** |
-| STEP | fixe | **adaptatif** $\kappa \cdot \text{gap\_moyen}(T) \cdot N(T)^{-1/3}/2$ |
+| STEP | fixe | **adaptatif** $\kappa \cdot \text{gap-moyen}(T) \cdot N(T)^{-1/3}/2$ |
 | `max_brackets` | fixe | **dynamique** |
 | Rescan | — | **`rescan_segments_deficit()`** à STEP/2 |
 
@@ -439,7 +439,7 @@ Levier : **rendre le nombre de pas Newton adaptatif** selon $t$, au lieu d'un se
 n_newton = (t < 20000) ? 2 : 1
 ```
 
-$\text{biais\_RS}(20\text{k}) \approx 6.4\text{e-7} \;\Rightarrow\; \text{erreur 1 Newton} \approx \text{biais}^2 \approx 4\text{e-13} < \text{tol}=1\text{e-12}$
+$\text{biais-RS}(20\text{k}) \approx 6.4\text{e-7} \;\Rightarrow\; \text{erreur 1 Newton} \approx \text{biais}^2 \approx 4\text{e-13} < \text{tol}=1\text{e-12}$
 
 87% des zéros de T=100 000 sont concernés (passent en 1 seul pas Newton).
 
@@ -463,4 +463,4 @@ Gain vs v13 : **×1.93**
 - [[Bibliotheques]] §17
 
 ---
-*Dernière mise à jour : **4 juillet 2026** — v15 Phase 2 adaptative · 4.4 min · ×28 600+ vs v1 · Turing COMPLET ✅ · LMFDB 20/20 ✅ · Objectif 2 ✅*
+*Dernière mise à jour : **4 juillet 2026** — v15 Phase 2 adaptative · 4.4 min · ×28 600+ vs v1 · Turing COMPLET ✅ · LMFDB 20/20 ✅ · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math)*

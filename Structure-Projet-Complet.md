@@ -126,8 +126,8 @@ Et sur `/mnt/data/` (données volumineuses, hors git) :
 | `src/calculs/` | Algorithmes sur ζ(s), recherche des zéros | [[Etape-1-Calcul-des-zéros-non-triviaux]] |
 | `src/calculs/optimisation/` | Pipeline v4.1 — Arb + Illinois C | [[Phase-C-compute_zeros_v4]] |
 | `src/calculs/optimisation/c_modules/` | Illinois C/libmpfr PREC=170 | [[Bibliotheques]] |
-| `src/visualisation/` | Graphiques statiques et interactifs | [[Étape-2-Visualisations-avancées]] |
-| `src/ia/` | Interface Ollama, génération conjectures | [[Étape-3-Intelligence-artificielle]] |
+| `src/visualisation/` | Graphiques statiques et interactifs | [[Visualisations avancées|Animations]] |
+| `src/ia/` | Interface Ollama, génération conjectures | [[Intelligence artificielle|Guide-Ollama-Pratique]] |
 | `src/monitoring/` | Logs, CPU/RAM/GPU, benchmarking | [[STACK]] |
 | `src/utils/` | Configuration, I/O fichiers, décorateurs | — |
 | `src/tests/cours/` | Scripts pédagogiques niveaux 0–5 | [[Parcours-complet]] |
@@ -218,4 +218,4 @@ Le wiki est un **dépôt séparé** (`master`). Toutes les pages sont à la raci
 
 ---
 
-*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 170 lignes*
+*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 170 lignes*

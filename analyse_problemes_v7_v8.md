@@ -56,7 +56,7 @@ la taille mémoire. L'overhead est pire, pas meilleur.
 Les deux ont 2 limbes. La différence vient du nombre d'opérations internes
 des fonctions transcendantes mpfr (`mpfr_cos`, `mpfr_log`) :
 
-$$t_{\text{mpfr\_cos}}(p) \propto p \cdot \log p$$
+$$t_{\text{mpfr-cos}}(p) \propto p \cdot \log p$$
 
 Avec $p = 80$ vs $p = 116$ : rapport théorique $\approx \frac{80 \ln 80}{116 \ln 116} \approx 0{,}92$.
 Mesuré : 0,416/0,443 = **0,94** — cohérent.
@@ -152,4 +152,4 @@ Voir aussi : [[Formules_zeta]] · [[analyse_problemes_v6_v7]] · [[STACK]]
 ---
 
 > **Fichier :** analyse_problemes_v7_v8.md · **Dossier :** wiki master
-> **Auteur :** hprzeta · **MAJ :** 11 juin 2026 · ~120 lignes
+> **Auteur :** hprzeta · **MAJ :** 11 juin 2026 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · ~120 lignes

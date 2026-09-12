@@ -114,7 +114,7 @@ if (signe_incoherent || t < 200.0) {
 }
 ```
 
-Le fallback s'active principalement pour $t < 200$ (où $N(t) < 6$ termes RS → $Z_{\text{rs\_double}}$ imprécis). Cela concerne environ **0.06 %** des zéros sur T=100 000.
+Le fallback s'active principalement pour $t < 200$ (où $N(t) < 6$ termes RS → $Z_{\text{rs-double}}$ imprécis). Cela concerne environ **0.06 %** des zéros sur T=100 000.
 
 ### 3.5 Signature C — illinois_arb.c
 
@@ -191,4 +191,4 @@ $$\frac{21\,\text{h}}{8.8\,\text{min}} = \frac{1\,260\,\text{min}}{8.8\,\text{mi
 
 ---
 
-*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · ~160 lignes*
+*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · ~160 lignes*

@@ -137,7 +137,7 @@ et que la grille y est déjà 25 000 fois plus fine que l'espacement moyen.
 
 **Statut : prouvé par lecture de code** (`_step_adaptatif`, identique en v13 et v16).
 
-$$\text{STEP} = \frac{\kappa \cdot \delta_{\text{moyen}} \cdot N(T)^{-1/3}}{\text{MARGE\_SECURITE}},
+$$\text{STEP} = \frac{\kappa \cdot \delta_{\text{moyen}} \cdot N(T)^{-1/3}}{\text{MARGE-SECURITE}},
 \qquad \kappa = 1{,}357$$
 
 avec $\delta_{\text{moyen}} = 2\pi/\ln(T/2\pi e)$ et $N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e}$,
@@ -149,7 +149,7 @@ Conséquences, toutes vérifiées :
    point le plus difficile ($T_{\max}$) et appliqué partout, d'où le suréchantillonnage massif
    à bas $t$.
 2. `MARGE_SECURITE` n'agit **que** sur STEP — ni les bornes de segments, ni le nombre de termes
-   Riemann–Siegel, ni la précision d'évaluation ($\text{TOL\_ARB}=10^{-12}$, identique).
+   Riemann–Siegel, ni la précision d'évaluation ($\text{TOL-ARB}=10^{-12}$, identique).
 3. Le facteur $N(T)^{-1/3}$ est cohérent avec la loi cubique de la section 3 : il maintient
    $\mathcal{M}$ approximativement constant quand $T$ croît.
 4. Valeurs réelles journalisées : v16 $\to 3{,}1424140619\cdot10^{-4}$ ;
@@ -417,4 +417,4 @@ rien à récupérer par cette voie.
 - [[STACK]] — pipeline et paramètres actifs
 
 ---
-*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 420 lignes*
+*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 420 lignes*

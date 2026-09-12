@@ -61,7 +61,7 @@ L'hypothèse : si chaque appel Brent coûte ~64 ms à grand t, le worker est sou
 
 Le modèle de débit avec hyperthreading :
 
-$$\text{Débit}_{\text{HT}} = \frac{W \cdot \text{utilisation\_CPU}}{t_{\text{appel}}}$$
+$$\text{Débit}_{\text{HT}} = \frac{W \cdot \text{utilisation-CPU}}{t_{\text{appel}}}$$
 
 À grand t :
 - `t_appel` = 64 ms → le ratio `temps_attente / t_appel` est élevé
@@ -166,4 +166,4 @@ Pour dépasser le plafond MPFR, il faut changer de backend de calcul Z(t) :
 
 ---
 
-*analyse_problemes_v9_v10.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · ~130 lignes*
+*analyse_problemes_v9_v10.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · ~130 lignes*

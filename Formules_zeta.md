@@ -401,10 +401,10 @@ Elle est calculée exactement, sans annulation, et **garantit** la cascade quadr
 Pour garantir $10^{-10}$ **absolu** à hauteur $\gamma$, il faut un nombre de chiffres significatifs :
 
 $$
-\#\text{chiffres} \;\gtrsim\; \log_{10}(\gamma) \;+\; 10
+n_{\text{chiffres}} \gtrsim \log_{10}(\gamma) + 10
 $$
 
-À $\gamma \approx 9999$ : $\log_{10}(9999) \approx 4$, donc $\#\text{chiffres} \gtrsim 14$.
+À $\gamma \approx 9999$ : $\log_{10}(9999) \approx 4$, donc $n_{\text{chiffres}} \gtrsim 14$.
 
 | `dps` | Chiffres dispo | Marge au-dessus de $10^{-10}$ absolu à $\gamma\approx 9999$ | Verdict |
 |---|---|---|---|
@@ -906,7 +906,7 @@ $$
 La précision **absolue** requise à hauteur $\gamma$ impose un nombre minimal de chiffres significatifs :
 
 $$
-\#\text{chiffres} \;\gtrsim\; \log_{10}(\gamma) + 10
+n_{\text{chiffres}} \gtrsim \log_{10}(\gamma) + 10
 \quad\Longrightarrow\quad
 \approx 14\ \text{à}\ \gamma \approx 9999.
 $$
@@ -1167,7 +1167,7 @@ L'erreur de **position** d'un zéro affiné par Illinois_C pur (sur $Z_{\text{mp
 $C_0 + C_1$) est donnée par le développement de Taylor au premier ordre (§5.6) :
 
 $$
-\boxed{\;\big|\gamma_{\text{Illinois\_C}} - \gamma_{\text{réf}}\big|
+\boxed{\;\big|\gamma_{\text{Illinois-C}} - \gamma_{\text{réf}}\big|
        \;\approx\; \frac{|R(\gamma)|}{|Z'(\gamma)|}\;}
 $$
 
@@ -1623,7 +1623,7 @@ $$C^2 \cdot t^{-5/2} < 10^{-12} \quad \Longleftrightarrow \quad t > \left(\frac{
 
 Par marge de sécurité (×1.25 sur le seuil théorique), v15 utilise :
 
-$$\boxed{\text{SEUIL\_1NEWTON} = 20\,000}$$
+$$\boxed{\text{SEUIL-1NEWTON} = 20\,000}$$
 
 À $t = 20\,000$ : erreur estimée $\approx 4 \times 10^{-13} < 10^{-12}$ ✅ (marge ×2,4 sur tol).
 
@@ -1776,4 +1776,4 @@ Objectif 1 reste validé. Test discriminant proposé (instrumentation
 `scan_arb.c`, $N$ calculé vs $N$ exact) non exécuté à ce jour.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 1 779 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 1 779 lignes*
