@@ -24,19 +24,19 @@
 
 ### Cause mathématique
 
-v5 utilisait `STEP = δ(t)/3 = 2π/(3·ln(t/2π))`. À $t=100\,000$ :
+v5 utilisait `STEP = δ(t)/3 = 2π/(3·ln(t/2π))`. À $t=100 000$ :
 
-$$\delta(100\,000) = \frac{2\pi}{\ln(100\,000/2\pi)} \approx 0.66 \quad \Rightarrow \quad \text{STEP}_{v5} \approx 0.22$$
+$$\delta(100 000) = \frac{2\pi}{\ln(100 000/2\pi)} \approx 0.66 \quad \Rightarrow \quad \text{STEP}_{v5} \approx 0.22$$
 
 La loi de Wigner (GUE) prédit la distribution des gaps normalisés $s = \delta_n/\delta(t)$ :
 
-$$p_{\text{GUE}}(s) = \frac{\pi}{2}\,s\,e^{-\pi s^2/4}$$
+$$p_{\text{GUE}}(s) = \frac{\pi}{2} s e^{-\pi s^2/4}$$
 
-Le gap minimal mesuré sur les 10 000 premiers zéros est $\delta_{\min} \approx 0.019$ (à $t \approx 66\,678$). Le STEP v5 ($\approx 0.22$) est donc ×11 trop grand — il manquait tous les pairs de zéros séparés par moins de 0.22.
+Le gap minimal mesuré sur les 10 000 premiers zéros est $\delta_{\min} \approx 0.019$ (à $t \approx 66 678$). Le STEP v5 ($\approx 0.22$) est donc ×11 trop grand — il manquait tous les pairs de zéros séparés par moins de 0.22.
 
 ### Quantification de la perte
 
-$$\text{manquants} = N_{\text{total}} \cdot P\!\left(\delta_n < \text{STEP}\right) \approx 138\,069 \times F_{\text{GUE}}\!\left(\frac{0.22}{0.66}\right) \approx 2\,072$$
+$$\text{manquants} = N_{\text{total}} \cdot P\left(\delta_n < \text{STEP}\right) \approx 138 069 \times F_{\text{GUE}}\left(\frac{0.22}{0.66}\right) \approx 2 072$$
 
 Résultat mesuré : 2 072 manquants ❌ — pire que v1 (356 avec paliers 0.1/0.05/0.02).
 
@@ -54,7 +54,7 @@ Résultat : **0 manquant** sur 138 069 zéros. Contre-intuitivement, STEP=0.010 
 
 ### Cause
 
-v5 utilisait `Z_vect_correct` (détection numpy vectorisée) avec un callback Python pour chaque point. Le STEP=0.010 implique $100\,000/0.010 = 10^7$ évaluations $Z(t)$ pour un scan complet — soit ~17 min de scan pur si chaque évaluation coûte 0.1 ms.
+v5 utilisait `Z_vect_correct` (détection numpy vectorisée) avec un callback Python pour chaque point. Le STEP=0.010 implique $100 000/0.010 = 10^7$ évaluations $Z(t)$ pour un scan complet — soit ~17 min de scan pur si chaque évaluation coûte 0.1 ms.
 
 De plus, le passage Python→C (ctypes) pour chaque appel Illinois représente un overhead de ~30 µs, non négligeable à 8+ itérations par zéro.
 
@@ -62,7 +62,7 @@ De plus, le passage Python→C (ctypes) pour chaque appel Illinois représente u
 
 `scan_arb.c` réécrit le scan entier en C avec `arb_fpwrap_cdouble_hardy_z` (libflint) :
 - Aucune allocation heap (double IEEE 754 pur, registres CPU)
-- Loop C pure : $0.77\,\text{ms}/\text{appel}$ vs $1.2\,\text{ms}$ Python loop overhead inclus
+- Loop C pure : $0.77 \text{ms}/\text{appel}$ vs $1.2 \text{ms}$ Python loop overhead inclus
 - Passage du tableau de brackets directement en mémoire partagée
 
 ```c
@@ -124,11 +124,11 @@ Déséquilibre résiduel : <3 % (vs 15 % en v5).
 
 L'affinage Illinois à 170 bits (libmpfr, PREC=170) représente 83 % du temps total.
 
-$$N_{\text{termes}}(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor \quad \Rightarrow \quad N(100\,000) = 126 \text{ termes}$$
+$$N_{\text{termes}}(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor \quad \Rightarrow \quad N(100 000) = 126 \text{ termes}$$
 
-Chaque terme requiert $\approx 1.1\,\text{ms}$ (mpfr_cos + mpfr_log à 170 bits). Illinois = 2–5 évaluations Z par zéro :
+Chaque terme requiert $\approx 1.1 \text{ms}$ (mpfr_cos + mpfr_log à 170 bits). Illinois = 2–5 évaluations Z par zéro :
 
-$$T_{\text{illinois}} \approx 138\,069 \times 3.5 \times 126 \times 1.1\,\text{ms} / 4 \approx 1.67\,\text{h}$$
+$$T_{\text{illinois}} \approx 138 069 \times 3.5 \times 126 \times 1.1 \text{ms} / 4 \approx 1.67 \text{h}$$
 
 **Prochain levier (v7) :** N_termes adaptatif dans `illinois_mpfr.c` — schéma 2-phases ou réduction PREC 170→100 bits.
 

@@ -23,20 +23,20 @@ repose sur cette distinction.
 
 On ne cherche pas les zéros de $\zeta$ directement — on passe par la **fonction $Z$ de Hardy** :
 
-$$Z(t) = e^{i\theta(t)} \, \zeta\!\left(\tfrac{1}{2} + it\right)$$
+$$Z(t) = e^{i\theta(t)} \zeta\left(\tfrac{1}{2} + it\right)$$
 
 où $\theta(t)$ est la fonction de Riemann-Siegel (la phase).
 
-Sa propriété décisive : **$Z(t)$ est réelle** pour $t$ réel, et $|Z(t)| = \left|\zeta\!\left(\tfrac{1}{2}+it\right)\right|$.
+Sa propriété décisive : **$Z(t)$ est réelle** pour $t$ réel, et $|Z(t)| = \left|\zeta\left(\tfrac{1}{2}+it\right)\right|$.
 On en déduit l'équivalence fondamentale :
 
-$$\zeta\!\left(\tfrac{1}{2} + it\right) = 0 \iff Z(t) = 0$$
+$$\zeta\left(\tfrac{1}{2} + it\right) = 0 \iff Z(t) = 0$$
 
 Chercher un zéro de $\zeta$ (fonction complexe, compliquée) revient donc à chercher un zéro
 d'une **fonction réelle**, c'est-à-dire un simple **changement de signe**. Énorme simplification.
 
 > 📖 **Fondamentaux** — définition de $\zeta$, équation fonctionnelle et factorisation
-> $\zeta\!\left(\tfrac{1}{2}+it\right) = e^{-i\theta(t)} Z(t)$ : voir [[Formules_zeta]] et le cours [[niveau-4-zeta]].
+> $\zeta\left(\tfrac{1}{2}+it\right) = e^{-i\theta(t)} Z(t)$ : voir [[Formules_zeta]] et le cours [[niveau-4-zeta]].
 
 ---
 
@@ -45,7 +45,7 @@ d'une **fonction réelle**, c'est-à-dire un simple **changement de signe**. Én
 On balaye $t$ par petits pas. Dès que $Z$ change de signe entre deux points consécutifs, c'est
 qu'un zéro est coincé entre les deux (théorème des valeurs intermédiaires, puisque $Z$ est continue) :
 
-$$Z(14.05) = +1.1 \quad\text{puis}\quad Z(14.10) = -0.3 \;\Longrightarrow\; \text{zéro dans } [14.05,\ 14.10]$$
+$$Z(14.05) = +1.1 \quad\text{puis}\quad Z(14.10) = -0.3 \Longrightarrow \text{zéro dans } [14.05,\ 14.10]$$
 
 Pour cela, **aucune précision n'est nécessaire** : que $Z(14.10)$ vaille $-0.3$ ou $-0.28$, le
 signe est le même. Une approximation grossière suffit.
@@ -63,7 +63,7 @@ suite. La v5 était lente précisément parce qu'elle faisait ces appels un par 
 
 Pour calculer $Z(t)$, on utilise la **formule de Riemann-Siegel** :
 
-$$Z(t) \approx 2 \sum_{n=1}^{N} \frac{\cos\!\left(\theta(t) - t \ln n\right)}{\sqrt{n}} + R(t),
+$$Z(t) \approx 2 \sum_{n=1}^{N} \frac{\cos\left(\theta(t) - t \ln n\right)}{\sqrt{n}} + R(t),
 \qquad N = \left\lfloor \sqrt{\tfrac{t}{2\pi}} \right\rfloor$$
 
 où $R(t)$ est un terme de reste (corrections $C_0, C_1, \ldots$).
@@ -139,7 +139,7 @@ travaillent simultanément.
 | 4 workers en parallèle | l'ensemble | ~×4 |
 
 Combinés, ces leviers font passer de **~1 zéro/s** (v5 séquentiel) à **~15–20 zéros/s** (v4.1).
-Un run complet jusqu'à $T = 10\,000$ passe ainsi de plusieurs heures à environ 10–15 minutes.
+Un run complet jusqu'à $T = 10 000$ passe ainsi de plusieurs heures à environ 10–15 minutes.
 
 ### Pistes pour aller plus loin
 - **GPU** : `Z_batch` peut tourner sur la GTX 960M via CuPy (détection en parallèle massif).

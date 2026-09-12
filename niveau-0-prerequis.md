@@ -148,7 +148,7 @@ Calculons $e^{i\pi/3}$ :
 
 $$\cos(\pi/3) = \tfrac{1}{2}, \quad \sin(\pi/3) = \tfrac{\sqrt{3}}{2} \approx 0{,}866$$
 
-$$e^{i\pi/3} = \tfrac{1}{2} + \tfrac{\sqrt{3}}{2}\,i$$
+$$e^{i\pi/3} = \tfrac{1}{2} + \tfrac{\sqrt{3}}{2} i$$
 
 $$\left|e^{i\pi/3}\right| = \sqrt{\left(\tfrac{1}{2}\right)^2 + \left(\tfrac{\sqrt{3}}{2}\right)^2} = \sqrt{1} = 1 \checkmark$$
 

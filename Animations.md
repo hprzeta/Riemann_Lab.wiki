@@ -30,10 +30,10 @@
 
 Réécriture complète pédagogique en 5 sections :
 
-1. Définition exacte : $\theta(t) = \arg\Gamma\!\left(\tfrac{1}{4}+\tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi$
+1. Définition exacte : $\theta(t) = \arg\Gamma\left(\tfrac{1}{4}+\tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi$
 2. Approximation de Stirling (valide pour $t \geq 20$) :
    $$\theta(t) \approx \frac{t}{2}\ln\frac{t}{2\pi} - \frac{t}{2} - \frac{\pi}{8} + \frac{1}{48t}$$
-3. Équation fonctionnelle : $\zeta\!\left(\tfrac{1}{2}+it\right) = e^{-i\theta(t)}Z(t)$
+3. Équation fonctionnelle : $\zeta\left(\tfrac{1}{2}+it\right) = e^{-i\theta(t)}Z(t)$
 4. Comptage de Backlund : $N(T) = \frac{1}{\pi}\theta(T) + 1$
 5. Table des 10 premiers zéros non-triviaux
 
@@ -85,7 +85,7 @@ Réécriture complète pédagogique en 5 sections :
 - Courbe $\Gamma(x)$ sur $\mathbb{R}$ (calcul Lanczos)
 - Pôles aux entiers négatifs $0, -1, -2, \ldots$
 - Formule de réflexion d'Euler : $\Gamma(s)\Gamma(1-s) = \dfrac{\pi}{\sin(\pi s)}$
-- Propriété sur la droite critique : $\left|\Gamma\!\left(\tfrac{1}{2}+it\right)\right| = \sqrt{\dfrac{\pi}{\cosh(\pi t)}}$ — lien avec $\xi(s)$
+- Propriété sur la droite critique : $\left|\Gamma\left(\tfrac{1}{2}+it\right)\right| = \sqrt{\dfrac{\pi}{\cosh(\pi t)}}$ — lien avec $\xi(s)$
 
 **Interactivité :** sliders $x$ (réel) + $t$ (droite critique).
 
@@ -109,7 +109,7 @@ Réécriture complète pédagogique en 5 sections :
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_zeros_non_triviaux.html)**
 
-- Visualisation dans le plan ℂ : trajectoire de $\zeta\!\left(\tfrac{1}{2}+it\right)$
+- Visualisation dans le plan ℂ : trajectoire de $\zeta\left(\tfrac{1}{2}+it\right)$
 - Courbe $Z(t)$ de Hardy avec changements de signe → zéros sur la droite critique
 - Connexion visuelle avec l'hypothèse de Riemann : tous les zéros sur $\text{Re}(s) = \tfrac{1}{2}$
 
@@ -122,8 +122,8 @@ Réécriture complète pédagogique en 5 sections :
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_mur_latence.html)**
 
 - Visualisation du goulot $O(\sqrt{t})$ : $N_{RS} = \lfloor\sqrt{t/2\pi}\rfloor$ termes de la formule de Riemann-Siegel
-- Coût par appel Illinois-C selon $t$ : ~59 ms à $t=400$, ~159 ms à $t=9\,000$
-- Performance v4.1 : **18.65 z/s** à $T = 10\,000$ (4 workers, Phase C Option B)
+- Coût par appel Illinois-C selon $t$ : ~59 ms à $t=400$, ~159 ms à $t=9 000$
+- Performance v4.1 : **18.65 z/s** à $T = 10 000$ (4 workers, Phase C Option B)
 
 **Interactivité :** interactif.
 

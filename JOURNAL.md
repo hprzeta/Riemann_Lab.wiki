@@ -1652,7 +1652,7 @@ Vérifié par `ssh {alias} hostname` — 3/3 confirmés.
 | v1 (10h06) | 0.1 fixe pour t<10k | ×4 STEP | 10 137 | 6 | ❌ INCOMPLET |
 | v2 (10h34) | **0.05 pour t≥5k** | **fixe 2.0** | **10 141** | **0** | **✅ COMPLET** |
 
-Diagnostic v1 : espacement moyen $\delta(10\,000) \approx 0.73$, mais espacement min mesuré
+Diagnostic v1 : espacement moyen $\delta(10 000) \approx 0.73$, mais espacement min mesuré
 $= 0.038$ — des paires de zéros proches exigent STEP $< \pi / \ln(t/2\pi)$.
 Formule de non-manquant : $\text{STEP}(t) < \pi / \ln(t/2\pi)$ (§23 Formules_zeta.md).
 

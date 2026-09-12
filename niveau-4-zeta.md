@@ -56,7 +56,7 @@ $$\rho \text{ zéro} \implies \bar{\rho},\ 1-\rho,\ 1-\bar{\rho} \text{ aussi z�
 
 Tous sur la droite critique $\text{Re}(s) = 1/2$ (vérifié pour les $10^{13}$ premiers) :
 
-| $n$ | $\rho_n = \tfrac{1}{2} + i\,t_n$ | $t_n$ |
+| $n$ | $\rho_n = \tfrac{1}{2} + i t_n$ | $t_n$ |
 |-----|----------------------------------|-------|
 | 1 | $\tfrac{1}{2} + 14{,}1347i$ | $14{,}134725\ldots$ |
 | 2 | $\tfrac{1}{2} + 21{,}0220i$ | $21{,}022040\ldots$ |
@@ -163,14 +163,14 @@ C'est l'un des sept **problèmes du millénaire** (Clay Mathematics Institute, p
 |----------|--------|-------|
 | Zéros dans $0 < \text{Re}(s) < 1$ | Riemann | 1859 |
 | Infinité de zéros sur $\text{Re}(s)=1/2$ | Hardy | 1914 |
-| $> 40\%$ des zéros sur la droite critique | Levinson | 1974 |
-| $> 41\%$ des zéros sur la droite critique | Conrey | 1989 |
+| $> 40$ % des zéros sur la droite critique | Levinson | 1974 |
+| $> 41$ % des zéros sur la droite critique | Conrey | 1989 |
 | $10^{13}$ premiers zéros tous sur $\text{Re}(s)=1/2$ | Gourdon | 2004 |
 
 ### 2.3 Conséquences si HR est vraie
 
 **Théorème des nombres premiers raffiné :**
-$$\pi(x) = \text{Li}(x) + O\!\left(\sqrt{x}\log x\right)$$
+$$\pi(x) = \text{Li}(x) + O\left(\sqrt{x}\log x\right)$$
 
 où $\pi(x)$ compte les premiers $\leq x$ et $\text{Li}(x) = \int_2^x \frac{dt}{\log t}$.
 
@@ -183,7 +183,7 @@ l'irrégularité de la distribution des premiers — HR quantifie précisément 
 
 Le nombre de zéros $N(T)$ avec $0 < \text{Im}(\rho) < T$ vérifie :
 
-$$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + \frac{7}{8} + O\!\left(\frac{\log T}{T}\right)$$
+$$N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + \frac{7}{8} + O\left(\frac{\log T}{T}\right)$$
 
 **Exemple :** pour $T = 100$, on attend environ $\frac{100}{2\pi}\log\frac{100}{2\pi e} \approx 29$ zéros.
 La valeur exacte est 29.
@@ -258,11 +258,11 @@ C'est le rôle de la **fonction Z de Hardy**.
 
 La **fonction Z de Hardy** est définie par :
 
-$$Z(t) = e^{i\theta(t)}\,\zeta\!\left(\tfrac{1}{2} + it\right)$$
+$$Z(t) = e^{i\theta(t)} \zeta\left(\tfrac{1}{2} + it\right)$$
 
 où **$\theta(t)$ est la fonction de Siegel** (ou phase de Hardy) :
 
-$$\theta(t) = \arg\!\left(\Gamma\!\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right) - \frac{t}{2}\log\pi$$
+$$\theta(t) = \arg\left(\Gamma\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right) - \frac{t}{2}\log\pi$$
 
 ### 3.3 Propriétés fondamentales
 
@@ -272,7 +272,7 @@ $$\overline{Z(t)} = Z(t)$$
 
 **Les zéros de Z et de ζ coïncident sur la droite critique :**
 
-$$Z(t_0) = 0 \iff \zeta\!\left(\tfrac{1}{2} + it_0\right) = 0$$
+$$Z(t_0) = 0 \iff \zeta\left(\tfrac{1}{2} + it_0\right) = 0$$
 
 **Parce que** $e^{i\theta(t)}$ est de module 1 et ne peut pas annuler $Z(t)$ —
 seul $\zeta(\tfrac{1}{2}+it)$ peut le faire.
@@ -282,7 +282,7 @@ seul $\zeta(\tfrac{1}{2}+it)$ peut le faire.
 Au premier zéro $t_1 = 14{,}1347\ldots$ :
 
 $$\theta(14{,}1347) \approx -1{,}076 \text{ rad}$$
-$$Z(14{,}1347) = e^{-1{,}076i} \cdot \zeta\!\left(\tfrac{1}{2} + 14{,}1347i\right) \approx 0 \checkmark$$
+$$Z(14{,}1347) = e^{-1{,}076i} \cdot \zeta\left(\tfrac{1}{2} + 14{,}1347i\right) \approx 0 \checkmark$$
 
 Pour $t = 10$ (pas un zéro) :
 $$Z(10) \approx -0{,}662 \quad \text{(non nul)}$$
@@ -359,7 +359,7 @@ print("Graphique sauvegardé : niveau4_hardy_Z.png")
 
 ### 4.1 Le problème du calcul de Z(t)
 
-La définition $Z(t) = e^{i\theta(t)}\,\zeta(\tfrac{1}{2}+it)$ est exacte mais lente à calculer directement —
+La définition $Z(t) = e^{i\theta(t)} \zeta(\tfrac{1}{2}+it)$ est exacte mais lente à calculer directement —
 la série $\sum 1/n^s$ converge très lentement sur la droite critique.
 
 La **formule de Riemann-Siegel** donne une approximation **exponentiellement plus rapide**.
@@ -372,7 +372,7 @@ où $N = \left\lfloor\sqrt{t/(2\pi)}\right\rfloor$ et $R(t)$ est un terme correc
 
 **Pour $t = 14{,}1347$ :** $N = \lfloor\sqrt{14{,}1347/2\pi}\rfloor = \lfloor 1{,}499\ldots\rfloor = 1$
 
-$$Z(14{,}1347) \approx 2\,\frac{\cos(\theta(14{,}1347) - 14{,}1347\cdot\log 1)}{\sqrt{1}} = 2\cos(\theta(14{,}1347)) \approx 0$$
+$$Z(14{,}1347) \approx 2 \frac{\cos(\theta(14{,}1347) - 14{,}1347\cdot\log 1)}{\sqrt{1}} = 2\cos(\theta(14{,}1347)) \approx 0$$
 
 ### 4.3 Algorithme de détection des zéros
 
@@ -389,8 +389,8 @@ On évalue $Z(t)$ aux points $t = 14, 14{,}5, 15$ :
 
 $$Z(14) \approx +0{,}67 \qquad Z(14{,}5) \approx -0{,}17 \qquad Z(15) \approx -0{,}87$$
 
-Changement de signe entre $14$ et $14{,}5$ → zéro dans $]14;\, 14{,}5[$.
-Bissection : $t = 14{,}25$ → $Z(14{,}25) \approx +0{,}38$ → zéro dans $]14{,}25;\, 14{,}5[$.
+Changement de signe entre $14$ et $14{,}5$ → zéro dans $]14; 14{,}5[$.
+Bissection : $t = 14{,}25$ → $Z(14{,}25) \approx +0{,}38$ → zéro dans $]14{,}25; 14{,}5[$.
 
 On converge vers $t_1 = 14{,}1347\ldots$
 

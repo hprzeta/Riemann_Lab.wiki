@@ -42,7 +42,7 @@ N_max = int(np.floor(np.sqrt(t_max / (2 * np.pi)))) + 1  # FIXE pour tout le bat
 ```
 
 Pour un batch $[t_{\min}, t_{\max}]$, les lignes correspondant à $t_k < t_{\max}$
-accumulaient les termes $n \in (N(t_k),\, N_{\max}]$ qui n'appartiennent pas à $Z(t_k)$.
+accumulaient les termes $n \in (N(t_k), N_{\max}]$ qui n'appartiennent pas à $Z(t_k)$.
 
 ### Erreur induite
 
@@ -87,16 +87,16 @@ Chaque appel bloque le fil d'exécution ; il n'y a aucune parallélisation inter
 
 Le coût de `mpmath.siegelz` croît avec $N(t) = \lfloor\sqrt{t/2\pi}\rfloor$ :
 
-$$N(1\,000) = 12 \qquad N(10\,000) = 39$$
+$$N(1 000) = 12 \qquad N(10 000) = 39$$
 
-Temps mesurés : ~23 ms/pas à $t = 3\,000$, ~52 ms/pas à $t = 9\,950$.
+Temps mesurés : ~23 ms/pas à $t = 3 000$, ~52 ms/pas à $t = 9 950$.
 
 ### Solution : vectorisation numpy (BLAS)
 
 `Z_vect_correct` pré-calcule la matrice de phases pour tout le batch en une seule
 opération tableau :
 
-$$\text{phases}[k,\, n] = \theta(t_k) - t_k \ln n$$
+$$\text{phases}[k, n] = \theta(t_k) - t_k \ln n$$
 
 puis effectue la somme masquée via `np.dot` (BLAS `dgemv`).
 Aucun appel Python individuel par point — la boucle interne reste en C.
@@ -156,7 +156,7 @@ Le vrai zéro $\gamma$ de $Z(t)$ est décalé du zéro $\gamma_c$ de $Z_{\text{m
 
 $$|\gamma_c - \gamma| \approx \frac{|R(\gamma) - R_{C_0+C_1}(\gamma)|}{|Z'(\gamma)|}$$
 
-À $\gamma \in [300,\, 10\,000]$ : $|R - R_{C_0+C_1}| \approx 10^{-4}$–$10^{-2}$,
+À $\gamma \in [300, 10 000]$ : $|R - R_{C_0+C_1}| \approx 10^{-4}$–$10^{-2}$,
 $|Z'(\gamma)| \approx 0.5$–$2$ → **biais de position $10^{-4}$ à $1.7\times10^{-2}$**.
 
 Ce biais est **structurel** (limitation de la série asymptotique), non un bug de code.
@@ -166,7 +166,7 @@ Ce biais est **structurel** (limitation de la série asymptotique), non un bug d
 Depuis $\gamma_c$ (biais mesuré $|\epsilon_0| \leq 1.7\times10^{-2}$, Vérif B),
 3 pas de Newton suffisent :
 
-$$x_{n+1} = x_n - \frac{Z(x_n)}{Z'(x_n)}, \qquad Z'(x) = \texttt{mpmath.siegelz}(x,\; \texttt{derivative=1})$$
+$$x_{n+1} = x_n - \frac{Z(x_n)}{Z'(x_n)}, \qquad Z'(x) = \texttt{mpmath.siegelz}(x, \texttt{derivative=1})$$
 
 Convergence quadratique depuis $\epsilon_0 \leq 1.7\times10^{-2}$ :
 
@@ -177,7 +177,7 @@ Convergence quadratique depuis $\epsilon_0 \leq 1.7\times10^{-2}$ :
 | $\epsilon_2$ | $\approx 10^{-7}$ |
 | $\epsilon_3$ | $\approx 10^{-14}$ ✅ |
 
-**dps retenu : `DPS_POLISH = 25`** — à $\gamma \approx 10\,000$, un nombre de $10^4$
+**dps retenu : `DPS_POLISH = 25`** — à $\gamma \approx 10 000$, un nombre de $10^4$
 représenté sur 25 chiffres significatifs garantit une précision absolue $\approx 10^{-21}$,
 soit une marge de 9 décimales sur la tolérance $10^{-12}$.
 
@@ -218,7 +218,7 @@ n'est possible tant qu'on évalue $Z$ côté Python via `mpmath.siegelz`.
 ### Cause
 
 Le Problème 5 concluait que `mpmath.siegelz` était le goulot structurel (~21 ms/appel à
-$t \approx 10\,000$), rendant impossible toute accélération algorithmique de l'affinage.
+$t \approx 10 000$), rendant impossible toute accélération algorithmique de l'affinage.
 
 ### Solution : `arb_fpwrap_cdouble_hardy_z` (Arb/FLINT)
 
@@ -248,9 +248,9 @@ Speedup par tranche :
 
 | Tranche $t$ | Speedup Arb vs mpmath |
 |---|---|
-| $[100,\, 1\,000]$ | ×29 |
-| $[1\,000,\, 5\,000]$ | ×28 |
-| $[5\,000,\, 10\,000]$ | ×26 |
+| $[100, 1 000]$ | ×29 |
+| $[1 000, 5 000]$ | ×28 |
+| $[5 000, 10 000]$ | ×26 |
 
 Erreur : $|Z_{\text{arb}} - Z_{\text{mpmath}}| < 2.2 \times 10^{-16}$ (sub-ULP) — précision double
 largement suffisante pour la tolérance Illinois $10^{-12}$.
@@ -323,32 +323,32 @@ La scale-up de T=10 000 à T=100 000 a révélé un problème de sous-échantill
 
 | Run | STEP | Zéros trouvés | Manquants | Turing | Note |
 |---|---|---|---|---|---|
-| v1 (073115) | 0.1 fixe | 137 904 / 138 069 | 356 | ❌ | STEP trop grand à $t > 29\,126$ |
+| v1 (073115) | 0.1 fixe | 137 904 / 138 069 | 356 | ❌ | STEP trop grand à $t > 29 126$ |
 | v2 (141005) | 0.1 fixe | 138 050 / 138 069 | 17 | ❌ | même cause |
-| v3 (adaptatif 0.1/0.05/0.02) | variable | 138 039 / 138 069 | 68 | ❌ | STEP=0.02 < gap min 0.019 à $t=66\,678$ |
+| v3 (adaptatif 0.1/0.05/0.02) | variable | 138 039 / 138 069 | 68 | ❌ | STEP=0.02 < gap min 0.019 à $t=66 678$ |
 | v4 (0.05/0.010) | fixe par tranche | *tué* | — | — | régression ×11 vitesse (~0.5 z/s) |
 | **v5 (δ/3 continu)** | $\delta(t)/3$ | **EN COURS** | — | **attendu** ✅ | commit `d2f62c1`, PID 328675 |
 
 **Cause des manquants v3 :** le gap minimal mesuré entre deux zéros consécutifs est
-$0.01940$ à $t = 66\,678$. STEP=0.02 > 0.019 → le bracket englobait deux zéros en un seul pas.
+$0.01940$ à $t = 66 678$. STEP=0.02 > 0.019 → le bracket englobait deux zéros en un seul pas.
 Les paires se produisent car la distribution des espacements suit la loi GUE (Gaussian
 Unitary Ensemble) qui admet une queue pour les très petits espacements.
 
 **Fix STEP $\delta(t)/3$ (commit `d2f62c1`) :**
 
-$$\text{STEP}(t) = \max\!\left(0.05,\; \min\!\left(0.5,\; \frac{\delta(t)}{3}\right)\right), \qquad \delta(t) = \frac{2\pi}{\ln(t/2\pi)}$$
+$$\text{STEP}(t) = \max\left(0.05, \min\left(0.5, \frac{\delta(t)}{3}\right)\right), \qquad \delta(t) = \frac{2\pi}{\ln(t/2\pi)}$$
 
-Valeurs résultantes : STEP $\approx 0.41$ à $t = 1\,000$ · $0.33$ à $t = 10\,000$ · $0.22$ à $t = 100\,000$.
-Nombre de points de scan : $\approx 460\,000$ (vs $5\,000\,000$ avec STEP=0.010 — ÷11).
+Valeurs résultantes : STEP $\approx 0.41$ à $t = 1 000$ · $0.33$ à $t = 10 000$ · $0.22$ à $t = 100 000$.
+Nombre de points de scan : $\approx 460 000$ (vs $5 000 000$ avec STEP=0.010 — ÷11).
 
 **Vitesse mesurée après 9 min (run v5) :**
 
 | Worker | Segment | Zéros à 540s | Vitesse |
 |---|---|---|---|
-| 0 | $[14,\; 6\,700]$ | 6 000 | **27 z/s** (terminé) |
-| 1 | $[6\,700,\; 25\,600]$ | 8 000 | **14.9 z/s** |
-| 2 | $[25\,600,\; 56\,700]$ | 4 000 | **7.7 z/s** |
-| 3 | $[56\,700,\; 100\,000]$ | 3 000 | **6.2 z/s** |
+| 0 | $[14, 6 700]$ | 6 000 | **27 z/s** (terminé) |
+| 1 | $[6 700, 25 600]$ | 8 000 | **14.9 z/s** |
+| 2 | $[25 600, 56 700]$ | 4 000 | **7.7 z/s** |
+| 3 | $[56 700, 100 000]$ | 3 000 | **6.2 z/s** |
 | **Total** | — | **~21 000** | **~39 z/s** |
 
 La dégradation Worker 3 vs Worker 0 reflète le coût croissant d'Illinois ($O(\sqrt{t})$) —
@@ -359,19 +359,19 @@ non le nombre de points de scan (voir Problème 5 / résolu partiellement par Ar
 ## Questions ouvertes
 
 1. **STEP = δ/3 suffisant pour les paires très proches ?**
-   Le gap min mesuré est $0.019$ à $t = 66\,678$, soit $\delta/3 \approx 0.22$ à cet endroit —
-   ratio $\delta/3\,/\,\text{gap}_{\min} \approx 11.6$. La garantie théorique STEP < δ/2 porte
+   Le gap min mesuré est $0.019$ à $t = 66 678$, soit $\delta/3 \approx 0.22$ à cet endroit —
+   ratio $\delta/3 / \text{gap}_{\min} \approx 11.6$. La garantie théorique STEP < δ/2 porte
    sur l'espacement *moyen* ; les queues GUE peuvent produire des gaps $\ll \delta$.
    **→ La validation Turing-Backlund du run v5 EN COURS tranchera définitivement.**
 
 2. **Déséquilibre workers à grand $t$ (segmentation 1/√t).**
    La segmentation équitable sur l'axe $\sqrt{t}$ équilibre le *nombre de zéros*
    mais pas le *temps d'affinage* (Illinois croît en $O(\sqrt{t})$ par zéro).
-   Worker 3 ($[56\,700,\; 100\,000]$) est ~4× plus lent que Worker 0 ($[14,\; 6\,700]$).
+   Worker 3 ($[56 700, 100 000]$) est ~4× plus lent que Worker 0 ($[14, 6 700]$).
    **→ v6 : segmenter par temps d'affinage estimé $N(T) \cdot \sqrt{t}$ plutôt que par $\sqrt{t}$.**
 
 3. **Plancher de vitesse v4.1+Arb : ~39 z/s cumulé (T=100k).**
-   Le bottleneck restant est le coût Illinois C à grand $t$ (~85 ms/appel à $t \approx 10\,000$).
+   Le bottleneck restant est le coût Illinois C à grand $t$ (~85 ms/appel à $t \approx 10 000$).
    Pistes v6 :
    - `scan_arb.c` : détection Z(t) en C pur (éliminer le context-switch Python/C par bloc)
    - W=8 workers (si machine dispose de 8 cœurs ou machine plus puissante)

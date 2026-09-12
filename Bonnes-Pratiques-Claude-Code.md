@@ -618,9 +618,9 @@ sur CPU numpy. Aucune perte de performance (Z_batch numpy est déjà très rapid
 
 ### Règle STEP adaptatif — formule canonique
 
-$$\text{STEP}(t) = \max\!\left(0.05,\; \min\!\left(0.5,\; \frac{2\pi}{3\ln(t/2\pi)}\right)\right)$$
+$$\text{STEP}(t) = \max\left(0.05, \min\left(0.5, \frac{2\pi}{3\ln(t/2\pi)}\right)\right)$$
 
-Valeurs repères : 0.5 à $t=100$ · 0.33 à $t=10\,000$ · 0.22 à $t=100\,000$.
+Valeurs repères : 0.5 à $t=100$ · 0.33 à $t=10 000$ · 0.22 à $t=100 000$.
 STEP fixe → zéros manquants dès que $\text{STEP} > \delta(t)/2$ (commit `d2f62c1`).
 Ne pas revenir à un STEP fixe sans raison documentée.
 
@@ -628,7 +628,7 @@ Ne pas revenir à un STEP fixe sans raison documentée.
 
 Avant de lancer un run long, estimer la durée par worker :
 
-$$T_{\text{worker}} \approx \frac{N(T_j) - N(T_{j-1})}{v_j} \quad \text{avec} \quad v_j \approx 40\,/\!\sqrt{T_j/10\,000} \;\text{z/s}$$
+$$T_{\text{worker}} \approx \frac{N(T_j) - N(T_{j-1})}{v_j} \quad \text{avec} \quad v_j \approx 40 /\sqrt{T_j/10 000} \text{z/s}$$
 
 Vérifier la vitesse à 5 min — si $< 10$ z/s → reporter immédiatement (régresssion STEP).
 

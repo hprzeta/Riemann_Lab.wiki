@@ -47,7 +47,7 @@ où $\tau = \sqrt{t/2\pi}$ et $N = \lfloor \tau \rfloor$ est le nombre de termes
 | 4 | 100–175 | 1.9 × 10⁻³ | 3.3 × 10⁻³ |
 | 7 | 300–500 | 9.0 × 10⁻⁴ | 1.5 × 10⁻³ |
 
-**Interprétation :** $Z_{\text{RS}}(\gamma_n) \neq 0$ aux vrais zéros de Riemann. Les zéros de $Z_{\text{RS}}$ sont décalés de $\sim 10^{-3}$ à $10^{-2}$ par rapport aux vrais zéros. Pour atteindre $\vert Z_{\text{RS}}(\gamma)\vert < 10^{-8}$, il faudrait $N \approx 100$, soit $t > 62\,000$.
+**Interprétation :** $Z_{\text{RS}}(\gamma_n) \neq 0$ aux vrais zéros de Riemann. Les zéros de $Z_{\text{RS}}$ sont décalés de $\sim 10^{-3}$ à $10^{-2}$ par rapport aux vrais zéros. Pour atteindre $\vert Z_{\text{RS}}(\gamma)\vert < 10^{-8}$, il faudrait $N \approx 100$, soit $t > 62 000$.
 
 ### Exemple concret — n = 2 ($\gamma_2 = 21.022\ldots$)
 
@@ -158,8 +158,8 @@ Proximité LMFDB   (|Δγ| < 0.5)             : 10/10  ✅
 |:-:|:-:|:-:|---|
 | $t < 60$ (10 premiers zéros) | 1–2 | ✗ | Fallback mpmath obligatoire |
 | $60 < t < 300$ | 3–6 | ✗ (erreur RS $\sim 10^{-3}$) | Hybride ou fallback |
-| $300 < t < 62\,000$ | 7–100 | ✗ (erreur RS $\sim 10^{-4}$) | Hybride (Illinois C→mpmath) |
-| $t > 62\,000$ | > 100 | ✓ | Illinois C pur possible |
+| $300 < t < 62 000$ | 7–100 | ✗ (erreur RS $\sim 10^{-4}$) | Hybride (Illinois C→mpmath) |
+| $t > 62 000$ | > 100 | ✓ | Illinois C pur possible |
 
 ### Précision de détection — dps adaptatif
 
@@ -185,7 +185,7 @@ Pour $\vert Z_{\text{RS}}(\gamma_n)\vert < 10^{-10}$ dès les premiers zéros, i
 
 ### Conjecture de Montgomery — analyse des espacements
 
-Les zéros calculés par v4 permettent d'étudier la distribution des espacements normalisés et de la comparer à la distribution GUE (conjecture de Montgomery). Ce test nécessite $\geq 10\,000$ zéros.
+Les zéros calculés par v4 permettent d'étudier la distribution des espacements normalisés et de la comparer à la distribution GUE (conjecture de Montgomery). Ce test nécessite $\geq 10 000$ zéros.
 
 ---
 

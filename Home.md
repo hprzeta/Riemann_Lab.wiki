@@ -95,17 +95,17 @@ $$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p\ \text{premier}} \frac
 > Tous les zéros **non triviaux** de ζ(s) vérifient $\text{Re}(s) = \dfrac{1}{2}$
 
 ### Fonction Z de Hardy (détection des zéros)
-$$Z(t) = e^{i\theta(t)} \cdot \zeta\!\left(\tfrac{1}{2}+it\right) \in \mathbb{R}$$
+$$Z(t) = e^{i\theta(t)} \cdot \zeta\left(\tfrac{1}{2}+it\right) \in \mathbb{R}$$
 
 Un changement de signe de $Z(t)$ ↔ un zéro de $\zeta$ sur la droite critique.
 
 ### Fonction θ(t) de Riemann-Siegel
-$$\theta(t) = \text{Im}\!\left[\ln\Gamma\!\left(\tfrac{1}{4}+\tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
+$$\theta(t) = \text{Im}\left[\ln\Gamma\left(\tfrac{1}{4}+\tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
 
 **▶ Visualisation interactive :** [animation_theta.html](https://hprzeta.github.io/Riemann_Lab/animation_theta.html)
 
 ### Formule de Riemann–von Mangoldt
-$$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right)$$
+$$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 *Estimation du nombre de zéros jusqu'à la hauteur T.*
 
 ---

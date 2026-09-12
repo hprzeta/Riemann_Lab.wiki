@@ -246,7 +246,7 @@ Découverte clé : le levier n'est pas $N_\text{termes}$ mais la précision mpfr
 | Durée | **30,9 min · 74,49 z/s** |
 | Gain vs v6 | **×4,2** |
 
-$$\text{prec} \leq 64 \text{ bits} \;\Rightarrow\; 1 \text{ limbe} \;\Rightarrow\; \text{SIMD} \;\Rightarrow\; \times 10\text{–}20 \text{ plus rapide}$$
+$$\text{prec} \leq 64 \text{ bits} \Rightarrow 1 \text{ limbe} \Rightarrow \text{SIMD} \Rightarrow \times 10\text{–}20 \text{ plus rapide}$$
 
 Voir [[analyse_problemes_v6_v7]] pour l'analyse complète.
 
@@ -439,7 +439,7 @@ Levier : **rendre le nombre de pas Newton adaptatif** selon $t$, au lieu d'un se
 n_newton = (t < 20000) ? 2 : 1
 ```
 
-$\text{biais-RS}(20\text{k}) \approx 6.4\text{e-7} \;\Rightarrow\; \text{erreur 1 Newton} \approx \text{biais}^2 \approx 4\text{e-13} < \text{tol}=1\text{e-12}$
+$\text{biais-RS}(20\text{k}) \approx 6.4\text{e-7} \Rightarrow \text{erreur 1 Newton} \approx \text{biais}^2 \approx 4\text{e-13} < \text{tol}=1\text{e-12}$
 
 87% des zéros de T=100 000 sont concernés (passent en 1 seul pas Newton).
 

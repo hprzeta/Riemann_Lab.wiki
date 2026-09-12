@@ -24,25 +24,25 @@
 
 Fonction de Hardy (réelle pour $t$ réel, mêmes zéros réels que $\zeta$ sur la droite critique) :
 $$
-Z(t) = e^{i\theta(t)}\,\zeta(\tfrac12 + it).
+Z(t) = e^{i\theta(t)} \zeta(\tfrac12 + it).
 $$
 
 Phase de Riemann-Siegel :
 $$
-\theta(t) = \arg\Gamma\!\left(\tfrac14 + \tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi
-\;\approx\; \tfrac{t}{2}\ln\tfrac{t}{2\pi} - \tfrac{t}{2} - \tfrac{\pi}{8} + \tfrac{1}{48t} + \cdots
+\theta(t) = \arg\Gamma\left(\tfrac14 + \tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi
+ \approx \tfrac{t}{2}\ln\tfrac{t}{2\pi} - \tfrac{t}{2} - \tfrac{\pi}{8} + \tfrac{1}{48t} + \cdots
 $$
 > ⚠️ Correction de notation (Kimi) : $\arg\Gamma$ est un abus léger ; la forme standard est $\text{Im}\log\Gamma(\tfrac14+\tfrac{it}{2})$.
 
 Formule de Riemann-Siegel (terme principal) :
 $$
-Z(t) \approx 2\sum_{n=1}^{N} n^{-1/2}\cos\!\big(\theta(t) - t\ln n\big) + R(t),
+Z(t) \approx 2\sum_{n=1}^{N} n^{-1/2}\cos\big(\theta(t) - t\ln n\big) + R(t),
 \qquad N=\left\lfloor\sqrt{t/2\pi}\right\rfloor,\quad R(t)=O(t^{-1/4}).
 $$
 
-Détection : sur la grille $t_k = t_0 + k\,h$ (pas $h=\text{STEP}$),
+Détection : sur la grille $t_k = t_0 + k h$ (pas $h=\text{STEP}$),
 $$
-Z(t_k)\cdot Z(t_{k+1}) < 0 \;\Rightarrow\; \text{un zéro dans } [t_k, t_{k+1}].
+Z(t_k)\cdot Z(t_{k+1}) < 0 \Rightarrow \text{un zéro dans } [t_k, t_{k+1}].
 $$
 > Cette condition détecte un nombre **impair** de zéros dans l'intervalle ; elle ne distingue pas 1 de 3, et rate une paire serrée où $Z$ ne change pas de signe entre les deux zéros.
 
@@ -59,12 +59,12 @@ $$
 
 **Erreur différentielle par terme** ($\varepsilon = \varepsilon_{\text{mach}} \approx 2{,}22\times10^{-16}$) :
 $$
-|\Delta_n| = \big|\delta_n^{(v16)} - \delta_n^{(v13)}\big| \lesssim \varepsilon\, n^{-1/2}.
+|\Delta_n| = \big|\delta_n^{(v16)} - \delta_n^{(v13)}\big| \lesssim \varepsilon n^{-1/2}.
 $$
 
 **Accumulation sur la somme** (marche aléatoire, phases indépendantes mod $2\pi$) :
 $$
-\sigma_{\Delta Z} = \sqrt{\sum_{n=1}^{N}\big(\varepsilon\,n^{-1/2}\big)^2}
+\sigma_{\Delta Z} = \sqrt{\sum_{n=1}^{N}\big(\varepsilon n^{-1/2}\big)^2}
 = \varepsilon\sqrt{H_N} \approx \varepsilon\sqrt{\ln N + \gamma}.
 $$
 
@@ -101,16 +101,16 @@ $$
 Sous **conjecture** de Montgomery (espacements normalisés $s=(\gamma_{j+1}-\gamma_j)/\bar\delta(t)$ suivant la statistique GUE, noyau de Gaudin) :
 $$
 p(s) \sim \frac{\pi^2}{3}s^2 \quad(s\to0),
-\qquad F(\alpha) = \int_0^\alpha p(s)\,ds \sim \frac{\pi^2}{9}\alpha^3.
+\qquad F(\alpha) = \int_0^\alpha p(s) ds \sim \frac{\pi^2}{9}\alpha^3.
 $$
 
 Nombre attendu de paires d'espacement $< h$ :
 $$
-M_1(h) = \int_{T_{\min}}^{T_{\max}} \rho(t)\,F\!\left(\frac{h}{\bar\delta(t)}\right) dt
+M_1(h) = \int_{T_{\min}}^{T_{\max}} \rho(t) F\left(\frac{h}{\bar\delta(t)}\right) dt
 \sim \frac{\pi^2}{9}\int \rho(t)\left(\frac{h\ln(t/2\pi)}{2\pi}\right)^{3} dt.
 $$
 
-Application ($h=0{,}001571$, fenêtre $[14,\,1{,}39\times10^6]$, $N\approx2{,}5\times10^6$) :
+Application ($h=0{,}001571$, fenêtre $[14, 1{,}39\times10^6]$, $N\approx2{,}5\times10^6$) :
 $$
 M_1(h) \approx \frac{\pi^2}{9}\cdot\langle\alpha^3\rangle\cdot N \approx 0{,}06\text{–}0{,}08 \text{ zéro}.
 $$
@@ -128,7 +128,7 @@ donc M1 croîtrait à **haut** $t$ — l'inverse de l'observation (>90 % à bas 
 
 Puisque le mode « tangence » (M2) **n'existe pas pour la $Z$ exacte** (théorème des valeurs intermédiaires : un zéro simple produit toujours un changement de signe), les ratés viennent de l'**erreur d'approximation** de la fonction échantillonnée $Z_{\text{RS}}$. Un zéro échappe quand :
 $$
-|R(t)| \;\gtrsim\; |Z'(\gamma)|\cdot\frac{h}{2}.
+|R(t)| \gtrsim |Z'(\gamma)|\cdot\frac{h}{2}.
 $$
 
 Deux canaux, non exclusifs, tous deux concentrés à bas $t$ :
@@ -136,9 +136,9 @@ Deux canaux, non exclusifs, tous deux concentrés à bas $t$ :
 **(A) Hypothèse Kimi — erreur sur $N=\lfloor\sqrt{t/2\pi}\rfloor$ (la plus actionnable).**
 Une erreur de $\pm1$ sur $N$ a un impact relatif $\sim 1/N$ sur la somme :
 $$
-t=14:\ N=1 \Rightarrow \text{impact } 100\text{–}200\%,
+t=14:\ N=1 \Rightarrow \text{impact } 100\text{–}200\text{％},
 \qquad
-t=10^6:\ N=398 \Rightarrow \text{impact } 0{,}25\%.
+t=10^6:\ N=398 \Rightarrow \text{impact } 0{,}25\text{％}.
 $$
 Profil **exactement** celui du déficit observé (massif à bas $t$, nul à haut $t$).
 
@@ -159,7 +159,7 @@ Profil **exactement** celui du déficit observé (massif à bas $t$, nul à haut
 
 | Énoncé initial | Statut | Correction |
 |---|---|---|
-| erreur $\sim \sqrt{N}\cdot\varepsilon$ | ❌ imprécis | échelle des termes = $n^{-1/2}$, pas constante → erreur RMS $= \varepsilon\sqrt{\ln N}$ (quasi-constante $\sim10^{-16}$), **pas** $\sqrt{N}\,\varepsilon$ |
+| erreur $\sim \sqrt{N}\cdot\varepsilon$ | ❌ imprécis | échelle des termes = $n^{-1/2}$, pas constante → erreur RMS $= \varepsilon\sqrt{\ln N}$ (quasi-constante $\sim10^{-16}$), **pas** $\sqrt{N} \varepsilon$ |
 | $|Z(t)|$ typique croît en $t^{1/4}$ | ⚠️ partiel | seuls les **maxima locaux** croissent en $t^{1/4}$ (conj. Farmer-Gonek-Hughes) ; la valeur **typique** est $O(\sqrt{\ln t})$ → l'argument « $|Z|$ petit à bas $t$ » est affaibli : c'est $N$ petit qui compte |
 | M2 « tangence » sur $Z$ exacte | ❌ inexact | n'existe pas pour $Z$ exacte (TVI) ; n'apparaît que sur $Z_{\text{RS}}$ approchée |
 | $\arg\Gamma$ | notation | forme standard : $\text{Im}\log\Gamma(\tfrac14+\tfrac{it}{2})$ |
@@ -198,7 +198,7 @@ Cohérent avec l'horizon Odlyzko-Schönhage.
 
 > À exécuter demain. Montrer chaque diff AVANT push. Ne toucher à aucune clé/token.
 
-1. **[[Formules_zeta]]** — ajouter une section « Déficit de détection & résolution de grille » avec : la condition de raté $|R|\gtrsim|Z'(\gamma)|\,h/2$, la densité $\rho(t)$ et $\bar\delta(t)$, le taux d'enjambement $M_1(h)$, le seuil $|Z|_{\text{grille,min}}$. Rappeler les **corrections §5** (RMS $=\varepsilon\sqrt{\ln N}$ ; $|Z|$ typique $\sim\sqrt{\ln t}$).
+1. **[[Formules_zeta]]** — ajouter une section « Déficit de détection & résolution de grille » avec : la condition de raté $|R|\gtrsim|Z'(\gamma)| h/2$, la densité $\rho(t)$ et $\bar\delta(t)$, le taux d'enjambement $M_1(h)$, le seuil $|Z|_{\text{grille,min}}$. Rappeler les **corrections §5** (RMS $=\varepsilon\sqrt{\ln N}$ ; $|Z|$ typique $\sim\sqrt{\ln t}$).
 
 2. **[[Bibliotheques]]** — ajouter les références utilisées :
    - Riemann-von Mangoldt (densité $\rho(t)$) — théorème.

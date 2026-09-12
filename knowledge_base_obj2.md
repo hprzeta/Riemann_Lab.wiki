@@ -32,10 +32,10 @@ $$\zeta(s) = \prod_{p \text{ premier}} \frac{1}{1 - p^{-s}}$$
 **Prolongement analytique :** ζ(s) est définie sur ℂ \ {1}, pôle simple en s=1.
 
 **Équation fonctionnelle :**
-$$\zeta(s) = 2^s \pi^{s-1} \sin\!\left(\frac{\pi s}{2}\right) \Gamma(1-s)\,\zeta(1-s)$$
+$$\zeta(s) = 2^s \pi^{s-1} \sin\left(\frac{\pi s}{2}\right) \Gamma(1-s) \zeta(1-s)$$
 
 **Fonction ξ (symétrique) :**
-$$\xi(s) = \tfrac{1}{2}s(s-1)\pi^{-s/2}\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s), \qquad \xi(s) = \xi(1-s)$$
+$$\xi(s) = \tfrac{1}{2}s(s-1)\pi^{-s/2}\Gamma\left(\tfrac{s}{2}\right)\zeta(s), \qquad \xi(s) = \xi(1-s)$$
 
 ### 2.2 Hypothèse de Riemann
 
@@ -46,7 +46,7 @@ $$\xi(s) = \tfrac{1}{2}s(s-1)\pi^{-s/2}\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s)
 
 ### 2.3 Fonction Z de Hardy
 
-$$Z(t) = e^{i\theta(t)}\,\zeta\!\left(\tfrac{1}{2}+it\right) \in \mathbb{R} \text{ pour } t \in \mathbb{R}$$
+$$Z(t) = e^{i\theta(t)} \zeta\left(\tfrac{1}{2}+it\right) \in \mathbb{R} \text{ pour } t \in \mathbb{R}$$
 
 **Propriété clé :** Z(t) = 0 ⟺ ζ(½ + it) = 0
 
@@ -54,7 +54,7 @@ Les zéros de Z(t) sont exactement les parties imaginaires des zéros non-trivia
 
 ### 2.4 Fonction θ(t) de Riemann-Siegel
 
-$$\theta(t) = \text{Im}\!\left[\ln\Gamma\!\left(\tfrac{1}{4}+\tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
+$$\theta(t) = \text{Im}\left[\ln\Gamma\left(\tfrac{1}{4}+\tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$$
 
 **Approximation asymptotique (Stirling) — utilisée en production :**
 $$\theta(t) = \frac{t}{2}\ln\frac{t}{2\pi} - \frac{t}{2} - \frac{\pi}{8} + \frac{1}{48t} + \frac{7}{5760t^3} + O(t^{-5})$$
@@ -103,7 +103,7 @@ Méthode de la sécante modifiée pour affiner un zéro dans un intervalle [a,b]
 
 Les espacements normalisés entre zéros consécutifs suivent la distribution
 des valeurs propres d'une matrice aléatoire GUE :
-$$p(s) = \frac{\pi}{2}\,s\,e^{-\pi s^2/4}$$
+$$p(s) = \frac{\pi}{2} s e^{-\pi s^2/4}$$
 
 C'est une connexion profonde entre la théorie analytique des nombres et la physique quantique.
 

@@ -168,15 +168,15 @@ print("\nGraphique sauvegardé : niveau1_zeta2_convergence.png")
 
 Toute fonction infiniment dérivable peut s'écrire comme une **série infinie de puissances** :
 
-$$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} \cdot x^n = f(0) + f'(0)\,x + \frac{f''(0)}{2!}\,x^2 + \cdots$$
+$$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} \cdot x^n = f(0) + f'(0) x + \frac{f''(0)}{2!} x^2 + \cdots$$
 
 ### 3.2 Les trois séries fondamentales
 
 $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$$
 
-$$\cos x = \sum_{n=0}^{\infty} \frac{(-1)^n\, x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots$$
+$$\cos x = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots$$
 
-$$\sin x = \sum_{n=0}^{\infty} \frac{(-1)^n\, x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$$
+$$\sin x = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$$
 
 ### 3.3 La dérivation de la formule d'Euler ⭐
 
@@ -198,7 +198,7 @@ Pour $\theta = \pi/3$ (60°) :
 
 $$e^{i\pi/3} \approx 1 + i\frac{\pi}{3} - \frac{(\pi/3)^2}{2} - i\frac{(\pi/3)^3}{6} + \frac{(\pi/3)^4}{24} + \cdots$$
 
-$$\approx 0{,}5000 + 0{,}8660\,i \quad \checkmark \quad \text{(valeur exacte : } \tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i\text{)}$$
+$$\approx 0{,}5000 + 0{,}8660 i \quad \checkmark \quad \text{(valeur exacte : } \tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i\text{)}$$
 
 ### 3.5 Code Python — approximation de Taylor
 

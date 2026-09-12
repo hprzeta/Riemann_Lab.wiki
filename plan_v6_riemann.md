@@ -12,13 +12,13 @@
 T=100 000, Turing-Backlund COMPLET, durée < 20 min (vs 105 min v2b actuelle).
 
 **Contrainte absolue :** STEP ≤ 0.010 — seule valeur garantissant 0 manquant face aux
-gaps GUE ($\delta_{\min} \approx 0.019$ mesuré à $t = 66\,678$). Ne pas utiliser δ/3 (v4 : 2072 manquants).
+gaps GUE ($\delta_{\min} \approx 0.019$ mesuré à $t = 66 678$). Ne pas utiliser δ/3 (v4 : 2072 manquants).
 
 ---
 
 ## Leçon clé — STEP δ/3 insuffisant (10 juin 2026)
 
-La formule STEP=δ(t)/3 produit STEP≈0.22 à $t=100\,000$, soit ×11 le gap minimum mesuré.
+La formule STEP=δ(t)/3 produit STEP≈0.22 à $t=100 000$, soit ×11 le gap minimum mesuré.
 Résultat : 2 072 manquants — pire que v1 (356 avec paliers 0.1/0.05/0.02).
 
 Distribution GUE (Montgomery-Odlyzko) : $P(\text{gap} < s \cdot \delta) \approx \frac{\pi^2}{4} s^2$ pour $s \ll 1$.
@@ -120,7 +120,7 @@ ce goulot par 7.5 → gain global ×3–5 sur le temps total.
 ## Plancher théorique
 
 $$T_{\text{plancher}} = \frac{N(T) \cdot n_{\text{iter,Illinois}} \cdot t_{\text{Illinois,C}}}{W}
-= \frac{138\,000 \times 6 \times 85\,\text{ms}}{8} \approx 8.8\,\text{min}$$
+= \frac{138 000 \times 6 \times 85 \text{ms}}{8} \approx 8.8 \text{min}$$
 
 Avec Illinois_C à 85 ms/appel (mesuré) et W=8. Le plancher absolu est ~9 min.
 

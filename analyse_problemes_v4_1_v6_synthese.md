@@ -46,7 +46,7 @@ Test T=10k : 0 manquant, Turing COMPLET. Commits `7467731`, `50837f7`.
 ## 3. v5.1 → v6 : STEP GUE + scan C
 
 **Problème racine :** la règle STEP=δ/3 ignore la queue de la loi de Wigner.
-Le gap minimal mesuré ($\approx 0.019$ à $t \approx 66\,678$) est ×11 inférieur à δ/3.
+Le gap minimal mesuré ($\approx 0.019$ à $t \approx 66 678$) est ×11 inférieur à δ/3.
 
 **Solution v6 (10 juin, session 2) :**
 
@@ -112,13 +112,13 @@ Résultat : **138 069 zéros, 0 manquant, Turing COMPLET ✅** (run 10 juin ~20h
 ## 7. Formules clés utilisées en v6
 
 **Nombre de zéros attendu :**
-$$N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + 1 + S(T) \approx 138\,069 \text{ pour } T=100\,000$$
+$$N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + 1 + S(T) \approx 138 069 \text{ pour } T=100 000$$
 
 **Segmentation par bissection :** trouver $T_k$ tel que $N(T_k) = k\cdot N_{\text{total}}/W$ via dichotomie sur $N(T)$.
 
 **STEP safe :** $0.010 \leq \delta_{\min}/2 \approx 0.019/2 = 0.0095$ — vérifié sur 10 000 premiers zéros LMFDB.
 
-**Coût Illinois :** $T_{\text{illinois}} \approx n_{\text{zeros}} \times n_{\text{iter}} \times N_{\text{termes}}(t) \times 1.1\,\text{ms} / W$
+**Coût Illinois :** $T_{\text{illinois}} \approx n_{\text{zeros}} \times n_{\text{iter}} \times N_{\text{termes}}(t) \times 1.1 \text{ms} / W$
 
 ---
 

@@ -20,11 +20,11 @@ Le nombre de zéros non triviaux de hauteur imaginaire dans $(0, T]$ vaut
 
 $$N(T) = \frac{\theta(T)}{\pi} + 1 + S(T)$$
 
-où $\theta(t)$ est la fonction thêta de Riemann–Siegel et $S(T) = \frac{1}{\pi}\arg\zeta\!\left(\tfrac12 + iT\right)$.
+où $\theta(t)$ est la fonction thêta de Riemann–Siegel et $S(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac12 + iT\right)$.
 
 La partie lisse admet le développement asymptotique
 
-$$\frac{\theta(T)}{\pi} + 1 = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + \frac{7}{8} + O\!\left(\frac{1}{T}\right)$$
+$$\frac{\theta(T)}{\pi} + 1 = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + \frac{7}{8} + O\left(\frac{1}{T}\right)$$
 
 En dérivant, on obtient la **densité locale** puis l'**espacement moyen** entre zéros consécutifs à hauteur $t$ :
 
@@ -32,7 +32,7 @@ $$\frac{dN}{dt} = \frac{1}{2\pi}\ln\frac{t}{2\pi}
 \qquad\Longrightarrow\qquad
 \boxed{\ \delta(t) = \frac{2\pi}{\ln(t/2\pi)}\ }$$
 
-On pose dans toute la suite $L(t) = \ln\!\left(t/2\pi\right)$, de sorte que $\delta(t) = 2\pi/L(t)$.
+On pose dans toute la suite $L(t) = \ln\left(t/2\pi\right)$, de sorte que $\delta(t) = 2\pi/L(t)$.
 
 ### Valeurs numériques utiles
 
@@ -59,12 +59,12 @@ Après normalisation des écarts $s_n = (\gamma_{n+1}-\gamma_n)/\delta(\gamma_n)
 des espacements suit celle des valeurs propres d'une matrice aléatoire hermitienne
 (ensemble unitaire gaussien, GUE). Son comportement au voisinage de zéro est **quadratique** :
 
-$$p(s) \simeq \frac{\pi^{2}}{3}\,s^{2} \qquad (s \to 0)$$
+$$p(s) \simeq \frac{\pi^{2}}{3} s^{2} \qquad (s \to 0)$$
 
 C'est la **répulsion** : contrairement à un processus de Poisson (où $p(0) = 1$), les zéros
 s'évitent. En intégrant, la probabilité qu'un écart normalisé soit inférieur à $s_0$ vaut
 
-$$\boxed{\ \mathbb{P}(s < s_0) \simeq \frac{\pi^{2}}{9}\,s_0^{3}\ }$$
+$$\boxed{\ \mathbb{P}(s < s_0) \simeq \frac{\pi^{2}}{9} s_0^{3}\ }$$
 
 **C'est cette décroissance cubique qui rend le balayage par grille viable.** Sous une loi de
 Poisson, la probabilité serait linéaire en $s_0$ et le pas STEP devrait être des milliers de
@@ -102,10 +102,10 @@ $$\mathcal{M} = \int_{T_{\min}}^{T_{\max}} \frac{L(t)}{2\pi}\cdot\frac{\pi^{2}}{
 
 d'où la **formule maîtresse** :
 
-$$\boxed{\ \mathcal{M} \;=\; \frac{\pi^{2}\,\text{STEP}^{3}}{9\,(2\pi)^{4}}
-\int_{T_{\min}}^{T_{\max}} L(t)^{4}\,dt\ }$$
+$$\boxed{\ \mathcal{M} = \frac{\pi^{2} \text{STEP}^{3}}{9 (2\pi)^{4}}
+\int_{T_{\min}}^{T_{\max}} L(t)^{4} dt\ }$$
 
-Avec $\int_{14}^{5\cdot10^{6}} L(t)^{4}\,dt = 1{,}2980\cdot10^{11}$ (quadrature numérique,
+Avec $\int_{14}^{5\cdot10^{6}} L(t)^{4} dt = 1{,}2980\cdot10^{11}$ (quadrature numérique,
 `mpmath`, 30 décimales).
 
 ### 3.3 Application aux runs T=5M
@@ -122,7 +122,7 @@ Avec $\int_{14}^{5\cdot10^{6}} L(t)^{4}\,dt = 1{,}2980\cdot10^{11}$ (quadrature 
 
 ### 3.4 Le segment 0, preuve la plus nette
 
-Sur le seul segment 0, $[14; 737\,112]$, avec $\int_{14}^{737112} L^{4}dt = 1{,}0011\cdot10^{10}$ :
+Sur le seul segment 0, $[14; 737 112]$, avec $\int_{14}^{737112} L^{4}dt = 1{,}0011\cdot10^{10}$ :
 
 $$\mathcal{M}_0 = 2{,}19\cdot10^{-4} \ \text{zéro}$$
 
@@ -192,7 +192,7 @@ $$N_{\text{exact}}(T) = \left\lfloor \frac{\theta(T)}{\pi} \right\rfloor + 1 + \
 Elle utilise le développement complet de $\theta$ :
 
 $$\theta(T) = \frac{T}{2}\ln\frac{T}{2\pi} - \frac{T}{2} - \frac{\pi}{8}
-+ \frac{1}{48T} + \frac{7}{5760\,T^{3}} + \cdots$$
++ \frac{1}{48T} + \frac{7}{5760 T^{3}} + \cdots$$
 
 C'est la formule qui **fait foi**, appelée par `valider_turing()`.
 
@@ -293,14 +293,14 @@ $$\left(\frac{13{,}587}{11{,}674}\right)^{3} = \mathbf{1{,}58}$$
 
 | Segment | Bornes $t$ | v13 (réel) | v16 (réel) |
 |---|---|---|---|
-| 0 | $[14;\ 737\,112]$ | +18 | +5 |
-| 1 | $[737\,112;\ 1\,391\,397]$ | +9 | **+49** |
-| 2 | $[1\,391\,397;\ 2\,020\,448]$ | +10 | +16 |
-| 3 | $[2\,020\,448;\ 2\,634\,120]$ | +13 | +1 |
-| 4 | $[2\,634\,120;\ 3\,236\,822]$ | +10 | +10 |
-| 5 | $[3\,236\,822;\ 3\,831\,051]$ | +9 | +9 |
-| 6 | $[3\,831\,051;\ 4\,418\,407]$ | +14 | +1 |
-| 7 | $[4\,418\,407;\ 5\,000\,000]$ | +14 | +14 |
+| 0 | $[14;\ 737 112]$ | +18 | +5 |
+| 1 | $[737 112;\ 1 391 397]$ | +9 | **+49** |
+| 2 | $[1 391 397;\ 2 020 448]$ | +10 | +16 |
+| 3 | $[2 020 448;\ 2 634 120]$ | +13 | +1 |
+| 4 | $[2 634 120;\ 3 236 822]$ | +10 | +10 |
+| 5 | $[3 236 822;\ 3 831 051]$ | +9 | +9 |
+| 6 | $[3 831 051;\ 4 418 407]$ | +14 | +1 |
+| 7 | $[4 418 407;\ 5 000 000]$ | +14 | +14 |
 | **Total** | | **97** (→ 96 après rescan) | **176–177** |
 
 **Lectures :**

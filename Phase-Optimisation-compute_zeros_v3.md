@@ -56,11 +56,11 @@ $$\theta(t) = \frac{t}{2}\ln\frac{t}{2\pi} - \frac{t}{2} - \frac{\pi}{8} + \frac
 
 **STEP sécurisé** :
 
-$$\text{STEP} = \min\!\left(\frac{2\pi}{5\ln(T_{\max}/2\pi)},\ 0.10\right)$$
+$$\text{STEP} = \min\left(\frac{2\pi}{5\ln(T_{\max}/2\pi)},\ 0.10\right)$$
 
 **Validation Turing — formule de Riemann–von Mangoldt** :
 
-$$N(T) = \frac{\theta(T)}{\pi} + 1 + S(T) \quad \text{avec } S(T) = \frac{1}{\pi}\arg\zeta\!\left(\tfrac{1}{2}+iT\right)$$
+$$N(T) = \frac{\theta(T)}{\pi} + 1 + S(T) \quad \text{avec } S(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac{1}{2}+iT\right)$$
 
 ---
 

@@ -13,24 +13,24 @@
 
 `mpmath.siegelz(t, dps=35)` évalue $Z(t)$ via la formule de Riemann-Siegel avec
 $N = \lfloor\sqrt{t/2\pi}\rfloor$ termes à précision 35 dps (MPFR interne).
-Chaque appel déclenche $\sim 1\,000$ allocations/libérations heap (malloc/free MPFR)
+Chaque appel déclenche $\sim 1 000$ allocations/libérations heap (malloc/free MPFR)
 et un calcul en multi-précision ($\sim 160$ bits).
 
 Modèle de coût (§17 Formules_zeta.md) :
 
 $$T_{\text{total}} = \frac{n \cdot n_{\text{iter}} \cdot t_{\text{appel}}}{W}$$
 
-Avec $n = N(T_{\max}) \approx 10\,142$ zéros, $n_{\text{iter}} \approx 8$, $W = 4$ workers,
-$t_{\text{appel}} = 21.13\,\text{ms}$ (mpmath) :
+Avec $n = N(T_{\max}) \approx 10 142$ zéros, $n_{\text{iter}} \approx 8$, $W = 4$ workers,
+$t_{\text{appel}} = 21.13 \text{ms}$ (mpmath) :
 
-$$T_{\text{mpmath}} = \frac{10\,142 \times 8 \times 21.13}{4} \approx 430\,000\,\text{s} \approx 119\,\text{h}$$
+$$T_{\text{mpmath}} = \frac{10 142 \times 8 \times 21.13}{4} \approx 430 000 \text{s} \approx 119 \text{h}$$
 
 ### Solution : Arb/FLINT double natif
 
 `arb_fpwrap_cdouble_hardy_z` (libflint bundlée python-flint 0.8.0) reste en double
 IEEE 754 — aucune allocation heap, registres CPU uniquement :
 
-$$t_{\text{arb}} = 0.77\,\text{ms} \quad \Rightarrow \quad T_{\text{arb}} \approx \frac{10\,142 \times 8 \times 0.77}{4} \approx 15\,600\,\text{s} \approx 4.3\,\text{h}$$
+$$t_{\text{arb}} = 0.77 \text{ms} \quad \Rightarrow \quad T_{\text{arb}} \approx \frac{10 142 \times 8 \times 0.77}{4} \approx 15 600 \text{s} \approx 4.3 \text{h}$$
 
 Avec W=4 et segmentation 1/$\sqrt{t}$, la mesure réelle : **2.60 min** pour T=10 000.
 
@@ -40,7 +40,7 @@ Avec W=4 et segmentation 1/$\sqrt{t}$, la mesure réelle : **2.60 min** pour T=1
 | `arb_fpwrap_cdouble_hardy_z` | 0.77 ms | x27 | ~15 min |
 | Mesuré (T=10k v2) | — | — | **2.60 min** |
 
-Benchmark détaillé : `src/benchmark/affinage_arb.py` (commit `074aef0`), 200 points $t \in [100, 10\,000]$.
+Benchmark détaillé : `src/benchmark/affinage_arb.py` (commit `074aef0`), 200 points $t \in [100, 10 000]$.
 
 ---
 
@@ -61,7 +61,7 @@ Condition de non-manquant :
 
 $$\text{STEP}(t) < \frac{\pi}{\ln(t/2\pi)}$$
 
-Avec STEP=0.1 et $t = 100\,000$ : $\pi / \ln(100\,000 / 2\pi) \approx 0.095$
+Avec STEP=0.1 et $t = 100 000$ : $\pi / \ln(100 000 / 2\pi) \approx 0.095$
 — le STEP est juste à la limite. L'espacement minimum mesuré à T=10 000 est $\delta_{\min} = 0.038$,
 donc STEP=0.1 est $2.6\times$ trop grand pour les paires de zéros proches.
 
@@ -85,21 +85,21 @@ Accumulation progressive au-delà, caractéristique d'un seuil de densité.
 | Version | Formule | T=10k | T=100k |
 |---|---|---|---|
 | v1 (commit `7467731`) | paliers 0.1/0.05/0.02 | 6 manquants | 356 manquants |
-| v2 (commit `181fdd1`) | cap 0.010 pour $t \geq 5\,000$ | 1 manquant | 68 manquants |
+| v2 (commit `181fdd1`) | cap 0.010 pour $t \geq 5 000$ | 1 manquant | 68 manquants |
 | **v2b (T=10k)** | **0.05/0.010** | **0 manquant** ✅ | **—** |
-| v3 (commit `d2f62c1`) | $\delta(t)/3$ continu, borné $[0.05;\; 0.5]$ | — | **2 072 manquants** ❌ |
+| v3 (commit `d2f62c1`) | $\delta(t)/3$ continu, borné $[0.05; 0.5]$ | — | **2 072 manquants** ❌ |
 
-**Leçon v3 :** STEP=δ/3 est largement insuffisant. À $t = 100\,000$, $\delta \approx 0.65$ donc
-STEP $\approx 0.22$ — soit **×11 le gap minimum mesuré** (0.019 à $t = 66\,678$). La distribution
+**Leçon v3 :** STEP=δ/3 est largement insuffisant. À $t = 100 000$, $\delta \approx 0.65$ donc
+STEP $\approx 0.22$ — soit **×11 le gap minimum mesuré** (0.019 à $t = 66 678$). La distribution
 GUE produit des gaps $\ll \delta$ ; la formule δ/3 n'en tient pas compte. Résultat v3
 **pire que v1** (2072 vs 356 manquants).
 
-$$\text{STEP}_{\delta/3}(t) = \max\!\left(0.05,\; \min\!\left(0.5,\; \frac{\delta(t)}{3}\right)\right)$$
+$$\text{STEP}_{\delta/3}(t) = \max\left(0.05, \min\left(0.5, \frac{\delta(t)}{3}\right)\right)$$
 
-Valeurs : $\approx 0.41$ à $t=1\,000$ · $\approx 0.33$ à $t=10\,000$ · $\approx 0.22$ à $t=100\,000$.
+Valeurs : $\approx 0.41$ à $t=1 000$ · $\approx 0.33$ à $t=10 000$ · $\approx 0.22$ à $t=100 000$.
 
 **Condition de sécurité réelle :** STEP $\leq \delta_{\min}/2$ où $\delta_{\min}$ est le plus petit gap
-observé. Avec $\delta_{\min} \approx 0.019$, il faut STEP $\leq 0.009$, soit $\approx 0.014 \cdot \delta(100\,000)$.
+observé. Avec $\delta_{\min} \approx 0.019$, il faut STEP $\leq 0.009$, soit $\approx 0.014 \cdot \delta(100 000)$.
 La formule δ/3 est 15× trop grande.
 
 **Seule voie vers 0 manquant :** STEP $\leq 0.010$ (fixe ou adaptatif mais très conservateur).
@@ -203,7 +203,7 @@ Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
 ## 7. Questions ouvertes
 
 1. **STEP = δ/3 insuffisant — confirmé (10 juin 2026).**
-   Gap min mesuré : 0.019 à $t = 66\,678$, soit $\delta(66678) \approx 0.68$, ratio gap/δ = 0.028.
+   Gap min mesuré : 0.019 à $t = 66 678$, soit $\delta(66678) \approx 0.68$, ratio gap/δ = 0.028.
    STEP=δ/3≈0.22 est **×11.6** le gap minimum — 2072 manquants confirmés.
    La condition $\text{STEP} < \delta/2$ ne suffit pas ; il faut STEP $< \delta_{\min}/2 \approx 0.009$.
    **Conclusion : la seule formule sûre est STEP $\leq 0.010$ fixe (v2b). L'accélération doit
@@ -211,13 +211,13 @@ Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
 
 2. **Déséquilibre workers à grand $t$.**
    La segmentation 1/$\sqrt{t}$ équilibre le nombre de zéros mais pas le temps d'affinage
-   (Illinois croît en $O(\sqrt{t})$ par zéro). Worker 3 ($[56\,700,\; 100\,000]$) est ~4× plus lent.
+   (Illinois croît en $O(\sqrt{t})$ par zéro). Worker 3 ($[56 700, 100 000]$) est ~4× plus lent.
    **→ v6 : segmenter par temps estimé $N(T) \cdot \sqrt{t_{\text{moyen}}}$.**
 
 3. **Plancher de vitesse actuel : ~39 z/s cumulé (T=100k).**
    Pistes v6 : `scan_arb.c` (détection en C pur, -context switch Python/C) · W=8 · cible ~27 min.
 
-4. **Odlyzko-Schönhage** : pertinent pour $T \gg 100\,000$ — réduit le coût asymptotique
+4. **Odlyzko-Schönhage** : pertinent pour $T \gg 100 000$ — réduit le coût asymptotique
    de $O(T^{1+\varepsilon})$ à $O(T^{1/2+\varepsilon})$ via FFT multi-évaluation.
 
 5. **Précision** : zéro #20 LMFDB à 8.06e-10 (cas limite stable depuis 3 runs). Investiguer

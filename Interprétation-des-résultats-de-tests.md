@@ -16,18 +16,18 @@
 
 | Paramètre | Valeur | Signification |
 |-----------|--------|---------------|
-| `T_MAX` | 40 | Hauteur maximale sondée sur la droite critique — on cherche tous les zéros de $\zeta\!\left(\tfrac{1}{2}+it\right)$ pour $t \in [10,\,40]$ |
+| `T_MAX` | 40 | Hauteur maximale sondée sur la droite critique — on cherche tous les zéros de $\zeta\left(\tfrac{1}{2}+it\right)$ pour $t \in [10, 40]$ |
 | `STEP` | 0.05 | Pas de balayage — Z(t) est évaluée tous les 0,05 unités ; plus petit = plus fiable mais plus lent |
 | Zéros attendus | ≈ 5 | Estimation par la formule de Riemann–von Mangoldt (voir ci-dessous) |
 | Précision | 50 décimales | Arithmétique haute précision via `mpmath` (la double précision standard donne ~15 décimales) |
 
 ### Formule de Riemann–von Mangoldt
 
-$$N(T) \approx \frac{T}{2\pi} \ln\!\left(\frac{T}{2\pi e}\right)$$
+$$N(T) \approx \frac{T}{2\pi} \ln\left(\frac{T}{2\pi e}\right)$$
 
 Pour T = 40 :
 
-$$N(40) \approx \frac{40}{2\pi} \cdot \ln\!\left(\frac{40}{2\pi e}\right) \approx 6{,}37 \times 0{,}786 \approx 5$$
+$$N(40) \approx \frac{40}{2\pi} \cdot \ln\left(\frac{40}{2\pi e}\right) \approx 6{,}37 \times 0{,}786 \approx 5$$
 
 Le programme a trouvé **6 zéros**, ce qui est cohérent : la formule est asymptotique et sous-estime légèrement pour les petites valeurs de T.
 

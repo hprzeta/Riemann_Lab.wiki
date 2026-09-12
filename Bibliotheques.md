@@ -359,7 +359,7 @@ ctx.prec = 200    # ~60 chiffres décimaux
 
 > Le facteur ×27 est **mesuré** (benchmark 2026-06-09 sur 200 points $t \in [100, 10000]$).
 > Bonus à grand volume : l'algorithme **Odlyzko–Schönhage** (multi-évaluation par FFT)
-> casse le coût asymptotique — pertinent seulement pour $T \gg 10\,000$.
+> casse le coût asymptotique — pertinent seulement pour $T \gg 10 000$.
 
 **Statut : VALIDÉ ×27 (2026-06-09)**
 
@@ -530,7 +530,7 @@ $\zeta(\tfrac{1}{2}+it)$ — seules les itérations intermédiaires utilisent $Z
 
 ### Résumé comparatif — méthodes d'affinage
 
-| Méthode | ms/appel ($t\!\sim\!500$) | ms/appel ($t\!\sim\!9000$) | Précision position | Statut |
+| Méthode | ms/appel ($t\sim500$) | ms/appel ($t\sim9000$) | Précision position | Statut |
 |---|---|---|---|---|
 | `mpmath.findroot(siegelz)` dps=35 | ~296 ms | ~296 ms | $<10^{-13}$ ✅ | lent mais fiable |
 | `illinois_refine` C/libmpfr 170 bits | ~58.9 ms | ~159 ms | $<10^{-13}$ ✅ | **production** |
@@ -679,11 +679,11 @@ Gain turbo mesuré : 26.6 min T=100k (vs 28.0 min sans turbo — gain ×1.05 seu
 $$C_{\text{zéro}} = n_1 \times C_{\text{Phase1}} + 2 \times C_{\text{Phase2}}$$
 
 avec :
-- $C_{\text{Phase1}} \approx 0.015\,\text{ms}$ (Z_rs_double double natif)
-- $C_{\text{Phase2}} \approx 3.5\,\text{ms}$ (Z_arb Arb/FLINT)
+- $C_{\text{Phase1}} \approx 0.015 \text{ms}$ (Z_rs_double double natif)
+- $C_{\text{Phase2}} \approx 3.5 \text{ms}$ (Z_arb Arb/FLINT)
 - $n_1 \approx 24$ itérations Phase 1 (bracket 0.010 → 1e-6)
 
-**Coût moyen observé T=100k :** $\approx 4.7\,\text{ms/zéro}$ (vs 64 ms Brent/MPFR v10 → **×13.6**)
+**Coût moyen observé T=100k :** $\approx 4.7 \text{ms/zéro}$ (vs 64 ms Brent/MPFR v10 → **×13.6**)
 
 ### Résultats v12 (T=100 000)
 
@@ -727,7 +727,7 @@ static void init_rs_cache(void) {
 
 **Taille mémoire :** 2 × 2101 × 8 octets = **33 KB** — tient en cache L2.
 **Initialisation :** appelée une fois par worker après `fork()`. Idempotente.
-**Couverture :** $T \lesssim 27\,\text{M}$ (pour $T > 27\text{M}$ : fallback sans cache).
+**Couverture :** $T \lesssim 27 \text{M}$ (pour $T > 27\text{M}$ : fallback sans cache).
 
 **Impact dans la boucle RS :**
 ```c
@@ -756,7 +756,7 @@ sum += cos(th - t * log_n_cache[n]) * isqrt_n_cache[n]; /* lecture tableau : ~4 
 
 **Principe (dérivation complète : [[Formules_zeta]] §30) :** le biais de Z_rs fait
 diverger le pseudo-zéro de Phase 1 du vrai zéro d'une quantité qui, après 1 pas Newton,
-donne une erreur $< 10^{-12}$ à partir de $t \gtrsim 16\,000$ — d'où, avec marge ×1.25 :
+donne une erreur $< 10^{-12}$ à partir de $t \gtrsim 16 000$ — d'où, avec marge ×1.25 :
 **SEUIL_1NEWTON = 20 000**.
 
 ```c

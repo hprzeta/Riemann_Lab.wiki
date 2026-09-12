@@ -19,7 +19,7 @@
 Comprendre la **fonction Gamma** $\Gamma(s)$, qui généralise la factorielle aux complexes,
 et voir comment elle s'articule avec $\zeta(s)$ pour produire l'**équation fonctionnelle** :
 
-$$\zeta(s) = 2^s \pi^{s-1} \sin\!\left(\tfrac{\pi s}{2}\right) \Gamma(1-s)\, \zeta(1-s)$$
+$$\zeta(s) = 2^s \pi^{s-1} \sin\left(\tfrac{\pi s}{2}\right) \Gamma(1-s) \zeta(1-s)$$
 
 Cette équation est la clé de la symétrie de $\zeta(s)$ autour de $\text{Re}(s) = \tfrac{1}{2}$,
 et donc de la localisation des zéros non triviaux.
@@ -32,7 +32,7 @@ et donc de la localisation des zéros non triviaux.
 
 Pour $\text{Re}(s) > 0$, la **fonction Gamma** est définie par :
 
-$$\Gamma(s) = \int_0^{\infty} t^{s-1} e^{-t}\, dt$$
+$$\Gamma(s) = \int_0^{\infty} t^{s-1} e^{-t} dt$$
 
 **Intuition :** c'est une somme continue (intégrale) de termes $t^{s-1} e^{-t}$,
 où $e^{-t}$ assure la convergence en $+\infty$ et $t^{s-1}$ avec $\text{Re}(s)>0$ assure celle en $0$.
@@ -40,7 +40,7 @@ où $e^{-t}$ assure la convergence en $+\infty$ et $t^{s-1}$ avec $\text{Re}(s)>
 ### 1.2 Propriétés fondamentales
 
 **Relation de récurrence :**
-$$\Gamma(s+1) = s\,\Gamma(s)$$
+$$\Gamma(s+1) = s \Gamma(s)$$
 
 **Lien avec la factorielle :**
 $$\Gamma(n+1) = n! \qquad \text{pour } n \in \mathbb{N}$$
@@ -56,7 +56,7 @@ $$\Gamma(n+1) = n! \qquad \text{pour } n \in \mathbb{N}$$
 | $\tfrac{1}{2}$ | $\sqrt{\pi}$ | Valeur non entière remarquable |
 
 **Formule de réflexion d'Euler :**
-$$\Gamma(s)\,\Gamma(1-s) = \frac{\pi}{\sin(\pi s)}$$
+$$\Gamma(s) \Gamma(1-s) = \frac{\pi}{\sin(\pi s)}$$
 
 ### 1.3 Prolongement analytique de $\Gamma$
 
@@ -67,18 +67,18 @@ $$\Gamma(s) = \frac{\Gamma(s+1)}{s} = \frac{\Gamma(s+2)}{s(s+1)} = \cdots$$
 
 $\Gamma(s)$ est méromorphe sur $\mathbb{C}$ avec des **pôles simples** en $s = 0, -1, -2, -3, \ldots$
 
-Les résidus valent : $\text{Res}_{s=-n}\,\Gamma(s) = \dfrac{(-1)^n}{n!}$
+Les résidus valent : $\text{Res}_{s=-n} \Gamma(s) = \dfrac{(-1)^n}{n!}$
 
 ### 1.4 Exemple à la main
 
 Vérifions $\Gamma(5) = 4! = 24$ par récurrence :
 
-$$\Gamma(5) = 4\,\Gamma(4) = 4 \cdot 3\,\Gamma(3) = 4 \cdot 3 \cdot 2\,\Gamma(2) = 4 \cdot 3 \cdot 2 \cdot 1\,\Gamma(1)$$
-$$= 24 \cdot \int_0^{\infty} e^{-t}\, dt = 24 \cdot 1 = 24 \checkmark$$
+$$\Gamma(5) = 4 \Gamma(4) = 4 \cdot 3 \Gamma(3) = 4 \cdot 3 \cdot 2 \Gamma(2) = 4 \cdot 3 \cdot 2 \cdot 1 \Gamma(1)$$
+$$= 24 \cdot \int_0^{\infty} e^{-t} dt = 24 \cdot 1 = 24 \checkmark$$
 
-Calculons $\Gamma\!\left(\tfrac{1}{2}\right)$ :
+Calculons $\Gamma\left(\tfrac{1}{2}\right)$ :
 
-$$\Gamma\!\left(\tfrac{1}{2}\right) = \int_0^{\infty} t^{-1/2} e^{-t}\, dt \stackrel{u=\sqrt{t}}{=} 2\int_0^{\infty} e^{-u^2}\, du = 2 \cdot \frac{\sqrt{\pi}}{2} = \sqrt{\pi}$$
+$$\Gamma\left(\tfrac{1}{2}\right) = \int_0^{\infty} t^{-1/2} e^{-t} dt \stackrel{u=\sqrt{t}}{=} 2\int_0^{\infty} e^{-u^2} du = 2 \cdot \frac{\sqrt{\pi}}{2} = \sqrt{\pi}$$
 
 ### 1.5 Code Python — visualisation de $\Gamma(s)$
 
@@ -248,28 +248,28 @@ print("Graphique sauvegardé : niveau3_dirichlet.png")
 
 La **transformée de Mellin** d'une fonction $f$ est :
 
-$$\mathcal{M}[f](s) = \int_0^{\infty} f(t)\, t^{s-1}\, dt$$
+$$\mathcal{M}[f](s) = \int_0^{\infty} f(t) t^{s-1} dt$$
 
 C'est exactement la définition de $\Gamma$ pour $f(t) = e^{-t}$ :
 
-$$\Gamma(s) = \mathcal{M}[e^{-t}](s) = \int_0^{\infty} e^{-t}\, t^{s-1}\, dt$$
+$$\Gamma(s) = \mathcal{M}[e^{-t}](s) = \int_0^{\infty} e^{-t} t^{s-1} dt$$
 
 ### 3.2 Lien fondamental entre Γ et ζ
 
 En substituant $t \to n t$ dans la définition de $\Gamma$ :
 
-$$\Gamma(s) = n^s \int_0^{\infty} e^{-nt}\, t^{s-1}\, dt$$
+$$\Gamma(s) = n^s \int_0^{\infty} e^{-nt} t^{s-1} dt$$
 
 Donc :
 
-$$\frac{\Gamma(s)}{n^s} = \int_0^{\infty} e^{-nt}\, t^{s-1}\, dt$$
+$$\frac{\Gamma(s)}{n^s} = \int_0^{\infty} e^{-nt} t^{s-1} dt$$
 
 En sommant sur tous les entiers $n \geq 1$ :
 
-$$\Gamma(s)\,\zeta(s) = \sum_{n=1}^{\infty} \int_0^{\infty} e^{-nt}\, t^{s-1}\, dt = \int_0^{\infty} \frac{t^{s-1}}{e^t - 1}\, dt$$
+$$\Gamma(s) \zeta(s) = \sum_{n=1}^{\infty} \int_0^{\infty} e^{-nt} t^{s-1} dt = \int_0^{\infty} \frac{t^{s-1}}{e^t - 1} dt$$
 
 **Formule clé :**
-$$\boxed{\Gamma(s)\,\zeta(s) = \int_0^{\infty} \frac{t^{s-1}}{e^t - 1}\, dt}$$
+$$\boxed{\Gamma(s) \zeta(s) = \int_0^{\infty} \frac{t^{s-1}}{e^t - 1} dt}$$
 
 Cette représentation intégrale est valable pour $\text{Re}(s) > 1$ et est le point de départ
 de la preuve de l'équation fonctionnelle.
@@ -278,7 +278,7 @@ de la preuve de l'équation fonctionnelle.
 
 On définit la **fonction ξ complétée** :
 
-$$\xi(s) = \tfrac{1}{2} s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s)$$
+$$\xi(s) = \tfrac{1}{2} s(s-1) \pi^{-s/2} \Gamma\left(\tfrac{s}{2}\right)\zeta(s)$$
 
 Elle vérifie l'équation fonctionnelle symétrique simple :
 
@@ -288,15 +288,15 @@ C'est la forme la plus élégante de la symétrie de $\zeta$ — elle est manife
 
 ### 3.4 Exemple à la main — vérification numérique
 
-Vérifions $\Gamma(2)\,\zeta(2) = \pi^2/6$ :
+Vérifions $\Gamma(2) \zeta(2) = \pi^2/6$ :
 
 $$\Gamma(2) = 1! = 1$$
-$$\Gamma(2)\,\zeta(2) = 1 \cdot \frac{\pi^2}{6} = \frac{\pi^2}{6} \checkmark$$
+$$\Gamma(2) \zeta(2) = 1 \cdot \frac{\pi^2}{6} = \frac{\pi^2}{6} \checkmark$$
 
-Vérifions $\Gamma(4)\,\zeta(4) = \pi^4/15$ :
+Vérifions $\Gamma(4) \zeta(4) = \pi^4/15$ :
 
 $$\Gamma(4) = 3! = 6, \qquad \zeta(4) = \frac{\pi^4}{90}$$
-$$\Gamma(4)\,\zeta(4) = 6 \cdot \frac{\pi^4}{90} = \frac{\pi^4}{15} \checkmark$$
+$$\Gamma(4) \zeta(4) = 6 \cdot \frac{\pi^4}{90} = \frac{\pi^4}{15} \checkmark$$
 
 ### 3.5 Code Python — transformée de Mellin et vérification
 
@@ -369,11 +369,11 @@ print("Graphique sauvegardé : niveau3_xi.png")
 
 Pour tout $s \in \mathbb{C} \setminus \{0, 1\}$, la fonction zêta satisfait :
 
-$$\zeta(s) = 2^s\,\pi^{s-1}\,\sin\!\left(\tfrac{\pi s}{2}\right)\Gamma(1-s)\,\zeta(1-s)$$
+$$\zeta(s) = 2^s \pi^{s-1} \sin\left(\tfrac{\pi s}{2}\right)\Gamma(1-s) \zeta(1-s)$$
 
 Forme équivalente via la fonction $\xi$ :
 
-$$\xi(s) = \xi(1-s), \qquad \xi(s) = \tfrac{1}{2}s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s)$$
+$$\xi(s) = \xi(1-s), \qquad \xi(s) = \tfrac{1}{2}s(s-1) \pi^{-s/2} \Gamma\left(\tfrac{s}{2}\right)\zeta(s)$$
 
 ### 4.2 Idée de la preuve
 
@@ -383,9 +383,9 @@ $$\theta(t) = \sum_{n=-\infty}^{+\infty} e^{-\pi n^2 t}, \qquad t > 0$$
 
 La formule de Poisson donne la symétrie fondamentale :
 
-$$\theta\!\left(\tfrac{1}{t}\right) = \sqrt{t}\,\theta(t)$$
+$$\theta\left(\tfrac{1}{t}\right) = \sqrt{t} \theta(t)$$
 
-En exprimant $\Gamma(s)\,\zeta(s)$ via $\theta(t)$ par la transformée de Mellin,
+En exprimant $\Gamma(s) \zeta(s)$ via $\theta(t)$ par la transformée de Mellin,
 et en utilisant cette symétrie, on obtient l'équation fonctionnelle.
 
 ### 4.3 Conséquences directes
@@ -403,7 +403,7 @@ L'hypothèse de Riemann affirme qu'ils sont tous sur $\text{Re}(s) = \tfrac{1}{2
 
 On vérifie $\zeta(-1) = -1/12$ via l'équation fonctionnelle :
 
-$$\zeta(-1) = 2^{-1}\,\pi^{-2}\,\sin\!\left(\tfrac{-\pi}{2}\right)\,\Gamma(2)\,\zeta(2)$$
+$$\zeta(-1) = 2^{-1} \pi^{-2} \sin\left(\tfrac{-\pi}{2}\right) \Gamma(2) \zeta(2)$$
 $$= \tfrac{1}{2} \cdot \tfrac{1}{\pi^2} \cdot (-1) \cdot 1 \cdot \tfrac{\pi^2}{6} = -\tfrac{1}{12} \checkmark$$
 
 ### 4.5 Code Python — vérification de l'équation fonctionnelle
@@ -519,7 +519,7 @@ print(f"ζ(3) exact       : {float(zeta(3)):.8f}")
 ### Exercice 3 — Équation fonctionnelle
 Vérifiez $\zeta(0) = -1/2$ via l'équation fonctionnelle :
 
-$$\zeta(0) = 2^0\,\pi^{-1}\,\sin(0)\,\Gamma(1)\,\zeta(1)$$
+$$\zeta(0) = 2^0 \pi^{-1} \sin(0) \Gamma(1) \zeta(1)$$
 
 *Remarque :* la limite $s \to 0$ demande l'application de la règle de L'Hôpital car $\sin(\pi s/2) \to 0$ et $\zeta(1) \to \infty$ simultanément.
 Utilisez plutôt `mpmath.zeta(0)` et vérifiez.
@@ -558,9 +558,9 @@ graph TD
 
 | Concept | Formule | Rôle dans ζ |
 |---------|---------|-------------|
-| Fonction Gamma | $\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt$ | Généralise $n!$ aux complexes |
-| Récurrence | $\Gamma(s+1) = s\,\Gamma(s)$ | Prolongement à $\mathbb{C}\setminus\{0,-1,-2,\ldots\}$ |
-| Mellin | $\Gamma(s)\zeta(s) = \int_0^\infty \frac{t^{s-1}}{e^t-1}\,dt$ | Lien intégral entre $\Gamma$ et $\zeta$ |
+| Fonction Gamma | $\Gamma(s) = \int_0^\infty t^{s-1}e^{-t} dt$ | Généralise $n!$ aux complexes |
+| Récurrence | $\Gamma(s+1) = s \Gamma(s)$ | Prolongement à $\mathbb{C}\setminus\{0,-1,-2,\ldots\}$ |
+| Mellin | $\Gamma(s)\zeta(s) = \int_0^\infty \frac{t^{s-1}}{e^t-1} dt$ | Lien intégral entre $\Gamma$ et $\zeta$ |
 | Produit eulérien | $\zeta(s) = \prod_p \frac{1}{1-p^{-s}}$ | Connexion aux nombres premiers |
 | Éq. fonctionnelle | $\zeta(s) = 2^s\pi^{s-1}\sin(\tfrac{\pi s}{2})\Gamma(1-s)\zeta(1-s)$ | Symétrie autour de $\text{Re}(s)=\tfrac{1}{2}$ |
 | Fonction ξ | $\xi(s) = \xi(1-s)$ | Forme symétrique de l'éq. fonctionnelle |

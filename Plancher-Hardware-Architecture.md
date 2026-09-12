@@ -64,7 +64,7 @@ $$
 **Exemple mesuré v12** (t moyen ≈ 50 000, 8 workers) :
 
 $$
-T_{\text{total}} \approx \frac{138\,000 \times 9 \times 0.47\,\text{ms}}{8} \approx 530\,\text{s} \approx \mathbf{8.8\,\text{min}} \checkmark
+T_{\text{total}} \approx \frac{138 000 \times 9 \times 0.47 \text{ms}}{8} \approx 530 \text{s} \approx \mathbf{8.8 \text{min}} \checkmark
 $$
 
 > ℹ️ GPU, RAM et swap **n'apparaissent pas** dans cette formule :
@@ -164,16 +164,16 @@ $$
 ### Étape 1 — Nombre de zéros
 
 $$
-N(1\,000\,000) \approx \frac{T}{2\pi}\ln\frac{T}{2\pi e}
-= \frac{1\,000\,000}{6.283} \times \ln\frac{1\,000\,000}{3.840}
-\approx 159\,155 \times 12.47
-\approx \mathbf{1\,500\,000 \text{ zéros}}
+N(1 000 000) \approx \frac{T}{2\pi}\ln\frac{T}{2\pi e}
+= \frac{1 000 000}{6.283} \times \ln\frac{1 000 000}{3.840}
+\approx 159 155 \times 12.47
+\approx \mathbf{1 500 000 \text{ zéros}}
 $$
 
 ### Étape 2 — Coût moyen à t~500 000
 
 $$
-N(500\,000) = \left\lfloor\sqrt{\frac{500\,000}{2\pi}}\right\rfloor = \lfloor 282 \rfloor
+N(500 000) = \left\lfloor\sqrt{\frac{500 000}{2\pi}}\right\rfloor = \lfloor 282 \rfloor
 $$
 
 À t=100k → 0.5 ms/appel mesuré. À t=500k → N(t) ×2.24 plus grand → ~1.1 ms/appel.
@@ -183,10 +183,10 @@ Avec ~10 itérations Illinois : $t_{\text{zéro}} \approx 10 \times 1.1 = \mathb
 
 $$
 T_{\text{total}} = \frac{N_{\text{zéros}} \times t_{\text{zéro}}}{W}
-= \frac{1\,500\,000 \times 12\,\text{ms}}{8}
-= \frac{18\,000\,\text{s}}{8}
-= 2\,250\,\text{s}
-\approx \mathbf{37–47\,\text{h}}
+= \frac{1 500 000 \times 12 \text{ms}}{8}
+= \frac{18 000 \text{s}}{8}
+= 2 250 \text{s}
+\approx \mathbf{37–47 \text{h}}
 $$
 
 ```
@@ -210,7 +210,7 @@ OS évalue $Z(t)$ sur une **grille de $M$ points en bloc** via FFT :
 $$
 \text{Coût classique :} \quad M \times O(\sqrt{t})
 \qquad \text{vs} \qquad
-\text{OS :} \quad O\!\left(M \log^2 M\right)
+\text{OS :} \quad O\left(M \log^2 M\right)
 $$
 
 ### Pourquoi c'est possible

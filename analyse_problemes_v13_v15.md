@@ -51,14 +51,14 @@ for (int k = 0; k < 2; k++) {
 }
 ```
 
-L'early-exit s'active naturellement pour $t > 50\,000$ (où le pseudo-zéro Phase 1
-est suffisamment proche du vrai zéro). Mais pour la majorité des zéros ($87\,\%$
-ont $t > 20\,000$), le second Newton step est redondant : l'erreur après 1 step est
+L'early-exit s'active naturellement pour $t > 50 000$ (où le pseudo-zéro Phase 1
+est suffisamment proche du vrai zéro). Mais pour la majorité des zéros (87 %
+ont $t > 20 000$), le second Newton step est redondant : l'erreur après 1 step est
 déjà inférieure à tol.
 
 **Cause mathématique :** biais Z_rs $\approx C \cdot t^{-5/4}$ avec $C \approx 0.305$.
 Ce biais détermine la distance entre le pseudo-zéro Phase 1 et le vrai zéro.
-À $t = 20\,000$ : biais ≈ $6.4 \times 10^{-7}$, erreur 1 Newton ≈ $4 \times 10^{-13}$
+À $t = 20 000$ : biais ≈ $6.4 \times 10^{-7}$, erreur 1 Newton ≈ $4 \times 10^{-13}$
 — déjà inférieure à tol = $10^{-12}$.
 
 ---
@@ -87,9 +87,9 @@ static void init_rs_cache(void) {
 }
 ```
 
-**Taille mémoire :** $2 \times 2101 \times 8 = 33\,\text{KB}$ — tient entièrement en cache L2 (typiquement 256 KB sur i7). Aucune pression mémoire additionnelle.
+**Taille mémoire :** $2 \times 2101 \times 8 = 33 \text{KB}$ — tient entièrement en cache L2 (typiquement 256 KB sur i7). Aucune pression mémoire additionnelle.
 
-**Couverture :** $N_{\text{RS}} = \lfloor\sqrt{T/2\pi}\rfloor \leq 2100 \Leftrightarrow T \lesssim 27\,\text{M}$.
+**Couverture :** $N_{\text{RS}} = \lfloor\sqrt{T/2\pi}\rfloor \leq 2100 \Leftrightarrow T \lesssim 27 \text{M}$.
 
 **Initialisation post-fork :** appelée au premier accès du worker. Dans l'architecture
 multiprocessing Python (fork), chaque worker a sa propre copie du cache — pas de race condition.
@@ -150,7 +150,7 @@ $$|x_1 - t_0| \approx \frac{(x_0 - t_0)^2 \cdot Z''(t_0)}{2 \cdot Z'(t_0)}
 | 50 000 | $5.4 \times 10^{-8}$ | $\sim 2.9 \times 10^{-15}$ | ✅ |
 | 100 000 | $9.6 \times 10^{-9}$ | $\sim 9.2 \times 10^{-17}$ | ✅ |
 
-**Seuil retenu :** SEUIL_1NEWTON $= 20\,000$ (marge ×2.4 sur le minimum strict ≈ 16 000).
+**Seuil retenu :** SEUIL_1NEWTON $= 20 000$ (marge ×2.4 sur le minimum strict ≈ 16 000).
 
 ### 3.3 Implémentation C
 
@@ -177,13 +177,13 @@ for (int k = 0; k < n_newton; k++) {
 
 ### 3.4 Distribution des zéros T=100 000 par rapport au seuil
 
-Sur 138 069 zéros dans $[14, 100\,000]$ :
+Sur 138 069 zéros dans $[14, 100 000]$ :
 
 | Tranche $t$ | Zéros | Part | Newton steps | Appels Z_arb |
 |---|---|---|---|---|
 | $t < 65$ (mpmath_petit_t) | ~87 | ~0.06 % | — | 0 (mpmath) |
-| $65 \leq t < 20\,000$ | ~17 940 | ~13 % | 2 | 4 |
-| $t \geq 20\,000$ | ~120 042 | **~87 %** | **1** | **2** |
+| $65 \leq t < 20 000$ | ~17 940 | ~13 % | 2 | 4 |
+| $t \geq 20 000$ | ~120 042 | **~87 %** | **1** | **2** |
 
 **Économie v15 vs v14 :** 120 042 zéros × 2 appels Z_arb économisés × 1.8 ms = **432 s ≈ 7.2 min**.
 
@@ -231,7 +231,7 @@ Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65$–$77$ (zéros
 
 ### 4.3 Gain cumulé v1 → v15
 
-$$\frac{21\,\text{h}}{4.4\,\text{min}} = \frac{1\,260\,\text{min}}{4.4\,\text{min}} \approx \times 28\,600$$
+$$\frac{21 \text{h}}{4.4 \text{min}} = \frac{1 260 \text{min}}{4.4 \text{min}} \approx \times 28 600$$
 
 **Condition Objectif 2 atteinte le 04/07/2026 : T=100k = 4.4 min < 5 min ✅**
 

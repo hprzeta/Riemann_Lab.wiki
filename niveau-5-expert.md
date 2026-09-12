@@ -34,15 +34,15 @@ $$\pi(x) \sim \frac{x}{\log x} \qquad \text{quand } x \to \infty$$
 
 Forme plus précise via le logarithme intégral $\text{Li}(x) = \int_2^x \frac{dt}{\log t}$ :
 
-$$\pi(x) = \text{Li}(x) + O\!\left(x\, e^{-c\sqrt{\log x}}\right)$$
+$$\pi(x) = \text{Li}(x) + O\left(x e^{-c\sqrt{\log x}}\right)$$
 
-**Si HR est vraie :** l'erreur descend à $O(\sqrt{x}\,\log x)$ — bien meilleure.
+**Si HR est vraie :** l'erreur descend à $O(\sqrt{x} \log x)$ — bien meilleure.
 
 ### 1.2 Formule explicite de Riemann
 
 La connexion exacte entre $\pi(x)$ et les zéros de $\zeta$ est donnée par la **formule explicite** :
 
-$$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \frac{\zeta'(0)}{\zeta(0)} - \frac{1}{2}\log\!\left(1-x^{-2}\right)$$
+$$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \frac{\zeta'(0)}{\zeta(0)} - \frac{1}{2}\log\left(1-x^{-2}\right)$$
 
 où $\psi(x) = \sum_{p^k \leq x} \log p$ (fonction de Tchebyshev de seconde espèce)
 et la somme porte sur tous les zéros non triviaux $\rho$.
@@ -56,7 +56,7 @@ Les zéros "sculpte" la distribution des premiers par interférence de ces ondes
 
 ### 1.3 Lien $\pi(x)$ ↔ $\psi(x)$
 
-$$\pi(x) = \frac{\psi(x)}{\log x} + \int_2^x \frac{\psi(t)}{t\,(\log t)^2}\, dt$$
+$$\pi(x) = \frac{\psi(x)}{\log x} + \int_2^x \frac{\psi(t)}{t (\log t)^2} dt$$
 
 ### 1.4 Exemple à la main
 
@@ -67,7 +67,7 @@ Pour $x = 100$ :
 
 Le premier terme de correction vient de $\rho_1 = \tfrac{1}{2} + 14{,}13i$ :
 
-$$\frac{100^{1/2+14{,}13i}}{1/2+14{,}13i} = \frac{10\, e^{14{,}13i\log 100}}{1/2+14{,}13i}$$
+$$\frac{100^{1/2+14{,}13i}}{1/2+14{,}13i} = \frac{10 e^{14{,}13i\log 100}}{1/2+14{,}13i}$$
 
 module $\approx 10/14{,}13 \approx 0{,}7$ — l'oscillation est de faible amplitude pour $x=100$,
 mais les premières corrections somment pour corriger vers 25.
@@ -188,7 +188,7 @@ Les zéros de $\zeta$ et l'énergie des noyaux atomiques obéissent à la même 
 
 Pour GUE, la distribution des espacements $\delta$ suit approximativement la **loi de Wigner** :
 
-$$P(\delta) \approx \frac{32}{\pi^2}\,\delta^2\, e^{-4\delta^2/\pi}$$
+$$P(\delta) \approx \frac{32}{\pi^2} \delta^2 e^{-4\delta^2/\pi}$$
 
 Caractéristique : **répulsion de niveaux** — la probabilité que deux zéros soient très proches
 tend vers $0$ quand $\delta \to 0$ (contrairement à des points de Poisson indépendants).
@@ -292,7 +292,7 @@ Le caractère trivial $\chi_0$ vaut $1$ pour $\gcd(n,q)=1$ et $0$ sinon.
 
 ### 3.2 Fonctions L de Dirichlet
 
-$$L(s, \chi) = \sum_{n=1}^{\infty} \frac{\chi(n)}{n^s} = \prod_{p} \frac{1}{1 - \chi(p)\,p^{-s}}$$
+$$L(s, \chi) = \sum_{n=1}^{\infty} \frac{\chi(n)}{n^s} = \prod_{p} \frac{1}{1 - \chi(p) p^{-s}}$$
 
 $\zeta(s)$ est le cas $\chi = \chi_0$ modulo $1$.
 
@@ -410,7 +410,7 @@ Ce PRNG est étudié dans la littérature comme test de l'hypothèse de normalit
 Alan Turing a proposé en 1953 une méthode pour **certifier** qu'aucun zéro
 n'a été manqué dans un intervalle $[0, T]$ :
 
-**Critère de Backlund :** $N(T) = \frac{1}{\pi}\arg\zeta\!\left(\tfrac{1}{2}+iT\right) + \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + \frac{7}{8} + O(1/T)$
+**Critère de Backlund :** $N(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac{1}{2}+iT\right) + \frac{T}{2\pi}\log\frac{T}{2\pi} - \frac{T}{2\pi} + \frac{7}{8} + O(1/T)$
 
 Si le nombre de changements de signe de $Z(t)$ dans $[0,T]$ est égal à $N(T)$,
 **aucun zéro n'a été manqué** — ils sont tous simples et sur la droite critique.
@@ -587,7 +587,7 @@ graph TD
 | Conjecture de Birch-Swinnerton-Dyer | Analogue de HR pour les courbes elliptiques | arXiv:math.NT |
 | Programme de Langlands | Unification des fonctions $L$ | LMFDB, arXiv |
 | Hypothèse de Lindelöf | $|\zeta(1/2+it)| = O(t^\varepsilon)$ | Plus faible que HR |
-| Moments de $\zeta$ | $\int_0^T |\zeta(1/2+it)|^{2k}\,dt$ | Connexion avec GUE |
+| Moments de $\zeta$ | $\int_0^T |\zeta(1/2+it)|^{2k} dt$ | Connexion avec GUE |
 | Zéros de $\zeta$ et primalité | AKS, Miller-Rabin sous GRH | Théorie algorithmique |
 
 ---

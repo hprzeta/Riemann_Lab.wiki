@@ -7,7 +7,7 @@
 
 ## Résumé
 
-v7 (prec_fast=64 bits, SIMD) atteint 30,9 min à $T = 100\,000$.
+v7 (prec_fast=64 bits, SIMD) atteint 30,9 min à $T = 100 000$.
 Le benchmark v8 teste deux leviers : précision de phase 2 (`prec_full`) et
 nombre de workers. Résultat : **gain marginal ×1,06**, plancher hardware atteint
 sur i7-7500U (dual-core HT, 4 threads logiques).
@@ -30,7 +30,7 @@ La phase 2 (116 bits, 2 limbes) reste le seul levier non exploité.
 
 ## 2. Benchmark 1 — prec_fast / prec_full
 
-500 brackets sur $t \in [1\,000, 3\,000]$, séquentiel, turbo CPU actif.
+500 brackets sur $t \in [1 000, 3 000]$, séquentiel, turbo CPU actif.
 
 | Config (fast, full) | Limbes ph1+ph2 | ms/appel | Gain | |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ Borne inférieure théorique de durée sur i7-7500U :
 
 $$t_{\text{zéro}}^{\min} = \frac{N_{\text{iter}} \times t_{\text{mpfr}}(\text{prec}=64)}{W} = \frac{10 \times 0{,}416\text{ ms}}{4} \approx 1\text{ ms/zéro}$$
 
-$$T_{100k}^{\text{plancher}} = 138\,069 \times 1\text{ ms} / 4 \approx 34\text{ s}$$
+$$T_{100k}^{\text{plancher}} = 138 069 \times 1\text{ ms} / 4 \approx 34\text{ s}$$
 
 Cette borne est inatteignable en pratique (scan, Turing, I/O). La durée réaliste
 plancher est ~29 min — c'est ce que v8 atteint.

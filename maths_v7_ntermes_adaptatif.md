@@ -9,7 +9,7 @@ $$Z(t) = 2\sum_{n=1}^{N(t)} \frac{\cos(\theta(t) - t\ln n)}{\sqrt{n}} + R(t)$$
 
 $$N(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor$$
 
-Le nombre de termes $N(t)$ croît comme $\sqrt{t}$ : à $t = 100\,000$, il faut sommer
+Le nombre de termes $N(t)$ croît comme $\sqrt{t}$ : à $t = 100 000$, il faut sommer
 $N = \lfloor\sqrt{100000/(2\pi)}\rfloor = 126$ termes.
 
 ## 2. Coût de calcul mesuré
@@ -27,7 +27,7 @@ $$t_{\text{appel}}(t) \approx 1.1 \times N(t) \text{ ms} = 1.1\sqrt{\frac{t}{2\p
 | 100 000| 126 | ~139 ms | ~3.8 z/s|
 
 La vitesse chute comme $1/\sqrt{t}$ : l'algorithme v6 ne peut pas atteindre
-$T = 1\,000\,000$ en temps raisonnable sans modification.
+$T = 1 000 000$ en temps raisonnable sans modification.
 
 ## 3. Pourquoi autant d'itérations dans Illinois
 
@@ -35,7 +35,7 @@ Illinois est une méthode de bracketing : à chaque itération, elle évalue $Z$
 et réduit l'intervalle $[a, b]$ contenant le zéro. Environ **10 itérations** suffisent
 pour converger à $10^{-12}$.
 
-**Coût par zéro à $t = 77\,000$ (v6) :**
+**Coût par zéro à $t = 77 000$ (v6) :**
 
 $$t_{\text{zéro}}^{v6} = 10 \times 123\text{ ms} = 1230\text{ ms} \approx 1.2\text{ s/zéro}$$
 
@@ -52,9 +52,9 @@ Pour détecter le **signe** de $Z(t)$ (phase de bracketing), une précision
 $\epsilon_{\text{sign}} \sim 10^{-3}$ suffit. Cela permet de réduire massivement
 le nombre de termes pour les premières itérations :
 
-$$N_{\text{fast}}(t) = \max\!\left(5,\ \left\lfloor\frac{N(t)}{4}\right\rfloor\right)$$
+$$N_{\text{fast}}(t) = \max\left(5,\ \left\lfloor\frac{N(t)}{4}\right\rfloor\right)$$
 
-À $t = 77\,000$ : $N_{\text{fast}} \approx 28$ au lieu de 111.
+À $t = 77 000$ : $N_{\text{fast}} \approx 28$ au lieu de 111.
 **Gain ×4 sur les 8 premières itérations.**
 
 ## 5. Architecture v7 — Illinois adaptatif 2 phases
@@ -86,9 +86,9 @@ $$\text{Gain} = \frac{t_{\text{zéro}}^{v6}}{t_{\text{zéro}}^{v7}} = \frac{1230
 
 | Métrique | v6 | v7 estimé |
 |---|---|---|
-| ms/zéro à $t=77\,000$ | 1230 ms | ~264 ms |
-| z/s à $t=77\,000$ | 4.3 z/s | ~20 z/s |
-| Durée $T=100\,000$ | ~130 min | **~28 min** |
+| ms/zéro à $t=77 000$ | 1230 ms | ~264 ms |
+| z/s à $t=77 000$ | 4.3 z/s | ~20 z/s |
+| Durée $T=100 000$ | ~130 min | **~28 min** |
 
 ## 7. Implémentation — `illinois_refine_adaptive()`
 
@@ -119,10 +119,10 @@ double illinois_refine_adaptive(
 
 ## 9. Questions ouvertes (v8+)
 
-- $T = 1\,000\,000$ : $N(t) \approx 400$ → Illinois encore viable ?
+- $T = 1 000 000$ : $N(t) \approx 400$ → Illinois encore viable ?
 - Précision 64 bits suffit-elle pour le signe à tout $t$ ?
-- Gain combiné $W=8$ (×1.3) + illinois adaptatif (×4.6) = ×6 → ~20 min $T=100\,000$ ?
-- Remplacement par méthode de Newton (convergence quadratique) pour $t > 500\,000$ ?
+- Gain combiné $W=8$ (×1.3) + illinois adaptatif (×4.6) = ×6 → ~20 min $T=100 000$ ?
+- Remplacement par méthode de Newton (convergence quadratique) pour $t > 500 000$ ?
 
 ---
 

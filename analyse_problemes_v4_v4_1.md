@@ -122,7 +122,7 @@ La formule de Riemann-Siegel requiert $N(t) = \lfloor\sqrt{t/2\pi}\rfloor$ terme
 N_max = int(np.floor(np.sqrt(t_max / (2 * np.pi)))) + 1  # FIXE pour tout le batch
 ```
 
-Pour les $t_k < t_{\max}$ du batch, les termes $n \in (N(t_k),\, N_{\max}]$ étaient
+Pour les $t_k < t_{\max}$ du batch, les termes $n \in (N(t_k), N_{\max}]$ étaient
 accumulés sans droit. L'erreur maximale :
 
 $$\Delta Z(t_k) \leq 2\sum_{n=N(t_k)+1}^{N_{\max}} \frac{1}{\sqrt{n}} \approx 4\bigl(\sqrt{N_{\max}} - \sqrt{N(t_k)}\bigr)$$
@@ -180,7 +180,7 @@ Z_out = 2.0 * np.dot(np.cos(phases) * mask, inv_sqn)        # BLAS — 0 boucle 
 
 2. **STEP adaptatif :** v4 et v4.1 initiales utilisaient STEP=0.1 fixe. La croissance de densité
    $\delta(t) = 2\pi/\ln(t/2\pi)$ impose STEP < $\delta/2$ pour ne pas rater de paires.
-   **Résolu en v4.1 par `step_pour_t()` — STEP = $\delta(t)/3$, borné $[0.05;\, 0.5]$.**
+   **Résolu en v4.1 par `step_pour_t()` — STEP = $\delta(t)/3$, borné $[0.05; 0.5]$.**
 
 3. **Segmentation workers :** v4 découpait en tranches uniformes de $t$ → déséquilibre ×1.5 du nombre de zéros.
    **Résolu en v4.1 par `_partitionner_adaptatif()` — segmentation par $\sqrt{t}$.**

@@ -4,7 +4,7 @@
 >   + leçons Vérif A/B v4.1 : erreur de position (perturbation 1ᵉʳ ordre) et distinction comptage/position
 >   + leçon v4.2 : finition Newton (ordre 2, dérivée analytique, critère dps vs LMFDB absolu)
 >   + leçon v4.2 mesurée : Newton réfuté (Z' coûteux), goulot = mpmath.siegelz, pas l'algorithme
->   + §17 modèle de coût complet (mur de latence) : $t_{\text{appel}} \propto N\,\text{dps}^2$, $T_{\text{total}} \approx n\,n_{\text{itér}}\,t_{\text{appel}}/W$, leviers et régimes
+>   + §17 modèle de coût complet (mur de latence) : $t_{\text{appel}} \propto N \text{dps}^2$, $T_{\text{total}} \approx n n_{\text{itér}} t_{\text{appel}}/W$, leviers et régimes
 
 ---
 
@@ -21,7 +21,7 @@ Convergente absolument pour $\text{Re}(s) > 1$.
 ### 1.2 Produit d'Euler (Re(s) > 1)
 
 $$
-\zeta(s) = \prod_{p \;\text{premier}} \frac{1}{1 - p^{-s}}
+\zeta(s) = \prod_{p \text{premier}} \frac{1}{1 - p^{-s}}
 $$
 
 Ce produit encode la distribution des nombres premiers : chaque facteur correspond à un premier $p$.
@@ -33,13 +33,13 @@ $\zeta(s)$ se prolonge en une fonction méromorphe sur $\mathbb{C} \setminus \{1
 ### 1.4 Équation fonctionnelle (symétrie $s \leftrightarrow 1-s$)
 
 $$
-\zeta(s) = 2^s \cdot \pi^{s-1} \cdot \sin\!\left(\frac{\pi s}{2}\right) \cdot \Gamma(1-s) \cdot \zeta(1-s)
+\zeta(s) = 2^s \cdot \pi^{s-1} \cdot \sin\left(\frac{\pi s}{2}\right) \cdot \Gamma(1-s) \cdot \zeta(1-s)
 $$
 
 ### 1.5 Fonction $\xi$ de Riemann (forme symétrique)
 
 $$
-\xi(s) = \tfrac{1}{2}\, s(s-1)\, \pi^{-s/2}\, \Gamma\!\left(\tfrac{s}{2}\right) \zeta(s)
+\xi(s) = \tfrac{1}{2} s(s-1) \pi^{-s/2} \Gamma\left(\tfrac{s}{2}\right) \zeta(s)
 $$
 
 Propriété clé : $\xi(s) = \xi(1-s)$. La fonction $\xi$ est entière et symétrique par rapport à $\text{Re}(s) = \tfrac{1}{2}$.
@@ -61,13 +61,13 @@ Propriété clé : $\xi(s) = \xi(1-s)$. La fonction $\xi$ est entière et symét
 ### 3.1 Définition
 
 $$
-\zeta\!\left(\tfrac{1}{2} + it\right) = e^{-i\theta(t)}\, Z(t)
+\zeta\left(\tfrac{1}{2} + it\right) = e^{-i\theta(t)} Z(t)
 $$
 
 $Z(t)$ est **réelle** pour $t$ réel. Sa propriété essentielle :
 
 $$
-Z(t) = 0 \iff \zeta\!\left(\tfrac{1}{2} + it\right) = 0
+Z(t) = 0 \iff \zeta\left(\tfrac{1}{2} + it\right) = 0
 $$
 
 Détecter les changements de signe de $Z(t)$ suffit pour localiser les zéros sur la droite critique.
@@ -77,8 +77,8 @@ Détecter les changements de signe de $Z(t)$ suffit pour localiser les zéros su
 ### 3.2 Formule de calcul optimisée (✅ Z_fast dans v3)
 
 $$
-Z(t) = \cos\theta(t) \cdot \text{Re}\!\left[\zeta\!\left(\tfrac{1}{2}+it\right)\right]
-       - \sin\theta(t) \cdot \text{Im}\!\left[\zeta\!\left(\tfrac{1}{2}+it\right)\right]
+Z(t) = \cos\theta(t) \cdot \text{Re}\left[\zeta\left(\tfrac{1}{2}+it\right)\right]
+ - \sin\theta(t) \cdot \text{Im}\left[\zeta\left(\tfrac{1}{2}+it\right)\right]
 $$
 
 Avantage : un seul appel à `zeta()` au lieu de deux.
@@ -90,7 +90,7 @@ Avantage : un seul appel à `zeta()` au lieu de deux.
 ### 4.1 Définition exacte
 
 $$
-\theta(t) = \text{Im}\!\left[\ln \Gamma\!\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi
+\theta(t) = \text{Im}\left[\ln \Gamma\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi
 $$
 
 `compute_zeros_v2.py` L171 : `mp.im(loggamma(mp.mpf("0.25") + mp.mpc(0, t)/2)) - (t/2)*mp.log(mp.pi)`
@@ -101,14 +101,14 @@ Pour $t \to \infty$ (valable pour $t \geq 20$, erreur $< 10^{-15}$) :
 
 $$
 \theta(t) = \frac{t}{2}\ln\frac{t}{2\pi} - \frac{t}{2} - \frac{\pi}{8}
-            + \frac{1}{48t} + \frac{7}{5760\,t^3} - \frac{31}{80640\,t^5} + O(t^{-7})
+ + \frac{1}{48t} + \frac{7}{5760 t^3} - \frac{31}{80640 t^5} + O(t^{-7})
 $$
 
 **Coefficients de Bernoulli** (origine des termes correctifs) :
 
 $$
-\frac{B_{2k}}{2k(2k-1)\,t^{2k-1}}\,:\quad
-\underbrace{\frac{1}{48t}}_{B_2=1/6}\;+\;\underbrace{\frac{7}{5760\,t^3}}_{B_4=-1/30}\;-\;\underbrace{\frac{31}{80640\,t^5}}_{B_6=1/42}
+\frac{B_{2k}}{2k(2k-1) t^{2k-1}} :\quad
+\underbrace{\frac{1}{48t}}_{B_2=1/6} + \underbrace{\frac{7}{5760 t^3}}_{B_4=-1/30} - \underbrace{\frac{31}{80640 t^5}}_{B_6=1/42}
 $$
 
 **Seuil de bascule** : `theta_rapide.py` utilise l'asymptotique pour $t \geq 20$ et mpmath exact sinon.
@@ -120,7 +120,7 @@ $$
 ### 5.1 Formule principale
 
 $$
-Z(t) = 2 \sum_{n=1}^{N(t)} \frac{\cos\!\left[\theta(t) - t\ln n\right]}{\sqrt{n}} + R(t)
+Z(t) = 2 \sum_{n=1}^{N(t)} \frac{\cos\left[\theta(t) - t\ln n\right]}{\sqrt{n}} + R(t)
 $$
 
 où $N(t) = \lfloor\sqrt{t/2\pi}\rfloor$ (nombre de termes).
@@ -134,7 +134,7 @@ $$
 avec $\tau = \sqrt{t/2\pi}$, $u = 2(\tau - N) - 1$, et :
 
 $$
-C_0(u) = \Psi(u) = \frac{\cos\!\left[\pi\left(\tfrac{u^2}{2} + \tfrac{3}{8}\right)\right]}{\cos(\pi u)}
+C_0(u) = \Psi(u) = \frac{\cos\left[\pi\left(\tfrac{u^2}{2} + \tfrac{3}{8}\right)\right]}{\cos(\pi u)}
 $$
 
 ### 5.3 Formulation matricielle (vectorisation GPU/CPU)
@@ -142,7 +142,7 @@ $$
 Pour un tableau de points $\{t_k\}_{k=1}^{M}$ :
 
 $$
-Z(t_k) = 2 \sum_{n=1}^{N_{\max}} \frac{\cos\!\left[\theta(t_k) - t_k \ln n\right]}{\sqrt{n}}
+Z(t_k) = 2 \sum_{n=1}^{N_{\max}} \frac{\cos\left[\theta(t_k) - t_k \ln n\right]}{\sqrt{n}}
 $$
 
 `riemann_siegel_batch.py` L291 (Z_batch) :
@@ -170,7 +170,7 @@ de signe** vs `mpmath.siegelz` → autant de zéros potentiellement ratés lors 
 **Solution `Z_vect_correct`** : masque booléen ligne par ligne
 
 $$
-\text{mask}[k, n] = \mathbb{1}\!\left[\, n \leq N(t_k) \,\right]
+\text{mask}[k, n] = \mathbb{1}\left[ n \leq N(t_k) \right]
 $$
 
 Chaque ligne $k$ n'accumule alors que ses $N(t_k)$ termes exacts :
@@ -191,7 +191,7 @@ La somme tronquée à la correction $C_0 + C_1$ a une erreur résiduelle **struc
 (c'est une limite mathématique, **pas un bug**) :
 
 $$
-\text{erreur}_{\text{RS}} = O\!\left(t^{-3/2}\right) \quad\text{(décroît quand } t \text{ augmente)}
+\text{erreur}_{\text{RS}} = O\left(t^{-3/2}\right) \quad\text{(décroît quand } t \text{ augmente)}
 $$
 
 | Niveau de correction | Précision typique |
@@ -219,9 +219,9 @@ $Z_{\text{mpfr}}(\gamma_{\text{mpfr}}) = 0$, c.-à-d. $Z(\gamma_{\text{mpfr}}) =
 Le **développement de Taylor au premier ordre** autour du vrai zéro $\gamma$ (où $Z(\gamma)=0$) donne :
 
 $$
-0 = Z_{\text{mpfr}}(\gamma_{\text{mpfr}}) \approx Z'(\gamma)\,(\gamma_{\text{mpfr}} - \gamma) + R(\gamma)
+0 = Z_{\text{mpfr}}(\gamma_{\text{mpfr}}) \approx Z'(\gamma) (\gamma_{\text{mpfr}} - \gamma) + R(\gamma)
 \quad\Longrightarrow\quad
-\boxed{\;\big|\gamma_{\text{mpfr}} - \gamma\big| \;\approx\; \frac{|R(\gamma)|}{|Z'(\gamma)|}\;}
+\boxed{ \big|\gamma_{\text{mpfr}} - \gamma\big| \approx \frac{|R(\gamma)|}{|Z'(\gamma)|} }
 $$
 
 **Lecture de la formule** — l'erreur de position est l'erreur d'amplitude **divisée par la
@@ -326,14 +326,14 @@ voir §11.1, qui montre que la vérification repose sur le **comptage**, pas sur
 ### 6.5 Finition Newton sur le vrai $Z$ — ordre de convergence et précision (leçon v4.2)
 
 > **Mesure clé (validation hybride v4.2)** : la finition `findroot(siegelz)` après pré-affinage
-> C donne $\text{Écart}_P = 0.00$ (vs LMFDB) sur les trois plages $t\approx 350,\,1000,\,9900$ —
+> C donne $\text{Écart}_P = 0.00$ (vs LMFDB) sur les trois plages $t\approx 350, 1000, 9900$ —
 > précision **parfaite**, critère $<10^{-10}$ largement battu. Reste à optimiser la **vitesse**
 > du raffinage, où le bon levier est le **nombre d'évaluations** de `siegelz`, pas le `dps`.
 
 #### 6.5.1 Pourquoi Newton plutôt qu'Illinois pour la finition
 
 La vitesse de convergence d'un solveur se mesure par son **ordre** $p$ : si $\varepsilon_n$ est
-l'erreur au pas $n$, alors $\varepsilon_{n+1} \approx C\,\varepsilon_n^{\,p}$.
+l'erreur au pas $n$, alors $\varepsilon_{n+1} \approx C \varepsilon_n^{ p}$.
 
 | Solveur | Ordre $p$ | Évaluations / pas | Évaluations pour passer $10^{-2} \to 10^{-10}$ |
 |---|---|---|---|
@@ -345,9 +345,9 @@ Partant du point initial fourni par le C, $\varepsilon_0 = 1.7\times10^{-2}$ (§
 
 $$
 \varepsilon_0 = 1.7\times10^{-2}
-\;\to\; \varepsilon_1 \approx 3\times10^{-4}
-\;\to\; \varepsilon_2 \approx 1\times10^{-7}
-\;\to\; \varepsilon_3 \approx 1\times10^{-14}
+ \to \varepsilon_1 \approx 3\times10^{-4}
+ \to \varepsilon_2 \approx 1\times10^{-7}
+ \to \varepsilon_3 \approx 1\times10^{-14}
 $$
 
 **3 pas suffisent** pour passer sous $10^{-10}$, soit ~6 évaluations contre ~27 pour Illinois.
@@ -415,7 +415,7 @@ $$
 
 > **⚠️ Le test sur T=1000 ne révèle PAS ce problème** : à T=1000, $\gamma < 396$ (~3 chiffres
 > avant la virgule), donc même `dps=15` paraît suffisant. Le risque n'apparaît qu'au **sommet**.
-> → **Valider tout abaissement de `dps` sur un échantillon $t\approx 9900$–$10\,000$, jamais sur T=1000.**
+> → **Valider tout abaissement de `dps` sur un échantillon $t\approx 9900$–$10 000$, jamais sur T=1000.**
 
 #### 6.5.4 Heuristique de coût *a priori* (⚠️ réfutée par la mesure — voir §6.5.5)
 
@@ -427,9 +427,9 @@ Le coût d'une opération multi-précision croît comme $\text{dps}^2$. En passa
 $(25/30)^2 \approx 0.69$. Avec Newton (6 évaluations, ~300 ms/éval à dps=30 et $t\approx 9000$) :
 
 $$
-6 \times (300\,\text{ms} \times 0.69) \approx 1.24\ \text{s/zéro}
-\;\Rightarrow\; \sim 0.8\ \text{z/s (1 worker)}
-\;\Rightarrow\; \sim 3.2\ \text{z/s} \times 4\ \text{workers}
+6 \times (300 \text{ms} \times 0.69) \approx 1.24\ \text{s/zéro}
+ \Rightarrow \sim 0.8\ \text{z/s (1 worker)}
+ \Rightarrow \sim 3.2\ \text{z/s} \times 4\ \text{workers}
 $$
 
 soit T=10000 en ~50 min. **Prédiction non confirmée** : la mesure donne ~0.4 z/s (§6.5.5).
@@ -486,11 +486,11 @@ $$
 ### 7.2 Formule du pas de sécurité
 
 $$
-\text{STEP} = \min\!\left(\frac{2\pi}{5 \cdot \ln(T_{\max}/2\pi)},\; 0.10\right)
+\text{STEP} = \min\left(\frac{2\pi}{5 \cdot \ln(T_{\max}/2\pi)}, 0.10\right)
 $$
 
 Division par 5 (non par 3 comme en v2) pour sécurité contre les paires de zéros proches.  
-Plafond absolu à **0.10** pour $T < 500\,000$.
+Plafond absolu à **0.10** pour $T < 500 000$.
 
 > **⚠️ Bug noté dans le code v3** : `compute_zeros_v3.py` L220 retourne
 > `min(round(step_theorique, 3), 0.02)` alors que les commentaires L207 et L213–215
@@ -525,7 +525,7 @@ $$
 N(T) = \frac{\theta(T)}{\pi} + 1 + S(T)
 $$
 
-où $S(T) = \frac{1}{\pi}\arg\zeta\!\left(\tfrac{1}{2} + iT\right)$ est la **correction par variation d'argument**.
+où $S(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac{1}{2} + iT\right)$ est la **correction par variation d'argument**.
 
 Propriété : $|S(T)| \leq C \cdot \frac{\ln T}{\ln\ln T}$, et typiquement $|S(T)| < 3$ pour $T < 10^6$.
 
@@ -536,7 +536,7 @@ N(T) \approx \frac{T}{2\pi}\ln\frac{T}{2\pi e}
 $$
 
 > **⚠️ Erreur classique corrigée en v3** : la formule incorrecte $\dfrac{T}{2\pi}\ln\dfrac{T}{2\pi}$
-> (sans le $e$ au dénominateur) sous-estimait $N(T)$ de **~64%** pour $T = 100\,000$
+> (sans le $e$ au dénominateur) sous-estimait $N(T)$ de **~64%** pour $T = 100 000$
 > (49 346 au lieu de 138 067 zéros attendus), faussant toutes les estimations de temps.
 
 Comparaison numérique :
@@ -550,7 +550,7 @@ Comparaison numérique :
 ### 8.3 Calcul de S(T) par variation continue d'argument (Backlund, 1914)
 
 $$
-S(T) = \frac{1}{\pi} \int_{\sigma=+\infty}^{\sigma=1/2} \frac{\partial}{\partial\sigma} \arg\zeta(\sigma + iT)\, d\sigma
+S(T) = \frac{1}{\pi} \int_{\sigma=+\infty}^{\sigma=1/2} \frac{\partial}{\partial\sigma} \arg\zeta(\sigma + iT) d\sigma
 $$
 
 Implémentation discrète (`turing_validation.py` L127–158) :
@@ -607,7 +607,7 @@ $$
 La conjecture de Montgomery (1973) affirme que $\{\delta_n\}$ suit la distribution GUE des matrices aléatoires :
 
 $$
-p(s) = \frac{\pi}{2}\, s \cdot e^{-\pi s^2 / 4}
+p(s) = \frac{\pi}{2} s \cdot e^{-\pi s^2 / 4}
 $$
 
 **Tracé dans v3** : histogramme de $\{\delta_n\}$ vs courbe théorique GUE.
@@ -622,7 +622,7 @@ Critère de complétude du calcul :
 2. Compter $n_{\text{calc}} = |\{t_k \leq T\}|$
 3. **Complet** $\iff n_{\text{calc}} = N_{\text{exact}}(T)$
 
-Appliqué aux points de contrôle $T \in \{T_{10\%},\, T_{25\%},\, T_{50\%},\, T_{75\%},\, T_{\max}\}$.
+Appliqué aux points de contrôle $T \in \{T_{10\text{％}}, T_{25\text{％}}, T_{50\text{％}}, T_{75\text{％}}, T_{\max}\}$.
 
 ### 11.1 Comptage vs position — pourquoi Vérif A réussit alors que Vérif B échoue
 
@@ -634,7 +634,7 @@ La vérification numérique de HR sur $[0,T]$ par Turing-Backlund repose sur l'�
 
 $$
 \underbrace{n_{\text{calc}}}_{\text{nombre de changements de signe de } Z(t) \text{ sur } [0,T]}
-\;=\;
+ = 
 \underbrace{N(T)}_{\tfrac{\theta(T)}{\pi} + 1 + S(T)\ \text{(comptage théorique)}}
 $$
 
@@ -653,7 +653,7 @@ D'où le résultat de validation v4.1, qui n'est **pas** contradictoire :
 | **A** | comptage Turing + LMFDB sur les 20 premiers (fallback mpmath, $t<78$) | ✅ 138/138, Turing COMPLET | la **vérification de HR** tient |
 | **B** | précision des positions à grand $t$ (Illinois_C pur) | ❌ erreurs $\sim10^{-2}$ | le **catalogue de positions** exige une finition mpmath (§6.4) |
 
-**En résumé** : v4.1 (Illinois_C pur, 41 z/s) suffit pour **vérifier** HR jusqu'à $T=10\,000$
+**En résumé** : v4.1 (Illinois_C pur, 41 z/s) suffit pour **vérifier** HR jusqu'à $T=10 000$
 via Turing ; il ne suffit **pas** pour produire un catalogue de positions $<10^{-10}$. Ces deux
 livrables sont séparés.
 
@@ -672,7 +672,7 @@ Garde-fous en place :
 
 > Tant que Turing ressort COMPLET, l'égalité §11.1 est satisfaite et HR est vérifiée sur
 > l'intervalle — indépendamment de la précision des positions individuelles. C'est le point
-> de vigilance n°1 à surveiller au-delà de $T=10\,000$.
+> de vigilance n°1 à surveiller au-delà de $T=10 000$.
 
 ---
 
@@ -716,7 +716,7 @@ La somme porte sur tous les zéros non triviaux $\rho$ (et leurs conjugués).
 **Conséquence de HR** :
 
 $$
-|\pi(x) - \text{li}(x)| = O(\sqrt{x}\,\ln x)
+|\pi(x) - \text{li}(x)| = O(\sqrt{x} \ln x)
 $$
 
 ---
@@ -750,7 +750,7 @@ return float(zeta(0.5 + 1j * t).real)
 
 Formule sous-jacente (incorrecte comme détecteur) :
 $$
-f(t) = \text{Re}\!\left[\zeta\!\left(\tfrac{1}{2} + it\right)\right]
+f(t) = \text{Re}\left[\zeta\left(\tfrac{1}{2} + it\right)\right]
 $$
 
 ### 15.2 Critère de validation du zéro
@@ -758,7 +758,7 @@ $$
 `compute_zeros_v1.py` L132 : `if zeta_abs < 1e-9`
 
 $$
-|\zeta\!\left(\tfrac{1}{2} + it_0\right)| < 10^{-9} \implies t_0 \text{ accepté comme zéro}
+|\zeta\left(\tfrac{1}{2} + it_0\right)| < 10^{-9} \implies t_0 \text{ accepté comme zéro}
 $$
 
 ### 15.3 Méthode d'affinage : Newton puis bisection
@@ -793,7 +793,7 @@ theta = (
 
 Formule correspondante :
 $$
-\theta(t) = \text{Im}\!\left[\ln\Gamma\!\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi
+\theta(t) = \text{Im}\left[\ln\Gamma\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi
 $$
 
 ### 16.2 Détecteur Z(t) scalaire via siegelz
@@ -838,7 +838,7 @@ Localiser **un** zéro précis n'est pas une opération atomique : c'est une cha
 **Niveau 1 — coût d'une évaluation $Z(t)$.** La somme de Riemann-Siegel (§5.1) a $N$ termes, et chaque opération multi-précision à $\text{dps}$ chiffres coûte $O(\text{dps}^2)$ :
 
 $$
-t_{\text{appel}} \;\propto\; N \cdot \text{dps}^2,
+t_{\text{appel}} \propto N \cdot \text{dps}^2,
 \qquad N = \left\lfloor\sqrt{\tfrac{t}{2\pi}}\right\rfloor.
 $$
 
@@ -858,7 +858,7 @@ Il n'existe **aucun** parallélisme *à l'intérieur* d'un zéro.
 **Niveau 3 — coût du run complet.** Les $n$ zéros sont **indépendants** → parallélisables sur $W$ workers :
 
 $$
-\boxed{\;T_{\text{total}} \;\approx\; \frac{n \cdot n_{\text{itér}} \cdot t_{\text{appel}}}{W}\;}
+\boxed{ T_{\text{total}} \approx \frac{n \cdot n_{\text{itér}} \cdot t_{\text{appel}}}{W} }
 $$
 
 ### 17.2 Exemple chiffré à $t \approx 9000$
@@ -870,7 +870,7 @@ $$
 | Itérations / zéro | findroot Illinois | ≈ 27 |
 | Coût d'un zéro $c_{\text{zéro}}$ | $27 \times 296$ ms | ≈ 8,0 s |
 | Débit (4 workers) | $4 / 8{,}0$ | ≈ 0,5 z/s |
-| Run $T = 10000$ | $\approx 10\,142 / 0{,}5$ (queue plus lente) | ≈ 5–7 h |
+| Run $T = 10000$ | $\approx 10 142 / 0{,}5$ (queue plus lente) | ≈ 5–7 h |
 
 > La latence d'un appel `siegelz` à grand $t$ est le **goulot mesuré** (§6.5.5) : à $t \approx 9000$, ~296 ms pour $N \approx 37$ termes. Réduire $n_{\text{itér}}$ (Newton) ne sert à rien — c'est $t_{\text{appel}}$ qu'il faut attaquer.
 
@@ -882,7 +882,7 @@ $$
 \text{facteur} = \frac{T_{\text{actuel}}}{T_{\text{cible}}} \approx \frac{7\ \text{h}}{0{,}5\ \text{h}} = 14.
 $$
 
-Position de chaque levier dans $T_{\text{total}} = \dfrac{n \, n_{\text{itér}} \, t_{\text{appel}}}{W}$ :
+Position de chaque levier dans $T_{\text{total}} = \dfrac{n n_{\text{itér}} t_{\text{appel}}}{W}$ :
 
 | Levier | Agit sur | Gain | Réaliste (i7, 4 cœurs) |
 |---|---|---|---|
@@ -1059,7 +1059,7 @@ $f_a, f_b$ proviennent de Python. `Z_double` est supprimé du `.so`.
 
 ---
 
-## §20 — Goulot $O(\!\sqrt{t}\,)$ — croissance du coût illinois_C avec la hauteur
+## §20 — Goulot $O(\sqrt{t} )$ — croissance du coût illinois_C avec la hauteur
 
 ### 20.1 Formule du coût d'un appel Z_mpfr(t) en C
 
@@ -1067,7 +1067,7 @@ L'évaluation de $Z_{\text{mpfr}}(t)$ en C reproduit la somme principale de Riem
 avec $N_{\text{RS}} = \lfloor\sqrt{t/2\pi}\rfloor$ termes à `PREC = 170 bits` ($\approx 51$ décimales) :
 
 $$
-t_{\text{appel}} \;\propto\; N_{\text{RS}}(t) \;\cdot\; \text{PREC}^2
+t_{\text{appel}} \propto N_{\text{RS}}(t) \cdot \text{PREC}^2
 \qquad\text{avec}\quad
 N_{\text{RS}}(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor.
 $$
@@ -1083,22 +1083,22 @@ Comme $N_{\text{RS}} \sim \sqrt{t}$, le coût d'un appel croît **comme $\sqrt{t
 | $[3000, 5000]$ | 21–28 | ~100 ms |
 | $[7500, 10000]$ | 34–39 | ~159 ms |
 
-**Rapport de coût :** $159\,\text{ms} / 58.9\,\text{ms} \approx 2.7$. Valeur théorique :
+**Rapport de coût :** $159 \text{ms} / 58.9 \text{ms} \approx 2.7$. Valeur théorique :
 $\sqrt{8750/400} \approx 4.7$ → légèrement plus faible, car une partie des opérations
 (initialisation, gestion des bornes) est indépendante de $t$.
 
 ### 20.3 Impact sur T = 100 000
 
-À $T = 100\,000$, $N_{\text{RS}} \approx \lfloor\sqrt{100000/2\pi}\rfloor \approx 126$ termes.
+À $T = 100 000$, $N_{\text{RS}} \approx \lfloor\sqrt{100000/2\pi}\rfloor \approx 126$ termes.
 Extrapolation depuis $t \approx 8750$ ($N \approx 37$) :
 
 $$
-t_{\text{appel}}(T=100000) \;\approx\; 159\,\text{ms} \times \frac{126}{37} \;\approx\; 540\,\text{ms}.
+t_{\text{appel}}(T=100000) \approx 159 \text{ms} \times \frac{126}{37} \approx 540 \text{ms}.
 $$
 
-Avec $N(100000) \approx 138\,067$ zéros et 4 workers :
+Avec $N(100000) \approx 138 067$ zéros et 4 workers :
 $$
-T_{\text{total}} \approx \frac{138\,067 \times 540\,\text{ms}}{4} \approx 5.2\,\text{h}.
+T_{\text{total}} \approx \frac{138 067 \times 540 \text{ms}}{4} \approx 5.2 \text{h}.
 $$
 
 > Ce goulot est **incompressible** sans changer de bibliothèque (Arb `acb_dirichlet_hardy_z`,
@@ -1116,23 +1116,23 @@ Le pipeline v4.1 utilise 4 workers sur des segments équilibrés en largeur d'in
 
 | Source | Worker affecté | Cause |
 |---|---|---|
-| **Goulot $t < 300$** (`mpmath_petit_t`) | Worker 0 $[14,\, 261]$ | Concentre les 138 zéros dont l'affinage passe par `mpmath.fp.siegelz` ou `mp.siegelz` (fallback légitime, seuil `T_SEUIL = 300`) |
-| **Goulot $O(\sqrt{t})$** | Worker 3 $[7503,\, 10000]$ | $N_{\text{RS}}$ est maximal dans cet intervalle → chaque appel illinois_C est plus coûteux (~159 ms vs ~58.9 ms pour worker 1) |
+| **Goulot $t < 300$** (`mpmath_petit_t`) | Worker 0 $[14, 261]$ | Concentre les 138 zéros dont l'affinage passe par `mpmath.fp.siegelz` ou `mp.siegelz` (fallback légitime, seuil `T_SEUIL = 300`) |
+| **Goulot $O(\sqrt{t})$** | Worker 3 $[7503, 10000]$ | $N_{\text{RS}}$ est maximal dans cet intervalle → chaque appel illinois_C est plus coûteux (~159 ms vs ~58.9 ms pour worker 1) |
 
 ### 21.2 Profil mesuré — Run T=10 000 (par worker)
 
 | Worker | Plage | Durée | Zéros affinés illinois_C | Cause dominante |
 |---|---|---|---|---|
-| 0 | $[14,\; 2 502]$ | ~450 s | ~2 372 | mpmath_petit_t (138 zéros) + illinois_C moyen-t |
-| 1 | $[2 502,\; 5 001]$ | ~530 s | ~2 500 | illinois_C moyen-t |
-| 2 | $[5 001,\; 7 502]$ | ~535 s | ~2 630 | illinois_C grand-t |
-| 3 | $[7 503,\; 10 000]$ | **~543 s** | ~2 500 | illinois_C grand-t ($N_{\text{RS}} \leq 39$) |
+| 0 | $[14, 2 502]$ | ~450 s | ~2 372 | mpmath_petit_t (138 zéros) + illinois_C moyen-t |
+| 1 | $[2 502, 5 001]$ | ~530 s | ~2 500 | illinois_C moyen-t |
+| 2 | $[5 001, 7 502]$ | ~535 s | ~2 630 | illinois_C grand-t |
+| 3 | $[7 503, 10 000]$ | **~543 s** | ~2 500 | illinois_C grand-t ($N_{\text{RS}} \leq 39$) |
 
-Le worker 3 détermine la durée totale du run ($543\,\text{s} \approx 9.1\,\text{min}$).
+Le worker 3 détermine la durée totale du run ($543 \text{s} \approx 9.1 \text{min}$).
 
 ### 21.3 Impact à T=10 000 — déséquilibre marginalisé
 
-Pour T=10 000, les 138 zéros à $t < 300$ représentent $138 / 10\,142 \approx 1.4\,\%$ du total.
+Pour T=10 000, les 138 zéros à $t < 300$ représentent $138 / 10 142 \approx 1.4$ % du total.
 Le goulot `mpmath_petit_t` (576 ms/appel dans ces run, 79.5 s total) est absorbé dans la
 durée totale sans effet dominant. En pratique, les workers 1–3 compensent ce déséquilibre.
 
@@ -1167,8 +1167,8 @@ L'erreur de **position** d'un zéro affiné par Illinois_C pur (sur $Z_{\text{mp
 $C_0 + C_1$) est donnée par le développement de Taylor au premier ordre (§5.6) :
 
 $$
-\boxed{\;\big|\gamma_{\text{Illinois-C}} - \gamma_{\text{réf}}\big|
-       \;\approx\; \frac{|R(\gamma)|}{|Z'(\gamma)|}\;}
+\boxed{ \big|\gamma_{\text{Illinois-C}} - \gamma_{\text{réf}}\big|
+ \approx \frac{|R(\gamma)|}{|Z'(\gamma)|} }
 $$
 
 ### 22.2 Résultats chiffrés
@@ -1178,7 +1178,7 @@ $$
 | **Illinois_C pur** (Z_mpfr RS $C_0+C_1$) | $\sim 10^{-3}$ | $10^{-4}$ à $10^{-2}$ | ❌ |
 | **Illinois_C + polish** `mpmath.siegelz` | — | $< 10^{-10}$ | ✅ |
 
-**Exemple mesuré (Vérif B, bracket $[350.400,\, 350.440]$) :**
+**Exemple mesuré (Vérif B, bracket $[350.400, 350.440]$) :**
 
 | Méthode | Racine trouvée | Cible LMFDB |
 |---|---|---|
@@ -1253,14 +1253,14 @@ $$\text{STEP}(t) < \frac{\delta(t)}{2} = \frac{\pi}{\ln(t/2\pi)}$$
 
 En pratique, on prend STEP $\approx \delta(t)/10$ pour une marge de sécurité face aux
 **paires de zéros proches** (distribution GUE — espacements poissonniens de queue).
-L'espacement minimum mesuré à $T=10\,000$ est $0.038$, soit $\delta_{\min} \approx 0.038$.
+L'espacement minimum mesuré à $T=10 000$ est $0.038$, soit $\delta_{\min} \approx 0.038$.
 
 STEP adaptatif implémenté dans `compute_zeros_v4_1.py` (`step_pour_t`) — **v2 (commit `181fdd1`)** :
 
 | Tranche $t$ | STEP | Justification |
 |---|---|---|
-| $t < 5\,000$ | 0.05 | $\delta_{\min} \approx 0.5$ — large marge |
-| $t \geq 5\,000$ | **0.010** | gap min mesuré 0.01940 à $t=66678$ — STEP=0.02 insuffisant |
+| $t < 5 000$ | 0.05 | $\delta_{\min} \approx 0.5$ — large marge |
+| $t \geq 5 000$ | **0.010** | gap min mesuré 0.01940 à $t=66678$ — STEP=0.02 insuffisant |
 
 > **Historique :** v1 (commit `7467731`) : 0.1/0.05/0.02 → 30 manquants sur T=100k.
 > v2 (commit `181fdd1`) : cap à 0.010 pour $t \geq 5000$ (STEP ÷5 et ÷2 respectivement).
@@ -1278,7 +1278,7 @@ $$\text{overlap} \geq 2 \times \text{STEP}_{\max}$$
 
 ### 23.4 Résultats mesurés
 
-**Test T=10 000 v1** (STEP=0.1 pour tout $t < 10\,000$, overlap proportionnel ×4) :
+**Test T=10 000 v1** (STEP=0.1 pour tout $t < 10 000$, overlap proportionnel ×4) :
 
 | Indicateur | Valeur |
 |---|---|
@@ -1286,7 +1286,7 @@ $$\text{overlap} \geq 2 \times \text{STEP}_{\max}$$
 | Manquants | 6 (Turing-Backlund INCOMPLET) |
 | Durée | 2.58 min · 65.50 z/s |
 
-**Test T=10 000 v2** (STEP=0.05 pour $t \geq 5\,000$, overlap=2.0 fixe) :
+**Test T=10 000 v2** (STEP=0.05 pour $t \geq 5 000$, overlap=2.0 fixe) :
 
 | Indicateur | Valeur |
 |---|---|
@@ -1313,9 +1313,9 @@ sont traités par Z_batch vectorisé (numpy, 0 appel Python par point).
 | Zéros trouvés | 138 039 / 138 069 |
 | Manquants | **68 — Turing-Backlund INCOMPLET ❌** |
 | Durée | 105.1 min · 21.89 z/s |
-| Cause | STEP=0.02 toujours insuffisant pour $t > 50\,000$ |
+| Cause | STEP=0.02 toujours insuffisant pour $t > 50 000$ |
 
-**Run T=100 000 v3** (STEP=0.05 pour $t < 5\,000$ / STEP=0.010 pour $t \geq 5\,000$, commit `181fdd1`) :
+**Run T=100 000 v3** (STEP=0.05 pour $t < 5 000$ / STEP=0.010 pour $t \geq 5 000$, commit `181fdd1`) :
 
 | Indicateur | Valeur |
 |---|---|
@@ -1330,7 +1330,7 @@ sont traités par Z_batch vectorisé (numpy, 0 appel Python par point).
 | Manquants | **2 072 — Turing-Backlund INCOMPLET ❌** |
 | Durée | 113 min · 20.05 z/s |
 | LMFDB | 19/20 ✅ |
-| Cause | STEP≈0.22 à $t=100\,000$ — ×11 le gap min (0.019) — GUE non protégé |
+| Cause | STEP≈0.22 à $t=100 000$ — ×11 le gap min (0.019) — GUE non protégé |
 
 **Leçon v4 :** STEP=δ/3 est **pire que v1** (2072 vs 356 manquants). La formule δ/3 est basée
 sur l'espacement moyen ; la queue GUE produit des gaps $\ll \delta$.
@@ -1373,7 +1373,7 @@ W=8 est contre-productif sur dual-core HT (4 threads logiques, `nproc=4`).
 
 $$t_{\text{zéro}}^{\min}(i7) \approx \frac{10 \times 0{,}416\text{ ms}}{4\text{ workers}} \approx 1\text{ ms/zéro}$$
 
-Durée T=100k plancher : $138\,069 \times 1\text{ ms} / 4 \approx 34\text{ s}$ (inatteignable en pratique).
+Durée T=100k plancher : $138 069 \times 1\text{ ms} / 4 \approx 34\text{ s}$ (inatteignable en pratique).
 Durée réaliste v8 : **~29 min** (gain ×1.06 vs v7).
 
 ### Explication : pourquoi prec=32 est plus lent ?
@@ -1458,7 +1458,7 @@ $$\text{si } f(a_n) \cdot f(c_{n+1}) < 0 : \quad f(a_n) \leftarrow \frac{f(a_n)}
 Nombre d'itérations Phase 1 estimé (bracket $\delta_0 = 0.010$ → cible $10^{-6}$) :
 $$n_1 \approx \frac{\ln(\delta_0 / \varepsilon_1)}{\ln \phi_{\text{Illinois}}} = \frac{\ln(10^4)}{\ln 1.44} \approx 24$$
 
-Coût Phase 1 total : $24 \times 0.015 \approx 0.36\,\text{ms}$ — **négligeable**.
+Coût Phase 1 total : $24 \times 0.015 \approx 0.36 \text{ms}$ — **négligeable**.
 
 ### Phase 2 — 2 Newton steps sur Z_arb
 
@@ -1487,11 +1487,11 @@ Le fallback concerne **~0.06 %** des zéros sur T=100 000 ($t < 200$ → environ
 
 ### Formule du coût total par zéro
 
-$$C_{\text{zéro}} = \underbrace{n_1 \times C_1}_{\approx 0.36\,\text{ms}} + \underbrace{2 \times 2 \times C_2}_{\approx 14\,\text{ms}} + C_{\text{overhead}}$$
+$$C_{\text{zéro}} = \underbrace{n_1 \times C_1}_{\approx 0.36 \text{ms}} + \underbrace{2 \times 2 \times C_2}_{\approx 14 \text{ms}} + C_{\text{overhead}}$$
 
-avec $C_1 = 0.015\,\text{ms}$ (Z_rs_double) et $C_2 = 3.5\,\text{ms}$ (Z_arb).
+avec $C_1 = 0.015 \text{ms}$ (Z_rs_double) et $C_2 = 3.5 \text{ms}$ (Z_arb).
 
-**Coût moyen observé T=100k :** $\approx 4.7\,\text{ms/zéro}$
+**Coût moyen observé T=100k :** $\approx 4.7 \text{ms/zéro}$
 
 ### Comparaison backends d'affinage
 
@@ -1526,13 +1526,13 @@ $$N(T) = \frac{\theta(T)}{\pi} + 1 + S(T)$$
 
 avec l'approximation de Stirling (valide pour $T \geq 20$) :
 
-$$\theta(T) \approx \frac{T}{2}\ln\!\left(\frac{T}{2\pi e}\right) - \frac{\pi}{8}$$
+$$\theta(T) \approx \frac{T}{2}\ln\left(\frac{T}{2\pi e}\right) - \frac{\pi}{8}$$
 
 permet à un worker de **démarrer son scan à l'indice $N(T_{\text{start}})$** pour une
 borne $T_{\text{start}}$ arbitraire — sans repartir de $t = 14{,}134...$
 
-**Conséquence pratique** : pour scanner $[100\,000, 200\,000]$, le worker commence à
-l'indice $N(100\,000) = 138\,069$ et ne calcule que sa tranche.
+**Conséquence pratique** : pour scanner $[100 000, 200 000]$, le worker commence à
+l'indice $N(100 000) = 138 069$ et ne calcule que sa tranche.
 
 ### Condition STEP — certification locale
 
@@ -1550,7 +1550,7 @@ Pour éviter de manquer un zéro tombant sur une frontière, chaque worker scann
 recouvrement de $\pm 5 \times \text{STEP}(t) \approx \pm 0{,}05$ :
 
 $$\tilde{T}_{\text{start}} = T_{\text{start}} - 0{,}05, \quad
-  \tilde{T}_{\text{end}}   = T_{\text{end}}   + 0{,}05$$
+ \tilde{T}_{\text{end}} = T_{\text{end}} + 0{,}05$$
 
 Fusion des résultats : dédupliquer les doublons de la zone de recouvrement par :
 $$|t_i - t_j| < 10^{-8}$$
@@ -1584,7 +1584,7 @@ suffisant pour indexer un démarrage de worker, insuffisant pour une validation 
 La formule Riemann-Siegel tronquée $Z_{\text{rs}}(t)$ diffère de la valeur exacte $Z(t)$
 d'un biais structurel :
 
-$$\text{biais}(t) \;=\; |Z(t) - Z_{\text{rs}}(t)| \;\approx\; C \cdot t^{-5/4}$$
+$$\text{biais}(t) = |Z(t) - Z_{\text{rs}}(t)| \approx C \cdot t^{-5/4}$$
 
 Constante $C \approx 0{,}305$ calibrée sur les 20 premiers zéros LMFDB le 4 juillet 2026.
 
@@ -1602,7 +1602,7 @@ Constante $C \approx 0{,}305$ calibrée sur les 20 premiers zéros LMFDB le 4 ju
 La Phase 1 Illinois converge vers le **pseudo-zéro** $\tilde{t}$ tel que $Z_{\text{rs}}(\tilde{t}) = 0$,
 décalé du vrai zéro $t_0$ d'environ :
 
-$$|\tilde{t} - t_0| \;\approx\; \frac{\text{biais}(t)}{|Z'(t_0)|}$$
+$$|\tilde{t} - t_0| \approx \frac{\text{biais}(t)}{|Z'(t_0)|}$$
 
 Pour $|Z'| \approx 1$ (ordre de grandeur typique), $|\tilde{t} - t_0| \approx \text{biais}(t)$.
 
@@ -1611,21 +1611,21 @@ Pour $|Z'| \approx 1$ (ordre de grandeur typique), $|\tilde{t} - t_0| \approx \t
 Après la Phase 1, on dispose du pseudo-zéro $\tilde{t}$ à distance $d = \text{biais}(t)$ du vrai zéro.
 Un pas Newton avec $Z_{\text{arb}}$ exact en valeur et $Z_{\text{rs}}$ pour la dérivée donne :
 
-$$|\text{erreur après 1 Newton}| \;\approx\; d^2 \cdot \frac{|Z''(t_0)|}{2\,|Z'(t_0)|^2}
-  \;\approx\; \text{biais}(t)^2 \;\approx\; C^2 \cdot t^{-5/2}$$
+$$|\text{erreur après 1 Newton}| \approx d^2 \cdot \frac{|Z''(t_0)|}{2 |Z'(t_0)|^2}
+ \approx \text{biais}(t)^2 \approx C^2 \cdot t^{-5/2}$$
 
 ### Seuil SEUIL_1NEWTON (v15)
 
 La condition $\text{erreur} < \text{tol} = 10^{-12}$ donne :
 
 $$C^2 \cdot t^{-5/2} < 10^{-12} \quad \Longleftrightarrow \quad t > \left(\frac{C^2}{10^{-12}}\right)^{2/5}
-  \;\approx\; (0{,}093 \times 10^{12})^{0{,}4} \;\approx\; 16\,000$$
+ \approx (0{,}093 \times 10^{12})^{0{,}4} \approx 16 000$$
 
 Par marge de sécurité (×1.25 sur le seuil théorique), v15 utilise :
 
-$$\boxed{\text{SEUIL-1NEWTON} = 20\,000}$$
+$$\boxed{\text{SEUIL-1NEWTON} = 20 000}$$
 
-À $t = 20\,000$ : erreur estimée $\approx 4 \times 10^{-13} < 10^{-12}$ ✅ (marge ×2,4 sur tol).
+À $t = 20 000$ : erreur estimée $\approx 4 \times 10^{-13} < 10^{-12}$ ✅ (marge ×2,4 sur tol).
 
 ### Règle d'usage (dans illinois_arb.c)
 
@@ -1633,8 +1633,8 @@ $$\boxed{\text{SEUIL-1NEWTON} = 20\,000}$$
 int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
 ```
 
-- $t < 20\,000$ (12,8\% des zéros à $T=100\,000$) : 2 Newton Z_arb
-- $t \geq 20\,000$ (87,2\%) : 1 Newton Z_arb
+- $t < 20 000$ (12,8 % des zéros à $T=100 000$) : 2 Newton Z_arb
+- $t \geq 20 000$ (87,2 %) : 1 Newton Z_arb
 
 **Piège confirmé le 04/07/2026 :** forcer 1 Newton pour tout $t$ donne
 une erreur $\sim 1{,}75 \times 10^{-6}$ à $t \approx 65$ → score LMFDB 14/20.
@@ -1670,9 +1670,9 @@ $$\frac{dN}{dt} = \frac{1}{2\pi}\ln\frac{t}{2\pi}
 Après normalisation $s = (\gamma_{n+1}-\gamma_n)/\delta(\gamma_n)$, la répulsion des
 zéros donne, au voisinage de zéro :
 
-$$p(s) \simeq \frac{\pi^{2}}{3}\,s^{2} \qquad (s \to 0)
+$$p(s) \simeq \frac{\pi^{2}}{3} s^{2} \qquad (s \to 0)
 \qquad\Longrightarrow\qquad
-\boxed{\ \mathbb{P}(s < s_0) \simeq \frac{\pi^{2}}{9}\,s_0^{3}\ }$$
+\boxed{\ \mathbb{P}(s < s_0) \simeq \frac{\pi^{2}}{9} s_0^{3}\ }$$
 
 C'est la décroissance **cubique** (pas linéaire, comme sous Poisson) qui rend un
 balayage par grille de pas constant viable en pratique.
@@ -1682,8 +1682,8 @@ balayage par grille de pas constant viable en pratique.
 À hauteur $t$, un écart brut inférieur à $\text{STEP}$ correspond à un écart normalisé
 $s_0(t) = \text{STEP}\cdot L(t)/(2\pi)$. En intégrant contre la densité $dN/dt$ :
 
-$$\boxed{\ \mathcal{M} \;=\; \frac{\pi^{2}\,\text{STEP}^{3}}{9\,(2\pi)^{4}}
-\int_{T_{\min}}^{T_{\max}} L(t)^{4}\,dt\ }$$
+$$\boxed{\ \mathcal{M} = \frac{\pi^{2} \text{STEP}^{3}}{9 (2\pi)^{4}}
+\int_{T_{\min}}^{T_{\max}} L(t)^{4} dt\ }$$
 
 Validée par lecture de code (`_step_adaptatif`, `Riemann_Lab_C`) : $\mathcal{M}$ prédit
 $0{,}35$ zéro pour le run v13 (T=5M, $\text{STEP}=1{,}571\times10^{-3}$) et $0{,}003$
@@ -1696,10 +1696,10 @@ une hypothèse de perte par résolution, pas à l'expliquer** — voir [[Bibliot
 ### N(T) — développement complet
 
 $$N(T) = \frac{\theta(T)}{\pi} + 1 + S(T),\qquad
-S(T) = \frac{1}{\pi}\arg\zeta\!\left(\tfrac12+iT\right)$$
+S(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac12+iT\right)$$
 
 $$\theta(T) = \frac{T}{2}\ln\frac{T}{2\pi} - \frac{T}{2} - \frac{\pi}{8}
-+ \frac{1}{48T} + \frac{7}{5760\,T^{3}} + \cdots$$
++ \frac{1}{48T} + \frac{7}{5760 T^{3}} + \cdots$$
 
 L'approximation grossière $N_{\text{Weyl}}(T) = \left\lfloor \dfrac{T}{2\pi}\ln\dfrac{T}{2\pi e}\right\rfloor$
 omet les termes $-\pi/8$, $+1/(48T)$ **et** $S(T)$ — voir [[Bibliotheques]] pour les
@@ -1728,7 +1728,7 @@ grille $t_k = t_0 + kh$ quand l'erreur d'approximation $R(t)$ de $Z_{\text{RS}}(
 par rapport à $Z(t)$ exact dépasse la variation locale de $Z$ au point de grille
 le plus défavorable :
 
-$$|R(t)| \;\gtrsim\; |Z'(\gamma)| \cdot \frac{\text{STEP}}{2}$$
+$$|R(t)| \gtrsim |Z'(\gamma)| \cdot \frac{\text{STEP}}{2}$$
 
 avec, d'après Gonek-Hughes (moments de $Z'(\rho)$, voir [[Bibliotheques]] §20) :
 
@@ -1741,12 +1741,12 @@ production.
 ### Taux d'enjambement $M_1(h)$ — quantifié et localisé (loi GUE, cf. §32)
 
 $$M_1(h) \approx \frac{\pi^2}{9}\int_{T_{\min}}^{T_{\max}} \rho(t)
-\left(\frac{h\,L(t)}{2\pi}\right)^{3} dt$$
+\left(\frac{h L(t)}{2\pi}\right)^{3} dt$$
 
 Appliqué à $h=0{,}001571$ sur $[14,\ 1{,}39\times10^6]$ ($N\approx2{,}5\times10^6$
 zéros) : $M_1 \approx 0{,}06$–$0{,}08$ zéro attendu — **négligeable de deux ordres
 de grandeur** face aux 18-51 manquants observés dans cette même fenêtre. De plus
-$\alpha(t) = h\,L(t)/2\pi$ croît avec $t$, donc $M_1$ prédirait un déficit
+$\alpha(t) = h L(t)/2\pi$ croît avec $t$, donc $M_1$ prédirait un déficit
 **croissant à haut $t$** — l'inverse de l'observation (>90 % à bas $t$).
 L'enjambement GUE est donc doublement écarté.
 
@@ -1754,9 +1754,9 @@ L'enjambement GUE est donc doublement écarté.
 
 | Énoncé initial | Statut | Forme correcte |
 |---|---|---|
-| Erreur ULP accumulée $\sim\sqrt{N}\cdot\varepsilon_{\text{mach}}$ | ❌ imprécis | Les termes de la somme RS décroissent en $n^{-1/2}$ (pas d'amplitude constante) → erreur RMS $=\varepsilon_{\text{mach}}\sqrt{\ln N+\gamma}$ (quasi constante $\sim10^{-16}$), **pas** $\sqrt{N}\,\varepsilon_{\text{mach}}$ |
+| Erreur ULP accumulée $\sim\sqrt{N}\cdot\varepsilon_{\text{mach}}$ | ❌ imprécis | Les termes de la somme RS décroissent en $n^{-1/2}$ (pas d'amplitude constante) → erreur RMS $=\varepsilon_{\text{mach}}\sqrt{\ln N+\gamma}$ (quasi constante $\sim10^{-16}$), **pas** $\sqrt{N} \varepsilon_{\text{mach}}$ |
 | $\lvert Z(t)\rvert$ typique croît en $t^{1/4}$ | ⚠️ partiel | Seuls les **maxima locaux** croissent en $t^{1/4}$ (conjecture Farmer-Gonek-Hughes, [[Bibliotheques]] §20) ; la valeur **typique** est $O(\sqrt{\ln t})$ — c'est $N=\lfloor\sqrt{t/2\pi}\rfloor$ petit à bas $t$ qui compte, pas $|Z|$ petit |
-| $\arg\Gamma$ (notation) | notation | Forme standard : $\text{Im}\,\log\Gamma\!\left(\tfrac14+\tfrac{it}{2}\right)$ |
+| $\arg\Gamma$ (notation) | notation | Forme standard : $\text{Im} \log\Gamma\left(\tfrac14+\tfrac{it}{2}\right)$ |
 
 ### Cause réelle — fragilité de Riemann-Siegel à bas $t$
 

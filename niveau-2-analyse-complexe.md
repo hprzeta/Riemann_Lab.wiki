@@ -118,7 +118,7 @@ print("Graphique sauvegardé : niveau2_holomorphie.png")
 
 **Théorème de Cauchy :** Si $f$ est holomorphe à l'intérieur et sur un contour fermé $\gamma$, alors :
 
-$$\oint_{\gamma} f(z)\, dz = 0$$
+$$\oint_{\gamma} f(z) dz = 0$$
 
 **Intuition :** une fonction holomorphe n'a "aucune information cachée" à l'intérieur — la valeur sur le bord détermine tout.
 
@@ -126,7 +126,7 @@ $$\oint_{\gamma} f(z)\, dz = 0$$
 
 Conséquence directe : si $f$ est holomorphe et $z_0$ est à l'intérieur de $\gamma$, alors :
 
-$$f(z_0) = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(z)}{z - z_0}\, dz$$
+$$f(z_0) = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(z)}{z - z_0} dz$$
 
 **Ce que cela signifie :** la valeur de $f$ en **un seul point** est déterminée par ses valeurs sur **n'importe quel contour** qui l'entoure.
 
@@ -140,11 +140,11 @@ Ce développement converge dans tout disque ne contenant pas de singularité.
 
 ### 2.4 Exemple à la main — intégrale sur un cercle
 
-Calculons $\displaystyle\oint_{|z|=1} \frac{1}{z}\, dz$.
+Calculons $\displaystyle\oint_{|z|=1} \frac{1}{z} dz$.
 
-On paramétrise $z = e^{i\theta}$, $dz = ie^{i\theta}\, d\theta$, $\theta \in [0, 2\pi]$ :
+On paramétrise $z = e^{i\theta}$, $dz = ie^{i\theta} d\theta$, $\theta \in [0, 2\pi]$ :
 
-$$\oint_{|z|=1} \frac{1}{z}\, dz = \int_0^{2\pi} \frac{1}{e^{i\theta}} \cdot ie^{i\theta}\, d\theta = \int_0^{2\pi} i\, d\theta = 2\pi i$$
+$$\oint_{|z|=1} \frac{1}{z} dz = \int_0^{2\pi} \frac{1}{e^{i\theta}} \cdot ie^{i\theta} d\theta = \int_0^{2\pi} i d\theta = 2\pi i$$
 
 La fonction $1/z$ n'est **pas** holomorphe en $z = 0$ — le théorème de Cauchy ne s'applique pas,
 et l'intégrale vaut $2\pi i \neq 0$.
@@ -337,7 +337,7 @@ au sens du prolongement analytique.
 
 Une première façon d'étendre $\zeta(s)$ à $\text{Re}(s) > 0$, $s \neq 1$ :
 
-$$\zeta(s) = \frac{s}{s-1} - s \int_1^{\infty} \frac{\{x\}}{x^{s+1}}\, dx$$
+$$\zeta(s) = \frac{s}{s-1} - s \int_1^{\infty} \frac{\{x\}}{x^{s+1}} dx$$
 
 où $\{x\} = x - \lfloor x \rfloor$ est la partie fractionnaire de $x$.
 Cette formule converge pour $\text{Re}(s) > 0$ et coïncide avec la série pour $\text{Re}(s) > 1$.
@@ -346,7 +346,7 @@ Cette formule converge pour $\text{Re}(s) > 0$ et coïncide avec la série pour 
 
 Le prolongement à **tout** $\mathbb{C} \setminus \{1\}$ est donné par l'équation fonctionnelle :
 
-$$\zeta(s) = 2^s \pi^{s-1} \sin\!\left(\frac{\pi s}{2}\right) \Gamma(1-s)\, \zeta(1-s)$$
+$$\zeta(s) = 2^s \pi^{s-1} \sin\left(\frac{\pi s}{2}\right) \Gamma(1-s) \zeta(1-s)$$
 
 **Ce que cela signifie :** connaître $\zeta(s)$ pour $\text{Re}(s) > 1$ suffit à déterminer
 $\zeta(s)$ pour $\text{Re}(s) < 0$ via cette symétrie.
@@ -451,10 +451,10 @@ print("Graphique sauvegardé : niveau2_zeta_bande_critique.png")
 ### Exercice 1 — Conditions de Cauchy-Riemann
 Vérifiez à la main que $f(z) = e^z$ satisfait les conditions de Cauchy-Riemann.
 
-*Indication :* $e^{x+iy} = e^x \cos y + i\, e^x \sin y$, donc $u = e^x \cos y$, $v = e^x \sin y$.
+*Indication :* $e^{x+iy} = e^x \cos y + i e^x \sin y$, donc $u = e^x \cos y$, $v = e^x \sin y$.
 
 ### Exercice 2 — Intégrale de contour
-Calculez numériquement $\displaystyle\oint_{|z|=2} \frac{1}{z^2 - 1}\, dz$.
+Calculez numériquement $\displaystyle\oint_{|z|=2} \frac{1}{z^2 - 1} dz$.
 
 *Indication :* la fonction a des pôles en $z = \pm 1$, tous deux à l'intérieur du cercle $|z|=2$.
 Utilisez la fonction `integrer_contour` du code de la Partie 2 et comparez au résultat théorique.
@@ -462,7 +462,7 @@ Utilisez la fonction `integrer_contour` du code de la Partie 2 et comparez au r�
 ### Exercice 3 — Prolongement de la série
 Calculez $\zeta(-1)$ par l'équation fonctionnelle :
 
-$$\zeta(-1) = 2^{-1} \pi^{-2} \sin\!\left(\frac{-\pi}{2}\right) \Gamma(2)\, \zeta(2)$$
+$$\zeta(-1) = 2^{-1} \pi^{-2} \sin\left(\frac{-\pi}{2}\right) \Gamma(2) \zeta(2)$$
 
 et vérifiez que vous obtenez $-\tfrac{1}{12}$.
 
@@ -476,7 +476,7 @@ print(f"ζ(-1) via mpmath directement     = {float(zeta(-1)):.8f}")
 ```
 
 ### Exercice 4 — Connexion ζ
-Vérifiez numériquement que $\zeta\!\left(\tfrac{1}{2} + 14{,}1347i\right) \approx 0$
+Vérifiez numériquement que $\zeta\left(\tfrac{1}{2} + 14{,}1347i\right) \approx 0$
 (premier zéro non trivial), et que la série $\sum 1/n^s$ diverge pour ce même $s$.
 
 ```python
@@ -514,11 +514,11 @@ graph TD
 |---------|---------|-------------|
 | Holomorphie | $f'(z_0) = \lim_{h\to 0} \frac{f(z_0+h)-f(z_0)}{h}$ | ζ(s) est holomorphe pour Re(s) > 1 |
 | Cauchy-Riemann | $\partial_x u = \partial_y v$, $\partial_y u = -\partial_x v$ | Condition équivalente à l'holomorphie |
-| Théorème de Cauchy | $\oint_\gamma f\, dz = 0$ | Régularité globale des fonctions holomorphes |
-| Formule intégrale | $f(z_0) = \frac{1}{2\pi i}\oint \frac{f(z)}{z-z_0}\, dz$ | Base du prolongement analytique |
+| Théorème de Cauchy | $\oint_\gamma f dz = 0$ | Régularité globale des fonctions holomorphes |
+| Formule intégrale | $f(z_0) = \frac{1}{2\pi i}\oint \frac{f(z)}{z-z_0} dz$ | Base du prolongement analytique |
 | Prolongement | Unicité de l'extension holomorphe | ζ(s) défini sur $\mathbb{C}\setminus\{1\}$ |
-| Équation fonctionnelle | $\zeta(s) = 2^s\pi^{s-1}\sin(\tfrac{\pi s}{2})\,\Gamma(1-s)\,\zeta(1-s)$ | Symétrie autour de Re(s) = 1/2 |
-| Pôle de ζ | $\text{Res}_{s=1}\,\zeta(s) = 1$ | Seule singularité de ζ sur $\mathbb{C}$ |
+| Équation fonctionnelle | $\zeta(s) = 2^s\pi^{s-1}\sin(\tfrac{\pi s}{2}) \Gamma(1-s) \zeta(1-s)$ | Symétrie autour de Re(s) = 1/2 |
+| Pôle de ζ | $\text{Res}_{s=1} \zeta(s) = 1$ | Seule singularité de ζ sur $\mathbb{C}$ |
 
 **Prochaine session :** Fonction Γ et séries de Dirichlet — vers la démonstration de l'équation fonctionnelle de $\zeta(s)$.
 

@@ -19,7 +19,7 @@ v10 atteint 23.7 min sur T=100 000 avec Brent C/mpfr à W=8. Le coût dominant :
 | Scan Z_double (C inline) | ~0.015 ms | < 1 % |
 | Turing-Backlund N(T) | ~35 s total | ~2.5 % |
 
-**Cause :** chaque appel `Z_rs_mpfr_ntermes` à prec=80 bits requiert $N(t) = \lfloor\sqrt{t/2\pi}\rfloor$ termes RS, chacun accédant à une mantisse MPFR 80 bits en RAM. À $t = 80\,000$, $N(t) \approx 113$ termes → ~113 accès mémoire 80 bits par itération.
+**Cause :** chaque appel `Z_rs_mpfr_ntermes` à prec=80 bits requiert $N(t) = \lfloor\sqrt{t/2\pi}\rfloor$ termes RS, chacun accédant à une mantisse MPFR 80 bits en RAM. À $t = 80 000$, $N(t) \approx 113$ termes → ~113 accès mémoire 80 bits par itération.
 
 ### 1.2 W=8 saturé sur i7-7500U
 
@@ -81,7 +81,7 @@ avec le modificateur Illinois : si $f(a) \cdot f(c) < 0$, alors $f(a) \leftarrow
 Nombre d'itérations Phase 1 estimé (bracket initial = 0.010, cible = 1e-6) :
 $$n_1 \approx \frac{\ln(10^4)}{\ln 1.44} \approx 24 \text{ itérations}$$
 
-Coût total Phase 1 : $24 \times 0.015 \approx 0.36\,\text{ms}$ — **négligeable**.
+Coût total Phase 1 : $24 \times 0.015 \approx 0.36 \text{ms}$ — **négligeable**.
 
 ### 3.3 Phase 2 — 2 Newton steps Z_arb : précision 1e-12
 
@@ -96,9 +96,9 @@ Ordre de convergence Newton : **quadratique** (ordre 2). Partant de $|x_0 - \rho
 
 $$|x_2 - \rho| \lesssim (5 \times 10^{-7})^{2^2} = (5 \times 10^{-7})^4 \approx 6 \times 10^{-26} \ll 10^{-12}$$
 
-Coût total Phase 2 : $2 \times 2 \times 3.5 \approx 14\,\text{ms}$ (2 Newton steps × 2 appels Z_arb chacun).
+Coût total Phase 2 : $2 \times 2 \times 3.5 \approx 14 \text{ms}$ (2 Newton steps × 2 appels Z_arb chacun).
 
-**Coût moyen observé par zéro :** $\approx 4.7\,\text{ms}$ (Phase 1 négligeable + Phase 2 ~7 ms + overhead scan).
+**Coût moyen observé par zéro :** $\approx 4.7 \text{ms}$ (Phase 1 négligeable + Phase 2 ~7 ms + overhead scan).
 
 ### 3.4 Conditions de bascule et fallback
 
@@ -142,7 +142,7 @@ double illinois_refine_arb(
 | Durée | 16.2 s | **25.8 s** | × 0.6 |
 | Vitesse | 624 z/s | **392 z/s** | — |
 
-> Note : v12 est légèrement plus lent sur T=10k. À petit t ($t < 10\,000$), $N(t) < 40$ termes RS → MPFR v10 est rapide (~10 ms/appel). L'avantage Arb s'exprime pleinement à **grand t** ($t > 50\,000$).
+> Note : v12 est légèrement plus lent sur T=10k. À petit t ($t < 10 000$), $N(t) < 40$ termes RS → MPFR v10 est rapide (~10 ms/appel). L'avantage Arb s'exprime pleinement à **grand t** ($t > 50 000$).
 
 ### 4.2 Run T=100 000
 
@@ -177,7 +177,7 @@ double illinois_refine_arb(
 | Gain cumulé v1→vN | ×5 040 | — | — |
 
 **Gain global v1 → v12 mesuré T=100k :**
-$$\frac{21\,\text{h}}{8.8\,\text{min}} = \frac{1\,260\,\text{min}}{8.8\,\text{min}} \approx \times 143$$
+$$\frac{21 \text{h}}{8.8 \text{min}} = \frac{1 260 \text{min}}{8.8 \text{min}} \approx \times 143$$
 
 ---
 

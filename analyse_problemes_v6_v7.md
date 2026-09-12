@@ -12,14 +12,14 @@ bottleneck à **78–83 % du temps CPU**. La v7 introduit `illinois_refine_adapt
 un affinage en deux phases : les premières itérations utilisent 64 bits (1 limbe mpfr),
 avant de basculer à 116 bits pour la convergence finale.
 
-**Gain mesuré : ×3.7 sur la durée totale** à $T = 100\,000$ (30,9 min vs ≈113 min pour v6).
+**Gain mesuré : ×3.7 sur la durée totale** à $T = 100 000$ (30,9 min vs ≈113 min pour v6).
 
 ---
 
 ## 1. Rappel v6 — état et bottleneck
 
 La v6 (commit `b676e88`) a résolu les zéros manquants avec `STEP = 0.010` fixe +
-détection `scan_arb.c`. Run $T = 100\,000$ : **138 069 zéros, 0 manquant, Turing COMPLET**.
+détection `scan_arb.c`. Run $T = 100 000$ : **138 069 zéros, 0 manquant, Turing COMPLET**.
 
 **Profil de phases v6 :**
 
@@ -32,7 +32,7 @@ détection `scan_arb.c`. Run $T = 100\,000$ : **138 069 zéros, 0 manquant, Turi
 L'affinage utilise $N_\text{full}(t) = \lfloor\sqrt{t/2\pi}\rfloor$ termes à 170 bits.
 Avec 170 bits (3 limbes GMP), les fonctions transcendantes (`mpfr_cos`, `mpfr_log`) sont lentes.
 
-$$N_\text{full}(100\,000) \approx 126\ \text{termes}$$
+$$N_\text{full}(100 000) \approx 126\ \text{termes}$$
 
 ---
 
@@ -62,7 +62,7 @@ L'idée initiale de $N_\text{fast} = \lfloor N_\text{full}/4 \rfloor$ termes en 
 
 La formule de Riemann-Siegel
 
-$$Z(t) = 2\sum_{n=1}^{N} \frac{\cos\!\left(\theta(t) - t\ln n\right)}{\sqrt{n}} + R(t),\quad N = N_\text{full}(t)$$
+$$Z(t) = 2\sum_{n=1}^{N} \frac{\cos\left(\theta(t) - t\ln n\right)}{\sqrt{n}} + R(t),\quad N = N_\text{full}(t)$$
 
 n'est correcte que pour $N = \lfloor\sqrt{t/2\pi}\rfloor$.
 Tronquer à $N_\text{fast} < N_\text{full}$ peut **inverser le signe** de la somme.
@@ -148,10 +148,10 @@ sur exception.
 
 Le gain décroît avec $T$ car le coût d'un appel est $\mathcal{O}(N_\text{full})$ :
 
-$$N_\text{full}(T = 5\,000) \approx 20, \quad N_\text{full}(T = 10\,000) \approx 40, \quad N_\text{full}(T = 100\,000) \approx 126$$
+$$N_\text{full}(T = 5 000) \approx 20, \quad N_\text{full}(T = 10 000) \approx 40, \quad N_\text{full}(T = 100 000) \approx 126$$
 
-À $T = 5\,000$, la boucle sur 20 termes est courte et le SIMD domine : **×16**.
-À $T = 100\,000$, la boucle sur 126 termes dilue le gain : **×3,1 sur ms/appel**.
+À $T = 5 000$, la boucle sur 20 termes est courte et le SIMD domine : **×16**.
+À $T = 100 000$, la boucle sur 126 termes dilue le gain : **×3,1 sur ms/appel**.
 
 Relation empirique :
 $$\text{gain}(T) \approx \frac{300}{N_\text{full}(T)}$$
@@ -160,8 +160,8 @@ $$\text{gain}(T) \approx \frac{300}{N_\text{full}(T)}$$
 
 Les deux versions convergent vers le même pseudo-zéro, dont la distance au vrai zéro
 est bornée par le biais structurel RS :
-$$\varepsilon_\text{RS}(t) = \mathcal{O}\!\left(t^{-3/2}\right) \approx 10^{-6}\ \text{à}\ t = 77\,000$$
-Largement suffisant pour Turing-Backlund (espacement minimal ≈ 0,5 à $t = 100\,000$).
+$$\varepsilon_\text{RS}(t) = \mathcal{O}\left(t^{-3/2}\right) \approx 10^{-6}\ \text{à}\ t = 77 000$$
+Largement suffisant pour Turing-Backlund (espacement minimal ≈ 0,5 à $t = 100 000$).
 
 ---
 

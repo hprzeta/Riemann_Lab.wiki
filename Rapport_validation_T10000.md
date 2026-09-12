@@ -60,7 +60,7 @@ Ce n'est pas une erreur — c'est une limite de précision de la table de réfé
 **Formule utilisée :**
 $$N(T) = \left\lfloor\frac{\theta(T)}{\pi}\right\rfloor + 1 + \text{round}(S(T))$$
 
-avec $S(T) = \frac{1}{\pi}\arg\zeta\!\left(\tfrac{1}{2}+iT\right)$.
+avec $S(T) = \frac{1}{\pi}\arg\zeta\left(\tfrac{1}{2}+iT\right)$.
 
 | T | Calculés | N(T) exact | Delta | Statut |
 |---|---|---|---|---|
