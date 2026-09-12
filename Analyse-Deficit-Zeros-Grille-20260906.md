@@ -23,25 +23,23 @@
 ## 1. Le cadre : détection par changement de signe
 
 Fonction de Hardy (réelle pour $t$ réel, mêmes zéros réels que $\zeta$ sur la droite critique) :
-$$
-Z(t) = e^{i\theta(t)} \zeta(\tfrac12 + it).
-$$
+
+$Z(t) = e^{i\theta(t)} \zeta(\tfrac12 + it).$
 
 Phase de Riemann-Siegel :
-$$
-\theta(t) = \arg\Gamma\left(\tfrac14 + \tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi \approx \tfrac{t}{2}\ln\tfrac{t}{2\pi} - \tfrac{t}{2} - \tfrac{\pi}{8} + \tfrac{1}{48t} + \cdots
-$$
+
+$\theta(t) = \arg\Gamma\left(\tfrac14 + \tfrac{it}{2}\right) - \tfrac{t}{2}\ln\pi \approx \tfrac{t}{2}\ln\tfrac{t}{2\pi} - \tfrac{t}{2} - \tfrac{\pi}{8} + \tfrac{1}{48t} + \cdots$
+
 > ⚠️ Correction de notation (Kimi) : $\arg\Gamma$ est un abus léger ; la forme standard est $\text{Im}\log\Gamma(\tfrac14+\tfrac{it}{2})$.
 
 Formule de Riemann-Siegel (terme principal) :
-$$
-Z(t) \approx 2\sum_{n=1}^{N} n^{-1/2}\cos\big(\theta(t) - t\ln n\big) + R(t), \qquad N=\left\lfloor\sqrt{t/2\pi}\right\rfloor,\quad R(t)=O(t^{-1/4}).
-$$
+
+$Z(t) \approx 2\sum_{n=1}^{N} n^{-1/2}\cos\big(\theta(t) - t\ln n\big) + R(t), \qquad N=\left\lfloor\sqrt{t/2\pi}\right\rfloor,\quad R(t)=O(t^{-1/4}).$
 
 Détection : sur la grille $t_k = t_0 + k h$ (pas $h=\text{STEP}$),
-$$
-Z(t_k)\cdot Z(t_{k+1}) < 0 \Rightarrow \text{un zéro dans } [t_k, t_{k+1}].
-$$
+
+$Z(t_k)\cdot Z(t_{k+1}) < 0 \Rightarrow \text{un zéro dans } [t_k, t_{k+1}].$
+
 > Cette condition détecte un nombre **impair** de zéros dans l'intervalle ; elle ne distingue pas 1 de 3, et rate une paire serrée où $Z$ ne change pas de signe entre les deux zéros.
 
 ---
@@ -49,19 +47,16 @@ $$
 ## 2. Réfutation de l'hypothèse ULP (division vs multiplication)
 
 **La différence entre binaires** (seule) :
-$$
-\textbf{v13 : } \frac{\cos(\cdot)}{\sqrt{n}}\ \text{(1 arrondi)} \qquad \textbf{v16 : } \cos(\cdot)\times \underbrace{\tfrac{1}{\sqrt n}}_{\text{précalculé}}\ \text{(2 arrondis)}.
-$$
+
+$\textbf{v13 : } \frac{\cos(\cdot)}{\sqrt{n}}\ \text{(1 arrondi)} \qquad \textbf{v16 : } \cos(\cdot)\times \underbrace{\tfrac{1}{\sqrt n}}_{\text{précalculé}}\ \text{(2 arrondis)}.$
 
 **Erreur différentielle par terme** ($\varepsilon = \varepsilon_{\text{mach}} \approx 2{,}22\times10^{-16}$) :
-$$
-|\Delta_n| = \big|\delta_n^{(v16)} - \delta_n^{(v13)}\big| \lesssim \varepsilon n^{-1/2}.
-$$
+
+$|\Delta_n| = \big|\delta_n^{(v16)} - \delta_n^{(v13)}\big| \lesssim \varepsilon n^{-1/2}.$
 
 **Accumulation sur la somme** (marche aléatoire, phases indépendantes mod $2\pi$) :
-$$
-\sigma_{\Delta Z} = \sqrt{\sum_{n=1}^{N}\big(\varepsilon n^{-1/2}\big)^2} = \varepsilon\sqrt{H_N} \approx \varepsilon\sqrt{\ln N + \gamma}.
-$$
+
+$\sigma_{\Delta Z} = \sqrt{\sum_{n=1}^{N}\big(\varepsilon n^{-1/2}\big)^2} = \varepsilon\sqrt{H_N} \approx \varepsilon\sqrt{\ln N + \gamma}.$
 
 | $t$ | $N=\lfloor\sqrt{t/2\pi}\rfloor$ | $\sigma_{\Delta Z}$ |
 |---|---|---|
@@ -71,15 +66,15 @@ $$
 | $5\times10^6$ | 892 | $6{,}0\times10^{-16}$ |
 
 **Seuil pour rater un zéro.** Près d'un zéro simple $\rho$, $Z(t)\approx Z'(\rho)(t-\rho)$. Au point de grille le plus défavorable :
-$$
-|Z|_{\text{grille,min}} \approx |Z'(\rho)|\cdot\frac{\text{STEP}}{2}, \qquad |Z'(\rho)|_{\text{typ}} \sim \frac{1}{2\pi}\ln\frac{t}{2\pi} \approx 0{,}4\ln\frac{t}{2\pi}
-$$
+
+$|Z|_{\text{grille,min}} \approx |Z'(\rho)|\cdot\frac{\text{STEP}}{2}, \qquad |Z'(\rho)|_{\text{typ}} \sim \frac{1}{2\pi}\ln\frac{t}{2\pi} \approx 0{,}4\ln\frac{t}{2\pi}$
+
 (théorie de Gonek-Hughes). Numériquement, $|Z|_{\text{grille,min}}\sim 10^{-3}$.
 
 **Verdict quantitatif :**
-$$
-\frac{|Z|_{\text{grille,min}}}{\sigma_{\Delta Z}} \approx \frac{10^{-3}}{10^{-16}} = 10^{13}.
-$$
+
+$\frac{|Z|_{\text{grille,min}}}{\sigma_{\Delta Z}} \approx \frac{10^{-3}}{10^{-16}} = 10^{13}.$
+
 Le bruit ULP est **$10^{13}$ fois trop petit** pour faire basculer un signe. Prédiction : **0 zéro raté** par ce mécanisme. Observé : 96. → **Hypothèse réfutée** (par 10 ordres de grandeur), en accord avec le test A/B (écart = 0).
 
 ---
@@ -87,30 +82,27 @@ Le bruit ULP est **$10^{13}$ fois trop petit** pour faire basculer un signe. Pr�
 ## 3. Réfutation de l'enjambement de paires (M1, statistique GUE)
 
 Densité des zéros (Riemann-von Mangoldt, **théorème**) :
-$$
-\rho(t) = \frac{1}{2\pi}\ln\frac{t}{2\pi}, \qquad \bar\delta(t) = \frac{1}{\rho(t)} = \frac{2\pi}{\ln(t/2\pi)}.
-$$
+
+$\rho(t) = \frac{1}{2\pi}\ln\frac{t}{2\pi}, \qquad \bar\delta(t) = \frac{1}{\rho(t)} = \frac{2\pi}{\ln(t/2\pi)}.$
 
 Sous **conjecture** de Montgomery (espacements normalisés $s=(\gamma_{j+1}-\gamma_j)/\bar\delta(t)$ suivant la statistique GUE, noyau de Gaudin) :
-$$
-p(s) \sim \frac{\pi^2}{3}s^2 \quad(s\to0), \qquad F(\alpha) = \int_0^\alpha p(s) ds \sim \frac{\pi^2}{9}\alpha^3.
-$$
+
+$p(s) \sim \frac{\pi^2}{3}s^2 \quad(s\to0), \qquad F(\alpha) = \int_0^\alpha p(s) ds \sim \frac{\pi^2}{9}\alpha^3.$
 
 Nombre attendu de paires d'espacement $< h$ :
-$$
-M_1(h) = \int_{T_{\min}}^{T_{\max}} \rho(t) F\left(\frac{h}{\bar\delta(t)}\right) dt \sim \frac{\pi^2}{9}\int \rho(t)\left(\frac{h\ln(t/2\pi)}{2\pi}\right)^{3} dt.
-$$
+
+$M_1(h) = \int_{T_{\min}}^{T_{\max}} \rho(t) F\left(\frac{h}{\bar\delta(t)}\right) dt \sim \frac{\pi^2}{9}\int \rho(t)\left(\frac{h\ln(t/2\pi)}{2\pi}\right)^{3} dt.$
 
 Application ($h=0{,}001571$, fenêtre $[14, 1{,}39\times10^6]$, $N\approx2{,}5\times10^6$) :
-$$
-M_1(h) \approx \frac{\pi^2}{9}\cdot\langle\alpha^3\rangle\cdot N \approx 0{,}06\text{–}0{,}08 \text{ zéro}.
-$$
+
+$M_1(h) \approx \frac{\pi^2}{9}\cdot\langle\alpha^3\rangle\cdot N \approx 0{,}06\text{–}0{,}08 \text{ zéro}.$
+
 → M1 prédit $\sim0{,}1$ zéro, pas 18-51. **Négligeable de deux ordres de grandeur.**
 
 **De plus, M1 prédit la MAUVAISE localisation.** Avec un pas fixe,
-$$
-\alpha(t) = \frac{h}{\bar\delta(t)} = \frac{h}{2\pi}\ln\frac{t}{2\pi} \nearrow \text{ avec } t,
-$$
+
+$\alpha(t) = \frac{h}{\bar\delta(t)} = \frac{h}{2\pi}\ln\frac{t}{2\pi} \nearrow \text{ avec } t,$
+
 donc M1 croîtrait à **haut** $t$ — l'inverse de l'observation (>90 % à bas $t$). L'enjambement est donc **doublement écarté**.
 
 ---
@@ -118,17 +110,16 @@ donc M1 croîtrait à **haut** $t$ — l'inverse de l'observation (>90 % à bas 
 ## 4. La cause réelle : fragilité de RS à bas $t$
 
 Puisque le mode « tangence » (M2) **n'existe pas pour la $Z$ exacte** (théorème des valeurs intermédiaires : un zéro simple produit toujours un changement de signe), les ratés viennent de l'**erreur d'approximation** de la fonction échantillonnée $Z_{\text{RS}}$. Un zéro échappe quand :
-$$
-|R(t)| \gtrsim |Z'(\gamma)|\cdot\frac{h}{2}.
-$$
+
+$|R(t)| \gtrsim |Z'(\gamma)|\cdot\frac{h}{2}.$
 
 Deux canaux, non exclusifs, tous deux concentrés à bas $t$ :
 
 **(A) Hypothèse Kimi — erreur sur $N=\lfloor\sqrt{t/2\pi}\rfloor$ (la plus actionnable).**
 Une erreur de $\pm1$ sur $N$ a un impact relatif $\sim 1/N$ sur la somme :
-$$
-t=14:\ N=1 \Rightarrow \text{impact } 100\text{–}200\text{％}, \qquad t=10^6:\ N=398 \Rightarrow \text{impact } 0{,}25\text{％}.
-$$
+
+$t=14:\ N=1 \Rightarrow \text{impact } 100\text{–}200\text{％}, \qquad t=10^6:\ N=398 \Rightarrow \text{impact } 0{,}25\text{％}.$
+
 Profil **exactement** celui du déficit observé (massif à bas $t$, nul à haut $t$).
 
 **(B) Hypothèse Grok — reste $R(t)=O(t^{-1/4})$.**

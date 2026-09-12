@@ -737,9 +737,8 @@ return float(zeta(0.5 + 1j * t).real)
 ```
 
 Formule sous-jacente (incorrecte comme détecteur) :
-$$
-f(t) = \text{Re}\left[\zeta\left(\tfrac{1}{2} + it\right)\right]
-$$
+
+$f(t) = \text{Re}\left[\zeta\left(\tfrac{1}{2} + it\right)\right]$
 
 ### 15.2 Critère de validation du zéro
 
@@ -780,16 +779,14 @@ theta = (
 ```
 
 Formule correspondante :
-$$
-\theta(t) = \text{Im}\left[\ln\Gamma\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi
-$$
+
+$\theta(t) = \text{Im}\left[\ln\Gamma\left(\tfrac{1}{4} + \tfrac{it}{2}\right)\right] - \frac{t}{2}\ln\pi$
 
 ### 16.2 Détecteur Z(t) scalaire via siegelz
 
 `compute_zeros_v2.py` remplace Re(ζ) par `siegelz(t)` de mpmath :
-$$
-Z(t) = \text{siegelz}(t) \quad \text{(mpmath — précision 50 dps)}
-$$
+
+$Z(t) = \text{siegelz}(t) \quad \text{(mpmath, précision 50 dps)}$
 
 **Amélioration v2** : plus de faux positifs.  
 **Problème v2** : appel scalaire — pas de vectorisation → lent.
@@ -1077,9 +1074,8 @@ t_{\text{appel}}(T=100000) \approx 159 \text{ms} \times \frac{126}{37} \approx 5
 $$
 
 Avec $N(100000) \approx 138 067$ zéros et 4 workers :
-$$
-T_{\text{total}} \approx \frac{138 067 \times 540 \text{ms}}{4} \approx 5.2 \text{h}.
-$$
+
+$T_{\text{total}} \approx \frac{138 067 \times 540 \text{ms}}{4} \approx 5.2 \text{h}.$
 
 > Ce goulot est **incompressible** sans changer de bibliothèque (Arb `acb_dirichlet_hardy_z`,
 > §12 de Bibliotheques.md) ou de formule (Odlyzko–Schönhage). Aucune optimisation algorithmique
