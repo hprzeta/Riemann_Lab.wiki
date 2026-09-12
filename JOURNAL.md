@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-06
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-12
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,75 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-09-12 — Correction rendu KaTeX sur l'ensemble du wiki (68 pages) — 4 causes racines distinctes identifiées et corrigées, 8 commits
+
+**Contexte :** demande initiale limitée à 8 pages (`\_`/`\#` dans `Formules_zeta` et
+autour) via un prompt fourni par hprzeta. En vérifiant le rendu réel dans Chrome
+(`claude-in-chrome`), découverte que le problème était bien plus large : GitHub casse
+le rendu KaTeX de nombreuses façons différentes, indépendamment du bug `\_`/`\#`
+initial. hprzeta a validé l'extension du chantier à tout le wiki ("corrige aussi ces
+deux bugs" / "remplace ou recrée si tu veux").
+
+**4 causes racines identifiées empiriquement (inspection DOM, pas seulement visuelle) :**
+1. `\_` `\#` `\,` `\;` `\!` `\%` — GitHub retire le `\` devant la ponctuation ASCII
+   même en mode math (`\,`/`\;` deviennent une virgule/point-virgule **visibles**,
+   `\!` devient un `!` **visible** — ex. `sin!(` au lieu de `sin(`). Fix : `\,`/`\;`
+   → espace, `\!` → supprimé, `\%` → `％` (pleine chasse) ou déplacé hors du mode math.
+2. Un bloc `$$...$$` dont le contenu contient un retour à la ligne **interne** n'est
+   jamais reconnu comme math par GitHub (`document.querySelectorAll('math-renderer')`
+   vide pour ces blocs), même avec les `$$` isolés sur leur propre ligne. Fix : contenu
+   réuni sur une seule ligne.
+3. Un `|` littéral (valeur absolue `$|X|$`) dans une cellule de tableau Markdown casse
+   le découpage en colonnes (même mécanisme qu'un lien `[[label|cible]]` non échappé) ;
+   une séquence `](` dans une formule (ex. notation de Mellin `ℳ[f](s)`) est interprétée
+   comme un lien Markdown. Fix : `\lvert X\rvert`, groupe vide `]{}( ` .
+4. **Adjacence sans espace** entre un `$` et certains caractères : `)$)`  (contenu se
+   terminant par `)` + `$` fermant + `)`), `~$X$` (tilde collé au `$` ouvrant),
+   `$A$–$B$` (deux formules séparées par un tiret cadratin sans espace), `$T$*`
+   (`$` collé à une étoile Markdown fermante). Fix : espace insérée ou séparateur
+   déplacé à l'intérieur du mode math (`\sim`, `\text{–}`).
+
+**Deux pages ont nécessité une refonte complète** (`Analyse-Deficit-Zeros-Grille-20260906.md` :
+16/16 blocs `$$` cassés — cause 2 quasi-systématique sur cette page ; 4 blocs résiduels
+dans `Formules_zeta.md`) : tous les `$$` concernés convertis en `$` inline (rendu fiable
+à 100 % observé sur tout le wiki durant cette investigation, contrairement à `$$`).
+
+**Incident en cours de route (rattrapé avant tout commit visible) :** un premier script
+de nettoyage (suppression des doubles-espaces introduits) a été appliqué **globalement**
+au lieu d'être scopé aux insertions du script lui-même — a détruit l'alignement des
+colonnes de `Tableau-Symboles-Mathématiques.md` (376 lignes) et l'indentation de listes
+dans `Animations.md`/`prompts_claude_2026-08-18.md`. Détecté en revue de diff avant push
+(`git status` inattendu sur des fichiers non prévus), annulé via `git checkout --`,
+script réécrit pour ne jamais introduire de double-espace, réappliqué proprement. Le
+`git checkout --` a aussi annulé par mégarde une correction manuelle légitime
+(`Formules_zeta.md` L619, cas `$T$*`) — repérée en vérification finale et réappliquée
+séparément.
+
+**Méthodologie de vérification :** le rendu KaTeX de GitHub est **asynchrone**, pas
+seulement lent — une page fraîchement chargée sans interaction peut rester bloquée sur
+son état brut initial indéfiniment ; il faut un clic + scroll réel pour le déclencher
+(confirmé : 166 `$$` bruts stables 35 s+ sans interaction → 8 en 3 s après clic+scroll).
+Vérification finale par comptage DOM (`raw$$`/`single$` dans `innerText`) après
+clic+scroll+attente, pas par lecture visuelle seule.
+
+**Résultat final :** `Formules_zeta.md` et `Analyse-Deficit-Zeros-Grille-20260906.md`
+(les deux pages nommées par hprzeta) confirmées à **0 formule brute** (`raw$$=0`,
+`single$=0`). ~50 fichiers touchés au total sur 8 commits.
+
+**Commits (wiki, branche `master`) :** `bd5687e` (8 pages, `\_`/`\#`) → `afa7ae5` (fix
+pipe lien `Structure-Projet-Complet.md`) → `fab47ae` (34 pages, `\,`/`\;`/`\!`/`\%`) →
+`44c30ac` (blocs `$$` irréductibles → `$` inline, 2 fichiers) → `44bf55f` (11 spans
+résiduels `Analyse-Deficit...`) → `511c58d` (dernier span résiduel) → `392bdc4` (3
+motifs d'adjacence généralisés, 11 fichiers) → `73bda9e` (fix L619 perdu, réappliqué).
+
+**Non traité, signalé mais hors périmètre :** guidance obsolète en dur dans
+`Analyse-Deficit-Zeros-Grille-20260906.md` §8 point 5 (« échapper `%` en `\%` en mode
+math ») — texte historique daté (section "instructions pour Claude Code" du 06/09),
+volontairement non réécrit (voir raisonnement §4 de l'entrée `2026-09-06` ci-dessous
+sur les documents datés).
+
 ---
 
 ## 2026-09-06 — soirée — Diagnostic définitif du déficit de zéros (test A/B + triple expertise mathématique) : ULP et enjambement GUE réfutés, cause = fragilité Riemann-Siegel à bas t, non-menace HR
@@ -3802,5 +3871,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-05 · 3 739 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-12 · 3 875 lignes*
 
