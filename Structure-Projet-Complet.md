@@ -126,8 +126,8 @@ Et sur `/mnt/data/` (données volumineuses, hors git) :
 | `src/calculs/` | Algorithmes sur ζ(s), recherche des zéros | [[Etape-1-Calcul-des-zéros-non-triviaux]] |
 | `src/calculs/optimisation/` | Pipeline v4.1 — Arb + Illinois C | [[Phase-C-compute_zeros_v4]] |
 | `src/calculs/optimisation/c_modules/` | Illinois C/libmpfr PREC=170 | [[Bibliotheques]] |
-| `src/visualisation/` | Graphiques statiques et interactifs | [[Visualisations avancées|Animations]] |
-| `src/ia/` | Interface Ollama, génération conjectures | [[Intelligence artificielle|Guide-Ollama-Pratique]] |
+| `src/visualisation/` | Graphiques statiques et interactifs | [[Visualisations avancées\|Animations]] |
+| `src/ia/` | Interface Ollama, génération conjectures | [[Intelligence artificielle\|Guide-Ollama-Pratique]] |
 | `src/monitoring/` | Logs, CPU/RAM/GPU, benchmarking | [[STACK]] |
 | `src/utils/` | Configuration, I/O fichiers, décorateurs | — |
 | `src/tests/cours/` | Scripts pédagogiques niveaux 0–5 | [[Parcours-complet]] |
