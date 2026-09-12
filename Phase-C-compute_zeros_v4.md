@@ -129,7 +129,7 @@ lib.illinois_mpfr.argtypes = [ctypes.c_double, ctypes.c_double, ctypes.c_double]
 
 ## 5. Benchmark mesuré — gains Illinois C
 
-**Conditions :** 100 zéros, $t \in [500, 638]$, $N = 8$–$10$ termes RS, tolérance $10^{-12}$.
+**Conditions :** 100 zéros, $t \in [500, 638]$, $N = 8\text{–}10$ termes RS, tolérance $10^{-12}$.
 
 | Méthode | Temps moyen | Temps total (100 zéros) |
 |---|:-:|:-:|
@@ -139,7 +139,7 @@ lib.illinois_mpfr.argtypes = [ctypes.c_double, ctypes.c_double, ctypes.c_double]
 
 **Note :** le gain ×39 dépasse l'objectif initial ×5–10. La raison est que `mpmath.findroot(mpmath.siegelz, ...)` évalue la série de Dirichlet complète ($N$ termes à 35 dps chacun), plus coûteuse que la sommation RS à 170 bits dans Illinois C.
 
-L'écart $\vert\gamma_C - \gamma_{\text{mpmath}}\vert \approx 7 \times 10^{-3}$ reflète le biais RS (zéros de $Z_{\text{RS}}$ vs vrais zéros de Riemann) — attendu pour $N=8$–$10$.
+L'écart $\vert\gamma_C - \gamma_{\text{mpmath}}\vert \approx 7 \times 10^{-3}$ reflète le biais RS (zéros de $Z_{\text{RS}}$ vs vrais zéros de Riemann) — attendu pour $N=8\text{–}10$.
 
 ### Test de validation — 10 premiers zéros LMFDB
 
@@ -181,7 +181,7 @@ Remplacer le balayage scalaire `mpmath.siegelz` par une détection vectorisée a
 
 ### Précision exacte — méthode de Borwein
 
-Pour $\vert Z_{\text{RS}}(\gamma_n)\vert < 10^{-10}$ dès les premiers zéros, il faudrait implémenter la **méthode de Borwein** (calcul exact de $\zeta(1/2+it)$ via transformée de Fourier discrète, complexité $O(t^{1/3})$). C'est la cible d'une Phase D.
+Pour $\vert Z_{\text{RS}}(\gamma_n)\vert < 10^{-10}$ dès les premiers zéros, il faudrait implémenter la **méthode de Borwein** (calcul exact de $\zeta(1/2+it)$ via transformée de Fourier discrète, complexité $O(t^{1/3})$ ). C'est la cible d'une Phase D.
 
 ### Conjecture de Montgomery — analyse des espacements
 

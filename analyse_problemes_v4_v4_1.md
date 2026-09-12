@@ -21,7 +21,7 @@ la fonction $Z$ du code C et celle de Python, corruption de l'état GMP par part
 
 `compute_zeros_v4_1.py` (commit `893f3b4`) corrige ces trois problèmes, portant la
 vitesse de ~18 z/s à ~41 z/s sur T=300 (×2.2) et atteignant une précision de position
-$< 10^{-12}$ (vs $10^{-4}$–$10^{-2}$ pour v4).
+$< 10^{-12}$ (vs $10^{-4}\text{–}10^{-2}$ pour v4).
 
 ---
 
@@ -55,7 +55,7 @@ double illinois_refine(double a, double b,
 ```
 
 Les itérations intermédiaires restent $Z_{\text{mpfr}}$ C — correct pour $t \geq 300$
-($N \geq 7$ termes, précision ~$10^{-4}$) et inutile à affiner davantage car la convergence
+($N \geq 7$ termes, précision $\sim 10^{-4}$) et inutile à affiner davantage car la convergence
 Illinois est quadratique dès que les bornes sont cohérentes.
 
 Seuil de bascule : `T_SEUIL_ILLINOIS_C = 300.0` — $t < 300$ passe par `mpmath.findroot`.
@@ -64,7 +64,7 @@ Seuil de bascule : `T_SEUIL_ILLINOIS_C = 300.0` — $t < 300$ passe par `mpmath.
 
 | Méthode affinage | Précision position $\gamma$ | Biais observé |
 |---|---|---|
-| v4 `illinois_mpfr(a, b, tol)` | $10^{-4}$–$10^{-2}$ | jusqu'à 0.3 pour $t < 300$ |
+| v4 `illinois_mpfr(a, b, tol)` | $10^{-4}\text{–}10^{-2}$ | jusqu'à 0.3 pour $t < 300$ |
 | v4.1 `illinois_refine(a, b, fa, fb, ...)` | $< 10^{-12}$ ✅ | 0 — bornes ancrées Python |
 
 ---
@@ -163,7 +163,7 @@ Z_out = 2.0 * np.dot(np.cos(phases) * mask, inv_sqn)        # BLAS — 0 boucle 
 | Métrique | v4 | v4.1 |
 |---|---|---|
 | Vitesse | ~18 z/s | **41 z/s** |
-| Précision $\gamma$ (LMFDB 20 premiers) | $10^{-4}$–$10^{-2}$ | **19/20 < $10^{-10}$** ✅ |
+| Précision $\gamma$ (LMFDB 20 premiers) | $10^{-4}\text{–}10^{-2}$ | **19/20 < $10^{-10}$** ✅ |
 | Biais $t < 300$ | présent | **absent** ✅ |
 | Gain parallèle (W=4) | ×1.84 | **×3.9** |
 | Turing-Backlund | COMPLET | COMPLET |

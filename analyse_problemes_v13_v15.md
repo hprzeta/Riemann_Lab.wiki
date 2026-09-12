@@ -200,7 +200,7 @@ pour $t < 200$ :
 | 65.11 | $\sim 2 \times 10^{-3}$ | $2 \times 10^{-3}$ | $\sim 1.75 \times 10^{-6}$ | ❌ |
 
 **Résultat mesuré :** LMFDB 14/20 avec 1 Newton fixe (vs 20/20 avec SEUIL_1NEWTON).
-Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65$–$77$ (zéros #9–#20).
+Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65\text{–}77$ (zéros #9–#20).
 
 **Règle impérative :** toujours utiliser `n_newton = (t < SEUIL_1NEWTON) ? 2 : 1;`
 

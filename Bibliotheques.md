@@ -964,8 +964,8 @@ synthèse mathématique).
 | Riemann–von Mangoldt (densité $\rho(t)=\frac{1}{2\pi}\ln\frac{t}{2\pi}$) | **théorème** | Espacement moyen $\bar\delta(t)$, calibration STEP adaptatif ([[Formules_zeta]] §23, §32) |
 | Montgomery, 1973 (corrélation de paires, statistique GUE) | **conjecture** | Loi des petits écarts $p(s)\sim\frac{\pi^2}{3}s^2$, taux d'enjambement $M_1(h)$ |
 | Gaudin (noyau sinusoïdal, ensemble $\beta=2$) | modèle | Fondement théorique de la statistique GUE ci-dessus |
-| Gonek–Hughes (moments de $Z'(\rho)$) | résultat établi | $\lvert Z'(\gamma)\rvert_{\text{typ}}\sim\frac{1}{2\pi}\ln\frac{t}{2\pi}$ — seuil de détection sur grille |
-| Farmer–Gonek–Hughes (maxima de $\lvert Z(t)\rvert\sim t^{1/4}$) | **conjecture** | Distingue maxima locaux ($t^{1/4}$) de la valeur typique ($\sqrt{\ln t}$) — nuance nécessaire au diagnostic bas-$t$ |
+| Gonek–Hughes (moments de $Z'(\rho)$ ) | résultat établi | $\lvert Z'(\gamma)\rvert_{\text{typ}}\sim\frac{1}{2\pi}\ln\frac{t}{2\pi}$ — seuil de détection sur grille |
+| Farmer–Gonek–Hughes (maxima de $\lvert Z(t)\rvert\sim t^{1/4}$) | **conjecture** | Distingue maxima locaux ($t^{1/4}$) de la valeur typique ($\sqrt{\ln t}$) — nuance nécessaire au diagnostic bas $t$ |
 | Turing (1953) / Backlund (1914) — $N(T)=\theta(T)/\pi+1+S(T)$ | méthode exacte | Comptage exact validant/réfutant la complétude d'un run (`valider_turing()`, §19 ci-dessus) |
 
 ---

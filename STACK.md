@@ -287,7 +287,7 @@ npx flowise start   # http://localhost:3000
 - [x] v10 W=8 forcé : 23.7 min · ×5040 vs v1 ✅
 - [x] v12 : Illinois hybride 2-phases (illinois_arb.c) — **8.8 min T=100k · 0 manquant · Turing COMPLET ✅**
 - [x] **v13 + rescan ciblé par déficit** — Section 3b `rescan_segments_deficit()`, STEP/2 parallèle — validé T=1000 ✅ — commit `77efd10`
-- [x] **Run T=5 000 000 terminé** (04/07/2026, PC1 turbo, ~38h) — **10 016 377 / 10 016 473 zéros · 96 manquants** · cause : fragilité RS à bas $t$ ($N$ petit / reste $R(t)$), **PAS** des paires enjambées (M₁≈0,08, réfuté par test A/B le 06/09/2026 — voir [[JOURNAL]] et [[Formules_zeta]] §33)
+- [x] **Run T=5 000 000 terminé** (04/07/2026, PC1 turbo, ~38h) — **10 016 377 / 10 016 473 zéros · 96 manquants** · cause : fragilité RS à bas $t$ ($N$ petit / reste $R(t)$ ), **PAS** des paires enjambées (M₁≈0,08, réfuté par test A/B le 06/09/2026 — voir [[JOURNAL]] et [[Formules_zeta]] §33)
 - [x] **v14 — Cache RS statique log_n/isqrt_n** — gain ×1.10 · T=100k 7.7 min · commit `d4b3611` ✅
 - [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20k** — gain ×1.93 vs v13 · T=100k 4.4 min · **Condition Obj2 atteinte ✅** · commit `adf5d2a`
 - [x] **v16 — Z_arb à précision fixe (acb_dirichlet_hardy_z, 64 bits)** — gain ×2.75 vs v15 · T=100k **1.6 min** · LMFDB 20/20 · Turing COMPLET · commit `00abe5c` (08/08/2026)

@@ -156,8 +156,8 @@ Le vrai zéro $\gamma$ de $Z(t)$ est décalé du zéro $\gamma_c$ de $Z_{\text{m
 
 $$|\gamma_c - \gamma| \approx \frac{|R(\gamma) - R_{C_0+C_1}(\gamma)|}{|Z'(\gamma)|}$$
 
-À $\gamma \in [300, 10 000]$ : $|R - R_{C_0+C_1}| \approx 10^{-4}$–$10^{-2}$,
-$|Z'(\gamma)| \approx 0.5$–$2$ → **biais de position $10^{-4}$ à $1.7\times10^{-2}$**.
+À $\gamma \in [300, 10 000]$ : $|R - R_{C_0+C_1}| \approx 10^{-4}\text{–}10^{-2}$,
+$|Z'(\gamma)| \approx 0.5\text{–}2$ → **biais de position $10^{-4}$ à $1.7\times10^{-2}$**.
 
 Ce biais est **structurel** (limitation de la série asymptotique), non un bug de code.
 
@@ -194,7 +194,7 @@ Vitesse v4.1 mesurée : **1.07 z/s** à T=1000, **1.88 z/s** à T=300 (100 % mpm
 Loin de la cible 5 z/s du prompt de validation.
 
 `_newton_polish` effectue 3–5 appels `mpmath.siegelz(dps=25)` par zéro
-(incluant `siegelz(x, derivative=1)`). À $t \approx 500$–$1000$, chaque appel
+(incluant `siegelz(x, derivative=1)`). À $t \approx 500\text{–}1000$, chaque appel
 prend ~10–20 ms → ~75 ms/zéro en moyenne.
 
 ### Pourquoi Newton ne bat pas Illinois
@@ -264,7 +264,7 @@ largement suffisante pour la tolérance Illinois $10^{-12}$.
 | 1 | Z_batch N_max fixe → erreur RS jusqu'à 3.5 | `Z_vect_correct` masque booléen par ligne | Erreur $< 10^{-10}$ · vitesse ×9 000 |
 | 2 | Détection séquentielle `mpmath.siegelz` | Vectorisation numpy BLAS | ×4 771–×9 873 selon $t$ |
 | 3 | `.so` avant fork → sérialisation GMP | Chargement `.so` après `fork()` | Parallèle ×1.84 → ×3.9 |
-| 4 | Biais Illinois_C pur ($10^{-4}$–$10^{-2}$) | Newton analytique dps=25, 3 pas | Précision $< 10^{-14}$ ✅ |
+| 4 | Biais Illinois_C pur ($10^{-4}\text{–}10^{-2}$) | Newton analytique dps=25, 3 pas | Précision $< 10^{-14}$ ✅ |
 | 5 | Goulot `_newton_polish` (siegelz) | — (goulot structurel identifié 2 juin) | 1.07 z/s · pas d'optimisation algo possible |
 | 6 | Goulot affinage `mpmath.siegelz` 21 ms/appel | `arb_fpwrap_cdouble_hardy_z` (Arb) | ×27 · 0.77 ms/appel · T=10 000 : 2.60 min ✅ |
 
@@ -351,7 +351,7 @@ Nombre de points de scan : $\approx 460 000$ (vs $5 000 000$ avec STEP=0.010 —
 | 3 | $[56 700, 100 000]$ | 3 000 | **6.2 z/s** |
 | **Total** | — | **~21 000** | **~39 z/s** |
 
-La dégradation Worker 3 vs Worker 0 reflète le coût croissant d'Illinois ($O(\sqrt{t})$) —
+La dégradation Worker 3 vs Worker 0 reflète le coût croissant d'Illinois ($O(\sqrt{t})$ ) —
 non le nombre de points de scan (voir Problème 5 / résolu partiellement par Arb).
 
 ---

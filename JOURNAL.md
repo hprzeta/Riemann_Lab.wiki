@@ -72,7 +72,7 @@ corrigé). Script de test A/B, CSV et calibration : `calculs/ab_test_scanarb_202
 **Chantier "déficit de zéros bas-t" : clos côté diagnostic.** Reste ouvert si repris
 un jour : test discriminant canal $N$ vs canal $R(t)$ (instrumentation légère,
 5 min), et solution long terme v17 (schéma hybride grille grossière + raffinement
-local + RS haute précision pour $t\le T_0\sim10^5$–$10^6$, cohérent avec l'horizon
+local + RS haute précision pour $t\le T_0\sim10^5\text{–}10^6$, cohérent avec l'horizon
 Odlyzko-Schönhage).
 
 ---
@@ -2102,7 +2102,7 @@ qu'Illinois). Décision de livrable en attente (vérifier HR vs cataloguer les p
   → aucune optimisation algorithmique du raffinage tant qu'on passe par `siegelz`.
 
 ### Distinction comptage / position (clé pour trancher)
-- **Vérifier HR jusqu'à T** = comptage Turing ($n_{\text{calc}} = N(T)$). Indépendant de la
+- **Vérifier HR jusqu'à T** = comptage Turing ($n_{\text{calc}} = N(T)$ ). Indépendant de la
   précision des positions → **Illinois_C pur (41 z/s, ~5 min pour T=10000) suffit.**
 - **Catalogue de positions < 1e-10** = exige le polish lent (~7 h pour T=10000)… mais ce
   catalogue **existe déjà** (run v2/v3 : CSV 10 142 zéros, 50 dps).
@@ -3010,7 +3010,7 @@ Mise à jour index.html (commit `f25da46`, Riemann_Lab_IA, poussé) : ETA corrig
 ### v13 + rescan ciblé — validé T=1000
 
 `rescan_segments_deficit()` implémentée dans `calculer_zeros_v13()` : identifie les workers
-en déficit ($n_\text{trouvés} < N(t_{hi}) - N(t_{lo})$), relance avec STEP/2.
+en déficit ($n_\text{trouvés} < N(t_{hi}) - N(t_{lo})$ ), relance avec STEP/2.
 Validé T=1000 : 649 zéros · Turing COMPLET ✅ · LMFDB 20/20 ✅.
 Non commité — en attente fin run T=5M (contrainte : rien sur Riemann_Lab_C pendant le run).
 

@@ -193,11 +193,11 @@ $$
 
 | Niveau de correction | Précision typique |
 |---|---|
-| RS sans correction | ~$10^{-1}$ |
-| RS + $C_0$ | ~$10^{-2}$ |
-| RS + $C_0 + C_1$ | ~$10^{-3}$ |
-| RS + 3–5 termes | ~$10^{-8}$ |
-| `mpmath.siegelz` | ~$10^{-12}$ |
+| RS sans correction | $\sim 10^{-1}$ |
+| RS + $C_0$ | $\sim 10^{-2}$ |
+| RS + $C_0 + C_1$ | $\sim 10^{-3}$ |
+| RS + 3–5 termes | $\sim 10^{-8}$ |
+| `mpmath.siegelz` | $\sim 10^{-12}$ |
 
 **Conséquence pratique (v4.1)** : l'écart $|Z_{\text{vect}}(t) - \text{siegelz}(t)|$ passe de
 $1.4\times10^{-2}$ ($t\approx 14$) à $1.2\times10^{-4}$ ($t\approx 9900$). Pour la
@@ -224,8 +224,8 @@ pente** du croisement. Deux régimes :
 
 | Régime du croisement | Pente $\lvert Z'(\gamma)\rvert$ | Erreur de position |
 |---|---|---|
-| Croisement **raide** | grande | erreur faible (~$10^{-4}$) |
-| Croisement **plat** (zéro proche d'un extremum, ou paire de zéros proches) | petite | erreur amplifiée (jusqu'à ~$10^{-2}$) |
+| Croisement **raide** | grande | erreur faible ( $\sim 10^{-4}$) |
+| Croisement **plat** (zéro proche d'un extremum, ou paire de zéros proches) | petite | erreur amplifiée (jusqu'à $\sim 10^{-2}$) |
 
 C'est pourquoi le même reste $|R(\gamma)| \sim 10^{-3}$ produit une dispersion d'erreurs de
 position de $10^{-4}$ à $10^{-2}$ selon le zéro : la variabilité vient de $|Z'(\gamma)|$, pas de $R$.
@@ -407,7 +407,7 @@ $$
 
 > **⚠️ Le test sur T=1000 ne révèle PAS ce problème** : à T=1000, $\gamma < 396$ (~3 chiffres
 > avant la virgule), donc même `dps=15` paraît suffisant. Le risque n'apparaît qu'au **sommet**.
-> → **Valider tout abaissement de `dps` sur un échantillon $t\approx 9900$–$10 000$, jamais sur T=1000.**
+> → **Valider tout abaissement de `dps` sur un échantillon $t\approx 9900\text{–}10 000$, jamais sur T=1000.**
 
 #### 6.5.4 Heuristique de coût *a priori* (⚠️ réfutée par la mesure — voir §6.5.5)
 
@@ -434,12 +434,12 @@ soit T=10000 en ~50 min. **Prédiction non confirmée** : la mesure donne ~0.4 z
 
 | Approche | z/s ×4 | Précision (vs LMFDB) | Commentaire |
 |---|---|---|---|
-| Illinois_C pur (commit `d9bb267`) | **41** | ~$10^{-4}$ ❌ | racines de $Z_{\text{mpfr}}$, pas LMFDB (§5.6) |
+| Illinois_C pur (commit `d9bb267`) | **41** | $\sim 10^{-4}$ ❌ | racines de $Z_{\text{mpfr}}$, pas LMFDB (§5.6) |
 | Illinois + polish `findroot` dps=30 | 0.5 | $0.00$ ✅ | 27 itér × ~296 ms |
 | Newton + dps=25, 5 pas | 0.4 | $0.00$ ✅ | $Z'$ cher → aucun gain |
 
 **Cause racine confirmée** : à $t\approx 9000$, un appel `siegelz` coûte ~296 ms (somme RS à
-$N=\lfloor\sqrt{t/2\pi}\rfloor \approx 37$ termes, chaque opération multi-précision en $O(\text{dps}^2)$).
+$N=\lfloor\sqrt{t/2\pi}\rfloor \approx 37$ termes, chaque opération multi-précision en $O(\text{dps}^2)$ ).
 Newton consomme ~2 appels/pas (dont $Z'$, plus cher, §6.5.2). **Le goulot est la vitesse
 intrinsèque de `mpmath.siegelz` à grand $t$, pas le nombre d'itérations.** Réduire les itérations
 ne sert donc à rien : il n'y a **pas d'optimisation algorithmique possible à ce niveau** tant que
@@ -654,7 +654,7 @@ Près d'un zéro où $|Z|$ est minuscule, l'erreur d'amplitude de la troncature 
 `Z_batch` float64** (jusqu'à 359 désaccords de signe, voir §5.4), corrigé par `Z_vect_correct`.
 
 Garde-fous en place :
-- détection via `Z_vect_correct` (masque $n \leq N(t_k)$) → 0 désaccord sur les 4 plages testées (§5.4) ;
+- détection via `Z_vect_correct` (masque $n \leq N(t_k)$ ) → 0 désaccord sur les 4 plages testées (§5.4) ;
 - pas de balayage STEP sécurisé (§7) → évite de sauter une paire de zéros proches ;
 - **Turing COMPLET** sur le run = preuve *a posteriori* que le comptage est bon (aucun manquant).
 
@@ -898,7 +898,7 @@ Le mur de latence ne pèse que dans **un** des deux objectifs (rappel §11.1) :
 
 | Objectif | Méthode | Temps T=10000 |
 |---|---|---|
-| Vérifier HR jusqu'à $T$ (comptage $n_{\text{calc}} = N(T)$) | Illinois_C pur, sans polish `siegelz` | ≈ 41 z/s ⇒ ~4 min |
+| Vérifier HR jusqu'à $T$ (comptage $n_{\text{calc}} = N(T)$ ) | Illinois_C pur, sans polish `siegelz` | ≈ 41 z/s ⇒ ~4 min |
 | Catalogue de positions $< 10^{-10}$ | polish `siegelz`, ou **réutiliser le CSV v2 existant** | ~7 h, ou 0 min |
 
 > Pour la simple **vérification de HR**, le niveau 2 lent disparaît : le coût d'un appel `siegelz` (§17.1) ne pèse que dans le régime « catalogue de positions ». Ce catalogue existe déjà (CSV v2, 10 142 zéros, 50 dps).
@@ -1015,7 +1015,7 @@ $f_a, f_b$ proviennent de Python. `Z_double` est supprimé du `.so`.
 
 | Test | Valeur | Statut |
 |---|---|---|
-| `test_illinois.py` (10 premiers LMFDB) | **10/10** illinois_C pur · erreurs ~$10^{-13}$ · 0 fallback | ✅ |
+| `test_illinois.py` (10 premiers LMFDB) | **10/10** illinois_C pur · erreurs $\sim 10^{-13}$ · 0 fallback | ✅ |
 | Benchmark $t \in [500, 638]$ | **×30.78** vs `mpmath.findroot` (objectif ×5–10 dépassé) | ✅ |
 | Run T=1000 — zéros / vitesse / Turing / LMFDB | 649/649 · **16.15 z/s** · COMPLET · 19/20 | ✅ |
 | Run T=10 000 — zéros / vitesse / Turing / LMFDB | 10 141 · **18.65 z/s** · COMPLET · 19/20 | ✅ |
@@ -1727,7 +1727,7 @@ M_1(h) \approx \frac{\pi^2}{9}\int_{T_{\min}}^{T_{\max}} \rho(t) \left(\frac{h L
 $$
 
 Appliqué à $h=0{,}001571$ sur $[14,\ 1{,}39\times10^6]$ ($N\approx2{,}5\times10^6$
-zéros) : $M_1 \approx 0{,}06$–$0{,}08$ zéro attendu — **négligeable de deux ordres
+zéros) : $M_1 \approx 0{,}06\text{–}0{,}08$ zéro attendu — **négligeable de deux ordres
 de grandeur** face aux 18-51 manquants observés dans cette même fenêtre. De plus
 $\alpha(t) = h L(t)/2\pi$ croît avec $t$, donc $M_1$ prédirait un déficit
 **croissant à haut $t$** — l'inverse de l'observation (>90 % à bas $t$).
@@ -1751,7 +1751,7 @@ termes $N=\lfloor\sqrt{t/2\pi}\rfloor$ de la somme RS est petit ($t=14
 $R(t)=O(t^{-1/4})$ non négligé — a un impact **relatif** énorme sur la somme
 tronquée (100–200 % à $t=14$ contre 0,25 % à $t=10^6$) : profil exactement
 conforme au déficit observé, concentré à bas $t$. Deux canaux non exclusifs
-(erreur sur $N$ vs reste $R(t)$), tous deux réduits par la même cause profonde.
+(erreur sur $N$ vs reste $R(t)$ ), tous deux réduits par la même cause profonde.
 
 **Non-menace pour l'HR :** ce sont des zéros **non détectés** par une formule
 tronquée, pas des contre-exemples — ils sont bien sur la droite critique.

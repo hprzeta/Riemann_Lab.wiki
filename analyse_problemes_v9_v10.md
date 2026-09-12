@@ -162,7 +162,7 @@ Pour dépasser le plafond MPFR, il faut changer de backend de calcul Z(t) :
 - Le gain W=8 (×1.12) devrait-il être proportionnel à `t_appel` ? Tester W=8 vs W=4 avec un backend plus rapide (Arb) pour vérifier.
 - L'overhead HT à W=8 est-il constant ou croît-il avec le nombre de zéros concurrents ?
 - Cache fa/fb : gain réel à mesurer — priorité v11 ou intégré directement en v12 ?
-- Odlyzko-Schönhage : pour T=1 000 000, algorithme sous-linéaire incontournable (complexité $O(T^{1/2+ε})$).
+- Odlyzko-Schönhage : pour T=1 000 000, algorithme sous-linéaire incontournable (complexité $O(T^{1/2+ε})$ ).
 
 ---
 

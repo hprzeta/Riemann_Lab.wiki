@@ -76,7 +76,7 @@ Le point crucial : **$N$ dépend de $t$**. Pour petit $t$, la somme a très peu 
 
 | $t$ | $N = \lfloor\sqrt{t/2\pi}\rfloor$ | Précision RS interne |
 |---|---|---|
-| $14$ | $1$ (un seul terme !) | imprécise (~$10^{-2}$) |
+| $14$ | $1$ (un seul terme !) | imprécise ( $\sim 10^{-2}$) |
 | $300$ | $6$ | limite |
 | $1000$ | $12$ | correcte |
 | $10000$ | $39$ | très précise |

@@ -425,7 +425,7 @@ Levier : **cache statique** des termes Riemann-Siegel pré-calculés, initialis�
 
 Gain vs v13 : **×1.10**
 
-**Piège documenté :** 1 Newton **FIXE** → LMFDB **14/20** (erreur ~1e-6 à $t \approx 65$-$77$) — cause : biais $Z_\text{rs} \approx 0.305 \cdot t^{-5/4}$.
+**Piège documenté :** 1 Newton **FIXE** → LMFDB **14/20** (erreur ~1e-6 à $t \approx 65\text{-}77$) — cause : biais $Z_\text{rs} \approx 0.305 \cdot t^{-5/4}$.
 
 **Commit :** `d4b3611`
 
