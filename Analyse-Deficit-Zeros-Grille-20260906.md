@@ -15,7 +15,7 @@
 
 1. **ULP div/mult (v13 vs v16) : RÉFUTÉ** — écart mesuré = 0, et théorie : bruit $\sim10^{-16}$ contre seuil de détection $\sim10^{-3}$ (ratio $10^{13}$).
 2. **Enjambement de paires (GUE) : NÉGLIGEABLE** — $M_1\approx0{,}08$ zéro attendu (corrige l'explication historique du JOURNAL depuis v13).
-3. **Cause réelle : fragilité de la formule de Riemann-Siegel à bas $t$** (erreur sur $N$ et/ou reste $R(t)$), révélée par la résolution de grille.
+3. **Cause réelle : fragilité de la formule de Riemann-Siegel à bas $t$** (erreur sur $N$ et/ou reste $R(t)$ ), révélée par la résolution de grille.
 4. **Non-menace HR** : ce sont des zéros **non détectés** (limite numérique), pas des contre-exemples ; ils sont bien sur la droite critique. Objectif 1 reste validé.
 
 ---
@@ -67,13 +67,13 @@ $\sigma_{\Delta Z} = \sqrt{\sum_{n=1}^{N}\big(\varepsilon n^{-1/2}\big)^2} = \va
 
 **Seuil pour rater un zéro.** Près d'un zéro simple $\rho$, $Z(t)\approx Z'(\rho)(t-\rho)$. Au point de grille le plus défavorable :
 
-$|Z|_{\text{grille,min}} \approx |Z'(\rho)|\cdot\frac{\text{STEP}}{2}, \qquad |Z'(\rho)|_{\text{typ}} \sim \frac{1}{2\pi}\ln\frac{t}{2\pi} \approx 0{,}4\ln\frac{t}{2\pi}$
+$\lvert Z\rvert_{\text{grille,min}} \approx \lvert Z'(\rho)\rvert\cdot\frac{\text{STEP}}{2}, \qquad \lvert Z'(\rho)\rvert_{\text{typ}} \sim \frac{1}{2\pi}\ln\frac{t}{2\pi} \approx 0{,}4\ln\frac{t}{2\pi}$
 
-(théorie de Gonek-Hughes). Numériquement, $|Z|_{\text{grille,min}}\sim 10^{-3}$.
+(théorie de Gonek-Hughes). Numériquement, $\lvert Z\rvert_{\text{grille,min}}\sim 10^{-3}$.
 
 **Verdict quantitatif :**
 
-$\frac{|Z|_{\text{grille,min}}}{\sigma_{\Delta Z}} \approx \frac{10^{-3}}{10^{-16}} = 10^{13}.$
+$\frac{\lvert Z\rvert_{\text{grille,min}}}{\sigma_{\Delta Z}} \approx \frac{10^{-3}}{10^{-16}} = 10^{13}.$
 
 Le bruit ULP est **$10^{13}$ fois trop petit** pour faire basculer un signe. Prédiction : **0 zéro raté** par ce mécanisme. Observé : 96. → **Hypothèse réfutée** (par 10 ordres de grandeur), en accord avec le test A/B (écart = 0).
 
@@ -107,7 +107,7 @@ donc M1 croîtrait à **haut** $t$ — l'inverse de l'observation (>90 % à bas 
 
 ---
 
-## 4. La cause réelle : fragilité de RS à bas $t$
+## 4. La cause réelle : fragilité de RS à bas *t*
 
 Puisque le mode « tangence » (M2) **n'existe pas pour la $Z$ exacte** (théorème des valeurs intermédiaires : un zéro simple produit toujours un changement de signe), les ratés viennent de l'**erreur d'approximation** de la fonction échantillonnée $Z_{\text{RS}}$. Un zéro échappe quand :
 
@@ -143,7 +143,7 @@ Profil **exactement** celui du déficit observé (massif à bas $t$, nul à haut
 | $\lvert Z(t)\rvert$ typique croît en $t^{1/4}$ | ⚠️ partiel | seuls les **maxima locaux** croissent en $t^{1/4}$ (conj. Farmer-Gonek-Hughes) ; la valeur **typique** est $O(\sqrt{\ln t})$ → l'argument « $\lvert Z\rvert$ petit à bas $t$ » est affaibli : c'est $N$ petit qui compte |
 | M2 « tangence » sur $Z$ exacte | ❌ inexact | n'existe pas pour $Z$ exacte (TVI) ; n'apparaît que sur $Z_{\text{RS}}$ approchée |
 | $\arg\Gamma$ | notation | forme standard : $\text{Im}\log\Gamma(\tfrac14+\tfrac{it}{2})$ |
-| $R(t)=O(t^{-1/4})$ | ✔ | mais constante implicite $\sim0{,}1$–$1$ ; non négligeable à bas $t$ |
+| $R(t)=O(t^{-1/4})$ | ✔ | mais constante implicite $\sim0{,}1\text{–}1$ ; non négligeable à bas $t$ |
 
 ---
 
@@ -168,7 +168,7 @@ Consensus des experts. Pour un déficit $\varepsilon<1$ jusqu'à $T=5\times10^6$
 
 - **(a) pas global plus fin** : coût $\sim N^{4/3}$, n'attaque pas la vraie cause. ✗
 - **(b) pas local adaptatif** $h(t)\propto\bar\delta(t)$ : coût $\sim N/c$, mieux d'un facteur $N^{1/3}$. ~
-- **(c) hybride (recommandé)** : grille grossière $h\sim\bar\delta(t)$ + raffinement local (Newton/dichotomie) sur intervalles suspects + **formule RS haute précision / multiprécision uniquement pour $t\le T_0$** ($T_0\sim10^5$–$10^6$). Coût quasi-linéaire $N + O(N\cdot P_{\text{suspect}})$, $P_{\text{suspect}}\sim10^{-3}$–$10^{-4}$. ✓
+- **(c) hybride (recommandé)** : grille grossière $h\sim\bar\delta(t)$ + raffinement local (Newton/dichotomie) sur intervalles suspects + **formule RS haute précision / multiprécision uniquement pour $t\le T_0$** ($T_0\sim10^5\text{–}10^6$). Coût quasi-linéaire $N + O(N\cdot P_{\text{suspect}})$, $P_{\text{suspect}}\sim10^{-3}\text{–}10^{-4}$. ✓
 
 Cohérent avec l'horizon Odlyzko-Schönhage.
 
@@ -178,19 +178,19 @@ Cohérent avec l'horizon Odlyzko-Schönhage.
 
 > À exécuter demain. Montrer chaque diff AVANT push. Ne toucher à aucune clé/token.
 
-1. **[[Formules_zeta]]** — ajouter une section « Déficit de détection & résolution de grille » avec : la condition de raté $|R|\gtrsim|Z'(\gamma)| h/2$, la densité $\rho(t)$ et $\bar\delta(t)$, le taux d'enjambement $M_1(h)$, le seuil $|Z|_{\text{grille,min}}$. Rappeler les **corrections §5** (RMS $=\varepsilon\sqrt{\ln N}$ ; $|Z|$ typique $\sim\sqrt{\ln t}$).
+1. **[[Formules_zeta]]** — ajouter une section « Déficit de détection & résolution de grille » avec : la condition de raté $\lvert R\rvert\gtrsim\lvert Z'(\gamma)\rvert h/2$, la densité $\rho(t)$ et $\bar\delta(t)$, le taux d'enjambement $M_1(h)$, le seuil $\lvert Z\rvert_{\text{grille,min}}$. Rappeler les **corrections §5** (RMS $=\varepsilon\sqrt{\ln N}$ ; $\lvert Z\rvert$ typique $\sim\sqrt{\ln t}$).
 
 2. **[[Bibliotheques]]** — ajouter les références utilisées :
-   - Riemann-von Mangoldt (densité $\rho(t)$) — théorème.
+   - Riemann-von Mangoldt (densité $\rho(t)$ ) — théorème.
    - Montgomery (corrélation de paires, GUE) — **conjecture**.
    - Gaudin / noyau sinusoïdal ($p(s)\sim\tfrac{\pi^2}{3}s^2$).
-   - Gonek-Hughes (moments de $Z'(\rho)$).
+   - Gonek-Hughes (moments de $Z'(\rho)$ ).
    - Farmer-Gonek-Hughes (maxima $\sim t^{1/4}$) — conjecture.
-   - Turing-Backlund ($N(T)=\theta(T)/\pi+1+S(T)$) — comptage exact.
+   - Turing-Backlund ($N(T)=\theta(T)/\pi+1+S(T)$ ) — comptage exact.
 
-3. **Skill math du projet** (`riemann-lab`) — ajouter un mémo « pièges numériques RS à bas $t$ » : la fragilité vient de $N$ petit ($t=14\Rightarrow N=1$), pas de $|Z|$ petit ; l'ULP est toujours négligeable ($10^{-16}$ vs seuil $10^{-3}$) ; l'enjambement GUE est négligeable ($M_1\sim0{,}1$).
+3. **Skill math du projet** (`riemann-lab`) — ajouter un mémo « pièges numériques RS à bas $t$ » : la fragilité vient de $N$ petit ($t=14\Rightarrow N=1$), pas de $\lvert Z\rvert$ petit ; l'ULP est toujours négligeable ($10^{-16}$ vs seuil $10^{-3}$) ; l'enjambement GUE est négligeable ($M_1\sim0{,}1$).
 
-4. **[[JOURNAL]]** — entrée datée 06/09 : verdict (ULP réfuté, enjambement réfuté, cause = fragilité RS bas-$t$, non-menace HR), et **corriger** l'ancienne explication « paires enjambées » notée depuis v13 (invalidée : $M_1\approx0{,}08$).
+4. **[[JOURNAL]]** — entrée datée 06/09 : verdict (ULP réfuté, enjambement réfuté, cause = fragilité RS bas-$t$ , non-menace HR), et **corriger** l'ancienne explication « paires enjambées » notée depuis v13 (invalidée : $M_1\approx0{,}08$).
 
 5. **KaTeX** (rappel projet) : échapper `_` en `\_` dans `\text{...}`, `%` en `\%` en mode math. Pages wiki à la **racine**. Resync en-tête + pied de page (date + nb lignes) de chaque fichier modifié.
 
