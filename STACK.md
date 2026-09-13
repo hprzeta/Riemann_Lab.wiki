@@ -356,8 +356,23 @@ npx flowise start   # http://localhost:3000
   - **T=100k : 4.4 → 1.6 min (×2.75)** · **T=10000 : 20.2 → 10.2s (×1.98)**
 - [ ] **v17 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
 - [x] Rapport `analyse_problemes_v13_v15.md` + PDF — confirmés existants (09/08/2026)
-- [ ] Investigation 96 manquants T=5M au prochain run v16 (partie du point ci-dessus
-      encore ouverte)
+- [x] **Diagnostic 96 manquants T=5M — clos le 06/09/2026** : cause = fragilité RS à bas $t$
+      (voir note corrigée dans le tableau « Progression T=5M » ci-dessus). Reste ouvert si
+      repris : test discriminant canal $N$ vs canal $R(t)$ (léger, non exécuté), v17 (long
+      terme).
+- [ ] **Suites proposées par l'audit lecture seule du 12-13/09/2026**
+      (`rapports/audit_reco_IA_2026-09-12.md`, dépôt de code, **non commité**, en attente de
+      validation hprzeta) :
+  - [ ] R4 — journal de calibration par run (exposer `MARGE_SECURITE`, absente du log v16
+        malgré un log déjà riche)
+  - [ ] Corriger la doc `MARGE_SECURITE=3.0` (CLAUDE.md racine + les 2 documents externes)
+        pour refléter la valeur active 10.0 — dette documentaire, pas un correctif de calcul
+  - [ ] R1 — script de validation échantillonnée de l'équation fonctionnelle (branche Γ/θ,
+        dps=30, N points — pas de colonne CSV massive)
+  - [ ] R2+R8 — rerun T=5M avec Turing complet + rapport de recoupement des 96 manquants
+        historiques (`systemd-inhibit` déjà en place, rien à ajouter sur ce point)
+  - [ ] Nettoyer `T_SEUIL_ILLINOIS_C=300` (CLAUDE.md racine, obsolète depuis v12) et le
+        `git add -A` résiduel dans `scripts/push_phase0_complete.sh:36`
 - [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
 ### Objectif 2 — agent IA autonome (**DÉMARRAGE — condition Obj1 atteinte le 04/07/2026**)
@@ -372,7 +387,7 @@ npx flowise start   # http://localhost:3000
       `rag_monitor.py` (surveillance) + guide débutant publiés (05/07/2026) ✅
 - [ ] Industrialiser la boucle RAG (script réutilisable retrieval + génération)
 - [ ] Résoudre le retrieval imparfait (chunk pertinent pas toujours en top-5 — voir `JOURNAL.md` 05/07)
-- [ ] Investigation 96 manquants T=5M : run v15 à T=5M pour confirmer réduction.
+- [x] Investigation 96 manquants T=5M — diagnostic clos 06/09/2026, voir Objectif 1 ci-dessus.
 
 ### Formation
 | Ressource | Usage |
@@ -486,9 +501,24 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 |---|---|---|---|---|
 | **v13 PC1 local + rescan ciblé — TERMINÉ** | **~38h réel (lancé 27/06 16h02 → terminé ~04/07)** | **10 016 377 / 10 016 473** | **96 manquants — run terminé** | STEP=0.001571 · 8 workers · turbo · N_RS=892 termes Arb |
 
-> **96 manquants** : cause identifiée = paires de zéros très proches dont le changement de signe
-> ne passe pas à travers la grille Z_double (phase de grille défavorable). Non lié à Illinois.
-> Prochaine piste : run v15 à T=5M pour confirmer réduction (Phase 1 cache + Phase 2 adaptative).
+> ⚠️ **Correction 06/09/2026** : l'explication ci-dessus (« paires de zéros enjambées par la
+> grille ») est **invalidée** (test A/B + triple expertise mathématique — $M_1\approx0{,}08$
+> zéro attendu contre 96-177 observés, écart de 3 ordres de grandeur, mauvaise localisation
+> prédite). **Cause retenue : fragilité de la formule de Riemann-Siegel tronquée à bas $t$**
+> ($N=\lfloor\sqrt{t/2\pi}\rfloor$ petit → erreur relative énorme sur la somme tronquée),
+> **non-menace pour l'HR** (zéros non détectés par une limite numérique, pas des
+> contre-exemples). Chantier diagnostic clos. Détail : `JOURNAL.md` 2026-09-06,
+> `Formules_zeta.md` §33. Reste ouvert si repris : test discriminant canal $N$ vs canal
+> $R(t)$ (léger, non exécuté) et v17 (long terme).
+>
+> **Audit lecture seule 12-13/09/2026** (`rapports/audit_reco_IA_2026-09-12.md`, dépôt de
+> code, non commité) : confirme que le pipeline production (v16) n'a jamais dépendu d'une
+> mauvaise valeur de `MARGE_SECURITE` pour ce déficit précis (cause ci-dessus, indépendante
+> de ce paramètre) — mais relève que `MARGE_SECURITE=3.0` reste documenté comme
+> « calibration validée » dans le CLAUDE.md racine et 2 documents externes
+> (`Recommandations_LAB_et_prompt.md`, `Formation_Zeta_HR_Riemann_Lab.pdf`) alors que la
+> valeur réellement active dans le code (v15 et v16) est **10.0** — dette de documentation
+> à corriger, pas un risque de calcul actif.
 
 ---
 
@@ -551,4 +581,9 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 **Run T=10 000 v4.1+Arb validé :** 10 141/10 142 zéros · 2.60 min · Turing COMPLET · LMFDB 19/20
 
 ---
-> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · **9 août 2026 — harmonisation des fichiers dupliqués (Formules_zeta §31, 3+2 orphelins supprimés dont 2 doublons docs/pdf/) + colonnes Formule principale/Analyse sur le site public (100% liens PDF, 0 exception après génération de analyse_problemes_v7_v8.pdf), 2 erreurs factuelles corrigées sur v8 (116→80 bits, gain ×1.06), ligne v6 manquante ajoutée (tableau du site : 15 lignes), règle permanente « fichiers dupliqués » ajoutée, 26 liens du tableau v1→v16 vérifiés un par un, 4 branches + wiki resynchronisées (6 cycles) et vérifiées en ligne** · **16 août 2026 — `Guide-Linux-Commandes.md` enrichi de 3 nouvelles sections (§23 apt PC2/PC3, §24 users cluster + auto-login, §25 vi) et de commandes SSH/doas (§4) + OpenBSD (§6 : prompt ksh, tty, extinction, consoles) issues de la session admin à distance du 15/08 ; commit wiki `166b7ba`** · **16 août 2026 (suite) — migration matérielle PC4 : Dell Dimension 4500 → Compaq CQ58 (Celeron B830 dual-core, 4 GB, amd64) suite à 2 crashes matériels isolés le même jour, même hostname/IP/rôle, tableau cluster + fiche `Architecture-Cluster-Zeta.md` §10 mis à jour** · **16 août 2026 (fin de soirée) — pipeline backup rclone PC3→ProtonDrive réparé (2 causes trouvées : log auto-copié pendant sa croissance + crash Go greenteagc sur 386, jamais fonctionné depuis le 15/06 — commit `65e64f4`)** · **18 août 2026 — STEP=0,010 marqué vestige dans le tableau historique, formule adaptative réelle documentée (calibrage sur T_MAX global, suréchantillonnage ×17 à bas t)** · **5 septembre 2026 — VPN tiers (Proton VPN) identifié incompatible avec l'accès distant (bloque l'IPv6 nécessaire au tunnel), avertissement ajouté à la fiche cluster ; nouveau guide [[Guide-WireGuard-Acces-Distant]]** · **6 septembre 2026 — cause du déficit T=5M (96 manquants) corrigée : fragilité RS à bas t, PAS des paires enjambées (M₁≈0,08, réfuté par test A/B) · voir [[JOURNAL]] et [[Formules_zeta]] §33** · **12 septembre 2026 — rendu KaTeX cassé sur tout le wiki : 4 causes racines identifiées et corrigées (\_/\#/\,/\;/\!/\%, blocs $$ multi-lignes, pipe/lien dans tableau, adjacence $ sans espace), ~50 fichiers, 8 commits · règle permanente ajoutée ci-dessus, détail [[JOURNAL]] entrée 2026-09-12** · STACK.md (hprzeta)*
+> *Mise à jour : 6 juin 2026 · 9 juin 2026 · 10 juin 2026 · 11 juin 2026 · 12 juin 2026 · 13 juin 2026 · 15 juin 2026 (VPN WireGuard IPv6) · 16 juin 2026 (renommage hostnames) · 21 juin 2026 (SSD 3.8 To rejeté) · 23 juin 2026 (T=500k run #4 référence officielle, zeta_sync_pc2.sh) · 24 juin 2026 (arrêt tâtonnement STEP) · 27 juin 2026 — v13 rescan ciblé implémenté, run T=5M lancé · 4 juillet 2026 — T=5M terminé (96 manquants), v14 (7.7 min ×1.10), v15 (4.4 min ×1.93), Condition Obj2 atteinte ✅, démarrage Objectif 2 · 5 juillet 2026 — RAG vault en service (838 chunks), rag_monitor.py + guide débutant, sync 4 branches · **6 juillet 2026 — audit 4 skills, 2 désync corrigées (riemann-lab references, fusion phase-c-illinois)** · **25 juillet 2026 — upgrade RAM PC1 (`zeta-lab`) : 8 → 16 GB, `free -h` confirmé** · **5 août 2026 — ratio PC1/PC2 réel ×1,6 documenté (822/512 z/s), goulot PC2 identifié · zeta_backup_status.py créé, échec rclone→ProtonDrive 7/7 jours découvert** · **9 août 2026 — harmonisation des fichiers dupliqués (Formules_zeta §31, 3+2 orphelins supprimés dont 2 doublons docs/pdf/) + colonnes Formule principale/Analyse sur le site public (100% liens PDF, 0 exception après génération de analyse_problemes_v7_v8.pdf), 2 erreurs factuelles corrigées sur v8 (116→80 bits, gain ×1.06), ligne v6 manquante ajoutée (tableau du site : 15 lignes), règle permanente « fichiers dupliqués » ajoutée, 26 liens du tableau v1→v16 vérifiés un par un, 4 branches + wiki resynchronisées (6 cycles) et vérifiées en ligne** · **16 août 2026 — `Guide-Linux-Commandes.md` enrichi de 3 nouvelles sections (§23 apt PC2/PC3, §24 users cluster + auto-login, §25 vi) et de commandes SSH/doas (§4) + OpenBSD (§6 : prompt ksh, tty, extinction, consoles) issues de la session admin à distance du 15/08 ; commit wiki `166b7ba`** · **16 août 2026 (suite) — migration matérielle PC4 : Dell Dimension 4500 → Compaq CQ58 (Celeron B830 dual-core, 4 GB, amd64) suite à 2 crashes matériels isolés le même jour, même hostname/IP/rôle, tableau cluster + fiche `Architecture-Cluster-Zeta.md` §10 mis à jour** · **16 août 2026 (fin de soirée) — pipeline backup rclone PC3→ProtonDrive réparé (2 causes trouvées : log auto-copié pendant sa croissance + crash Go greenteagc sur 386, jamais fonctionné depuis le 15/06 — commit `65e64f4`)** · **18 août 2026 — STEP=0,010 marqué vestige dans le tableau historique, formule adaptative réelle documentée (calibrage sur T_MAX global, suréchantillonnage ×17 à bas t)** · **5 septembre 2026 — VPN tiers (Proton VPN) identifié incompatible avec l'accès distant (bloque l'IPv6 nécessaire au tunnel), avertissement ajouté à la fiche cluster ; nouveau guide [[Guide-WireGuard-Acces-Distant]]** · **6 septembre 2026 — cause du déficit T=5M (96 manquants) corrigée : fragilité RS à bas t, PAS des paires enjambées (M₁≈0,08, réfuté par test A/B) · voir [[JOURNAL]] et [[Formules_zeta]] §33** · **12 septembre 2026 — rendu KaTeX cassé sur tout le wiki : 4 causes racines identifiées et corrigées (\_/\#/\,/\;/\!/\%, blocs $$ multi-lignes, pipe/lien dans tableau, adjacence $ sans espace), ~50 fichiers, 8 commits · règle permanente ajoutée ci-dessus, détail [[JOURNAL]] entrée 2026-09-12** · **13 septembre 2026 — audit lecture seule des
+recommandations IA externes (DeepSeek/Kimi/Grok) + 2 documents du LAB, note « paires
+enjambées » du tableau T=5M corrigée (référence croisée avec le diagnostic du 06/09), 5
+actions proposées en attente de validation hprzeta, détail [[JOURNAL]] entrée 2026-09-13,
+rapport source `rapports/audit_reco_IA_2026-09-12.md` (dépôt de code, non commité)** ·
+STACK.md (hprzeta)*

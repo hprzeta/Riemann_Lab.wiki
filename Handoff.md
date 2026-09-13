@@ -2,7 +2,16 @@
 
 > ⭐ **Lire en début de session.** État courant + prochaine action.
 > Historique daté → `JOURNAL.md` · Outils/roadmap → `STACK.md`
-> Mis à jour : **16 août 2026 (session courte, clôturée)** — **Fusion dans
+> ⚠️ **Ce fichier était resté figé au 16 août 2026** (tout le contenu ci-dessous à
+> partir de « Fusion Guide-Linux-Commandes.md » date de cette période ou d'avant) alors
+> que `JOURNAL.md`/`STACK.md` ont continué d'être tenus à jour — exactement le type
+> d'écart documenté dans `JOURNAL.md` (entrée 2026-09-05 : « Handoff en retard »). Le
+> suivi actif de session vit en pratique dans `~/riemann_handoff/Handoff.md` (local,
+> hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
+> Resynchronisé ce jour à titre de pointeur court.
+>
+> Mis à jour : **13 septembre 2026** — voir « REPRENDRE ICI » ci-dessous. Ancien état
+> (« 16 août 2026 (session courte, clôturée) ») — **Fusion dans
 > `Guide-Linux-Commandes.md` des commandes de la session d'administration à distance
 > du 15/08/2026** (`~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md` :
 > SSH+doas non-interactif, syspatch/pkg_add OpenBSD, apt PC2/PC3, vérification des
@@ -57,7 +66,66 @@
 
 ---
 
-## 📍 REPRENDRE ICI — Fusion Guide-Linux-Commandes.md (15-16/08/2026)
+## 📍 REPRENDRE ICI — Audit lecture seule des recommandations IA externes (12-13/09/2026), en attente de validation hprzeta
+
+**Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée 13/09/2026) ·
+`JOURNAL.md` (entrée 2026-09-13) · rapport source `rapports/audit_reco_IA_2026-09-12.md`
+(dépôt de code, branche `Riemann_Lab_C`, **non commité**).
+
+### Résumé
+
+Audit lecture seule (aucune écriture de code, aucun commit) confrontant au code réel de
+`compute_zeros_v16.py` les recommandations de 3 IA externes (DeepSeek/Kimi/Grok) puis de 2
+documents complémentaires du LAB (`Recommandations_LAB_et_prompt.md`,
+`Formation_Zeta_HR_Riemann_Lab.pdf`). Pipeline de production confirmé = `compute_zeros_v16.py`
+(Hardy Z/Arb, Turing-Backlund loggé, N(T) correct). Matrice de 24+30 règles : la plupart déjà
+faites ou hors périmètre étape 1 ; principale découverte = `MARGE_SECURITE=3.0` encore
+documenté (CLAUDE.md racine + les 2 nouveaux documents) alors que **10.0** est la valeur
+active dans le code — dette de documentation, **pas** un risque de calcul actif (le
+diagnostic du déficit de zéros n'en dépend plus depuis le 06/09, voir plus bas).
+
+### Prochaine action (5 propositions du rapport, à valider individuellement)
+
+1. R4 — journal de calibration complet (exposer `MARGE_SECURITE` dans le log/CSV v16).
+2. Corriger la doc `MARGE_SECURITE` (CLAUDE.md racine + les 2 documents externes, dont le
+   prompt « prêt à coller » qui réinjecterait `3.0` s'il est réutilisé tel quel).
+3. Script de validation échantillonnée R1 (équation fonctionnelle, dps=30, N points).
+4. Rerun T=5M avec Turing complet + rapport de recoupement (R2+R8), à articuler avec le
+   test discriminant N vs R(t) du chantier déficit (voir plus bas, section 06/09).
+5. Nettoyer `T_SEUIL_ILLINOIS_C=300` (CLAUDE.md racine, obsolète depuis v12) et le
+   `git add -A` résiduel dans `scripts/push_phase0_complete.sh:36`.
+
+### Reprises dormantes (non liées à l'audit, toujours valides)
+
+`v17 — Odlyzko-Schönhage` (long terme, non commencé, voir `STACK.md`) ; Anthropic Skilljar
+(Claude Code 101 → MCP → Subagents → Agent Skills, non commencé) ; régénération clé
+WireGuard PC4 + token DuckDNS (action hprzeta hors Claude Code, en attente de longue date).
+
+### 📚 Rattrapage 16/08 → 12/09/2026 (résumé condensé, détail → `JOURNAL.md`)
+
+- **06/09/2026 — Diagnostic définitif du déficit de zéros T=5M, chantier clos côté
+  diagnostic.** L'explication historique « paires de zéros enjambées par la grille »
+  (répétée depuis v13, y compris dans les entrées historiques ci-dessous et l'ancien
+  `STACK.md`) est **invalidée** (test A/B + triple expertise mathématique,
+  $M_1\approx0{,}08$ attendu contre 96-177 observés). **Cause retenue : fragilité de
+  Riemann-Siegel tronquée à bas $t$** ($N=\lfloor\sqrt{t/2\pi}\rfloor$ petit).
+  **Non-menace pour l'HR.** Reste ouvert : test discriminant canal $N$ vs canal $R(t)$
+  (léger, non exécuté), v17 (long terme). Détail : `JOURNAL.md` 2026-09-06,
+  `Formules_zeta.md` §33.
+- **05/09/2026** — Accès distant en déplacement : cause = Proton VPN (bloque l'IPv6
+  nécessaire à WireGuard), pas l'opérateur mobile ; `wg_auto.sh` v2.
+- **12/09/2026** — Rendu KaTeX cassé sur tout le wiki (68 pages) : 4 causes racines
+  identifiées et corrigées, 8 commits, règle permanente ajoutée à `STACK.md`.
+- **23/08/2026** — Session réseau : IP fixe PC2/PC3, nettoyage PC2.
+- **16-18/08/2026** — Crash matériel isolé PC4 → migration vers Compaq CQ58 (même
+  hostname/IP/rôle `zeta-secure`) ; pipeline backup rclone PC3→ProtonDrive réparé ;
+  investigation intensive du déficit de zéros (invalidation initiale de « paires
+  enjambées », confirmée définitivement le 06/09) — détail dans les sections
+  historiques ci-dessous.
+
+---
+
+## 🗄️ Historique (clos) — Fusion Guide-Linux-Commandes.md (15-16/08/2026)
 
 ### Ce qui a été fait
 

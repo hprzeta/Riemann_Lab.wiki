@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-12
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-13
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,92 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-09-13 — Audit lecture seule des recommandations IA externes (DeepSeek/Kimi/Grok) + 2 documents du LAB — matrice de 24+30 règles confrontées au code réel, non commité
+
+**Contexte :** hprzeta fournit `PROMPT_audit_reco_IA_2026-09-12.md` (Téléchargements) :
+auditer en lecture seule (aucune écriture de code, aucun commit, aucune exécution longue)
+ce que 3 IA externes ont recommandé pour Riemann_Lab, sachant qu'elles n'ont lu que le
+wiki/README sans le contexte du moteur de production — avant de passer à l'étape 2
+(VAULT/IA locale). Puis extension demandée avec `Recommandations_LAB_et_prompt.md` et
+`Formation_Zeta_HR_Riemann_Lab.pdf` (mêmes règles).
+
+### 1. Vérité terrain (Tâche 1)
+
+Pipeline de production réel confirmé : `compute_zeros_v16.py`, seul point d'entrée réel de
+`scripts/zeta_run.sh`. Preuves fichier:ligne : Hardy Z via `acb_dirichlet_hardy_z`/Arb
+(`compute_zeros_v16.py:63`), Turing-Backlund atteint et loggé (`:964`, section `[6]` du
+log), N(T) Riemann-von Mangoldt avec le facteur `e` correct (`:93`, `:241`).
+
+### 2. Matrice d'applicabilité (24 recommandations A1-A5/R1-R15/C1-C4)
+
+5 DÉJÀ FAIT (souvent supérieur à la reco — ex. A4 : cluster+Arb+Pool bat la parallélisation
+`multiprocessing.Pool`/float64 naïve proposée), 2 APPLICABLE, 3 À RAFFINER, 2 NE PAS TOUCHER
+(A3/R5 : repasser par mpmath serait une régression de perf vs Arb), 2 OBSOLÈTE, 12 ÉTAPE 2
+(hors périmètre calcul — VAULT, GUE, ψ, Lean 4, cartes de phase…), 1 SANS OBJET (C1 : aucune
+série $\sum n^{-s}$ directe dans le pipeline, `grep` négatif confirmé).
+
+Point de vigilance tranché : R1 (colonnes CSV $|\zeta(\rho)|$/$|\Lambda(\rho)-\Lambda(1-\rho)|$)
+— sur la droite critique cette égalité est automatique dès que $\Lambda(\rho)$ est réel ;
+l'intérêt réel est le contrôle de branche $\Gamma$/$\theta$, recommandation réduite à une
+validation **échantillonnée**, pas une colonne sur 10M lignes.
+
+### 3. Extension avec les 2 documents du LAB (30 règles, blocs A-F)
+
+Confirmé positivement (fichier:ligne) : `to_csv()` écrit avant le rescan
+(`compute_zeros_v16.py:933-937`), FLINT 3.3.1 headers vendorisés (`c_modules/Makefile:27-29`)
++ `.so` chargés post-fork (`:147,159-160`), `systemd-inhibit` déjà scripté
+(`scripts/zeta_run.sh:38-40`), séparation Weyl interne (`_n_zeros_expected`, partitionnement
+workers uniquement) / Turing-Backlund (validation) déjà respectée, `wg0` down/up déjà
+automatisé (`scripts/wg_auto.sh`), `rclone copy` jamais `sync`
+(`scripts/backup_cluster_map.sh:69`).
+
+Divergences trouvées : `T_SEUIL_ILLINOIS_C=300` encore documenté comme règle canonique dans
+le CLAUDE.md racine alors que **supprimé depuis v12** (Arb sans biais RS dès t≥14, confirmé
+par grep sur `compute_zeros_v12.py` à `v16.py`) ; `scripts/push_phase0_complete.sh:36`
+contient un `git add -A` littéral (script mort de mai 2026, viole la règle « jamais
+`git add -A` ») ; `CUDA_VISIBLE_DEVICES=""` documenté pour le RAG mais absent de
+`rag_query.py` (appliqué manuellement au mieux, pas programmatique).
+
+### 4. Divergence MARGE_SECURITE — nuancée en croisant avec ce JOURNAL
+
+Le prompt d'audit initial **et** les 2 nouveaux documents affirment tous
+`MARGE_SECURITE=3.0` « calibration validée », alors que la valeur réellement active dans le
+code (v15 et v16) est **10.0** (`compute_zeros_v16.py:822`, historique `git log -S` :
+2.0→3.0→15.0→10.0). **Mise à jour de ce Handoff/STACK en parallèle de cet audit** : cette
+divergence est **moins critique** que l'audit initial ne le pensait — le diagnostic du
+déficit de zéros (96/177 manquants T=5M) ne dépend plus de `MARGE_SECURITE` depuis le
+06/09/2026 (cause = fragilité RS à bas $t$, voir entrée du 06/09 ci-dessous, chantier clos
+côté diagnostic). Ce n'est donc pas un risque de calcul actif, mais une dette de
+documentation réelle (CLAUDE.md racine + `Recommandations_LAB_et_prompt.md` +
+`Formation_Zeta_HR_Riemann_Lab.pdf`) — le « prompt prêt à coller pour Claude Code » de
+`Recommandations_LAB_et_prompt.md` contient explicitement la valeur `3.0` et la
+réinjecterait dans une future session s'il est réutilisé tel quel.
+
+### 5. Livrable et documentation
+
+Rapport unique : `rapports/audit_reco_IA_2026-09-12.md` (dépôt de code, branche
+`Riemann_Lab_C`, **non commité** conformément au mode audit lecture seule). 5 tâches +
+bloc `## STOP` avec 5 actions proposées, à valider individuellement par hprzeta. **Aucune
+modification de code, aucun commit, aucune exécution longue** — uniquement lecture de
+fichiers, `grep`, `git log`, rédaction. `STACK.md` (note « paires enjambées » du tableau
+T=5M et roadmap Objectif 1/Phase C) et `~/riemann_handoff/Handoff.md` (bloc REPRISE) mis à
+jour en conséquence dans la foulée (demande hprzeta « met a jour handoff stack »).
+
+### Prochaine action
+
+En attente de validation hprzeta sur les 5 actions du rapport (R4 journal de calibration,
+correction doc MARGE_SECURITE, script R1 validation échantillonnée, rerun T=5M R2+R8,
+nettoyage doc obsolète `T_SEUIL_ILLINOIS_C`/`push_phase0_complete.sh`). Aucune n'a été
+lancée.
+
+### Voir aussi
+
+- [[Handoff]] local (`~/riemann_handoff/Handoff.md`) — section « REPRISE ICI », entrée
+  13/09/2026.
+- Entrée du 06/09/2026 ci-dessous — diagnostic du déficit de zéros, référencé au point 4.
+
 ---
 
 ## 2026-09-12 — Correction rendu KaTeX sur l'ensemble du wiki (68 pages) — 4 causes racines distinctes identifiées et corrigées, 8 commits
@@ -3871,5 +3957,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-12 · 3 875 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-13 · 3 961 lignes*
 
