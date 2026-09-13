@@ -365,10 +365,19 @@ npx flowise start   # http://localhost:3000
       validation hprzeta) :
   - [ ] R4 — journal de calibration par run (exposer `MARGE_SECURITE`, absente du log v16
         malgré un log déjà riche)
-  - [ ] Corriger la doc `MARGE_SECURITE=3.0` (CLAUDE.md racine + les 2 documents externes)
-        pour refléter la valeur active 10.0 — dette documentaire, pas un correctif de calcul
+  - [x] Corriger la doc `MARGE_SECURITE=3.0` → **investigation git blame du 12-13/09/2026
+        terminée** (`rapports/marge_securite_et_precision_2026-09-12.md`, non commité) :
+        `10.0` est la **seule** valeur avec une trace de validation empirique (commits
+        `bbb8a6f`→`00abe5c`), `3.0` a été testée et **explicitement trouvée insuffisante**
+        (`a04ea1f`, T≈4,86M) — ce n'est plus seulement une valeur active vs documentée, c'est
+        une croyance contredite par l'historique git. Reste à faire : corriger le texte du
+        CLAUDE.md racine + `Recommandations_LAB_et_prompt.md` + `Formation_Zeta_HR_Riemann_
+        Lab.pdf` (aucun de ces 3 documents modifié — hors périmètre lecture seule).
   - [ ] R1 — script de validation échantillonnée de l'équation fonctionnelle (branche Γ/θ,
         dps=30, N points — pas de colonne CSV massive)
+  - [ ] Gate empirique T=100k (MARGE=10.0 vs valeur alternative) pour objectiver le surcoût
+        réel avant tout rerun T=5M — proposé par l'investigation du 12-13/09, **pas encore
+        lancé**
   - [ ] R2+R8 — rerun T=5M avec Turing complet + rapport de recoupement des 96 manquants
         historiques (`systemd-inhibit` déjà en place, rien à ajouter sur ce point)
   - [ ] Nettoyer `T_SEUIL_ILLINOIS_C=300` (CLAUDE.md racine, obsolète depuis v12) et le
@@ -517,8 +526,34 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 > de ce paramètre) — mais relève que `MARGE_SECURITE=3.0` reste documenté comme
 > « calibration validée » dans le CLAUDE.md racine et 2 documents externes
 > (`Recommandations_LAB_et_prompt.md`, `Formation_Zeta_HR_Riemann_Lab.pdf`) alors que la
-> valeur réellement active dans le code (v15 et v16) est **10.0** — dette de documentation
-> à corriger, pas un risque de calcul actif.
+> valeur réellement active dans le code (v15 et v16) est **10.0**.
+>
+> **Investigation sémantique + git blame 12-13/09/2026**
+> (`rapports/marge_securite_et_precision_2026-09-12.md`, dépôt de code, non commité, mode
+> lecture seule, verrou moteur respecté) : **ce n'est plus seulement une dette de
+> documentation — l'historique git lui-même contredit « 3.0 = validé ».**
+> `MARGE_SECURITE` divise l'estimation du plus petit écart attendu entre zéros pour fixer
+> `STEP` (le pas de la grille de détection de signe de $Z(t)$) — une marge trop petite fait
+> tomber deux zéros proches dans le même pas et les fait s'annuler silencieusement (mécanisme
+> confirmé comme cause des 96 manquants à `MARGE=2.0`). Chaîne `git blame` reconstituée :
+>
+> | Commit | Date | `MARGE_SECURITE` | Résultat connu |
+> |---|---|---|---|
+> | `a0e6e41` | 04/07 | 2.0 | **96 manquants** T=5M |
+> | `a7fb498` | 02/08 | → 3.0 | restauration, jamais validée à grande échelle |
+> | `a04ea1f` | 02/08 | → 15.0 | **3.0 testé et confirmé insuffisant** à T≈4,86M |
+> | `bbb8a6f` | 02/08 | → **10.0** | 0 manquant sur 3 zones + pivot réel PC1+PC2 |
+> | `00abe5c` | 08/08 (v16 prod) | 10.0 (déjà actif) | T=100k Turing COMPLET, LMFDB 20/20 |
+>
+> **`MARGE_SECURITE=10.0` est la seule valeur avec une trace de validation empirique** (isolée
+> ET en configuration distribuée réelle) ; `3.0` a été testée spécifiquement et trouvée
+> insuffisante, pas seulement remplacée. Un dédoublonnage existant (tolérance 0.01,
+> `parallel_scanner.py:148-166`) absorbe sans risque documenté le coût d'une marge plus
+> grande. **Reste à faire, volontairement non tranché ici** : un gate empirique T=100k pour
+> objectiver le surcoût réel de 10.0 avant tout rerun T=5M (prompt séparé, pas encore lancé).
+> R6 (même investigation) documente aussi la précision Arb fixe 64 bits (indépendante de
+> $t$) avec un écart max mesuré de 1,455e-11 au pire point en production (t=10⁵) — deux ordres
+> de grandeur sous le seuil de dédoublonnage, aucune recalibration effectuée.
 
 ---
 
@@ -586,4 +621,11 @@ recommandations IA externes (DeepSeek/Kimi/Grok) + 2 documents du LAB, note « p
 enjambées » du tableau T=5M corrigée (référence croisée avec le diagnostic du 06/09), 5
 actions proposées en attente de validation hprzeta, détail [[JOURNAL]] entrée 2026-09-13,
 rapport source `rapports/audit_reco_IA_2026-09-12.md` (dépôt de code, non commité)** ·
+**13 septembre 2026 (suite) — investigation sémantique MARGE_SECURITE + git blame aux
+jalons validés (verrou moteur, lecture seule) : 10.0 confirmé seule valeur validée
+empiriquement (`bbb8a6f`→`00abe5c`), 3.0 explicitement invalidée (`a04ea1f`) — plus
+seulement une dette de doc, une croyance contredite par git ; R6 précision Arb 64 bits
+documentée, écart max 1,455e-11 en production ; rapport
+`rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
+entrée 2026-09-13 (suite)** ·
 STACK.md (hprzeta)*

@@ -10,6 +10,92 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-09-13 (suite) — Sémantique MARGE_SECURITE + git blame aux jalons validés + R6 précision Arb — verrou moteur, lecture seule, non commité
+
+**Contexte :** suite directe de l'audit du même jour. hprzeta fournit
+`PROMPT_marge_securite_et_R6_2026-09-12.md` : établir la sémantique exacte de
+`MARGE_SECURITE`, son historique aux jalons *validés* (git blame), et documenter la
+stratégie de précision Arb (R6) — **avant** tout choix de valeur et tout rerun T=5M.
+**Verrou moteur durci** : interdiction absolue de toucher au cœur de calcul, aux constantes
+de calibration ou aux fichiers `compute_zeros_v16.py`/`v15.py`/`zeta_run.sh`/
+`riemann_siegel_batch.py`, même à titre d'essai. Seul autorisé : lecture, `grep`, `git
+log`/`blame`/`show`, et un script scratch jetable hors dépôt pour la vérification R6.
+
+### 1. Sémantique exacte de MARGE_SECURITE (Tâche A)
+
+`MARGE_SECURITE` est le diviseur final de `_step_adaptatif()`
+(`compute_zeros_v16.py:707-826`) : `STEP(T) = min_gap(T) / MARGE_SECURITE`, où `min_gap`
+est l'estimation du plus petit écart attendu entre zéros. `STEP` est directement le pas de
+la grille `np.arange` utilisée pour détecter un changement de signe de $Z(t)$ — **pas** une
+largeur de bracket, **pas** une marge de précision numérique, **pas** un espacement de
+points de Gram. Marge trop petite → grille trop grossière → deux zéros proches peuvent
+tomber dans le même pas et s'annuler silencieusement (mécanisme confirmé comme cause des 96
+manquants). Marge plus grande → grille plus fine → surcoût quasi-linéaire en
+`1/MARGE_SECURITE`, sans risque de fausse fusion : le dédoublonnage existant
+(`parallel_scanner.py:148-166`, tolérance 0.01) absorbe toute finesse supplémentaire,
+l'espacement minimal réel entre zéros (~π/ln(T/2π)) restant très supérieur à ce seuil pour
+T < 10⁶.
+
+### 2. Git blame aux jalons validés (Tâche B)
+
+**Correction du prompt source** : le commit `f48da88` cité pour « v16 T=100k Turing
+complet » est en réalité un fix RAG sans rapport (`fix(rag): rag_query.py — défaut --k
+3→8`, 25/07). Le commit réel est **`00abe5c`** (08/08, intégration v16).
+
+| Commit | Date | `MARGE_SECURITE` | Résultat connu |
+|---|---|---|---|
+| `a0e6e41` | 04/07 | 2.0 | **96 manquants** T=5M |
+| `a7fb498` | 02/08 | → 3.0 | restauration, jamais validée à grande échelle |
+| `a04ea1f` | 02/08 | → 15.0 | **3.0 testé et confirmé insuffisant** à T≈4,86M |
+| `bbb8a6f` | 02/08 | → **10.0** | 0 manquant sur 3 zones + pivot réel PC1+PC2 |
+| `00abe5c` | 08/08 (v16 prod) | 10.0 (déjà actif) | T=100k Turing COMPLET, LMFDB 20/20 |
+
+**Conclusion :** `MARGE_SECURITE=10.0` est la **seule** valeur avec une trace de validation
+empirique à grande échelle (isolée et en configuration distribuée réelle). `3.0` n'a pas
+seulement été remplacée — elle a été **testée spécifiquement et trouvée insuffisante**
+(`a04ea1f`). La croyance « 3.0 = calibration validée » (CLAUDE.md racine +
+`Recommandations_LAB_et_prompt.md` + `Formation_Zeta_HR_Riemann_Lab.pdf`) est donc
+**contredite par l'historique git lui-même**, pas seulement périmée par rapport à la valeur
+active.
+
+### 3. R6 — précision Arb, documentation lecture seule (Tâche C)
+
+Précision fixe **64 bits**, indépendante de $t$, confirmée à 3 niveaux de source
+(`compute_zeros_v16.py:19-20`, `illinois_arb.c:94,148,156` — un seul appel
+`acb_dirichlet_hardy_z`, jamais d'escalade, contrairement à l'ancien chemin v15). Table par
+décade produite (t=10 à 5×10⁶) : $R(t)\approx2\sqrt{t/2\pi}$ croît en $O(\sqrt t)$ (nombre
+de termes RS, gouverne le coût), tandis que la précision demandée reste constante — propriété
+de l'arithmétique d'intervalles Arb, pas un réglage manuel par décade.
+
+**Vérification échantillonnée** (script scratch hors dépôt, supprimé après usage, appel-seul
+via `illinois_refine_arb` sur des brackets réels — `Z_arb` étant `static`, non exportable
+sans modifier le `.c`, ce qui aurait violé le verrou) : écart max **6,96e-8** à t≈14,135
+(hors domaine d'usage réel — le moteur route explicitement t<65 ailleurs, garde-fou déjà en
+place) ; **1,455e-11** au pire point effectivement en production (t=10⁵) ; 0 ailleurs.
+Aucune recalibration effectuée.
+
+### 4. Livrable et documentation
+
+Rapport unique : `rapports/marge_securite_et_precision_2026-09-12.md` (dépôt de code,
+branche `Riemann_Lab_C`, **non commité**). Ne tranche **pas** 3.0 vs 10.0 — un gate
+empirique T=100k (prompt suivant, pas encore lancé) décidera du surcoût réel. **Aucun
+fichier moteur modifié, aucun commit.** `STACK.md` (note MARGE_SECURITE renforcée avec la
+table de blame) et `~/riemann_handoff/Handoff.md` mis à jour en conséquence (demande
+hprzeta « met handoff stack à jour »).
+
+### Prochaine action
+
+Gate empirique T=100k pour objectiver le surcoût réel de `MARGE_SECURITE=10.0` (ou d'une
+autre valeur) avant tout rerun T=5M — pas encore lancé, en attente d'un prompt dédié.
+
+### Voir aussi
+
+- [[Handoff]] local (`~/riemann_handoff/Handoff.md`) — section « REPRISE ICI », entrée
+  13/09/2026 (suite).
+- Entrée du 2026-09-13 ci-dessous (audit initial, matrice de 24+30 règles).
+
+---
+
 ## 2026-09-13 — Audit lecture seule des recommandations IA externes (DeepSeek/Kimi/Grok) + 2 documents du LAB — matrice de 24+30 règles confrontées au code réel, non commité
 
 **Contexte :** hprzeta fournit `PROMPT_audit_reco_IA_2026-09-12.md` (Téléchargements) :

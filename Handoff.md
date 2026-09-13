@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **13 septembre 2026** — voir « REPRENDRE ICI » ci-dessous. Ancien état
+> Mis à jour : **13 septembre 2026 (suite)** — voir « REPRENDRE ICI » ci-dessous. Ancien état
 > (« 16 août 2026 (session courte, clôturée) ») — **Fusion dans
 > `Guide-Linux-Commandes.md` des commandes de la session d'administration à distance
 > du 15/08/2026** (`~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md` :
@@ -66,11 +66,37 @@
 
 ---
 
-## 📍 REPRENDRE ICI — Audit lecture seule des recommandations IA externes (12-13/09/2026), en attente de validation hprzeta
+## 📍 REPRENDRE ICI — Sémantique MARGE_SECURITE + git blame + R6 précision (13/09/2026, suite), gate T=100k pas encore lancé
 
-**Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée 13/09/2026) ·
-`JOURNAL.md` (entrée 2026-09-13) · rapport source `rapports/audit_reco_IA_2026-09-12.md`
-(dépôt de code, branche `Riemann_Lab_C`, **non commité**).
+**Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée 13/09/2026
+suite) · `JOURNAL.md` (entrée 2026-09-13 suite) · rapport source
+`rapports/marge_securite_et_precision_2026-09-12.md` (dépôt de code, branche
+`Riemann_Lab_C`, **non commité**).
+
+### Résumé
+
+Investigation lecture seule (verrou moteur durci — aucune constante de calibration ni
+fichier du cœur de calcul modifié) confrontant `MARGE_SECURITE` à son historique git. **10.0
+est la seule valeur avec une trace de validation empirique** (`bbb8a6f`→`00abe5c`, 0
+manquant sur 3 zones + pivot réel PC1+PC2, puis v16 prod T=100k Turing COMPLET/LMFDB 20/20).
+**3.0 a été testée spécifiquement et trouvée insuffisante** (`a04ea1f`, T≈4,86M) — la
+croyance « 3.0 = validé » (CLAUDE.md racine + les 2 documents du LAB, cf. audit ci-dessous)
+est donc contredite par git lui-même, pas seulement périmée. R6 : précision Arb fixe 64
+bits documentée, écart max mesuré 1,455e-11 en production (t=10⁵). Le document ne tranche
+pas 3.0 vs 10.0 — un **gate empirique T=100k reste à lancer** pour objectiver le surcoût
+réel avant tout rerun T=5M.
+
+### Prochaine action
+
+Lancer le gate empirique T=100k (prompt dédié, pas encore fourni par hprzeta) pour comparer
+concrètement le coût de `MARGE_SECURITE=10.0` avant toute décision sur le rerun T=5M. Les 5
+actions de l'audit du 12-13/09 (section ci-dessous) restent par ailleurs en attente,
+notamment corriger la doc `MARGE_SECURITE` une fois la valeur de référence confirmée par ce
+gate.
+
+---
+
+## 🗄️ Historique — Audit lecture seule des recommandations IA externes (12-13/09/2026)
 
 ### Résumé
 
