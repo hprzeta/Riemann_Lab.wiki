@@ -79,6 +79,17 @@ git checkout Riemann_Lab_C    # Module C, libmpfr, Illinois C
 git checkout Riemann_Lab_Test # Tests ponctuels
 ```
 
+> ⚠️ **Règle `scripts/`** (ajoutée 15/09/2026) : tout ce qui est sous
+> `~/projet_zeta/scripts/` (zeta_tmux.sh, zeta_monitor.py, wg_auto.sh,
+> zeta_distribute*.py — infra cluster/réseau, aucun rapport avec Phase C) se
+> committe **exclusivement depuis `Riemann_Lab_IA`**. `git checkout
+> Riemann_Lab_IA` d'abord, systématiquement, même en session Phase C.
+> Incident : les correctifs jump-host/ProxyJump du 05–06/09 (commits `23dce34`,
+> `4db06de`) avaient été committés proprement mais uniquement sur
+> `Riemann_Lab_C`, jamais portés sur `Riemann_Lab_IA` — la branche où ces
+> scripts tournent réellement. Repérés et portés le 15/09/2026 (commits
+> `0fab5cd`, `c9f8f0e`, `8d9e61a`).
+
 ---
 
 ## 🖥️ Matériel
