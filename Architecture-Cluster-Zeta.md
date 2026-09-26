@@ -1,11 +1,12 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
 
-# 🖥️ Architecture Cluster Zêta — 4 machines en réseau local
+# 🖥️ Architecture Cluster Zêta — 5 machines en réseau local
 
-> Réseau local domestique · 4 machines Ubuntu/Debian/OpenBSD
+> Réseau local domestique · 5 machines Ubuntu/Debian/OpenBSD
 > Interconnexion SSH sans mot de passe · PC4 = bastion WireGuard accès externe IPv6
-> **Statut : MONITOR 4/4 ✅ + TMUX CLUSTER ✅ + ACCÈS DISTANT PC1 VALIDÉ ✅ — 23 juin 2026**
+> **Statut : MONITOR 5/5 ✅ + TMUX CLUSTER ✅ + ACCÈS DISTANT PC1 VALIDÉ ✅ — 23 juin 2026 (PC5 ajouté 20/09/2026)**
+> ⚠️ Adresses IP/hostname DDNS retirés de ce document (purge identifiants réseau) — détail complet dans la doc interne (skills privés), non reproduit ici.
 
 ---
 
@@ -14,30 +15,30 @@
 ```
 Internet (4G / WiFi externe)
       │
-      ▼ UDP 51820 IPv6 — [DDNS_PC4]
-┌─────────────────────────────────────┐
-│  PC4 — zeta-secure ([IP_PC4])  │
-│  OpenBSD 7.9 amd64 — Bastion VPN   │
-│  WireGuard wg0 : [WG_PC4]/24      │
-└──────────────┬──────────────────────┘
-               │ LAN [LAN]
-               │ + VPN [RESEAU_WG]
-   ┌───────────┼───────────────┬──────────────────┐
-   │           │               │                  │
-PC1 .24      PC2 .52        PC3 .22           [box SFR]
-zeta-lab   zeta-calc-     zeta-backup         GR140IG
-Ubuntu i7  second Debian  Ubuntu 14.04 i686   CGNAT IPv4
-Orchestr.  Core2Duo       backup+log          WAN=10.153.x
-WG:[WG_PC1]              (log pending)
+      ▼ UDP 51820 IPv6 — DDNS dédié (non divulgué)
+┌───────────────────────────────────────┐
+│  PC4 — zeta-secure (IP LAN interne)  │
+│  OpenBSD 7.9 amd64 — Bastion VPN     │
+│  WireGuard wg0 — concentrateur VPN   │
+└──────────────┬────────────────────────┘
+               │ réseau LAN privé
+               │ + réseau VPN privé
+   ┌───────────┼───────────────┬──────────────────┬──────────────┐
+   │           │               │                  │              │
+ PC1          PC2            PC3             [box SFR]         PC5
+zeta-lab   zeta-calc-     zeta-backup        CGNAT IPv4      zeta-monitor
+Ubuntu i7  second Debian  Ubuntu 14.04 i686  (WAN masqué)    Debian 12
+Orchestr.  Core2Duo       backup+log                          Monitoring
+client VPN                (log pending)                     (via bastion)
 
-Téléphone ([WG_TEL])   ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──ProxyJump──▶ PC2/PC3
-PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──ProxyJump──▶ PC2/PC3
+Téléphone (client VPN)   ──WireGuard──▶ PC4 bastion (concentrateur) ──ProxyJump──▶ PC2/PC3/PC5
+PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) ──ProxyJump──▶ PC2/PC3/PC5
 ```
 
-> **MAJ 30/08/2026** — le tunnel ne route que `[RESEAU_WG]` (rebond pur par
-> le bastion, cf. [[Diagnostic-WireGuard-Hotspot]] §8) : PC2/PC3 sont atteints
-> par `ProxyJump` SSH via PC4, jamais par une route LAN injectée dans le
-> tunnel.
+> **MAJ 30/08/2026** — le tunnel ne route que le réseau VPN privé (rebond pur
+> par le bastion, cf. [[Diagnostic-WireGuard-Hotspot]] §8) : PC2/PC3 sont
+> atteints par `ProxyJump` SSH via PC4, jamais par une route LAN injectée dans
+> le tunnel.
 
 ---
 
@@ -51,7 +52,7 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──Pro
 | CPU | Intel Core i7-7500U · 2C/4T HT · 2.7–3.5 GHz |
 | RAM | 8 Go DDR4 + 16 Go swap `/mnt/data` |
 | GPU | NVIDIA GTX 960M · 4 Go VRAM · CUDA 12.2 |
-| IP locale | **[IP_PC1]** ✅ |
+| IP locale | *(interne, non divulguée)* ✅ |
 | User | `riemann` |
 | Hostname | `zeta-lab` |
 | Alias SSH | `zeta-lab` (depuis les autres nodes) |
@@ -68,9 +69,9 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──Pro
 | RAM | DDR3 1333 MHz · jusqu'à **16 Go** (4 slots) |
 | DD | SATA 80 Go + IDE 500 Go |
 | Réseau | Intel 82567LM-3 · **1 Gbit/s** filaire · `enp0s25` |
-| IP locale | **[IP_PC2]** ✅ |
+| IP locale | *(interne, non divulguée)* ✅ |
 | Méthode IP | Fixe — NetworkManager `manual` (connexion `zeta-calc-second-LAN2`), depuis 23/08/2026 |
-| DNS | `109.0.66.10` / `109.0.66.20` (résolveurs SFR, harmonisés 23/08/2026) |
+| DNS | résolveurs du FAI (harmonisés 23/08/2026) |
 | User | `hprzeta` |
 | Hostname | `zeta-calc-second` |
 | Alias SSH | `zeta-calc-second` |
@@ -87,9 +88,9 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──Pro
 | RAM | 3 Go DDR2 667 MHz · 2 slots pleins · pas d'upgrade |
 | DD | 250 Go Hitachi |
 | Réseau | Realtek RTL810xE · **100 Mbit/s** · `enp1s0` |
-| IP locale | **[IP_PC3]** ✅ |
+| IP locale | *(interne, non divulguée)* ✅ |
 | Méthode IP | Fixe — NetworkManager `manual` (connexion `zeta-backup-LAN3`), depuis 23/08/2026 |
-| DNS | `109.0.66.10` / `109.0.66.20` (résolveurs SFR, harmonisés 23/08/2026) |
+| DNS | résolveurs du FAI (harmonisés 23/08/2026) |
 | User | `hprzeta` |
 | Hostname | `zeta-backup` |
 | Alias SSH | `zeta-backup` |
@@ -105,28 +106,28 @@ PC1 distant ([WG_PC1]) ──WireGuard──▶ PC4 bastion ([WG_PC4]) ──Pro
 ### Clé SSH (générée sur i7 le 2026-06-13)
 
 ```bash
-ssh-keygen -t ed25519 -C "hprzeta-zeta-cluster" -f ~/.ssh/zeta_cluster
-# Clé publique :
-# ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFxG2BALVzYBqNDbcCgBSYeeeC//EKe5Q9+tt2wqwk26 hprzeta-zeta-cluster
+ssh-keygen -t ed25519 -C "hprzeta-zeta-cluster" -f <clé SSH dédiée>
+# Clé publique (non secrète, empreinte omise ici) :
+# ssh-ed25519 AAAA...(tronquée) hprzeta-zeta-cluster
 ```
 
 ### Config `~/.ssh/config` sur PC1 (opérationnelle)
 
 ```
 Host zeta-calc-second
-    HostName [IP_PC2]
+    HostName <IP interne — non divulguée>
     User hprzeta
-    IdentityFile ~/.ssh/zeta_cluster
+    IdentityFile <clé SSH dédiée>
 
 Host zeta-backup
-    HostName [IP_PC3]
+    HostName <IP interne — non divulguée>
     User hprzeta
-    IdentityFile ~/.ssh/zeta_cluster
+    IdentityFile <clé SSH dédiée>
 
 Host zeta-secure
-    HostName [IP_PC4]
+    HostName <IP interne — non divulguée>
     User hprzeta
-    IdentityFile ~/.ssh/zeta_cluster
+    IdentityFile <clé SSH dédiée>
 ```
 
 ### Statut connexions SSH ✅
@@ -150,7 +151,7 @@ sudo systemctl enable ssh && sudo systemctl start ssh
 
 # 2. Autoriser la clé publique i7
 mkdir -p ~/.ssh && chmod 700 ~/.ssh
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFxG2BALVzYBqNDbcCgBSYeeeC//EKe5Q9+tt2wqwk26 hprzeta-zeta-cluster" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAA...(tronquée) hprzeta-zeta-cluster" >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 
 # 3. Vérifier l'IP
@@ -220,8 +221,8 @@ sudo systemctl start ssh
 
 ```bash
 # Sur PC2 et sur PC3 (même commande) :
-ssh-keygen -t ed25519 -C "zeta-calc-second" -f ~/.ssh/id_ed25519  # sur PC2
-ssh-keygen -t ed25519 -C "zeta-backup"      -f ~/.ssh/id_ed25519  # sur PC3
+ssh-keygen -t ed25519 -C "zeta-calc-second" -f <clé SSH dédiée>  # sur PC2
+ssh-keygen -t ed25519 -C "zeta-backup"      -f <clé SSH dédiée>  # sur PC3
 # Enter 2 fois — pas de passphrase
 ```
 
@@ -229,8 +230,8 @@ ssh-keygen -t ed25519 -C "zeta-backup"      -f ~/.ssh/id_ed25519  # sur PC3
 
 ```bash
 # Sur PC1 — autoriser PC2 et PC3 à se connecter :
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBD9slNvgHnVlcbEzgJV+guBcwVAM14XQnJhZOd7UnhN zeta-calc-second" >> ~/.ssh/authorized_keys
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE2UfOjfgkRGJAGxOLxAMdHumveEbXOn3uLMBKT8CrNO zeta-backup" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAA...(tronquée) zeta-calc-second" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAA...(tronquée) zeta-backup" >> ~/.ssh/authorized_keys
 ```
 
 ### Alias SSH `zeta-lab` sur PC2 et PC3
@@ -239,9 +240,9 @@ echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE2UfOjfgkRGJAGxOLxAMdHumveEbXOn3uLMBK
 # Sur PC2 ET sur PC3 (même config) :
 cat >> ~/.ssh/config << 'EOF'
 Host zeta-lab
-    HostName [IP_PC1]
+    HostName <IP interne — non divulguée>
     User riemann
-    IdentityFile ~/.ssh/id_ed25519
+    IdentityFile <clé SSH dédiée>
 EOF
 ```
 
@@ -252,10 +253,11 @@ EOF
 | PC1 → PC2 | `ssh zeta-calc-second` | ✅ |
 | PC1 → PC3 | `ssh zeta-backup` | ✅ |
 | PC1 → PC4 | `ssh zeta-secure` | ✅ |
+| PC1 → PC5 | `ssh zeta-monitor` | ✅ |
 | PC2 → PC1 | `ssh zeta-lab` | ✅ |
 | PC3 → PC1 | `ssh zeta-lab` | ✅ |
-| PC2 → PC3 | `ssh hprzeta@[IP_PC3]` | *(non configuré)* |
-| PC3 → PC2 | `ssh hprzeta@[IP_PC2]` | *(non configuré)* |
+| PC2 → PC3 | `ssh hprzeta@zeta-backup` | *(non configuré)* |
+| PC3 → PC2 | `ssh hprzeta@zeta-calc-second` | *(non configuré)* |
 
 ---
 
@@ -352,15 +354,15 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 ┌──────────────────────────────────────────────────────┐
 │           Pipeline distribué T=1 000 000              │
 ├──────────────────────────────────────────────────────┤
-│  zeta-lab [IP_PC1] — orchestrateur               │
+│  zeta-lab — orchestrateur                             │
 │  ├── Segments [14, 500k]     → calcul local (8W)     │
 │  └── Segments [500k, 1000k] → ssh zeta-calc-second   │
 │                                                       │
-│  zeta-calc-second [IP_PC2] — worker              │
+│  zeta-calc-second — worker                            │
 │  ├── 2 workers Illinois/Arb                          │
 │  └── Résultats → rsync → zeta-backup                 │
 │                                                       │
-│  zeta-backup [IP_PC3] — collecteur               │
+│  zeta-backup — collecteur                             │
 │  ├── Agrège les CSV des 2 nodes                      │
 │  └── rclone → Proton Drive (backup auto)             │
 │                                                       │
@@ -396,16 +398,16 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 | CPU | Intel Celeron B830 @1.80GHz · dual-core · 64 bits |
 | RAM | 4 GB |
 | Disque | Hitachi 698 Go (`sd0`) |
-| IP locale | **[IP_PC4]** (`re0`) ✅ |
-| IP VPN | **[WG_PC4]** (concentrateur WireGuard `wg0`) |
+| IP locale | *(interne, non divulguée)* (`re0`) ✅ |
+| IP VPN | *(non divulguée)* (concentrateur WireGuard `wg0`) |
 | User | `hprzeta` |
 | Hostname | `zeta-secure` |
 | Alias SSH | `zeta-secure` |
-| DDNS | `[DDNS_PC4]` (AAAA mis à jour toutes les 5 min) |
+| DDNS | dédié, non divulgué ici (AAAA mis à jour toutes les 5 min) |
 | Rôle | Bastion VPN · pare-feu pf · point d'entrée externe |
 | Statut | ✅ Opérationnel depuis 2026-08-16 (nouveau matériel) |
 | IPv6 temporaires | Désactivées (`inet6 autoconf -temporary` dans `/etc/hostname.re0`), 23/08/2026 |
-| Résolution DNS | `resolvd` désactivé, DNS statique `109.0.66.10` / `109.0.66.20` (23/08/2026) |
+| Résolution DNS | `resolvd` désactivé, DNS statique (résolveurs du FAI, 23/08/2026) |
 
 ---
 
@@ -418,27 +420,26 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
                               │
                     [Téléphone Android]
                     WireGuard "zeta-vpn"
-                    [WG_TEL]/32
-                    Endpoint: [DDNS_PC4]:51820
+                    (client VPN)
+                    Endpoint: DDNS dédié (non divulgué) :51820
                               │
-                              │ IPv6 ([IPV6]/51820 UDP)
+                              │ IPv6 (adresse publique bastion, non divulguée)
                               │
-                    [Box SFR GR140IG]
-                    Préfixe délégué /56 : [IPV6]/56
-                    LAN : [IPV6]/64
+                    [Box SFR — modèle non divulgué]
+                    Préfixe IPv6 délégué (non divulgué)
                     Règle "Réseau v6" : UDP 51820 → PC4 activée
                               │
-                    [PC4 — zeta-secure [IP_PC4]]
+                    [PC4 — zeta-secure (IP LAN interne)]
                     OpenBSD 7.9 · re0 (IPv6 SLAAC global)
-                    WireGuard wg0 · [WG_PC4]/24
+                    WireGuard wg0 — concentrateur VPN
                     pf : block in / pass WireGuard + ICMPv6
                               │
                        ┌──────┴──────┐
-                       │  LAN local  │  [LAN]
+                       │  LAN local  │  (réseau privé, non divulgué)
               ┌────────▼────┐   ┌────────────────────┐   ┌────▼───────────┐
               │PC1 zeta-lab │   │PC2 zeta-calc-second│   │PC3 zeta-backup │
-              │[IP_PC1] │   │[IP_PC2]        │   │[IP_PC3]    │
-              │[WG_PC1]/24 │   │ (futur pair        │   │ (futur pair    │
+              │(IP interne) │   │(IP interne)        │   │(IP interne)    │
+              │client VPN   │   │ (futur pair        │   │ (futur pair    │
               └─────────────┘   │  WireGuard)        │   │  WireGuard)    │
                                 └────────────────────┘   └────────────────┘
 ```
@@ -447,13 +448,13 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 
 | Type | Adresse | Usage |
 |------|---------|-------|
-| Locale-lien | `fe80::240:f4ff:fecc:36a0` | Interne uniquement |
-| Globale SLAAC | `[IPV6]` | Endpoint public ✅ (courante, corrigée 23/08/2026) |
+| Locale-lien | *(non divulguée)* | Interne uniquement |
+| Globale SLAAC | *(non divulguée)* | Endpoint public ✅ (courante, corrigée 23/08/2026) |
 | Temporary | Désactivées depuis 23/08/2026 (`inet6 autoconf -temporary`) | — |
 
-> ⚠️ **Correction 23/08/2026** — cette section affichait une adresse périmée
-> (`...ad39:37b9:a638:126c`), obsolète depuis la migration matérielle du 16/08/2026.
-> Toujours vérifier la valeur courante avec `dig +short AAAA [DDNS_PC4]`
+> ⚠️ **Correction 23/08/2026** — cette section affichait une adresse périmée,
+> obsolète depuis la migration matérielle du 16/08/2026.
+> Toujours vérifier la valeur courante avec `dig +short AAAA <DDNS du bastion>`
 > avant de s'y fier — voir [[Diagnostic-WireGuard-Hotspot]] pour le mode de
 > défaillance associé (règle box qui ne suit pas ce changement automatiquement).
 >
@@ -468,30 +469,30 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 
 | Pair | IP VPN | Clé publique (tronquée) | allowed-ips | Statut |
 |------|--------|------------------------|-------------|--------|
-| PC4 (serveur) | `[WG_PC4]/24` | — | — | ✅ concentrateur |
-| PC1 zeta-lab | `[WG_PC1]/24` | `...` (i7) | `[RESEAU_WG]` | ✅ handshake OK |
-| Téléphone Android | `[WG_TEL]/24` | `[CLE_PUB_TEL]` | `[RESEAU_WG], [LAN]` | ✅ testé 2026-06-15 |
+| PC4 (serveur) | *(non divulguée)* | — | — | ✅ concentrateur |
+| PC1 zeta-lab | *(non divulguée)* | `...` (i7) | *(réseau VPN privé)* | ✅ handshake OK |
+| Téléphone Android | *(non divulguée)* | `[CLE_PUB_TEL]` | *(réseau VPN privé + LAN)* | ✅ testé 2026-06-15 |
 
-> `allowed-ips` du téléphone inclut `[LAN]` pour accès complet au LAN via le tunnel.
+> `allowed-ips` du téléphone inclut le réseau LAN privé pour accès complet via le tunnel.
 > Test ping LAN depuis téléphone → reporté à la prochaine session.
 
 ### Extrait configuration `/etc/wireguard/wg0.conf` (PC4, OpenBSD)
 
 ```ini
 [Interface]
-Address = [WG_PC4]/24
+Address = <IP VPN concentrateur>/24
 ListenPort = 51820
 PrivateKey = <clé privée PC4>
 
 [Peer]
 # PC1 — zeta-lab (i7)
 PublicKey = <clé publique PC1>
-AllowedIPs = [WG_PC1]/32
+AllowedIPs = <IP VPN PC1>/32
 
 [Peer]
 # Téléphone Android
 PublicKey = [CLE_PUB_TEL]
-AllowedIPs = [WG_TEL]/32
+AllowedIPs = <IP VPN téléphone>/32
 ```
 
 ### Correction PC1 — accès distant validé (2026-06-23)
@@ -501,14 +502,14 @@ AllowedIPs = [WG_TEL]/32
 
 | Champ `wg0.conf` (PC1) | Avant (cassé) | Après (corrigé) |
 |---|---|---|
-| `Endpoint` | `[IP_PC4]:51820` (IP LAN — injoignable hors réseau SFR) | `[DDNS_PC4]:51820` |
-| `AllowedIPs` | `[WG_PC4]/32` (route uniquement PC4) | `[RESEAU_WG], [LAN]` (route tout le LAN via le tunnel) |
+| `Endpoint` | IP LAN (injoignable hors réseau SFR) | DDNS dédié du bastion |
+| `AllowedIPs` | route uniquement PC4 | réseau VPN privé + LAN (route tout le LAN via le tunnel) |
 
 ```bash
 # Correctifs appliqués sur PC1
 sudo cp /etc/wireguard/wg0.conf /etc/wireguard/wg0.conf.bak
-sudo sed -i 's|Endpoint = [IP_PC4]:51820|Endpoint = [DDNS_PC4]:51820|' /etc/wireguard/wg0.conf
-sudo sed -i 's|AllowedIPs = [WG_PC4]/32|AllowedIPs = [RESEAU_WG], [LAN]|' /etc/wireguard/wg0.conf
+sudo sed -i 's|Endpoint = <IP LAN PC4>:51820|Endpoint = <DDNS bastion>:51820|' /etc/wireguard/wg0.conf
+sudo sed -i 's|AllowedIPs = <IP VPN PC4>/32|AllowedIPs = <réseau VPN privé>, <réseau LAN privé>|' /etc/wireguard/wg0.conf
 sudo wg-quick up wg0
 sudo systemctl enable wg-quick@wg0   # persistance au démarrage
 ```
@@ -517,16 +518,16 @@ sudo systemctl enable wg-quick@wg0   # persistance au démarrage
 
 | Cible | Résultat |
 |---|---|
-| `ping [WG_PC4]` (PC4 tunnel) | ✅ 0 % perte, 13 ms |
-| `ping [IP_PC2]` (PC2 via PC4) | ✅ 0 % perte, 11 ms |
-| `ping [IP_PC3]` (PC3 via PC4) | ✅ 0 % perte, 15 ms |
-| `ssh -i ~/.ssh/id_acer hprzeta@[IP_PC2]` | ✅ connexion OK |
+| `ping <IP VPN PC4>` (PC4 tunnel) | ✅ 0 % perte, 13 ms |
+| `ping <IP LAN PC2>` (PC2 via PC4) | ✅ 0 % perte, 11 ms |
+| `ping <IP LAN PC3>` (PC3 via PC4) | ✅ 0 % perte, 15 ms |
+| `ssh -i <clé SSH dédiée> hprzeta@zeta-calc-second` | ✅ connexion OK |
 
 > Le routage IPv4 LAN via le tunnel (point resté « reporté » pour le téléphone, voir
 > tableau ci-dessus) fonctionnait déjà côté PC4 (`net.inet.ip.forwarding` actif) —
 > aucune modification nécessaire côté PC4 pour ce test.
 > PC1 est donc maintenant un client WireGuard pleinement opérationnel, accessible
-> à distance (4G, autre box) avec accès complet au LAN [LAN].
+> à distance (4G, autre box) avec accès complet au LAN privé.
 
 ---
 
@@ -568,7 +569,7 @@ inet6 autoconf
 # Extraire l'adresse IPv6 globale non-temporary de re0
 IP6=$(ifconfig re0 | awk '/inet6/ && !/fe80/ && !/temporary/ {print $2; exit}')
 TOKEN="<token_duckdns>"
-DOMAIN="[DDNS_NOM]"
+DOMAIN="<sous-domaine DuckDNS — non divulgué>"
 
 # Pousser A (IPv4 vide si CGNAT) et AAAA
 curl -s "https://www.duckdns.org/update?domains=${DOMAIN}&token=${TOKEN}&ip=&ipv6=${IP6}" >> /var/log/duck.log 2>&1
@@ -603,9 +604,10 @@ Cron : `*/5 * * * * /etc/duckdns/duck.sh` — vérifié avec `crontab -l`.
 ### Connexions directes (LAN)
 
 ```bash
-ssh zeta-calc-second   # → hprzeta@[IP_PC2] (PC2 Debian)
-ssh zeta-backup        # → hprzeta@[IP_PC3] (PC3 Ubuntu 14.04 i686)
-ssh zeta-secure        # → hprzeta@[IP_PC4] (PC4 OpenBSD)
+ssh zeta-calc-second   # → hprzeta@zeta-calc-second (PC2 Debian)
+ssh zeta-backup        # → hprzeta@zeta-backup (PC3 Ubuntu 14.04 i686)
+ssh zeta-secure        # → hprzeta@zeta-secure (PC4 OpenBSD)
+ssh zeta-monitor       # → hprzeta@zeta-monitor (PC5 Debian, via bastion)
 ```
 
 > ⚠️ PC4 OpenBSD : si sudo nécessite un TTY interactif, utiliser `ssh -t zeta-secure doas commande`
@@ -614,11 +616,12 @@ ssh zeta-secure        # → hprzeta@[IP_PC4] (PC4 OpenBSD)
 
 ```bash
 # 1. Activer WireGuard sur le device mobile/distant
-#    Endpoint : [DDNS_PC4]:51820 (IPv6 AAAA)
+#    Endpoint : DDNS dédié du bastion :51820 (IPv6 AAAA, non divulgué ici)
 # 2. Depuis le device, accès direct au LAN :
-ssh riemann@[IP_PC1]    # PC1 zeta-lab
-ssh hprzeta@[IP_PC2]    # PC2 zeta-calc-second
-ssh hprzeta@[IP_PC3]    # PC3 zeta-backup
+ssh riemann@zeta-lab          # PC1 zeta-lab
+ssh hprzeta@zeta-calc-second  # PC2 zeta-calc-second
+ssh hprzeta@zeta-backup       # PC3 zeta-backup
+ssh hprzeta@zeta-monitor      # PC5 zeta-monitor (via ProxyJump PC4)
 ```
 
 ### Couleurs tmux par machine
@@ -628,13 +631,14 @@ Les scripts SSH changent la couleur de la barre tmux pour identifier visuellemen
 - **Jaune/orange** → PC2 zeta-calc-second (Debian)
 - **Cyan clair** → PC3 zeta-backup (Ubuntu 14.04 i686)
 - **Noir** → PC4 zeta-secure (OpenBSD — sobre, bastion)
+- **Bleu** → PC5 zeta-monitor (Debian, monitoring — cyan déjà pris par PC3)
 
 Exemple de wrapper SSH avec changement de couleur :
 
 ```bash
 # Changer couleur barre tmux à la connexion
 tmux set-option -g status-bg colour214   # jaune → PC2
-ssh hprzeta@[IP_PC2]
+ssh hprzeta@zeta-calc-second
 tmux set-option -g status-bg colour28    # restaurer vert foncé par défaut
 ```
 
@@ -657,10 +661,11 @@ bash ~/projet_zeta/scripts/zeta_turbo_off.sh
 ## 17. Monitoring cluster — zeta_monitor.py + zeta_tmux.sh
 
 > Ajouté le 2026-06-16 — monitor 4/4 opérationnel, session tmux colorée opérationnelle.
+> **MAJ 20/09/2026** — PC5 `zeta-monitor` ajouté au dashboard, monitor 5/5 (voir [[#18-pc5-zeta-monitor-noeud-monitoring]]).
 
-### zeta_monitor.py — état global 4/4
+### zeta_monitor.py — état global 5/5
 
-Script Python sur PC1 (`scripts/zeta_monitor.py`) qui interroge les 4 machines en parallèle via SSH.
+Script Python sur PC1 (`scripts/zeta_monitor.py`) qui interroge les 5 machines en parallèle via SSH (PC5 via `ProxyJump` sur le bastion, comme PC2/PC3).
 
 | Machine | OS | Méthode CPU | Fix appliqué | Statut |
 |---|---|---|---|---|
@@ -668,6 +673,7 @@ Script Python sur PC1 (`scripts/zeta_monitor.py`) qui interroge les 4 machines e
 | PC2 `zeta-calc-second` | Debian 12 | `/proc/stat` natif | — | ✅ |
 | PC3 `zeta-backup` | Ubuntu 14.04 (Python 3.5.2) | `/proc/stat` via `top` batch | `PYTHONNOUSERSITE=1` + `.format()` | ✅ |
 | PC4 `zeta-secure` | OpenBSD 7.9 amd64 | `top -b -n 1` (awk NF-1) | `len(p) >= 5`, idle=`p[-1]` | ✅ |
+| PC5 `zeta-monitor` | Debian 12 | `/proc/stat` natif | — | ✅ (ajouté 20/09/2026) |
 
 **Fixes appliqués dans `zeta_monitor.py` (session 2026-06-16) :**
 - PC3 : f-strings remplacés par `.format()` (Python 3.5 ne supporte pas f-strings)
@@ -701,8 +707,9 @@ Le dict `MACHINES` de `scripts/zeta_monitor.py` fixe, par machine, la couleur du
 | PC2 `zeta-calc-second` | jaune (inchangé) |
 | PC3 `zeta-backup` | cyan |
 | PC4 `zeta-secure` | vert (inchangé) |
+| PC5 `zeta-monitor` | couleur dédiée (ajouté 20/09/2026, voir `MACHINES` dans le code) |
 
-### zeta_tmux.sh — session cluster 4 panneaux
+### zeta_tmux.sh — session cluster 4 panneaux + fenêtre PC5
 
 Script `scripts/zeta_tmux.sh` — crée (ou reprend) la session tmux `zeta-cluster` :
 
@@ -710,7 +717,7 @@ Script `scripts/zeta_tmux.sh` — crée (ou reprend) la session tmux `zeta-clust
 # Lancer la session cluster
 zeta-cluster       # alias ~/.bashrc PC1
 
-# Disposition des panneaux :
+# Disposition des panneaux (fenêtre principale) :
 # ┌─────────────────────┬─────────────────────┐
 # │ PC2 zeta-calc-second│ PC4 zeta-secure      │
 # │ fond JAUNE (colour3)│ fond NOIR (colour0)  │
@@ -718,10 +725,19 @@ zeta-cluster       # alias ~/.bashrc PC1
 # │ PC3 zeta-backup     │ PC1 local + monitor  │
 # │ fond CYAN (colour6) │ fond MAGENTA (colour5│
 # └─────────────────────┴─────────────────────┘
+#
+# Fenêtre "PC5" dédiée (ajoutée 20/09/2026, distincte de la fenêtre principale) :
+# ┌─────────────────────────────────────────────┐
+# │ htop en direct sur PC5 (pseudo-terminal)     │
+# ├─────────────────────────────────────────────┤
+# │ shell SSH libre sur PC5                      │
+# └─────────────────────────────────────────────┘
 ```
 
 Les couleurs utilisent `tmux select-pane -P 'bg=colourX,fg=colourY'` — chaque panneau SSH
 change de couleur dès l'ouverture de la connexion, permettant d'identifier la machine au premier coup d'œil.
+La fenêtre PC5 se connecte au nœud exactement comme les panneaux PC2/PC3 (via le bastion), et
+s'ouvre sans prendre le focus pour préserver le comportement de démarrage sur la fenêtre principale.
 
 ### Alias ~/.bashrc sur PC1
 
@@ -731,17 +747,41 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 
 ---
 
+## 18. PC5 — zeta-monitor (nœud monitoring)
+
+> Ajouté le 2026-09-20 — PC5 n'est ni un nœud de calcul ni un relais backup : il porte
+> uniquement le dashboard/tmux de monitoring, joignable exactement comme PC2/PC3
+> (`ProxyJump` via le bastion PC4).
+
+| Composant | Détail |
+|-----------|--------|
+| Modèle | Compaq CQ57 Notebook PC |
+| OS | Debian 12 |
+| IP locale | *(interne, non divulguée)* ✅ |
+| User | `hprzeta` |
+| Hostname | `zeta-monitor` |
+| Alias SSH | `zeta-monitor` |
+| Clé SSH | dédiée (même clé que PC2/PC3/PC4 sur `Riemann_Lab_IA`) |
+| Rôle | Dashboard `zeta_monitor.py` (5/5) · fenêtre tmux dédiée · alias `zeta-webmonitor` en préparation |
+| Statut | ✅ Opérationnel depuis 2026-09-20 |
+
+> ⚠️ Divergence pré-existante (hors périmètre PC5) : la branche `Riemann_Lab_C` utilise une
+> clé SSH différente de `Riemann_Lab_IA` pour PC2/PC3/PC4 — PC5 suit la convention
+> `Riemann_Lab_IA` sur les deux branches, sans convertir les entrées existantes.
+
+---
+
 ## Voir aussi
 
 - [[Plancher-Hardware-Architecture]] — limites hardware, mur de latence
 - [[Etape-1-Calcul-des-zéros-non-triviaux]] — pipeline v12
 - [[STACK]] — roadmap, outils, matériel
 - [[Guide-Linux-Commandes]] — §12 tmux, §15 Python 3.5 compat
-- [[JOURNAL]] — entrée 2026-06-16 : monitor 4/4 + zeta_tmux.sh
+- [[JOURNAL]] — entrée 2026-06-16 : monitor 4/4 + zeta_tmux.sh ; 2026-09-20 : PC5 ajouté (monitor 5/5)
 
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-08-30 · 747 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26*

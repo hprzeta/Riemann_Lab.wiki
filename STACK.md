@@ -98,7 +98,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 | Composant | Valeur |
 |---|---|
-| IP | [IP_PC1] · WiFi |
+| Réseau | WiFi |
 | CPU | Intel i7, 4 cœurs |
 | RAM | **16 GB** (upgrade effectué le 25/07/2026 — `free -h` : 15Gi total) |
 | Swap actuel | 16 GB (conservé après upgrade — encore utile sous charge 8 workers) |
@@ -146,18 +146,20 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 ### Cluster Zeta — toutes les machines
 
-| Hostname | Matériel | CPU | RAM | IP locale | IP VPN | Réseau | Rôle |
-|---|---|---|---|---|---|---|---|
-| `zeta-lab` | Machine principale | Intel i7 · 4 cœurs | 16 GB + 16 GB swap | [IP_PC1] | [WG_PC1] | WiFi | Calcul + orchestration |
-| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | [IP_PC2] | — | Gigabit ETH | Nœud calcul auxiliaire |
-| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 3 GB DDR2 | [IP_PC3] | — | 100 Mbit ETH | Relais backup → ProtonDrive |
-| **`zeta-secure`** | **Compaq CQ58 Notebook PC — bastion VPN/pare-feu** | **Celeron B830 · 2C · 1.8 GHz** | **4 GB** | **[IP_PC4]** | **[WG_PC4]** | **ETH · OpenBSD 7.9 amd64** | **Point d'entrée VPN externe ✅** |
+| Hostname | Matériel | CPU | RAM | Réseau | Rôle |
+|---|---|---|---|---|---|
+| `zeta-lab` | Machine principale | Intel i7 · 4 cœurs | 16 GB + 16 GB swap | WiFi | Calcul + orchestration |
+| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | Gigabit ETH | Nœud calcul auxiliaire |
+| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 3 GB DDR2 | 100 Mbit ETH | Relais backup → ProtonDrive |
+| **`zeta-secure`** | **Compaq CQ58 Notebook PC — bastion VPN/pare-feu** | **Celeron B830 · 2C · 1.8 GHz** | **4 GB** | **ETH · OpenBSD 7.9 amd64** | **Point d'entrée VPN externe ✅** |
+| `zeta-monitor` | Compaq CQ57 Notebook PC | *(non renseigné)* | *(non renseigné)* | Debian 12 | Monitoring |
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
 > PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard IPv6, accessible depuis 4G.
 > Renommage 2026-06-16 : `zeta-hp3647h` → `zeta-calc-second` · `zeta-livermore8` → `zeta-backup` · `zeta-del.local` → `zeta-secure` (PC4).
 > Préfixe `zeta-` uniforme sur tout le cluster.
-> Accès externe : `[DDNS_PC4]:51820` (AAAA — CGNAT IPv4 sur la box SFR).
+> PC5 `zeta-monitor` ajouté le 20/09/2026 — nœud monitoring, joignable via bastion comme PC2/PC3.
+> Accès externe : DDNS dédié sur le bastion (AAAA — CGNAT IPv4 sur la box SFR, adresse non divulguée ici).
 > ⚠️ **VPN tiers (Proton VPN) incompatible avec l'accès distant** : bloque l'IPv6
 > nécessaire au tunnel WireGuard côté client. Toujours couper Proton avant de joindre
 > le cluster en déplacement — détail : [[Guide-WireGuard-Acces-Distant]].
@@ -197,10 +199,10 @@ réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
 
 | Étape | Machine source | Heure | Destination | Commande |
 |---|---|---|---|---|
-| 1 — rsync local→Acer | `zeta-lab` (cron 01h50) | 01h50 | `pjexosql@[IP_PC3]:~/backup/` | `rsync -aq -e 'ssh -i ~/.ssh/id_acer' logs/ wiki/ pdf/` |
+| 1 — rsync local→Acer | `zeta-lab` (cron 01h50) | 01h50 | `pjexosql@zeta-backup:~/backup/` | `rsync -aq -e 'ssh -i <clé SSH dédiée>' logs/ wiki/ pdf/` |
 | 2 — rclone Acer→cloud | `zeta-backup` (cron 02h00) | 02h00 | `protondrive:hprzeta/Riemann_Lab/backup/` | `~/bin/rclone copy ~/backup/` (v1.73.5) |
 
-- Clé SSH `~/.ssh/id_acer` (ed25519, sans passphrase) — connexion automatique `zeta-lab → zeta-backup`
+- Clé SSH dédiée (ed25519, sans passphrase, nom non divulgué ici) — connexion automatique `zeta-lab → zeta-backup`
 - Répertoires sauvegardés : `logs/` · `wiki/` · `pdf/`
 - Log rclone : `~/rclone_cron.log` (hors de `~/backup/` depuis le 16/08/2026 — voir ci-dessous)
 
