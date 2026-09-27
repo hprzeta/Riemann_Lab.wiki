@@ -10,7 +10,9 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **13 septembre 2026 (suite)** — voir « REPRENDRE ICI » ci-dessous. Ancien état
+> Mis à jour : **27 septembre 2026** — voir « REPRENDRE ICI » ci-dessous (Vagues V1-V3 plan
+> skills/MCP). Ancien état « 13 septembre 2026 (suite) » archivé en historique ci-dessous.
+> État antérieur encore plus ancien
 > (« 16 août 2026 (session courte, clôturée) ») — **Fusion dans
 > `Guide-Linux-Commandes.md` des commandes de la session d'administration à distance
 > du 15/08/2026** (`~/Téléchargements/Ajout-Guide-Linux-Commandes-20260815.md` :
@@ -66,7 +68,33 @@
 
 ---
 
-## 📍 REPRENDRE ICI — Sémantique MARGE_SECURITE + git blame + R6 précision (13/09/2026, suite), gate T=100k pas encore lancé
+## 📍 REPRENDRE ICI — Vagues V1-V3 plan de mutualisation skills/MCP (27/09/2026), 6 points en attente avant V4/V5
+
+**Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée 27/09/2026) ·
+`JOURNAL.md` (entrée 2026-09-27) · document source `synthese_skills_zeta.md` (projet
+claude.ai « SKILLS ZETA », copie possible `pdf/audits_skills/`).
+
+### Résumé
+
+4 commits sur `Riemann_Lab_IA` (`df46f82`, `9e0b203`, `5e3a44d`, `70e7463`) : V1 = `AGENTS.md`
++ `.mcp.json.example` + `handoff/` (protocole Claude Code/Codex/Ollama) ; V2 = 3 nouveaux
+skills (`riemann-agent-bridge`, `riemann-literature-scout`, `riemann-statistics-gue`) ; V3 =
+mise à jour `riemann-code-review` (§8, cache RS `log_n_cache`/`isqrt_n_cache` confirmé actif
+v13/prod) et `riemann-security-review` (§8, sécurité MCP). 7 skills au total, rien supprimé,
+cœur de calcul non touché. 6 points en attente d'arbitrage hprzeta : réingestion RAG
+BrainVault, « cerveau autonome zêta », anomalie 63 zéros MARGE 10.0 vs 2.0, puis Vagues V4
+(tests/CI) et V5 (réorganisation `phase-c-illinois`/`CLAUDE.md`/scripts) — **aucune des deux
+sans confirmation explicite préalable**.
+
+### Prochaine action
+
+Attendre l'arbitrage de hprzeta sur les 6 points ci-dessus avant de lancer V4 ou V5. Le gate
+empirique T=100k `MARGE_SECURITE` (résumé archivé ci-dessous) reste par ailleurs toujours en
+attente, indépendamment de ce chantier skills.
+
+---
+
+## 🗄️ Historique — Sémantique MARGE_SECURITE + git blame + R6 précision (13/09/2026, suite), gate T=100k pas encore lancé
 
 **Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée 13/09/2026
 suite) · `JOURNAL.md` (entrée 2026-09-13 suite) · rapport source

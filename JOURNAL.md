@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-13
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-27
 
 # Riemann_Lab — Journal de bord
 
@@ -9,6 +9,70 @@
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
+
+## 2026-09-27 — 18h00 — Vagues V1-V3 du plan de mutualisation skills/MCP (AGENTS.md, 3 nouveaux skills, mise à jour code-review/security-review) — commits `df46f82`, `9e0b203`, `5e3a44d`, `70e7463`
+
+**Contexte :** synthèse croisant 4 audits externes (Kimi, Perplexity, DeepSeek, Grok) du
+dépôt `Riemann_Lab`, complétée par des vérifications terrain (RAG BrainVault, chiffres
+v15/v16). Document de référence : `synthese_skills_zeta.md` (projet claude.ai « SKILLS
+ZETA », copie possible dans `pdf/audits_skills/`). Branche `Riemann_Lab_IA`.
+
+### Vague V1 (commit `df46f82`) — fichiers additifs
+
+- `AGENTS.md` : contrat de répartition Claude Code / Codex / Ollama.
+- `.mcp.json.example` : gabarit MCP (github, filesystem) avec `${GITHUB_TOKEN}` en variable
+  d'environnement — le vrai `.mcp.json` reste local et ignoré (`.gitignore:40`, règle
+  pré-existante, non contournée).
+- `handoff/claude_to_codex.md` et `handoff/codex_to_claude.md` : templates de passation de
+  tâches entre agents.
+
+### Vague V2 (commit `9e0b203`) — 3 nouveaux skills
+
+- `riemann-agent-bridge` : exploite `AGENTS.md`, coordination multi-agents.
+- `riemann-literature-scout` : veille arXiv + universités US/Chine/Russie.
+- `riemann-statistics-gue` : analyse statistique (Montgomery, GUE vs Poisson) — Étape 2 de
+  la roadmap.
+
+### Vague V3 (commits `5e3a44d` puis `70e7463` correctif) — mise à jour de 2 skills existants
+
+Contenu enrichi sans suppression :
+
+- `riemann-code-review` : nouvelle §8 « optimisations Arb/Flint v12→v16 » (précision fixe
+  64 bits, `SEUIL_1NEWTON`, `acb_dirichlet_hardy_z`, headers Flint vendorisés, distinction
+  benchmark T=100k vs débit réel de production ~128 z/s). Le correctif `70e7463` a confirmé
+  par lecture directe du code (`illinois_arb.c:48-59/119`, `scan_arb.c:27-38`) que le cache
+  `log_n_cache`/`isqrt_n_cache` (Riemann-Siegel) est bien implémenté et actif en
+  v13/production — initialisé après fork via `init_rs_cache()`, couvre jusqu'à T≈27M.
+  θ(t) lui-même n'est pas mis en cache (calcul Stirling par t, non pertinent à cacher).
+- `riemann-security-review` : nouvelle §8 « sécurité MCP » (scope minimal du token GitHub,
+  chemins exposés par le serveur `filesystem`, rotation de token, secrets dans logs/CSV,
+  règles pour un futur MCP arxiv).
+
+### État des skills sur `Riemann_Lab_IA`
+
+7 skills au total : `riemann-lab`, `phase-c-illinois`, `riemann-code-review`,
+`riemann-security-review` (les 4 historiques, 2 mis à jour), `riemann-agent-bridge`,
+`riemann-literature-scout`, `riemann-statistics-gue` (les 3 nouveaux). Rien supprimé, tous
+les changements vérifiés par diff avant commit.
+
+### Décisions ouvertes / reprises dormantes (voir `synthese_skills_zeta.md` §6, items 4-6)
+
+1. Réingestion RAG BrainVault (corpus figé depuis le 25/07/2026, ~2 mois de retard : v16,
+   T=5M, sessions/skills manquants) — timing à décider.
+2. « Cerveau autonome zêta » (vision 23 points : agents connaissance/recovery, Obsidian,
+   backup 3-2-1) — à décider si chantier séparé ou intégré.
+3. Anomalie non résolue : déficit de 63 zéros entre un run `MARGE_SECURITE=10.0` et un run
+   `MARGE=2.0` (contredit la monotonie attendue), ambiguïté entre deux totaux de zéros à
+   T≈5M (10 016 377 vs 10 016 297/474) — à investiguer avant de figer une référence.
+
+### Vagues restantes du plan (non lancées, en attente de validation explicite)
+
+- **V4** (risque 🟡 faible) : `tests/` (pytest illinois/scan_arb/turing) + `.github/workflows/`
+  (CI légère). Nécessite de figer au préalable les E/S de `illinois_refine` et `scan_arb`.
+- **V5** (risque 🟠 moyen, en dernier, confirmation explicite avant tout commit) : scinder
+  `phase-c-illinois` (règles vs journal), fusionner `CLAUDE_projet_zeta.md` dans `CLAUDE.md`
+  (archiver l'ancien, ne jamais supprimer), migrer les scripts via liens symboliques
+  temporaires (contrainte `.bashrc` documentée par Kimi).
 
 ## 2026-09-13 (suite) — Sémantique MARGE_SECURITE + git blame aux jalons validés + R6 précision Arb — verrou moteur, lecture seule, non commité
 
