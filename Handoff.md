@@ -10,8 +10,10 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **27 septembre 2026** — voir « REPRENDRE ICI » ci-dessous (Vagues V1-V3 plan
-> skills/MCP). Ancien état « 13 septembre 2026 (suite) » archivé en historique ci-dessous.
+> Mis à jour : **27 septembre 2026 (soir)** — voir « REPRENDRE ICI » ci-dessous : chantier
+> MCP OmniRoute clos (commit `3e352a3`), puis Vagues V1-V3 plan skills/MCP (commits
+> antérieurs même jour). Ancien état « 13 septembre 2026 (suite) » archivé en historique
+> ci-dessous.
 > État antérieur encore plus ancien
 > (« 16 août 2026 (session courte, clôturée) ») — **Fusion dans
 > `Guide-Linux-Commandes.md` des commandes de la session d'administration à distance
@@ -68,7 +70,36 @@
 
 ---
 
-## 📍 REPRENDRE ICI — Vagues V1-V3 plan de mutualisation skills/MCP (27/09/2026), 6 points en attente avant V4/V5
+## 📍 REPRENDRE ICI — Chantier MCP OmniRoute clos (27/09/2026 soir)
+
+**Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée du soir) ·
+`JOURNAL.md` (entrée 2026-09-27 21h30).
+
+### Résumé
+
+3 correctifs (Node 22 explicite, patch stdout `console.debug→console.error`,
+`ensureDbInitialized()` au démarrage MCP) validés **end-to-end** via une vraie connexion
+MCP de Claude Code. Backend HTTP OmniRoute (port 20128, indispensable même pour les vrais
+appels de chat completion, pas seulement le monitoring) mis en service systemd `--user`
+durable (`~/.config/systemd/user/omniroute.service`, créé manuellement — l'outil Write de
+Claude Code est bloqué sur ce type de fichier par le classificateur de permission). Test
+réel réussi : `omniroute_route_request` vers `nvidia/nemotron-3-super-120b-a12b`, réponse
+correcte sur zeta(2) = π²/6. Documentation mise à jour et commitée sur `Riemann_Lab_IA`
+(`3e352a3`, poussé) : `riemann-agent-bridge/SKILL.md` §1bis + `.mcp.json.example`.
+
+Résiduel non bloquant : `403 AUTH_001 Invalid management token` sur
+`get_health`/`check_quota`/`list_models_catalog` (token de gestion à régénérer via le
+dashboard OmniRoute si besoin de ces outils précis) ; provider `aimlapi`/DeepSeek non
+configuré (non prioritaire, contourné avec NVIDIA).
+
+### Prochaine action
+
+Rien en attente sur ce chantier précis. Reprise possible côté `riemann-agent-bridge` (test
+Codex/Ollama réel) si besoin.
+
+---
+
+## 📍 Historique — Vagues V1-V3 plan de mutualisation skills/MCP (27/09/2026, plus tôt), 6 points en attente avant V4/V5
 
 **Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée 27/09/2026) ·
 `JOURNAL.md` (entrée 2026-09-27) · document source `synthese_skills_zeta.md` (projet

@@ -10,6 +10,66 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-09-27 — 21h30 — Chantier MCP OmniRoute clos : validation end-to-end + service systemd + doc à jour — commit `3e352a3`
+
+**Contexte :** reprise du chantier MCP `omniroute` entamé plus tôt le 27/09 (3 causes
+diagnostiquées en amont de cette session : mauvaise version de Node résolue via PATH
+(v18 système au lieu de v22 nvm requis), pollution de stdout par `console.debug()`
+(casse le framing JSON-RPC), DB (`ensureDbInitialized()`) jamais appelée au démarrage de
+`startMcpStdio()` — patches appliqués mais non encore validés en conditions réelles à ce
+stade).
+
+**Validation end-to-end :**
+- `omniroute_get_health` répond en JSON valide via la vraie connexion MCP de Claude Code
+  (plus de `CONNECTION_CLOSED` ni erreur DB) — les 3 patches tiennent en conditions
+  réelles, pas seulement en standalone.
+- Découverte que le champ `degraded` (`fetch failed` sur health/resilience/rateLimits)
+  n'était **pas cosmétique** : `omniroute_route_request` (chat completion réel) dépend
+  du **même** backend HTTP local (`OMNIROUTE_BASE_URL=http://localhost:20128`) — sans
+  lui, aucun appel provider ne fonctionne, pas seulement le monitoring.
+- Backend mis en service durable : la commande intégrée `omniroute autostart enable` a
+  choisi un mécanisme XDG desktop (`~/.config/autostart/*.desktop`, ne démarre qu'en
+  session graphique) sans option pour forcer systemd. Décision : désactivé
+  (`omniroute autostart disable`) puis unit systemd `--user` créée manuellement
+  (`~/.config/systemd/user/omniroute.service`, `ExecStart` = binaire Node 22 nvm +
+  `omniroute serve --no-open`, `Restart=on-failure`).
+- **Piège permission découvert** : l'écriture directe de cette unit via l'outil Write de
+  Claude Code a été bloquée par le classificateur de permission (motif « Unauthorized
+  Persistence » — création d'un service à démarrage automatique). hprzeta a créé le
+  fichier lui-même via son propre shell (`!`), non soumis au même classificateur.
+  `systemctl --user enable --now omniroute` → actif, port 20128 en écoute sur
+  `127.0.0.1` (cohérent avec `OMNIROUTE_SERVER_HOST` dans `~/.omniroute/.env`),
+  `/api/monitoring/health` → `200 healthy`.
+- **Test réel réussi** : `omniroute_route_request` avec `model:
+  "nvidia/nemotron-3-super-120b-a12b"` et la question « valeur de zeta(2) ? » →
+  réponse correcte ($\pi^2/6$, Bâle/Euler), 27 tokens prompt / 612 completion, latence
+  8.4s. Pipeline complet validé : MCP stdio → backend HTTP systemd → provider NVIDIA →
+  réponse. (`aiml/deepseek-chat` écarté — `401 No active credentials for provider:
+  aimlapi`, non configuré côté OmniRoute ; non prioritaire.)
+- **Résiduel non bloquant** : `get_health`/`check_quota`/`list_models_catalog`
+  renvoient `403 AUTH_001 Invalid management token` (token de gestion à régénérer via
+  le dashboard OmniRoute si besoin de ces outils précis) — n'empêche pas le routage réel.
+
+**Documentation mise à jour et commitée** (`3e352a3` sur `Riemann_Lab_IA`, poussé sur
+`origin` ; `riemann-security-review` passé avant commit — verdict 🟢, aucun secret,
+`.mcp.json` réel toujours ignoré) :
+- `riemann-agent-bridge/SKILL.md` — nouvelle section **§1bis** (accès OmniRoute :
+  prérequis Node 22 explicite + service systemd port 20128, préfixe provider
+  obligatoire type `nvidia/...`, limitation token de gestion, règle « source de
+  contexte pas de vérité »).
+- `.mcp.json.example` — entrée `omniroute` ajoutée (chemin Node 22 nvm explicite,
+  commentaire sur le piège PATH et la dépendance au service systemd).
+
+**Leçon retenue :** toute action de persistance système (unit systemd, autostart XDG,
+crontab) sera bloquée si tentée via l'outil Write de Claude Code — fournir directement
+les commandes `!` à hprzeta plutôt que d'insister.
+
+### Voir aussi
+
+- [[Handoff]] — bloc REPRISE réécrasé avec cet état
+
+---
+
 ## 2026-09-27 — 20h30 — Vague V2bis : ajout du skill riemann-proof-status (inspiré evomath-tao/research-state) — commit `8a2ef34`
 
 **Contexte :** en parallèle des Vagues V1-V3 (entrée 18h00 ci-dessous), deux sources
@@ -4371,5 +4431,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-13 · 3 961 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-27 · 4 435 lignes*
 
