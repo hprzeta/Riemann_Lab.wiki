@@ -10,6 +10,38 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-09-27 — 20h30 — Vague V2bis : ajout du skill riemann-proof-status (inspiré evomath-tao/research-state) — commit `8a2ef34`
+
+**Contexte :** en parallèle des Vagues V1-V3 (entrée 18h00 ci-dessous), deux sources
+externes évaluées (`synthese_skills_zeta.md` §4.2bis) : le plugin `mathbox` (`nidrissi`,
+MIT) et le dépôt `EvoScientist/EvoSkills` (Apache 2.0, 436★). Aucun des deux importé tel
+quel — leur logique de statuts honnêtes (`evomath-tao`) et de registre append-only
+(`research-state`) a inspiré un 8ᵉ skill sur mesure pour Riemann_Lab.
+
+**`riemann-proof-status`** (`.claude/skills/riemann-proof-status/SKILL.md`, fichier
+additif) formalise l'exigence déjà en place de distinguer prouvé / conjecturé / vérifié
+numériquement / heuristique / transmis pour toute affirmation mathématique du projet :
+
+- **5 statuts stricts** : `PROVED`, `CONJECTURED`, `VERIFIED_NUMERICALLY`, `HEURISTIC`,
+  `HANDED_OFF` — jamais deux à la fois, jamais un glissement de langage sans preuve
+  nouvelle.
+- **Registre append-only** proposé (`docs/proof_status.md`, à créer au premier usage) —
+  un bloc par affirmation, jamais réécrit, historique de statut en ligne datée séparée.
+- **Checklist de changement de statut** : `VERIFIED_NUMERICALLY` ne devient jamais
+  directement `PROVED` (même sur des milliards de cas) ; un résultat Ollama/RAG
+  BrainVault ne peut jamais entrer directement en `PROVED`/`VERIFIED_NUMERICALLY` ; toute
+  contradiction avec un résultat déjà `PROVED` déclenche un `HANDED_OFF` immédiat, jamais
+  tranché seul.
+- **Règle de fraîcheur** : `grep` périodique des entrées `CONJECTURED`/`HANDED_OFF` de
+  plus de ~2 mois avant de repartir dessus comme si rien n'avait changé (même logique que
+  la fraîcheur RAG déjà documentée).
+
+État des skills sur `Riemann_Lab_IA` : **8 au total** — les 7 de l'entrée 18h00
++ `riemann-proof-status`. Fichier purement additif, diff vérifié, commit séparé
+(`8a2ef34`) et poussé sur `origin/Riemann_Lab_IA`.
+
+---
+
 ## 2026-09-27 — 18h00 — Vagues V1-V3 du plan de mutualisation skills/MCP (AGENTS.md, 3 nouveaux skills, mise à jour code-review/security-review) — commits `df46f82`, `9e0b203`, `5e3a44d`, `70e7463`
 
 **Contexte :** synthèse croisant 4 audits externes (Kimi, Perplexity, DeepSeek, Grok) du
@@ -382,6 +414,93 @@ Odlyzko-Schönhage).
 
 ---
 
+## 2026-09-06 — suite — Audit cohérence site/wiki + liens cassés (.pdf/.py/.csv/.png/.svg/.md), corrections appliquées et poussées — commits `299f68e` (repo) / `b736969` (wiki)
+
+**Contexte :** hprzeta demande de vérifier que le site (`docs/index.html`) correspond aux
+données déclarées dans le wiki, et de vérifier les liens `.pdf/.py/.csv/.png/.svg/.md`.
+Consigne : lister avant de corriger. Audit délégué à un fork (lecture seule, ~7 min, 25
+outils), 2 volets : valeurs affichées (site vs wiki) et résolution de tous les liens.
+
+### Résultat de l'audit (liste présentée avant correction)
+
+- **[Majeur]** Erreur de calcul **×100** sur « Gain global v1→vN » sur tout le site et
+  `STACK.md` (copié, pas un désaccord entre les deux) : v16 affichait `×78 650+` au lieu
+  de ×787,5 réel (21h/1,6 min). Même erreur v15 (`×28 600+`→×286), v13 (`×20 000+`→×148),
+  v10 (`×5 040`→×53,2), v9 (`×4 500`/`×4 300`→×47,4/×45).
+- **[Majeur]** PC2 : « 52 z/s (v13+python-flint) » — en réalité 52 z/s **sans**
+  python-flint ; **avec**, 512,19 z/s (mesure du 02/08).
+- **[Modéré]** CPU PC3 : « Intel Pentium E2140 » partout alors que `lscpu` distant
+  (JOURNAL 18/08) a confirmé **AMD Athlon II X2 215**.
+- **[Modéré]** Tableau T=10 000 : ligne « v2 » affichait en fait les valeurs de v1 ;
+  ligne v4.1+Arb (2,60 min, ×484) absente du site.
+- **[Mineur]** En-tête « Gain vs v7 » trompeur ; doublon de titre `## §17` dans
+  `Bibliotheques.md`.
+- **Liens cassés** : 5 dans le wiki (fichiers `compute_zeros_v1/v2.py` et CSV déplacés
+  vers `docs/archive/...` sans mise à jour) — aucun dans `docs/index.html` lui-même.
+- **Liens wiki `[[...]]` dangereux** : 5 pointant vers des pages jamais créées.
+
+### Corrections appliquées (hprzeta a validé « Tout corriger et retester »)
+
+`docs/index.html` : toutes les valeurs corrigées (×787,5, 512 z/s, AMD Athlon II X2 215,
+ligne v1 renommée + v4.1+Arb ajoutée, en-tête « Gain vs préc. »). `STACK.md` : mêmes
+corrections + note datée. `Architecture-Cluster-Zeta.md` : CPU corrigé.
+`Bibliotheques.md` : second `## §17` renommé **§17bis** (pas de cascade de
+renumérotation, pour ne pas casser les références externes à §18/§19). Découverte en
+cours de route : `docs/Bibliotheques.md`/`docs/Formules_zeta.md` sont des **copies
+figées** du wiki (mirroring pour le site), manquant §17bis/§19/§32 — resynchronisées.
+Liens cassés (5) corrigés dans `Etape-1-Calcul-des-zéros-non-triviaux.md` et
+`Interprétation-des-résultats-de-tests.md`. Liens `[[...]]` dangereux (5) redirigés ou
+résolus (2 pages retrouvées en staging local non versionné, copiées dans le wiki sans
+rien inventer) ; 3 liens `[[Étape-2/3/4]]` laissés tels quels (roadmap « à venir »,
+pas une erreur).
+
+**Volontairement NON touché — même bug ×100 trouvé ailleurs, mais dans des documents
+datés** : `JOURNAL.md`, `Handoff.md` du wiki, `Roadmap.md`, tous les
+`analyse_problemes_v*.md`. Ce sont des comptes-rendus/journaux datés, pas des références
+vivantes — les réécrire changerait un historique plutôt que corriger un état courant.
+Décision explicitement laissée à hprzeta pour une prochaine session.
+
+**Retest :** parsing HTML sans erreur, comptage `<tr>`/`<td>` cohérent, existence sur
+disque de toutes les cibles corrigées, `grep` des anciennes valeurs → 0 résidu. Commits :
+repo principal `299f68e` (poussé `92b346b..299f68e`), wiki `b736969` (poussé
+`a73ed56..b736969`, incluant 2 pages ajoutées `analyse_math_deficit_2026-08-18.md` et
+`prompts_claude_2026-08-18.md`).
+
+---
+
+## 2026-09-06 — clôture nettoyage 16 fichiers non commités (héritage 05/09) : commit scripts + vérification secrets + purge vers `secrets_local` — commits `4db06de`/`92b346b` (Riemann_Lab_C)
+
+**Contexte :** poursuite directe de la session du 05/09 soir (ci-dessous) — les 16
+fichiers alors listés comme non commités, plus le zip `Pass-...` déjà identifié comme
+sensible.
+
+- **`zeta_monitor.py`/`zeta_tmux.sh`** (jump-host bastion `[WG_PC4]`) : diff relu (aucun
+  secret), bug mineur corrigé (condition `ping` dupliquée, code mort). **Committé
+  `4db06de`**.
+- **Fichiers usage privé** (`BOX-SFR-GR140IG-Addendum-20260823.md`,
+  `RAPPORT-SESSION-RESEAU-20260823-v2.md`) : déplacés vers
+  `~/riemann_handoff/secrets_local/` (choix hprzeta, hors repo plutôt que gitignoré sur
+  place).
+- **Zip `Pass-20260819...zip`** : jamais ouvert par Claude Code (instruction explicite),
+  déplacé tel quel — confirmé par ailleurs (commentaire `.gitignore` préexistant, daté
+  05/09) qu'il contient la clé privée WireGuard du pair téléphone (`[WG_TEL]`).
+- **Vérification sécurité des 5 autres `.zip` + 7 `.bak*`** : extraction complète +
+  `grep` (password/token/secret/clé privée/passphrase/BEGIN PRIVATE KEY) — rien trouvé.
+  `Zeta-20260819...zip` (182 Mo) : inspection visuelle de 4 captures WireGuard Android,
+  confirmé que l'app ne montre que la clé **publique** en vue lecture seule. Un fichier
+  `Box fibre.html` contient une IPv6 publique réelle dans une règle NAT — même catégorie
+  que `BOX-SFR-...`, signalé, non extrait séparément.
+- **Décision finale hprzeta** (« tout ce que je ne commit pas met le dans secret_local
+  jamais comité ») : **13 fichiers déplacés** vers `secrets_local/` (6 `.zip` + 7
+  `.bak*`). `git status` de `~/projet_zeta` redevenu propre (0 non suivi, 0 modifié).
+- **Garde-fou `.gitignore`** : règle `secrets_local/`/`**/secrets_local/` ajoutée en
+  défense en profondeur. **Committé `92b346b`**, poussé sur `origin/Riemann_Lab_C`.
+
+**Bilan `~/riemann_handoff/secrets_local/`** : 17 fichiers au total (incluant ceux déjà
+présents avant cette session) — voir liste complète dans le Handoff local.
+
+---
+
 ## 2026-09-05 — 20h49 — Accès distant en déplacement : fausse piste opérateur mobile, vraie cause Proton VPN, `wg_auto.sh` v2 — commit `23dce34`
 
 **Contexte :** accès distant au cluster injoignable en déplacement (hotspot mobile
@@ -521,6 +640,51 @@ de ce candidat.
   05/09/2026.
 - Entrées du 18/08 ci-dessous (12h00, 18h00, 19h00, 20h00, 22h30) — chronologie complète de
   l'investigation du déficit.
+
+---
+
+## 2026-08-30 — Écart Handoff comblé (18/08→30/08) + rangement branches (gitignore secrets + commit docs(clone)) — commits `9c72133`/`3b32969` (cherry-pick), `.gitignore` sur 4 branches
+
+**Contexte :** point projet en début de session — le bloc REPRISE du Handoff local
+n'avait pas été mis à jour depuis le 18/08 (19:37), alors que `Riemann_Lab_C` avait
+avancé de 2 commits supplémentaires entretemps (`9734011` le 23/08, `9c72133` le 30/08)
+et que 25 fichiers restaient non commités (sessions du 19/08 au 30/08). hprzeta a
+confirmé que `9c72133` est correct et complet, et qu'il n'était pas nécessaire
+d'investiguer le détail de l'écart 18/08→24/08 — non fait, contenu de ces fichiers non
+vérifié.
+
+**Décisions prises et exécutées :**
+
+1. **Commit `9c72133`** (`docs(clone): resync PC1 state + regenerate toshiba backup
+   script v2.0`, session du 30/08) — contenu = rapport doc + script bash, aucun lien
+   avec la Phase C. Cherry-pické sur `Riemann_Lab_IA` (nouveau hash `3b32969`),
+   conformément à la répartition CLAUDE.md (IA = Python/wiki/docs, C = Phase C
+   uniquement). Conservé aussi sur `Riemann_Lab_C` (pas de réécriture d'un historique
+   déjà publié) — les deux branches portent donc le même contenu sous 2 hash
+   différents.
+2. **`.gitignore`** — règles secrets ajoutées le 18/08 (`docs/archive/zeta-secure-
+   backup.tgz`, `docs/archive/*-backup.tgz`, commit `aaff309`) et le 23/08
+   (`docs/archive/BOX-SFR-*.pdf`, commit `9734011`) n'avaient jamais été propagées hors
+   `Riemann_Lab_C`. Cherry-pické sans conflit sur `main` (`3242b63`), `Riemann_Lab_IA`
+   (inclus dans `fead161`/`7e57df6`) et `Riemann_Lab_Test` (`88aa58c`), puis poussé. Les
+   4 branches protègent désormais les mêmes fichiers sensibles.
+
+**Reste ouvert (hérité du 18/08, explicitement non retouché sur demande hprzeta) :**
+Bloc B (fiabilité PC1) / Bloc C (déficit 177 vs 96 zéros v16) — statut inconnu, non
+revérifié ; clé WireGuard PC4/token DuckDNS — régénération toujours en attente (action
+hprzeta) ; run MARGE=10.0 segments 0-1 — statut réel non vérifié cette session (résolu
+plus tard, voir entrée du 05/09 ci-dessus) ; backup PC3 — dernière confirmation le
+17/08, jamais reconfirmée.
+
+**Toujours non commité sur `Riemann_Lab_C` à l'issue de cette session (25 fichiers, non
+triés)** : `docs/archive/` (discussions/PDF/zips divers), 2 SVG `docs/images/`, 2 fichiers
+`logs/suivi_run_T5M*.md`, `pdf/clone/` (rapport clonage + script), 2 scripts
+`zeta_point_maj.sh`/`zeta_temp_monitor.py`.
+
+**Hash de fin de session :** `Riemann_Lab_C` = `9c72133` (HEAD reste en avance de 3
+commits jamais propagés : `52ba8d9`, `1fa1319`, `36c7f77`) · `Riemann_Lab_IA` =
+`3b32969` (poussé) · `main` = `3242b63` (poussé) · `Riemann_Lab_Test` = `88aa58c`
+(poussé) · Wiki `master` inchangé, `f03604c` — pas touché cette session.
 
 ---
 
@@ -960,6 +1124,45 @@ branches et à régénérer la clé WireGuard + le token DuckDNS de PC4 par pré
 
 ---
 
+## 2026-08-17 — journée — Run T=5M v16 lancé sur PC1 seul + bug dashboard ETA corrigé (non commité) : Workers 1-7 muets après 13h, point de vigilance non tranché
+
+**Contexte :** décision prise en session (question posée, réponse « PC1 seul, v16 »)
+après découverte que PC2 ne peut pas exécuter v16 (`git` absent, FLINT système 2.9.0 vs
+3.3.1 requis, `compute_zeros_v16.py` absent sur PC2 — mise à niveau jugée hors scope).
+Secteur PC1 vérifié branché avant lancement (règle post-incident UPower du 04/08).
+`scripts/zeta_run.sh` corrigé au passage : pointait encore sur `compute_zeros_v13.py`
+depuis juin — **fix non commité à ce stade** (committé plus tard, voir entrée du 18/08
+« 12h00 », commit `a391beb`).
+
+Lancé via `bash scripts/zeta_run.sh 5000000` en arrière-plan : PID racine `485255`, log
+`logs/run_T5000000_20260816_193542.log`, 8 workers sur `[14, 5 000 000]`, N attendu ≈
+10 016 474 zéros. Suivi créé : `logs/suivi_run_T5M_v16_20260816.md` (non versionné).
+
+**Point de vigilance sérieux** : à ~13h d'exécution (08h19 le 17/08), seul le Worker 0
+avait produit la moindre ligne de progression (segment `[14, 737112.8]` terminé, ~1 252
+000 zéros). Les Workers 1 à 7 n'avaient toujours logué aucun checkpoint, alors que le
+run v15 T=5M du 04/08 montrait les autres workers actifs bien avant ce délai. Peut être
+une phase de scan initiale anormalement longue (déjà documentée comme silencieuse par
+conception), ou un vrai blocage — **non tranché, run volontairement non touché**
+(consigne explicite hprzeta : ne rien faire qui perturbe le calcul).
+
+### Dashboard `zeta_run_progress.py` — bug trouvé et corrigé (non commité à ce stade)
+
+Le dashboard affichait une progression et une ETA totalement fausses (50%, 709,8 min)
+car il lisait un vieux log figé du 04/08 (run v15 distribué PC1+PC2) au lieu du run solo
+en cours — `zeta_distribute.py` (PC1+PC2) et `zeta_run.sh` (solo) produisent des noms de
+log différents, jamais réconciliés dans le dashboard jusqu'ici. Corrigé : détection
+automatique du mode (solo vs distribué, comparaison de mtimes des 2 familles de logs),
+recalcul sur le bon N total en solo, section PC2 grisée au lieu de 0%, **ETA pondérée en
+√t** (coût par zéro croissant avec t, intégrale fermée sur les bornes de segment de
+chaque worker) avec garde-fou si tous les workers n'ont pas encore de données. Vérifié
+sur les vraies données : 12,5% réel vs 50% affiché à tort.
+
+Le reste de la journée du 17/08 (audit complétude backup, échec rclone) est documenté
+dans les deux entrées suivantes.
+
+---
+
 ## 2026-08-17 — Audit complétude backup PC1→PC3 : 3 tâches (cron rsync innocenté, crontab durcie proposée, PDF cours obsolètes listés) — rien committé/installé/lancé
 
 **Contexte :** suite à l'audit de complétude PC1↔PC3 (logs/pdf/wiki) demandé la veille,
@@ -1210,6 +1413,67 @@ vivant du wiki) sans dupliquer les sections existantes.
   supprimé après confirmation de la fusion.
 - `Handoff.md` mis à jour dans la foulée (commit `136bb4b`) : nouveau pointeur
   `📍 REPRENDRE ICI`, ancien chantier du 09/08 rétrogradé en `✅` clos.
+
+---
+
+## 2026-08-09 — Harmonisation des fichiers dupliqués + liens explicatifs du site (6 sous-chantiers, chantier clos) — 10 commits `Riemann_Lab_C` (`d99d7a1`→`56bd559`), wiki `dc6ede9`
+
+**Contexte :** session enchaînant 6 sous-chantiers sur la cohérence documentaire du
+projet (doublons de fichiers, tableau de progression du site public, synchronisation
+des 4 branches).
+
+- **Recensement complet des doublons** dans tout le projet (wiki, `docs/`,
+  `.claude/skills/riemann-lab/references/`, `skills_export/`, `pdf/optimisation/`,
+  racine repo) : 12 groupes identifiés. Fusion de `Formules_zeta.md` (§31 v16 ajouté,
+  manquant côté wiki), propagation vers `docs/`/`.claude/skills/`/`skills_export/`.
+  Suppression de 3 orphelins (`JOURNAL.md` racine — contenu unique réintégré dans le
+  wiki avant suppression —, `handoff/Handoff.md`, `docs/phase-c-illinois-SKILL.md`) + 2
+  doublons PDF orphelins trouvés a posteriori dans `docs/pdf/` (identiques octet pour
+  octet à des fichiers déjà corrects dans `pdf/optimisation/`, supprimés). **Règle
+  permanente ajoutée** (Handoff + STACK) : vérifier la synchro des copies dupliquées
+  avant de travailler dessus.
+- **Site public (`docs/index.html`)** — tableau de progression v1→v16 : colonne
+  « Formule principale » rendue cliquable + colonne « Analyse » (rapports
+  `analyse_problemes_vN_vN+1`). 3 liens morts détectés et corrigés (v2→v3, v3→v4 —
+  pages wiki jamais créées ; GitHub redirige silencieusement une page absente vers la
+  Home, HTTP 200, aucune erreur visible — détecté en comparant le `<title>` de chaque
+  page à une page témoin délibérément inexistante). Colonne Analyse repassée à 100% PDF
+  sur décision hprzeta (fiabilité) — dernière exception (v7→v8, qui n'existait qu'en
+  page wiki) résorbée en générant le PDF depuis le wiki (`build_pdf_riemann_CM.sh`,
+  LuaTeX, après correction d'un piège `\lstinline`/flèche Unicode). Colonne Analyse :
+  100% PDF, 0 exception.
+- **2 erreurs factuelles corrigées sur la ligne v8** (vérifiées contre
+  `STACK.md`/`Formules_zeta.md`) : « 64→80 bits » → « 116→80 bits », Gain « — » →
+  « ×1,06 vs v7 ».
+- **Ligne v6 manquante ajoutée** (v4 et v11 légitimement absents — v4 défaillant, v11
+  jamais implémenté — mais v6 était un jalon réel déjà référencé par la ligne v7
+  « ×4,2 vs v6 » sans exister lui-même). Tableau du site désormais **15 lignes**.
+- **Vérification exhaustive** : 26 liens finaux du tableau (15 Formule principale + 11
+  Analyse) testés individuellement — ancres wiki comparées aux `href="#..."` réels de
+  GitHub (piège évité : le préfixe `user-content-` que GitHub résout côté client donne
+  un faux négatif si on le cherche sans), PDF vérifiés HTTP 200 + en-tête `%PDF` + taille
+  exacte. Temps recoupé zéros÷durée pour les 14 lignes historiques, concordant partout
+  (517 z/s et 1407 z/s de v15/v16 confirmés par 4 citations indépendantes).
+- **Synchronisation en ligne (6 cycles)** : `Riemann_Lab_C` → fast-forward
+  `Riemann_Lab_IA` → merge `main` → merge `Riemann_Lab_Test`, 0 conflit sur les 18
+  opérations de merge/ff. Build GitHub Pages suivi jusqu'à `status: built` puis site
+  public re-fetché en direct après chaque cycle. État final : `Riemann_Lab_C`/
+  `Riemann_Lab_IA` = `56bd559` · `main` = `e984349` · `Riemann_Lab_Test` = `c59d7ce`.
+  Wiki `master` = `dc6ede9`.
+
+**Chantier définitivement clos.** Règle de méthode confirmée : jamais `git add -A`,
+fichier par fichier ; en-tête/pied de page standard sur chaque `.md` (date + hprzeta +
+nombre de lignes).
+
+### Rappel — run T=5M v15 toujours arrêté à cette date
+
+Relancé 04/08 22h48, tué à la main le 06/08 après 23h20 sans progression côté PC2
+(goulot confirmé : 2 cœurs physiques / 8 workers + pas de turbo + zone à t la plus
+élevée du run). PC1 : résultat complet et sauvegardé (`calculs/
+v15_T14_3469744_20260804_224851/`, 670 Mo, 6 749 092 zéros sur `[14, 3469743.76]`). PC2 :
+~23h20 de calcul perdues, non récupérables. GPU (PC1 GTX 960M sm_50, PC2 sans CuPy)
+confirmé non exploitable — mur matériel. Décision de suite non tranchée à cette date
+(accélérée depuis par v16, voir entrées du 16-18/08 ci-dessus).
 
 ---
 
