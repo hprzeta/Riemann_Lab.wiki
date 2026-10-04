@@ -438,6 +438,25 @@ Si tu fermes accidentellement une fenêtre Claude.ai :
 
 ---
 
+## ⏸️ Reprendre une session Claude Code interrompue
+
+`Ctrl+Z` ne ferme pas Claude Code : il le met en **pause** en arrière-plan (signal SIGTSTP). Le programme existe encore tant que le terminal reste ouvert.
+
+| Situation | Que faire |
+|---|---|
+| Le terminal affiche « Stopped » après `Ctrl+Z` | Taper `jobs` pour voir la ligne `[1]+ Stopped claude`, puis `fg` pour reprendre : l'écran revient tel quel |
+| Terminal fermé ou machine redémarrée | Le programme est arrêté, mais **la conversation est sauvegardée**. Dans le dossier du projet : `claude --continue` (dernière conversation) ou `claude --resume` (choisir dans une liste). Dans Claude Code : `/resume` |
+| Voir où il en était avant de reprendre | Les conversations sont enregistrées dans `~/.claude/projects/<dossier-du-projet>/` (un fichier `.jsonl` par conversation) ; on peut lire les derniers messages du plus récent |
+
+### Précautions à la reprise
+
+- Un **traitement long** lancé par Claude Code (conversion de PDF avec marker, calcul, copie) **ne survit pas** à l'arrêt du programme. Après la reprise, lui demander de **VÉRIFIER l'état réel** (processus actifs avec `ps` ou `tmux`, fichiers vides ou tronqués) avant de relancer, et de **ne rien écraser**.
+- Pour les traitements longs, les lancer dans **`tmux`** : ils continuent même si le terminal se ferme.
+- En cas de doute devant un terminal qui ne répond plus, taper `jobs` **avant** de le fermer : c'est sans risque.
+- `Ctrl+Z` est voisin de `Ctrl+C` (interrompre) et de `Ctrl+X` : ne pas les confondre.
+
+---
+
 ## 📦 Workflow inbox-ia — lire des docs sans les uploader
 
 Pour donner des documents à lire à Claude sans surcharger le projet :
@@ -947,7 +966,9 @@ démonstrations associées.*
 6. **Ne jamais faire `Ctrl+Z`.** Cela suspend le process sans le terminer ;
    récupération possible par `fg` **immédiatement, dans le même terminal** — une
    fois ce terminal fermé, le contexte est perdu (cf. incident du 18/08).
+   Voir toutefois la section « ⏸️ Reprendre une session Claude Code interrompue » :
+   la conversation, elle, se reprend avec `claude --continue` ou `claude --resume`.
 
 ---
 
-*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · 23 juin 2026 (§ Maintenance périodique — tokens expirés) · 8 août 2026 (§ Workflow de validation avant intégration production — leçon v16) · **18 août 2026 (§ conduite des prompts — 6 leçons investigation déficit)** · 954 lignes*
+*Auteur : hprzeta · Mise à jour : 11 juin 2026 · 15 juin 2026 (§ OpenBSD/pf) · 17 juin 2026 (§ diagnostic cross-machine, ctypes, T_SEUIL) · 23 juin 2026 (§ Maintenance périodique — tokens expirés) · 8 août 2026 (§ Workflow de validation avant intégration production — leçon v16) · 18 août 2026 (§ conduite des prompts — 6 leçons investigation déficit) · **4 octobre 2026 (§ reprendre une session interrompue)** · 974 lignes*
