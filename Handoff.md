@@ -73,11 +73,11 @@
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
 
-- **Dépôts publics nettoyés** : les identifiants réseau (adresses, noms de domaine dynamique, clés publiques) ont été retirés du code et du wiki, y compris de l'historique, et remplacés par des marqueurs (`[IP_PC2]`, `[DDNS_PC4]`…). Les identifiants de commit ont changé : tout autre clone doit se resynchroniser.
+- **Dépôts publics nettoyés** : les identifiants réseau (adresses, noms de domaine dynamique, clés publiques) ont été retirés du code et du wiki, et d'une partie de l'historique, et remplacés par des marqueurs (`[IP_PC2]`, `[DDNS_PC4]`…). Les identifiants de commit ont changé : tout autre clone doit se resynchroniser.
 - **RAG BrainVault** : réingéré le 04/10 (**1258 passages**, contre 838). L'embedding tourne sur le processeur ; `rag_query.py` utilise **`--k 4`** par défaut et avertit quand le prompt dépasse la fenêtre d'Ollama (4096 tokens) ; la garde de citation reconnaît les refus « non trouvé » et « pas trouvé ». Test de fumée sur 3 questions : aucune valeur inventée, mais le modèle recopie parfois un passage hors sujet.
 - **Sauvegardes** : une sauvegarde « hors git » a été mise en place (les secrets restent chiffrés et manuels).
 - **Skills et conventions** : `riemann-agent-bridge` et `riemann-security-review` mis à jour ; règles de collaboration ajoutées à `CLAUDE.md` ; `STACK.md` à jour.
-- **À faire** : rattraper la branche `Riemann_Lab_C` (commits d'outils du 03/10 manquants), auditer les fichiers non suivis avant tout commit, nettoyer les sauvegardes d'historique, documenter le stockage et l'ajout d'un nouveau poste.
+- **À faire** : rattraper la branche `Riemann_Lab_C` (commits d'outils du 03/10 manquants), auditer les fichiers non suivis avant tout commit, nettoyer les sauvegardes temporaires, documenter le stockage et l'ajout d'un nouveau poste.
 
 ---
 
