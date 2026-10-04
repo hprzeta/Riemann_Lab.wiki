@@ -10,10 +10,9 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **27 septembre 2026 (soir)** — voir « REPRENDRE ICI » ci-dessous : chantier
-> MCP OmniRoute clos (commit `3e352a3`), puis Vagues V1-V3 plan skills/MCP (commits
-> antérieurs même jour). Ancien état « 13 septembre 2026 (suite) » archivé en historique
-> ci-dessous.
+> Mis à jour : **5 octobre 2026** — voir « REPRENDRE ICI — résumé au 05/10/2026 » ci-dessous ;
+> l'ancien état du 27/09 (chantier MCP OmniRoute clos, Vagues V1-V3 plan skills/MCP) est
+> archivé en historique ci-dessous.
 > État antérieur encore plus ancien
 > (« 16 août 2026 (session courte, clôturée) ») — **Fusion dans
 > `Guide-Linux-Commandes.md` des commandes de la session d'administration à distance
@@ -70,7 +69,19 @@
 
 ---
 
-## 📍 REPRENDRE ICI — Chantier MCP OmniRoute clos (27/09/2026 soir)
+## 📍 REPRENDRE ICI — résumé au 05/10/2026
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
+
+- **Dépôts publics nettoyés** : les identifiants réseau (adresses, noms de domaine dynamique, clés publiques) ont été retirés du code et du wiki, y compris de l'historique, et remplacés par des marqueurs (`[IP_PC2]`, `[DDNS_PC4]`…). Les identifiants de commit ont changé : tout autre clone doit se resynchroniser.
+- **RAG BrainVault** : réingéré le 04/10 (**1258 passages**, contre 838). L'embedding tourne sur le processeur ; `rag_query.py` utilise **`--k 4`** par défaut et avertit quand le prompt dépasse la fenêtre d'Ollama (4096 tokens) ; la garde de citation reconnaît les refus « non trouvé » et « pas trouvé ». Test de fumée sur 3 questions : aucune valeur inventée, mais le modèle recopie parfois un passage hors sujet.
+- **Sauvegardes** : une sauvegarde « hors git » a été mise en place (les secrets restent chiffrés et manuels).
+- **Skills et conventions** : `riemann-agent-bridge` et `riemann-security-review` mis à jour ; règles de collaboration ajoutées à `CLAUDE.md` ; `STACK.md` à jour.
+- **À faire** : rattraper la branche `Riemann_Lab_C` (commits d'outils du 03/10 manquants), auditer les fichiers non suivis avant tout commit, nettoyer les sauvegardes d'historique, documenter le stockage et l'ajout d'un nouveau poste.
+
+---
+
+## 📍 Historique — Chantier MCP OmniRoute clos (27/09/2026 soir)
 
 **Détail complet** : `~/riemann_handoff/Handoff.md` (section REPRISE, entrée du soir) ·
 `JOURNAL.md` (entrée 2026-09-27 21h30).
@@ -786,4 +797,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · 636 lignes*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-10-05 — 800 lignes*
