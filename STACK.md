@@ -99,13 +99,13 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 | Composant | Valeur |
 |---|---|
 | Réseau | WiFi |
-| CPU | Intel i7, 4 cœurs |
+| CPU | Intel Core i7-7500U, 2 cœurs / 4 threads |
 | RAM | **16 GB** (upgrade effectué le 25/07/2026 — `free -h` : 15Gi total) |
 | Swap actuel | 16 GB (conservé après upgrade — encore utile sous charge 8 workers) |
 | GPU affichage | Intel HD Graphics 620 |
 | GPU calcul | NVIDIA GeForce GTX 960M — 4 GB VRAM |
 | CUDA | 12.0 / 12.2 — Compute Capability 5.0 (< 6.0 → NVRTC non supporté) |
-| OS | Ubuntu, VSCode, Python 3.12 |
+| OS | Ubuntu 24.04, VSCode, Python 3.12 |
 
 > **nvtop :** lire le graphe historique du haut (fiable), pas la colonne GPU%
 > par processus (bursts ~50 ms invisibles à l'échantillonnage 2 s).
@@ -138,21 +138,27 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 | Device | `/dev/sdb1` (partition unique, GPT, pleine disque) |
 | Filesystem | ext4 — `mkfs.ext4 -i 8192 -m 1 -L vault_rag` |
 | UUID | `9476fad5-8512-4e0d-8cd4-50c9acae01c2` |
-| Point de montage | `/mnt/vault_rag` (`fstab` : `defaults,noatime`) |
+| Point de montage | `/mnt/vault_rag` (`fstab` : `defaults,noatime,nofail`) |
 | Propriétaire | `riemann:riemann` |
 | Arborescence | `chromadb/` · `corpus/` · `llamaindex_cache/` · `agent_logs/` |
 | Usage | Vault RAG/ChromaDB — Objectif 2 (agent IA autonome de recherche) |
 | Mise en service | 22 juin 2026 |
 
+> ⚠️ Le nom `/dev/sdX` change selon l'ordre de branchement USB (le vault a été `sdb1`, puis `sdc1` quand le disque de clone est branché) : **identifier le disque par UUID ou par étiquette (`vault_rag`), jamais par `sdX`.** L'option `nofail` du `fstab` évite de bloquer le démarrage si le SSD est absent.
+
+### Stockage — disque de clone
+
+> **Toshiba MQ04ABD200 (1,8 To, USB)** — disque de clone de `zeta-lab`, utilisé par `zeta-clone` (`zeta_backup_toshiba.sh`, `rsync --delete` : il reproduit la source et efface tout ce qui n'existe pas sur PC1). Partitions identifiées par étiquette, jamais par `sdX` : `Toshiba-PC1-root`, `Toshiba-PC1-home`, `Toshiba-PC1-data`. **Disque physique distinct** de celui du dépôt et du vault RAG. Un fichier copié à la main sur l'une de ces partitions doit exister au même chemin sur PC1, sinon le prochain clone l'efface.
+
 ### Cluster Zeta — toutes les machines
 
 | Hostname | Matériel | CPU | RAM | Réseau | Rôle |
 |---|---|---|---|---|---|
-| `zeta-lab` | Machine principale | Intel i7 · 4 cœurs | 16 GB + 16 GB swap | WiFi | Calcul + orchestration |
+| `zeta-lab` | Machine principale | Intel Core i7-7500U · 2 cœurs / 4 threads | 16 GB + 16 GB swap | WiFi | Calcul + orchestration |
 | `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | Gigabit ETH | Nœud calcul auxiliaire |
-| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 3 GB DDR2 | 100 Mbit ETH | Relais backup → ProtonDrive |
+| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 3 GB DDR2 | 100 Mbit ETH · Ubuntu 16.04.7 i686 (32 bits, **fin de support**) | Relais backup → ProtonDrive |
 | **`zeta-secure`** | **Compaq CQ58 Notebook PC — bastion VPN/pare-feu** | **Celeron B830 · 2C · 1.8 GHz** | **4 GB** | **ETH · OpenBSD 7.9 amd64** | **Point d'entrée VPN externe ✅** |
-| `zeta-monitor` | Compaq CQ57 Notebook PC | *(non renseigné)* | *(non renseigné)* | Debian 12 | Monitoring |
+| `zeta-monitor` | Compaq CQ57 Notebook PC | AMD série E (`k10temp`) | 2 GB | Debian 12 | Monitoring (`lm-sensors`) |
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
 > PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard IPv6, accessible depuis 4G.
@@ -201,10 +207,12 @@ réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
 |---|---|---|---|---|
 | 1 — rsync local→Acer | `zeta-lab` (cron 01h50) | 01h50 | `pjexosql@zeta-backup:~/backup/` | `rsync -aq -e 'ssh -i <clé SSH dédiée>' logs/ wiki/ pdf/` |
 | 2 — rclone Acer→cloud | `zeta-backup` (cron 02h00) | 02h00 | `protondrive:hprzeta/Riemann_Lab/backup/` | `~/bin/rclone copy ~/backup/` (v1.73.5) |
+| 3 — hors git → Proton | `zeta-lab` (cron 02h30) | 02h30 | `protondrive:hprzeta/Riemann_Lab/hors_git/` | `scripts/zeta_backup_horsgit.sh --auto` (jeux sans secrets ; seulement si PC1 est allumé) |
 
 - Clé SSH dédiée (ed25519, sans passphrase, nom non divulgué ici) — connexion automatique `zeta-lab → zeta-backup`
 - Répertoires sauvegardés : `logs/` · `wiki/` · `pdf/`
 - Log rclone : `~/rclone_cron.log` (hors de `~/backup/` depuis le 16/08/2026 — voir ci-dessous)
+- Le rsync de 01h50 ne tourne que les nuits où PC1 est allumé ; « aucun fichier » dans `zeta-backup-status` veut dire « rien de nouveau à copier », pas forcément une panne.
 
 > ✅ **Fiabilité — étape 2 (rclone→cloud) CORRIGÉE le 16/08/2026 (2 causes, jamais fonctionné depuis le 15/06/2026).**
 > `zeta_backup_status.py` avait mesuré 7/7 jours en échec récents ; investigation complète
@@ -291,8 +299,12 @@ ollama pull phi3:mini
 |---|---|---|
 | Context7 (MCP) | 🔜 | Doc à jour (mpmath, numpy, libmpfr) injectée dans Claude |
 | LlamaIndex | ✅ en service | RAG — ingestion PDFs + wiki + prompts (`scripts/rag_ingest_corpus.py`) |
-| ChromaDB | ✅ en service | Collection `riemann_lab_corpus` — **838 chunks** — `/mnt/vault_rag/chromadb` |
+| ChromaDB | ✅ en service | Collection `riemann_lab_corpus` — **1258 chunks** (réingestion du 04/10/2026 ; 838 avant) — `/mnt/vault_rag/chromadb` |
 | sentence-transformers | ✅ en service | `all-MiniLM-L6-v2` — mêmes modèle ingestion/requête obligatoire |
+| Ollama (contexte) | ✅ | Fenêtre **4096 tokens** (valeur par défaut) : au-delà, le prompt est tronqué — d'où `--k 4` |
+| `scripts/rag_query.py` | ✅ (04/10/2026) | `--k 4` par défaut ; avertit si le prompt estimé dépasse 4096 ; garde de citation (`valeurs_non_ancrees`, `est_un_refus`) |
+| `scripts/rag_ingest_corpus.py` | ✅ v2.1 (04/10/2026) | `--reset`, garde de montage, embedding **forcé sur CPU** (GTX 960M non gérée par torch 2.11) |
+| `scripts/zeta_rag.sh` (`zeta-rag`) | ✅ (03/10/2026) | Menu SSD `vault_rag` + RAG : état, montage, question, surveillance, ingestion, sauvegarde |
 | `scripts/rag_monitor.py` | ✅ (05/07/2026) | Surveillance vault : montage, tailles, collections, `--test-query` (latence HNSW 0.091 s) |
 | `Guide-RAG-BrainVault-Debutant` | ✅ (05/07/2026) | Guide débutant MD (wiki) + PDF (`pdf/optimisation/` + ProtonDrive `cours/`) |
 | Manim | 🔜 | Animations math (style 3Blue1Brown) |
@@ -641,4 +653,5 @@ seulement une dette de doc, une croyance contredite par git ; R6 précision Arb 
 documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
-STACK.md (hprzeta)*
+**5 octobre 2026 (matériel, RAG, sauvegardes)** ·
+STACK.md (hprzeta) · Mis à jour le 2026-10-05 — 657 lignes*
