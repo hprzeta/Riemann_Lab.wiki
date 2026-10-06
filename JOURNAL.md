@@ -10,6 +10,36 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-10-06 — 23h59 — PDF des archives : tableaux coupés corrigés, archive du 06/10 complétée (partie B), propagation sur les 4 branches
+
+**Défaut constaté.** En régénérant l'archive du jour, la dernière colonne de chaque tableau était absente du PDF
+(déjà vrai de l'ancien PDF du 06/10 : troisième colonne du tableau « bye bye » coupée). Cause : le script de génération
+(`scripts/build_pdf_riemann_CM.sh`) lisait le Markdown avec le lecteur `gfm` de pandoc, qui ne calcule pas de largeur
+de colonne ; les cellules ne passaient donc pas à la ligne.
+
+**Correctif** (`836f873`, une ligne de commande + commentaire) : lecteur `markdown` avec les extensions qui reproduisent
+`gfm` (liste sans ligne vide préalable, liens nus, texte barré, cases à cocher). Sauvegarde du script avant modification.
+**Non-régression** : comparaison mot à mot ancien/nouveau PDF sur 7 documents. Archive du 20/09 (sans tableau) : identique.
+Archive du 04/10 et synthèse des skills : le texte coupé est restitué (+114 et +1 109 mots), les rares « mots perdus »
+ne sont que des fragments tronqués de l'ancien rendu. Trois pages du wiki riches en formules : même nombre de pages,
+texte identique ou quasi (un en-tête de tableau se replie sur plusieurs lignes). Un guide du dépôt échoue à la génération
+avec l'ancien comme avec le nouveau script (non investigué).
+
+**Archive du 06/10 complétée** (`c1be1b8`) : partie A (après-midi) conservée, partie B (soir, sections 9 à 17) ajoutée
+d'après le modèle du 04/10 ; 212 lignes, 9 pages (4 avant) ; audit du `.md` et du texte du PDF : aucun résultat. La capture
+brute du terminal est absente pour cette session ; la transcription automatique a été convertie avec le nouvel outil.
+
+**Propagation, sans `--force`, audit avant chaque push (0 résultat).** `Riemann_Lab_IA` et `Riemann_Lab_C` : `09a40a4` →
+`c1be1b8` (C en fast-forward) ; `main` : `b86cf96` → `ded1b78` et `Riemann_Lab_Test` : `3ca0405` → `ac702b3`, par fusion de IA
+sans conflit. Arbres : `main` et C identiques à IA ; Test = IA + 2 fichiers d'expérience. Le site public est servi par
+`Riemann_Lab_IA` (`/docs`) : reconstruction vérifiée (build réussi, HTTP 200). Worktrees et branches temporaires supprimés.
+
+**Restes.** Régénérer les PDF des anciennes archives avec le script corrigé ; rotation du jeton DNS dynamique ; décision de
+masquage de quelques identifiants de disque déjà publics ; plan de continuité à régénérer ; divergence de matériel entre les
+schémas et `STACK.md`.
+
+---
+
 ## 2026-10-06 — 23h00 — Alignement des 4 branches (IA, C, main, Test) : fusions sans réécriture d'historique, gardes `.gitignore` reportées, site vérifié
 
 **Constat.** Les purges du 04/10 ont réécrit les historiques : mêmes contenus, SHA différents, donc la
@@ -4537,5 +4567,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 542 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 572 lignes*
 
