@@ -69,15 +69,16 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 05/10/2026
+## 📍 REPRENDRE ICI — résumé au 06/10/2026
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
 
+- **Session du 06/10** : sauvegarde Proton de la nuit 03→04 validée (27 fichiers sur 27) et fichier témoin retiré ; tri des 36 fichiers non suivis fait (28 propres, 6 à masquer, 2 hors dépôt, aucun commit) ; alias SSH à bascule automatique maison/déplacement en place et testés dans les deux sens → [[Guide-WireGuard-Acces-Distant]] §5.1–5.2.
 - **Dépôts publics nettoyés** : les identifiants réseau (adresses, noms de domaine dynamique, clés publiques) ont été retirés du code et du wiki, et d'une partie de l'historique, et remplacés par des marqueurs (`[IP_PC2]`, `[DDNS_PC4]`…). Les identifiants de commit ont changé : tout autre clone doit se resynchroniser.
 - **RAG BrainVault** : réingéré le 04/10 (**1258 passages**, contre 838). L'embedding tourne sur le processeur ; `rag_query.py` utilise **`--k 4`** par défaut et avertit quand le prompt dépasse la fenêtre d'Ollama (4096 tokens) ; la garde de citation reconnaît les refus « non trouvé » et « pas trouvé ». Test de fumée sur 3 questions : aucune valeur inventée, mais le modèle recopie parfois un passage hors sujet.
 - **Sauvegardes** : une sauvegarde « hors git » a été mise en place (les secrets restent chiffrés et manuels).
 - **Skills et conventions** : `riemann-agent-bridge` et `riemann-security-review` mis à jour ; règles de collaboration ajoutées à `CLAUDE.md` ; `STACK.md` à jour.
-- **À faire** : rattraper la branche `Riemann_Lab_C` (commits d'outils du 03/10 manquants), auditer les fichiers non suivis avant tout commit, nettoyer les sauvegardes temporaires, documenter le stockage et l'ajout d'un nouveau poste.
+- **À faire** : valider le tri des fichiers non suivis puis commiter, arbitrer la rotation du jeton DNS dynamique, rattraper la branche `Riemann_Lab_C` (commits d'outils du 03/10 manquants), auditer les fichiers non suivis avant tout commit, nettoyer les sauvegardes temporaires, documenter le stockage et l'ajout d'un nouveau poste.
 
 ---
 

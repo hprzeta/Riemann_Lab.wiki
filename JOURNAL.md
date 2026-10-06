@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-09-27
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-06
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,38 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-10-06 — 15h00 — Sauvegarde Proton validée, témoin retiré, tri des fichiers non suivis, alias SSH à bascule automatique maison/voyage — aucun commit de code
+
+**Sauvegarde Proton (nuit 03→04/10).** Le journal de la copie nocturne montre 27 fichiers sur 27
+transférés en 48,6 s, sans fichier en échec. Les avertissements 422 (« existe déjà ») et 429
+(trop de requêtes) sont bénins ; des 401 (jeton expiré) apparaissent sur certaines nuits et sont
+rattrapés. Nuits du 05 et du 06 : « rien à transférer ». Le fichier témoin est confirmé dans
+l'interface web de Proton. Il a été supprimé sur PC1 et PC3 (sur PC3, le dossier appartient à un
+autre compte : suppression par `sudo`, un seul fichier, aucun droit modifié).
+
+**Tri des fichiers non suivis (analyse seule, aucun commit).** 36 fichiers (23 entrées) : 28 propres,
+6 à masquer ou régénérer avant commit (adresses privées ou nom de domaine dynamique),
+2 à garder hors dépôt. Un jeton de mise à jour du DNS dynamique est probablement présent dans un
+ancien PDF de la documentation sécurité (hors git, mais copié par la sauvegarde) : rotation à arbitrer.
+
+**Alias SSH à bascule automatique.** Constat : à distance (tunnel actif, qui ne route que le réseau
+du tunnel), les alias pointaient vers des adresses LAN et expiraient (~2 min). Correctif dans
+`~/.ssh/config` (local, hors dépôt) : pour chaque nœud, un `Match originalhost … !exec "nc -z -w1 <IP_LAN> 22"`
+bascule en `ProxyJump` par le bastion si le nœud n'est pas joignable en direct ; l'alias du bastion
+utilise l'adresse du tunnel (`[WG_PC4]`) hors LAN ; `ConnectTimeout 5` et keepalive sur tous les
+`zeta-*`. Test réel : à distance, les 4 alias répondent (PC4 direct par le tunnel, PC2/PC3/PC5 par
+saut) ; retour au LAN : les 4 repassent en direct sans saut. Procédure et bloc modèle d'ajout d'un
+nouveau poste → [[Guide-WireGuard-Acces-Distant]] §5.1 et §5.2.
+
+**Incident noté.** `nc` affichait « Connection … succeeded » à chaque test et exposait des adresses LAN
+privées dans la sortie ; corrigé par `>/dev/null 2>&1` dans les `Match exec`.
+
+**Limite connue.** Sur un autre LAN utilisant la même plage d'adresses, une machine répondant sur le même port 22 serait
+contactée ; la clé d'hôte (`known_hosts`) la refuserait. Forcer le saut : `ssh -J zeta-bastion-wg <alias>`.
+Non testé sur un réseau réel.
+
 ---
 
 ## 2026-09-27 — 21h30 — Chantier MCP OmniRoute clos : validation end-to-end + service systemd + doc à jour — commit `3e352a3`
@@ -4431,5 +4463,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-09-27 · 4 435 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 468 lignes*
 

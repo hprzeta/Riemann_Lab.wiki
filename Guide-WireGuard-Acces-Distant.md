@@ -198,6 +198,61 @@ tiers** ou un **réseau sans IPv6** — **pas** un problème de clé/config/PC4.
 
 ---
 
+### 5.1 Alias SSH à bascule automatique maison / déplacement
+
+Les alias `zeta-*` marchent à l'identique à la maison et à distance. Chaque nœud est testé : si son
+port 22 répond en direct, connexion directe ; sinon `ProxyJump` par le bastion. Le bastion lui-même
+passe par l'adresse du tunnel (`[WG_PC4]`) quand il n'est pas joignable sur le LAN.
+
+```
+# ~/.ssh/config (local, jamais dans le dépôt) — extraits, adresses remplacées par des marqueurs
+Match originalhost zeta-secure !exec "nc -z -w1 <IP_PC4_LAN> 22 >/dev/null 2>&1"
+    HostName [WG_PC4]                 # DOIT précéder "Host zeta-secure" (première valeur gagnante)
+
+Host zeta-<NOM>                       # bloc de base : IP LAN
+    HostName <IP_LAN>
+    User hprzeta
+    IdentityFile ~/.ssh/zeta_cluster
+    IdentitiesOnly yes
+
+Host zeta-bastion-wg                  # saut : le bastion par le tunnel
+    HostName [WG_PC4]
+    User hprzeta
+    IdentityFile ~/.ssh/zeta_cluster
+    IdentitiesOnly yes
+
+Match originalhost zeta-<NOM> !exec "nc -z -w1 <IP_LAN> 22 >/dev/null 2>&1"
+    ProxyJump zeta-bastion-wg         # nœud injoignable en direct -> saut par le bastion
+
+Host zeta-*                           # en dernier : timeouts courts
+    ConnectTimeout 5
+    ServerAliveInterval 15
+    ServerAliveCountMax 3
+```
+
+**Pourquoi `nc` plutôt qu'un ping du tunnel :** on teste la joignabilité de la cible elle-même, pas un
+indice de localisation. Un ping du bastion se trompe si le tunnel est actif à la maison (saut inutile)
+ou monté mais mort en déplacement (timeout de 2 minutes).
+
+**À savoir :** le `>/dev/null 2>&1` est obligatoire (sinon `nc` affiche l'adresse à chaque connexion) ;
+`ssh -G <alias>` exécute le `nc` (reflète le réseau du moment) ; ne jamais mettre
+`StrictHostKeyChecking no` (la clé d'hôte protège du cas « autre LAN avec la même plage d'adresses »).
+Forcer le saut : `ssh -J zeta-bastion-wg <alias>`. Le transfert TCP doit être autorisé sur le bastion.
+
+**Test.** À la maison : `ssh -G <alias> | grep -i proxyjump` ne renvoie rien. En déplacement (tunnel
+actif) : il renvoie `proxyjump zeta-bastion-wg`, puis `ssh <alias> true` répond en quelques secondes.
+Retour arrière : restaurer la sauvegarde datée de `~/.ssh/config`.
+
+### 5.2 Ajout d'un nouveau poste (plage .57 à .70)
+
+1. IP fixe dans la plage, clé publique `zeta_cluster` dans `authorized_keys`, `sshd` actif, port 22 ouvert.
+2. Dans `~/.ssh/config` : un bloc `Host zeta-<NOM>` (§5.1) **avant** les `Match`, puis le `Match originalhost`
+   correspondant **avant** le bloc final `Host zeta-*`. Le nom doit commencer par `zeta-`.
+3. Test à blanc : à la maison `ssh -G zeta-<NOM>` (IP LAN, aucun saut) puis `ssh zeta-<NOM> true` ;
+   à distance (tunnel actif) `ssh zeta-<NOM> true`. Première connexion : confirmer la clé d'hôte.
+
+---
+
 ## 6. Checklist « pour que ça n'arrive plus »
 
 - [ ] **Désactiver l'auto-connexion de Proton VPN au démarrage** (sinon il recoupe l'IPv6 à chaque allumage en déplacement, dans ton dos).
