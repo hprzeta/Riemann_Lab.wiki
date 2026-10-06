@@ -10,6 +10,35 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-10-06 — 23h00 — Alignement des 4 branches (IA, C, main, Test) : fusions sans réécriture d'historique, gardes `.gitignore` reportées, site vérifié
+
+**Constat.** Les purges du 04/10 ont réécrit les historiques : mêmes contenus, SHA différents, donc la
+comparaison par commit (`git cherry`) n'était pas fiable ; la comparaison par arbres de fichiers l'était.
+Base commune `9c0044f` (16/08). `Riemann_Lab_IA` était la plus avancée (infrastructure, skills, documentation),
+mais `Riemann_Lab_C` avait du code que IA n'avait pas : `compute_zeros_v16.py` avec checkpoints
+(**persistance du CSV avant le rescan**, ajoutée après la perte de 31 h du run T=5M), scripts de run, logs de suivi.
+Les gardes `.gitignore` sur les dossiers de secrets n'existaient que sur C.
+
+**Méthode.** Fusion d'essai dans un worktree isolé (aucune branche touchée), conflits tranchés zone par zone
+(`git merge-file --theirs`, qui garde les parties fusionnées sans conflit, contrairement à `checkout --theirs`),
+validation (91 fichiers Python et 31 scripts bash sans erreur de syntaxe), audit des lignes ajoutées avant chaque
+push, fast-forward des branches (jamais de `--force`).
+
+**Résultat.** IA et C : `09a40a4` (44 et 60 commits poussés). `main` : `b86cf96` (101 commits, arbre identique à
+IA, vérifié). `Riemann_Lab_Test` : `3ca0405` (101 commits, IA + 2 fichiers d'expérience d'avril 2026 conservés).
+8 conflits de purge entre C et IA (artefacts de purge côté C écartés), 8 entre main et IA, 5 entre Test et IA, tous
+de même nature. 14 identifiants de volume d'un rapport de clonage ont été masqués et le PDF régénéré.
+Le test A/B `scan_arb` est désormais suivi sur IA. Le correctif `.gitignore` (+10 lignes) a été reporté sur IA.
+
+**GitHub Pages** est servi par `Riemann_Lab_IA` (`/docs`), pas par `main` : reconstruction vérifiée après le push
+(build réussi, page identique au dépôt, aucune balise de conflit).
+
+**Notés, non traités.** Quelques identifiants de disque déjà publics (rapport de clonage, un script) et un DNS
+public utilisé comme sonde de routage restent présents sur les 4 branches ; décision de masquage à prendre.
+Rotation du jeton DNS dynamique toujours à arbitrer. Archive de session du 06/10 à compléter.
+
+---
+
 ## 2026-10-06 — 22h00 — Convertisseur `.jsonl` → `.md` de la transcription Claude Code, tri des fichiers non suivis terminé (groupes A à I), push de `Riemann_Lab_IA` et `Riemann_Lab_C`
 
 **Convertisseur de transcription.** Claude Code garde automatiquement chaque session dans un fichier
@@ -4508,5 +4537,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 513 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 542 lignes*
 
