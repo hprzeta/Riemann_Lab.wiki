@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **5 octobre 2026** — voir « REPRENDRE ICI — résumé au 05/10/2026 » ci-dessous ;
+> Mis à jour : **6 octobre 2026 (soir)** — voir « REPRENDRE ICI — résumé au 06/10/2026 » ci-dessous ;
 > l'ancien état du 27/09 (chantier MCP OmniRoute clos, Vagues V1-V3 plan skills/MCP) est
 > archivé en historique ci-dessous.
 > État antérieur encore plus ancien
@@ -73,12 +73,13 @@
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
 
-- **Session du 06/10** : sauvegarde Proton de la nuit 03→04 validée (27 fichiers sur 27) et fichier témoin retiré ; tri des 36 fichiers non suivis fait (28 propres, 6 à masquer, 2 hors dépôt, aucun commit) ; alias SSH à bascule automatique maison/déplacement en place et testés dans les deux sens → [[Guide-WireGuard-Acces-Distant]] §5.1–5.2.
+- **Session du 06/10** : sauvegarde Proton de la nuit 03→04 validée (27 fichiers sur 27) et fichier témoin retiré ; tri des 36 fichiers non suivis **terminé et poussé le soir même** (les 26 fichiers des groupes A à I et l'archive du jour : 9 commits sur `Riemann_Lab_IA`, jusqu'à `06e2367`, et 1 commit sur `Riemann_Lab_C`, `2084ac1` ; audit global avant push : 27 fichiers audités, aucun résultat) ; alias SSH à bascule automatique maison/déplacement en place et testés dans les deux sens → [[Guide-WireGuard-Acces-Distant]] §5.1–5.2.
+- **Convertisseur de transcription (06/10 soir)** : `scripts/zeta_jsonl_to_md.py`, alias `zeta-convert-jsontomd` (commit `35ad4e7`). Il transforme la transcription que Claude Code garde automatiquement (`.jsonl`) en Markdown lisible : messages et réponses conservés, sorties d'outils et raisonnement interne omis, adresses, e-mails et secrets masqués, contrôle de seconde passe qui refuse d'écrire si quelque chose subsiste ; sortie en mode 600 dans un dossier ignoré par git. Testé sur 3 sessions (la plus lourde : 11 Mo → 320 Ko). Complète `capture.sh`, qui n'enregistre que le terminal où il est lancé.
 - **Dépôts publics nettoyés** : les identifiants réseau (adresses, noms de domaine dynamique, clés publiques) ont été retirés du code et du wiki, et d'une partie de l'historique, et remplacés par des marqueurs (`[IP_PC2]`, `[DDNS_PC4]`…). Les identifiants de commit ont changé : tout autre clone doit se resynchroniser.
 - **RAG BrainVault** : réingéré le 04/10 (**1258 passages**, contre 838). L'embedding tourne sur le processeur ; `rag_query.py` utilise **`--k 4`** par défaut et avertit quand le prompt dépasse la fenêtre d'Ollama (4096 tokens) ; la garde de citation reconnaît les refus « non trouvé » et « pas trouvé ». Test de fumée sur 3 questions : aucune valeur inventée, mais le modèle recopie parfois un passage hors sujet.
 - **Sauvegardes** : une sauvegarde « hors git » a été mise en place (les secrets restent chiffrés et manuels).
 - **Skills et conventions** : `riemann-agent-bridge` et `riemann-security-review` mis à jour ; règles de collaboration ajoutées à `CLAUDE.md` ; `STACK.md` à jour.
-- **À faire** : valider le tri des fichiers non suivis puis commiter, arbitrer la rotation du jeton DNS dynamique, rattraper la branche `Riemann_Lab_C` (commits d'outils du 03/10 manquants), auditer les fichiers non suivis avant tout commit, nettoyer les sauvegardes temporaires, documenter le stockage et l'ajout d'un nouveau poste.
+- **À faire** : trancher 3 points de rangement (une suppression de PDF dont le remplaçant est ignoré par git, le dossier des textes d'IA tierces à ignorer ou non, un script de test non suivi sur `Riemann_Lab_IA`) ; rattraper `Riemann_Lab_C` (commits d'outils du 03/10 manquants) et `main` ; arbitrer la rotation du jeton DNS dynamique ; compléter l'archive du 06/10 (elle date de l'après-midi) ; régénérer le plan de continuité (contenu périmé) et lever la divergence de matériel entre les schémas et `STACK.md` ; nettoyer les sauvegardes temporaires, documenter le stockage et l'ajout d'un nouveau poste.
 
 ---
 

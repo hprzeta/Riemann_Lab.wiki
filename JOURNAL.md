@@ -10,6 +10,51 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-10-06 — 22h00 — Convertisseur `.jsonl` → `.md` de la transcription Claude Code, tri des fichiers non suivis terminé (groupes A à I), push de `Riemann_Lab_IA` et `Riemann_Lab_C`
+
+**Convertisseur de transcription.** Claude Code garde automatiquement chaque session dans un fichier
+`.jsonl` ; `capture.sh`, lui, n'enregistre que le terminal où il est lancé (la capture de l'après-midi était vide).
+Nouveau script `scripts/zeta_jsonl_to_md.py`, alias `zeta-convert-jsontomd` (commit `35ad4e7`, poussé) :
+lecture seule du `.jsonl` ; messages et réponses conservés, appels d'outils réduits à une ligne,
+sorties d'outils et raisonnement interne omis ; masquage des adresses IPv4/IPv6, MAC, e-mails, noms de
+domaine dynamique, jetons, clés privées et des valeurs réelles du cluster (lues dans un fichier hors git) ;
+**contrôle de seconde passe** : si un nouveau masquage change encore le texte, le fichier n'est pas écrit.
+Sortie en mode 600 dans un dossier ignoré par git. Option `--liste` pour choisir la session.
+Test sur 3 sessions (la plus lourde : 11 Mo → 320 Ko, 4 443 lignes) : une recherche indépendante ne
+trouve aucune adresse ni MAC résiduelle ; il ne reste que des mots (nom du service, préfixes de jeton)
+dans des discussions d'audit. **Limites** : sorties d'outils absentes (elles restent dans le `.jsonl`),
+masquage volontairement large (un numéro de version à quatre nombres serait masqué), les 4 443 lignes
+n'ont pas été relues en entier.
+
+**Tri des fichiers non suivis (groupes A à I) — terminé.** Chaque groupe a été audité (adresses,
+secrets, e-mails, chemins) puis commité séparément depuis `Riemann_Lab_IA` : A `e21a309` (générateurs du
+cours), C `50af109` (3 schémas SVG ; le plan de continuité est déplacé de `images/` vers `pdf/`, octet pour
+octet identique), D `bfd7481` (synthèse des audits de skills), E `202a819` (2 rapports), F `127f478`
+(3 PDF), G `fc782df` (guides RAG et vault ; l'ancien Guide-RAG, qui contenait des adresses, est supprimé et
+remplacé par la version masquée), H `7115134` (archive du 20/09), I `85e992b` (méthode de sauvegarde
+chiffrée, corrections wiki KaTeX), plus l'archive du 06/10 `06e2367`.
+Le groupe B (test A/B `scan_arb` v13 contre v16) est écrit pour la version de `compute_zeros_v16.py` de
+`Riemann_Lab_C` (paramètres `dossier` et `suffixe` absents du v16 de `Riemann_Lab_IA`, où il planterait par
+`TypeError`) : commité sur `Riemann_Lab_C` seulement (`2084ac1`), sans exécution.
+
+**Audit global avant push.** 27 fichiers : lignes ajoutées, texte extrait des PDF, valeurs réelles du
+cluster, IPv4/IPv6, MAC, e-mails, UUID, jetons, noms de fichiers sensibles, taille. Aucun résultat.
+Push sans `--force` : `Riemann_Lab_IA` `35ad4e7` → `06e2367`, `Riemann_Lab_C` `942b5e3` → `2084ac1`.
+Les PDF n'ont pas été relus page par page.
+
+**Notés, non corrigés.** Le plan de continuité (PNG) est périmé (compte de zéros ancien, emojis en carrés,
+faute dans l'adresse de contact) ; deux schémas utilisent `context-stroke` pour les flèches (affiché par
+les navigateurs, refusé par ImageMagick) ; les schémas de matériel (inventaire du 03/10) et `STACK.md`
+divergent toujours sur la RAM de PC2 et le modèle de PC3 ; une formulation de `rapports/audit_reco_IA_2026-09-12.md`
+est à reformuler.
+
+**Restes.** Une suppression de PDF non commitée (son remplaçant est ignoré par git), le dossier des
+textes d'IA tierces à ignorer ou non, un script de test non suivi sur `Riemann_Lab_IA`, rattrapage de
+`Riemann_Lab_C` (commits d'outils du 03/10) et de `main`, rotation du jeton DNS dynamique, archive du 06/10
+à compléter (elle date de l'après-midi).
+
+---
+
 ## 2026-10-06 — 15h00 — Sauvegarde Proton validée, témoin retiré, tri des fichiers non suivis, alias SSH à bascule automatique maison/voyage — aucun commit de code
 
 **Sauvegarde Proton (nuit 03→04/10).** Le journal de la copie nocturne montre 27 fichiers sur 27
@@ -4463,5 +4508,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 468 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 513 lignes*
 
