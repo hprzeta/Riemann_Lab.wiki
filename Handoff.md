@@ -10,7 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **6 octobre 2026 (soir)** — voir « REPRENDRE ICI — résumé au 06/10/2026 » ci-dessous ;
+> Mis à jour : **10 octobre 2026** — voir « REPRENDRE ICI — résumé au 10/10/2026 » ci-dessous ;
+> l'état du 06/10 (soir) est archivé juste après ;
 > l'ancien état du 27/09 (chantier MCP OmniRoute clos, Vagues V1-V3 plan skills/MCP) est
 > archivé en historique ci-dessous.
 > État antérieur encore plus ancien
@@ -69,7 +70,20 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 06/10/2026
+## 📍 REPRENDRE ICI — résumé au 10/10/2026
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-10 13h45). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Clone de secours bootable (v2.3)** : le démarrage depuis le disque externe est validé ; le clone se répare après chaque clonage (`update-grub` en chroot). Commits `01bd5b7`, `3681f19`, `bcf7f9c`.
+- **Script `zeta_backup_toshiba.sh` v2.4** (`b58742f`, `bb2b5d8`) : garde-fou de sens (aucune écriture sur le clone depuis le clone), **restauration inverse** (option 8), **préparation d'un disque neuf** (option 9), **restauration d'un fichier ou dossier précis** (option 10), option `--dry-run`. Clone rafraîchi le 10/10 : 8 contrôles de bootabilité sur 8 OK.
+- **Non testé en réel** : dry-run des options 8 et 10, rsync inverse, `grub-install`/`efibootmgr`. Les garde-fous et refus sont testés en simulation, sans écriture sur un disque. Aucune restauration complète sans accord explicite.
+- **Branches (distant, sans `--force`)** : `Riemann_Lab_IA` et `Riemann_Lab_C` `bb2b5d8`, `main` `1c3bf29`, `Riemann_Lab_Test` `7b59bec`.
+- **Constat** : une ancienne copie (antérieure à l'exclusion) de dossiers de travail hors projet existe sur le clone ; laissée en place, documentée.
+- **À faire** : au prochain démarrage sur le clone, dry-run des options 8 et 10 puis restauration réelle d'un dossier de test ; rotation du jeton DNS dynamique à arbitrer ; décisions ouvertes du 06/10 ci-dessous.
+
+---
+
+## 📍 Historique — résumé au 06/10/2026
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
 

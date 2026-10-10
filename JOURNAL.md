@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-06
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-10
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,22 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-10-10 — 13h45 — Boot du clone Toshiba validé (v2.3) puis `zeta_backup_toshiba.sh` v2.4 : garde-fou de sens et restauration inverse — commits `01bd5b7`, `3681f19`, `bcf7f9c`, `b58742f`, `bb2b5d8`
+
+**Boot du clone (v2.3).** Symptôme : démarré depuis le disque externe, le noyau montait la racine du disque interne. Cause constatée : le rsync de `/` recopie `/boot/grub/grub.cfg` du disque source (27 occurrences de son identifiant de volume). Correctif : `fix_grub()` (`update-grub` en chroot après chaque clonage, vérification des identifiants, démontage garanti par `trap EXIT`), option 6 (vérification en lecture seule, 7 contrôles dont une alerte `resume`), option 7 (réparation sans rsync). Boot réel validé. Test fiable pour savoir sur quel disque on est : le LABEL de la racine (+ colonne `TRAN` de `lsblk`), **pas** `ID_BUS` (il vaut `ata` derrière le boîtier USB→SATA). `zeta-boot-id` affiche une bande rouge sur le clone, verte sur le disque interne. Commits `01bd5b7` (script v2.3), `3681f19` (rapport + PDF), `bcf7f9c` (`zeta_backup_horsgit.sh` : `pipefail`, code retour réel en `--auto` ; vérifié par `bash -n` seulement). Propagés le 10/10 aux 4 branches (0 conflit).
+
+**Script v2.4 (`b58742f`).** Garde-fou de sens : toute écriture sur le clone (clonage, réparation du boot, `fix_fstab`, `fix_grub` en mode clonage) exige que la racine en cours soit celle du disque de travail, sinon refus (« Sens inverse interdit », code 1, aucune écriture). Nouvelles options : **8** restauration clone → disque de travail (garde-fous, dry-run automatique, rsync `--delete`, fstab et GRUB inversés, `grub-install` + `efibootmgr` si la partition EFI est vide) ; **9** préparation d'un disque neuf (GPT + systèmes de fichiers par labels, nombreux refus de sécurité) ; **10** restauration d'un fichier ou dossier précis sous `/home` ou `/mnt/data`, sans suppression ; option globale `--dry-run`. Les fonctions de réparation sont désormais communes aux deux sens. Documentation : section « Script v2.4 » du rapport de clonage (procédure pas à pas, limites), PDF régénéré.
+
+**Constat sur les dossiers `Documents/SAP*`** (travail hors projet, exclu du clone depuis la v2.1) : l'exclusion empêche toute nouvelle copie mais, sans `--delete-excluded`, ne supprime pas l'existant ; le clone garde donc une **ancienne copie antérieure à l'exclusion** (environ 4 Go, comptages seulement, aucun contenu lu). Décision du 10/10 : laissée en place, documentation corrigée (`bb2b5d8`), hors périmètre des restaurations.
+
+**Vérifié le 10/10.** Clone rafraîchi à 13h26 avec le script v2.4 : dry-run relu (21 suppressions, toutes jetables : caches, journaux, copies de session), puis 8 contrôles de bootabilité sur 8 OK. Garde-fous, options 9 et 10 et arguments testés **en simulation seulement** (aucune écriture sur un disque). Contrôles et refus testés ; `shellcheck` absent du poste.
+
+**Non testé en réel.** Dry-run des options 8 et 10, rsync inverse, `grub-install`/`efibootmgr` (ne sera éprouvé qu'au premier remplacement de disque). Prochaine étape : au prochain démarrage sur le clone, dry-run des options 8 et 10 puis restauration réelle d'un dossier de test avec l'option 10. Aucune restauration complète sans accord explicite.
+
+**Branches (distant, sans `--force`, audit avant chaque push : aucun résultat).** `Riemann_Lab_IA` et `Riemann_Lab_C` `bb2b5d8` (C en fast-forward) · `main` `1c3bf29` · `Riemann_Lab_Test` `7b59bec` (fusions de IA par worktrees isolés, 0 conflit ; arbre de `main` identique à IA, `Test` = IA + 2 fichiers d'expérience). `docs/` inchangé (Pages non reconstruit). Détail du suivi privé : `~/riemann_handoff/Handoff.md`.
+
 ---
 
 ## 2026-10-06 — 23h59 — PDF des archives : tableaux coupés corrigés, archive du 06/10 complétée (partie B), propagation sur les 4 branches
@@ -4567,5 +4583,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-06 · 4 572 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-10 · 4 587 lignes*
 
