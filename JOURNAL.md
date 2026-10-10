@@ -22,6 +22,8 @@
 
 **Non testé en réel.** Dry-run des options 8 et 10, rsync inverse, `grub-install`/`efibootmgr` (ne sera éprouvé qu'au premier remplacement de disque). Prochaine étape : au prochain démarrage sur le clone, dry-run des options 8 et 10 puis restauration réelle d'un dossier de test avec l'option 10. Aucune restauration complète sans accord explicite.
 
+**Test de restauration (option 10, le soir du 10/10).** Démarrage sur le clone, puis restauration d'un dossier de test vers le disque de travail : dry-run = 3 éléments, aucune suppression, garde-fous OK (sens clone → disque de travail) ; restauration réelle OK, sans `--delete` ; le fichier de test est revenu (74 octets, contenu relu). **Option 10 validée en réel.** **Toujours non confirmés** : le dry-run global et le dry-run de l'option 8 (exclusion des dossiers `SAP*` à vérifier) ; l'option 8 réelle n'a jamais été jouée et ne le sera pas sans accord explicite. Le dossier de test reste en place sur le disque de travail (suppression soumise à confirmation).
+
 **Branches (distant, sans `--force`, audit avant chaque push : aucun résultat).** `Riemann_Lab_IA` et `Riemann_Lab_C` `bb2b5d8` (C en fast-forward) · `main` `1c3bf29` · `Riemann_Lab_Test` `7b59bec` (fusions de IA par worktrees isolés, 0 conflit ; arbre de `main` identique à IA, `Test` = IA + 2 fichiers d'expérience). `docs/` inchangé (Pages non reconstruit). Détail du suivi privé : `~/riemann_handoff/Handoff.md`.
 
 ---
@@ -4583,5 +4585,5 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-10 · 4 587 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-10 · 4 589 lignes*
 
