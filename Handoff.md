@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **15 octobre 2026** — voir « REPRENDRE ICI — résumé au 15/10/2026 » ci-dessous ;
+> Mis à jour : **15 octobre 2026** — voir « REPRENDRE ICI — résumé au 15/10/2026 (soir) » ci-dessous ;
 > l'état du 10/10 est archivé juste après ;
 > l'état du 06/10 (soir) est archivé juste après ;
 > l'ancien état du 27/09 (chantier MCP OmniRoute clos, Vagues V1-V3 plan skills/MCP) est
@@ -71,7 +71,20 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 15/10/2026
+## 📍 REPRENDRE ICI — résumé au 15/10/2026 (soir) — V17 phase P0
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-15 22h00). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (commit `c46c12b`, 4 branches à niveau)** : `consolider()` non destructif (statuts `DUPLICATE_CONFIRMED` / `DISTINCT` / `AMBIGUOUS`, provenance et journal de décisions), tests D1-D13 + 2 compléments (**16/16 PASS**), rejeu T1b et Z-sign ciblé, dans `scripts_v17/` et `tests_v17/` (nouveaux fichiers ; V16 et données brutes intacts, SHA-256 vérifiés).
+- **Résultat T1b** : 185 821 bruts → 185 810 (ancienne dédup) → **185 814 consolidés** (contrôle de cohérence, pas une preuve d'exhaustivité). 7 doublons de frontière confirmés individuellement ; **4 paires rapprochées laissées `AMBIGUOUS`** ; le Z-sign (mpmath dps 30 et 50, 2 changements de signe stables par paire) les **corrobore numériquement**, sans certification.
+- **Corrigé en revue** : la règle de distinction par $\text{STEP}$ (R-DIST1) ignorait les rayons d'incertitude (défaut révélé par D5) ; une règle R-RAYON a été ajoutée. R-DIST1 **n'est pas validée** comme règle générale.
+- **Constats** : $\text{STEP}$ dépend de $T_{max}$ seul (constant sur l'intervalle) ; le déficit de v13 est réparti en $t$ (pas concentré dans les segments 0-1) ; le dossier du run V16 à 5M est vide (valeurs rapportées non vérifiables).
+- **À décider** : phase suivante (checkpoints périodiques, journal des exceptions, contrôles Turing/LMFDB sur sous-intervalle, conservation de bracket/résidu/rayon dans les CSV) ; certification FLINT à mesurer d'abord sur quelques zéros ; docs obsolètes à corriger après validation. Rien de lourd ne se lance sans accord.
+- **Non commité** : `.gitignore`, archive `discusion_claude_2026-10-10.*`, `resultats_v17/` (sorties), plusieurs scripts non suivis.
+
+---
+
+## 📍 Historique — résumé au 15/10/2026 (après-midi)
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-15 17h30). *Résumé volontairement sans détail d'infrastructure.*
 

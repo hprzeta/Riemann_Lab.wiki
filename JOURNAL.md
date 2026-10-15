@@ -10,6 +10,27 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-10-15 — 22h00 — V17 phase P0 : `consolider()` non destructif, tests D1-D13, rejeu T1b, Z-sign sur les 4 paires — commit `c46c12b` (4 branches à niveau)
+
+**Contexte.** Suite du test T1b (v16, [4 900 000 ; 4 986 000]) : `dedupliquer(0.01)` supprime de vraies paires de zéros. Audit V16 → V17 mené d'abord en lecture seule (rapport A–M), puis phase P0 autorisée par étapes. Nouveaux fichiers seulement : V16, `parallel_scanner.py` et les CSV bruts n'ont pas été touchés (SHA-256 des 8 checkpoints identiques avant/après chaque rejeu).
+
+**Faits constatés dans le code (lecture) :**
+- `STEP` de v16 est une fonction de `T_MAX` seul (constant sur tout l'intervalle et pour tous les workers) : 3,1462869e-4 à $T_{max}$ = 4 986 000 (recalculé, égal au log). La prémisse « STEP fixé à 0,010 » est fausse pour v16.
+- Détection : changement de signe strict de `Z_double` (RS C0+C1) sur une grille `t_min + k·STEP` ; un bracket → au plus un candidat (Illinois sur `Z_rs`, puis Newton `Z_arb`, repli mpmath non borné si hors bracket) ; `except Exception: pass` (l. 228, 285) et repli `REJECT` qui renvoie le milieu sans trace.
+- Déficit v13 (96 manquants à 5M) : réparti en $t$, **non concentré dans les segments 0-1** ; le dossier du « run V16 5M » est vide (valeurs rapportées non vérifiables) ; aucune donnée brute v13 présente. Attendu GUE de paires < 0,01 sur [14 ; 5M] ≈ 91 (heuristique, ±20-30 %).
+
+**Livrables P0 (`scripts_v17/`, `tests_v17/`) :**
+- `consolider()` : chaque groupe reçoit `DUPLICATE_CONFIRMED` / `DISTINCT` / `AMBIGUOUS`, avec provenance (fichier, ligne, worker, segment), règle, justification, limites ; journal JSONL, CSV consolidé, fichier des ambigus, invalides ; invariant de conservation (aucun candidat perdu) ; écriture atomique sans écrasement ; indépendance à l'ordre vérifiée sur 185 821 candidats. Règles : R-DUP1 (workers adjacents, zone de chevauchement, écart ≤ 1e-9 ≈ 1 ulp), R-RAYON (rayons fournis chevauchants → ambigu), R-PAIRE0, R-DIST1/2 (via STEP, **non validée**).
+- Tests : D1-D13 **définis dans le fichier de tests** (ils ne préexistaient pas dans le dépôt) + X1, X2 : **16/16 PASS**. Au premier passage 4 FAIL : D3, D7, D10 = données de test (flottant, clés en collision) ; **D5 = défaut réel de la règle** (R-DIST1 ignorait les rayons), corrigé par R-RAYON après revue (la donnée avait d'abord été modifiée à tort).
+- Rejeu T1b : 185 821 lignes → 185 810 (ancienne dédup) → **185 814 consolidées** (contrôle de cohérence, pas un objectif ni une preuve d'exhaustivité). 7 doublons de frontière confirmés un par un (écart exactement 0, une valeur identique par worker dans chaque zone de chevauchement) ; 4 paires (écarts 3,028e-3 ; 7,169e-3 ; 7,241e-3 ; 7,787e-3, toutes intra-worker) **laissées `AMBIGUOUS`** (variante A, décision de hprzeta).
+- Z-sign (4 paires, `nice -n 19`, 1 cœur) : rejeu du scan principal et d'`illinois_refine_arb` (les 8 candidats stockés retrouvés **bit pour bit**), mpmath dps 30 et 50 : **2 changements de signe par paire, signes stables entre dps**, $|Z|$ au milieu de 3,6e-5 à 1,6e-3, racines indépendantes à ≤ 2,8e-9 des candidats. Statut : `CORROBORATED_NUMERICALLY` (pas certifié ; l'erreur de `Z_double` n'est pas bornée dans le code).
+
+**Git (sans `--force`, audit : 0 résultat).** Commit `c46c12b` (4 fichiers, 1 089 lignes) ; `Riemann_Lab_IA` et `Riemann_Lab_C` `c46c12b`, `main` `1c63459`, `Riemann_Lab_Test` `abf804d` (fusions par worktrees, 0 conflit). `resultats_v17/` (sorties) volontairement non versionné.
+
+**Reste ouvert / décisions :** choix d'une phase suivante (checkpoints périodiques et atomiques, journal des exceptions, désactivation ou réécriture de Turing/LMFDB sur sous-intervalle, conservation bracket/segment/résidu dans les CSV) ; certification FLINT (`isolate_hardy_z_zero`) : coût non mesuré ; compatibilité V16 sur le second poste non traitée (rien modifié) ; correction des docs obsolètes (STEP, seuil) après validation.
+
+---
+
 ## 2026-10-15 — 17h30 — V16 : test T1b, la déduplication à `tolerance=0.01` supprime de vrais zéros (hypothèse §3.1 confirmée sur [4 900 000 ; 4 986 000]) — aucun commit
 
 **Contexte.** Audit de v16 en vue de v17 et référence de performance T=100 000 (6 runs, SHA-256 identiques) consignés dans `analyse_problemes_v16_v17`. Hypothèse §3.1 : à grand $t$, des zéros distants de moins de 0,01 existent réellement, et `dedupliquer(tolerance=0.01)` (`parallel_scanner.py:148`) en supprime. T1b = scan v16 ciblé sur [4 900 000 ; 4 986 000], sans rescan, 8 workers.
@@ -4606,4 +4627,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-15 · 4 609 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-15 · 4 630 lignes*
