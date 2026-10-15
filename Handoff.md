@@ -10,7 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **10 octobre 2026** — voir « REPRENDRE ICI — résumé au 10/10/2026 » ci-dessous ;
+> Mis à jour : **15 octobre 2026** — voir « REPRENDRE ICI — résumé au 15/10/2026 » ci-dessous ;
+> l'état du 10/10 est archivé juste après ;
 > l'état du 06/10 (soir) est archivé juste après ;
 > l'ancien état du 27/09 (chantier MCP OmniRoute clos, Vagues V1-V3 plan skills/MCP) est
 > archivé en historique ci-dessous.
@@ -70,7 +71,19 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 10/10/2026
+## 📍 REPRENDRE ICI — résumé au 15/10/2026
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-15 17h30). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Test T1b — déduplication de v16 (hypothèse §3.1 confirmée sur un intervalle)** : scan ciblé de [4 900 000 ; 4 986 000] (33 min) : 185 821 zéros bruts, 185 810 après déduplication. Sur les 11 supprimés, **7 sont des doublons artificiels** (même racine trouvée par deux segments voisins) et **4 sont de vraies paires** d'écarts 0,003 à 0,008, **confirmées par mpmath (dps 30)**. Comptage Backlund : déficit +3,56 avant correction, −0,44 après.
+- **Limites** : un seul intervalle de 86 000 en $t$ ; $S(T)$ non traité ; le motif observé sur v13 (9 écarts juste au-dessus de 0,01) n'est pas reproduit. La validation Turing et le score LMFDB de v16 sont des artefacts d'intervalle partiel.
+- **Rapport** : `analyse_problemes_v16_v17` mis à jour (§3.1, §4 ligne T1, §5), 232 lignes. Rien de commité.
+- **À faire** : décider entre étendre T1 à T=5M (avec persistance) et corriger `dedupliquer()` (tolérance fine limitée à la zone de recouvrement) ; tests T2 (rayon ACB) et T3 (profilage) ; ajouter une progression dans le log des runs longs ; décisions ouvertes du 10/10 ci-dessous.
+
+---
+
+## 📍 Historique — résumé au 10/10/2026
+
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-10 13h45). *Résumé volontairement sans détail d'infrastructure.*
 
@@ -816,4 +829,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-10-05 — 800 lignes*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-10-15 — 832 lignes*

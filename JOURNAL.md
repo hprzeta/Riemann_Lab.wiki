@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-10
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-15
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,27 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-10-15 — 17h30 — V16 : test T1b, la déduplication à `tolerance=0.01` supprime de vrais zéros (hypothèse §3.1 confirmée sur [4 900 000 ; 4 986 000]) — aucun commit
+
+**Contexte.** Audit de v16 en vue de v17 et référence de performance T=100 000 (6 runs, SHA-256 identiques) consignés dans `analyse_problemes_v16_v17`. Hypothèse §3.1 : à grand $t$, des zéros distants de moins de 0,01 existent réellement, et `dedupliquer(tolerance=0.01)` (`parallel_scanner.py:148`) en supprime. T1b = scan v16 ciblé sur [4 900 000 ; 4 986 000], sans rescan, 8 workers.
+
+**Incident.** Un premier T1b, lancé à 15h36, a été tué à 16h03 avec un `distribute` T=500 000 lancé à 15h41 *en parallèle sur PC1* : redémarrage de la session graphique (aucune donnée récupérable, car v16 n'écrit rien avant la fin ; log muet, `checkpoints/` vide). Le côté PC2 de ce `distribute` avait échoué dès le lancement (`ImportError: cannot import name gettz`, pandas, Python 3.11). Deux `turbo_on` consécutifs avaient écrasé l'état sauvegardé de `/tmp/zeta_turbo_state.txt` (sans conséquence : `turbo_off` remet `powersave` en dur). T1b a été relancé seul à 16h12 et s'est terminé à 16h45 (**33,0 min, code 0**) ; `turbo_off` du script a restauré gouverneur, swappiness et services. Sous charge, la fréquence est passée de 3,5 à 3,0 GHz (stable ensuite), package à 73–76 °C.
+
+**Résultat (mesuré).** 185 821 zéros bruts (concaténation des 8 `checkpoints/worker_*.csv`), 185 810 après déduplication : **11 supprimés**.
+- **7 doublons artificiels** : écart exactement 0, même racine trouvée par deux workers voisins (recouvrement de 0,5), un par frontière.
+- **4 paires réelles** : écarts 3,03e-3 (t = 4 926 490,100), 7,17e-3 (4 927 353,414), 7,24e-3 (4 958 530,097), 7,79e-3 (4 933 944,885). Confirmées par mpmath (`siegelz`, dps 30) : Z change de signe de part et d'autre d'un point intermédiaire de signe opposé, les deux racines raffinées indépendamment restent distinctes (écarts confirmés 3,028e-3 ; 7,169e-3 ; 7,241e-3 ; 7,787e-3). Zéros distincts réels : **185 814**.
+- **Comptage** (Backlund, $\theta$ asymptotique, facteur $e$, $S(T)$ ignoré, `_n_zeros_expected` non utilisé) : $N(b)-N(a)=185\,813{,}56$ ; déficit **+3,56** avant correction, **−0,44** après.
+- **Motif v13 non reproduit** : 0 écart ≤ 0,0100 et 0 dans [0,0100 ; 0,0105[ (minimum 0,011474) ; dans le brut, aucun écart entre 0,0078 et 0,0115.
+
+**Déduit.** La validation Turing de v16 (« 9 800 393 manquants ») et le score LMFDB 0/20 sont des artefacts d'intervalle partiel (delta constant ≈ nombre de zéros avant 4,9M ; LMFDB comparé aux zéros n° 1 à 20).
+**Hypothèse.** Dédupliquer à tolérance très fine (≈ 1e-9) et seulement dans la zone de recouvrement entre workers.
+**Limites.** Un intervalle de 86 000 en $t$ ; $S(T)$ non traité (±1 à 2 zéros sur le comptage ; la preuve repose sur les signes mpmath) ; 4 cas seulement.
+
+**Documents.** `analyse_problemes_v16_v17.md` mis à jour en deux copies identiques (232 lignes) : §3.1, ligne T1 du §4, §5. Le fichier du wiki n'est pas suivi par git. Copies `.bak-20261015` conservées. Rien n'est commité.
+**Pièges.** Terminal ouvert dans `~` : `sudo scripts/zeta_turbo_off.sh` introuvable ; `python3 -I` ne voit pas le venv (utiliser `zeta_env/bin/python3 -I`) ; ne jamais lancer deux gros runs en même temps sur PC1.
+
 ---
 
 ## 2026-10-10 — 13h45 — Boot du clone Toshiba validé (v2.3) puis `zeta_backup_toshiba.sh` v2.4 : garde-fou de sens et restauration inverse — commits `01bd5b7`, `3681f19`, `bcf7f9c`, `b58742f`, `bb2b5d8`
@@ -4585,5 +4606,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-10 · 4 589 lignes*
-
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-15 · 4 609 lignes*
