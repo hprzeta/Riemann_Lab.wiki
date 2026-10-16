@@ -10,7 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **15 octobre 2026** — voir « REPRENDRE ICI — résumé au 15/10/2026 (soir) » ci-dessous ;
+> Mis à jour : **16 octobre 2026 (nuit)** — voir « REPRENDRE ICI — résumé au 16/10/2026 (nuit) » ci-dessous ;
+> l'état du 15/10 (soir) est archivé juste après ;
 > l'état du 10/10 est archivé juste après ;
 > l'état du 06/10 (soir) est archivé juste après ;
 > l'ancien état du 27/09 (chantier MCP OmniRoute clos, Vagues V1-V3 plan skills/MCP) est
@@ -71,7 +72,18 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 15/10/2026 (soir) — V17 phase P0
+## 📍 REPRENDRE ICI — résumé au 16/10/2026 (nuit) — Monitoring Zêta
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-16 22h30). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (commit `2de45af`, 4 branches à niveau)** : le dossier `monitoring/` enregistre 1 mesure/s (température, fréquence, charge, RAM) des 5 machines et génère à la fin de chaque run un rapport (3 graphiques, MD + PDF). Les 5 machines répondent ; le logger et le détecteur de runs sont actifs. `zeta-script` liste désormais les 10 commandes du monitoring ; `monitoring/README.md` décrit la procédure avant / pendant / après un run.
+- **Non vérifié** : la détection et le rapport sur un **vrai** run (chaîne seulement validée à blanc). **Test prévu demain** sur un run court avant tout gros run.
+- **À décider** : publication du reste de `monitoring/` (code + page wiki « Monitoring »), sort des anciens scripts en doublon dans `scripts/`.
+- **Non commité** : plusieurs fichiers de `monitoring/`, `.gitignore`, archives de discussion, `resultats_v17/`.
+
+---
+
+## 📍 Historique — résumé au 15/10/2026 (soir) — V17 phase P0
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-15 22h00). *Résumé volontairement sans détail d'infrastructure.*
 

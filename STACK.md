@@ -619,6 +619,17 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 > sur le run #4 (analyse statistique des écarts, scan à phase de grille décalée, bisection
 > N_exact) — toutes négatives ou faux positifs sur les 5 manquants d'alors.
 
+### Infrastructure — monitoring Zêta (`monitoring/`, installé le 16/10/2026)
+
+| Élément | Commit | État | Note |
+|---|---|---|---|
+| `monitoring/scripts/` (logger, watcher, rapport, graphiques) | — (non suivi) | ✅ 5 machines répondent (`--test` 16/10) · ⚠️ **jamais vu sur un vrai run** | 1 mesure/s → `data/cluster_metrics_AAAAMMJJ.csv` ; rapport auto dans `runs/<id>/` |
+| `monitoring/zeta_monitoring_alias.sh` | — (non suivi) | ✅ chargé par `~/.bashrc` | fonctions `zeta-mon-on/off/status`, `zeta-run-hint`, `zeta-live`, `zeta-metrics`, `zeta-gue`, `zeta-report`, `zeta-index`, `zeta-runs` |
+| `monitoring/README.md` | `2de45af` | ✅ | menu `zeta-script` + procédure avant / pendant / après un run |
+| `scripts/zeta_script.py` | `2de45af` | ✅ testé (n° 39) | lit aussi les fonctions du monitoring (n° 37-46) |
+
+> Test sur un run court prévu le 17/10 ; le rapport **ne remplace pas** la validation Turing–Backlund. Détail : [[JOURNAL]] entrée 2026-10-16 (22h30).
+
 ### Infrastructure — zeta_turbo (cycle de vie PAR SESSION depuis le 16/10/2026)
 
 | Script | Commit | État | Note |
@@ -657,4 +668,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-10-05 — 657 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-10-16 — 671 lignes*
