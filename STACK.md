@@ -619,13 +619,16 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 > sur le run #4 (analyse statistique des écarts, scan à phase de grille décalée, bisection
 > N_exact) — toutes négatives ou faux positifs sur les 5 manquants d'alors.
 
-### Infrastructure — zeta_turbo
+### Infrastructure — zeta_turbo (cycle de vie PAR SESSION depuis le 16/10/2026)
 
 | Script | Commit | État | Note |
 |---|---|---|---|
-| `zeta_turbo_on.sh` | — | ✅ fonctionnel | sudoers `/etc/sudoers.d/zeta_turbo` installé 2026-06-12 · gain mesuré : 26.6 min T=100k |
-| `zeta_turbo_off.sh` | — | ✅ fonctionnel | restauration CPU governor + swappiness + services |
+| `zeta_turbo_on.sh` | `1a9ad0c` | ✅ réécrit 16/10, testé sur système factice (34 tests) · **jamais activé en réel** | idempotent, état `/run/zeta_turbo/state`, `--services` · sudoers `/etc/sudoers.d/zeta_turbo` (2026-06-12) pointe sur le dépôt : **à durcir (copies root `/usr/local/sbin`)** · gain mesuré : 26.6 min T=100k |
+| `zeta_turbo_off.sh` | `1a9ad0c` | ✅ réécrit 16/10 (idem) | restauration exacte vérifiée (gouverneur+EPP par CPU, swappiness, services), `--force-defaults` en secours |
+| `zeta_turbo_status.sh` | `1a9ad0c` | ✅ nouveau | lecture seule : `ACTIF/INACTIF/DERIVE/INVALIDE` |
+| `zeta_session_turbo.sh` | `1a9ad0c` | ✅ nouveau | `start` (hook `SessionStart`) / `end` (étape 0 du « bye bye ») ; journal `logs/turbo_session.log` |
 | `zeta_run.sh` | `33205f2` | ✅ mis à jour | pointe sur `compute_zeros_v12.py` depuis 2026-06-13 (était v4_1) |
+| `zeta_run.sh` (turbo) | `1a9ad0c` | ✅ 16/10 | arrête les services pendant le run seulement ; le turbo CPU reste actif jusqu'au « bye bye » |
 | `zeta_sync_pc2.sh` | `23a79b7` | ⚠️ créé, non testé | rsync sources Python+C vers PC2 + recompile `scan_arb.so`/`illinois_mpfr.so`/`illinois_arb.so` (détection auto `libflint-arb` système via `ldconfig`) — à valider, PC2 injoignable le 23/06 |
 
 > **Découverte v7 :** réduire $N_\text{termes}/4$ invalide les signes Z_rs (faux zéros).

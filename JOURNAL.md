@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-15
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-16
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,16 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-10-16 — 20h00 — V17 `compute_zeros_v17.py` (v17-a à d) puis turbo Zêta par SESSION — commits `b4526bf` (V17) et `1a9ad0c` (turbo), 4 branches à niveau
+
+**V17 (commit `b4526bf`, 2 fichiers).** `compute_zeros_v17.py` = copie de v16 durcie : journal d'échecs JSONL, validation LMFDB/Turing conditionnelle (`t_min` <= 14), CSV worker enrichis (provenance), checkpoints périodiques atomiques + `progress_worker_NNN.json`, `consolider()` (variante A, sans STEP, overlap 0,5) à la place de `dedupliquer(0,01)`. Revue D1-D3, D5, D6 appliquée (ConsolidationError sans repli, dossiers `consolidation_v17`, `_2`, `_3`, écriture finale obligatoire). Tests : `tests_v17/` 16 + 9 OK. Rejeu T1b v17 : 185 821 bruts -> **185 814** (7 DUPLICATE_CONFIRMED, 4 paires AMBIGUOUS), identique ligne à ligne au rejeu P0 ; checkpoints bruts v16/v17 identiques bit à bit ; 33,9 min (turbo non actif : gouverneur resté `powersave`). **D4 non corrigé** : la quarantaine n'apparaît ni dans le CSV principal ni dans le journal (documenté seulement).
+
+**Turbo par session (commit `1a9ad0c`, 7 fichiers).** Constat : `auth.log` ne montrait aucun appel sudo turbo sur le boot du 16/10 (turbo jamais exécuté malgré des « turbo ok »). Anciens défauts : état écrasé à chaque `on`, `off` imposant `powersave`, état dans `/tmp`, `zeta_run.sh` coupant le turbo après chaque run. Nouveau cycle : hook `SessionStart` (`.claude/settings.local.json`, local) -> `zeta_session_turbo.sh start` ; turbo CPU maintenu entre les runs ; `zeta_run.sh` n'arrête les 12 services que pendant le run (`--services`) ; restauration au « bye bye » (étape 0, `zeta_session_turbo.sh end`). `zeta_turbo_on/off.sh` réécrits (idempotents, état `/run/zeta_turbo/state` + `flock`, restauration exacte gouverneur+EPP par CPU+swappiness, relecture vérifiée), `zeta_turbo_status.sh` (lecture seule). Tests `tests_turbo/test_zeta_turbo.py` : **34 OK** sur arbre sysfs factice, 9 mutations toutes détectées. Audit avant push : rien. Branches : `Riemann_Lab_IA`/`_C` `1a9ad0c`, `main` `5f3f5c4`, `Riemann_Lab_Test` `9e70cce`.
+
+**Non vérifié / risques.** Aucune activation réelle testée sur la machine (état réel `INACTIF`) ; hook effectif seulement à la prochaine session ; `power-profiles-daemon` peut défaire le gouverneur (statut `DERIVE`, relancer `on`) ; une seule session Zêta à la fois ; aucune restauration automatique après crash ; **faille sudoers existante non corrigée** : NOPASSWD sur `scripts/zeta_turbo_on.sh`/`_off.sh` du dépôt (modifiables par l'utilisateur, exécutés en root) -> durcissement = copies root dans `/usr/local/sbin` + règle sudoers, **action de hprzeta** ; alias `~/.bashrc` `zeta-turbo-*` non modifiés.
+
 ---
 
 ## 2026-10-15 — 22h00 — V17 phase P0 : `consolider()` non destructif, tests D1-D13, rejeu T1b, Z-sign sur les 4 paires — commit `c46c12b` (4 branches à niveau)
