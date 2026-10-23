@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-16
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-23
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,12 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-10-23 — Prompts Claude Code locaux (src/ia/prompts) — 9f6f501, 2c30cab, 3fdc4c1, 9f858ab, e203dcf
+
+Prompts Claude Code des projets ZETA rangés dans `src/ia/prompts/` (393 .md, un dossier par projet + README index), dossier ignoré par git (identifiants réseau) ; 16 anciens fichiers retirés de l'index. Opération reportée sur les 4 branches (IA, C, Test, main), sauvegarde dans `~/backup_prompts_ia`.
+
 ---
 
 ## 2026-10-16 — 22h30 — Monitoring Zêta installé et validé à blanc, `zeta-script` étendu aux fonctions du monitoring — commit `2de45af` (4 branches à niveau)
@@ -4653,4 +4659,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-16 · 4 656 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-23 · 4 662 lignes*
