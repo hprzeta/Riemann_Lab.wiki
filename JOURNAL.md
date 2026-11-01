@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-10-23
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-01
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,28 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-11-01 — soirée — PC2/V16, premier run distribué réel, précision V16, validation de Turing corrigée, jeu V13 à 5·10⁶ expliqué — code commité en local (non poussé) : `6263b1e`, `2f5b4be`, `180a63a`, `d750e3f`
+
+**Contexte.** Préparation du « run distribué PC1 + PC2 » (fiche 2.3 du guide de formation). Audit de PC2 puis une série de mesures et de corrections par étapes, chacune après accord de hprzeta ; une seule session. Rapport détaillé (sections 1 à 31) : dossier privé de diagnostics, hors dépôt. *Résumé sans détail d'infrastructure.*
+
+**Mesuré.**
+- **PC2 et V16** : imports cassés par un `apt autoremove --purge` du 19/09, réparés au niveau utilisateur. V16 sur PC2 : mêmes zéros que PC1 à ≤ 1 pas de `float64` (136 244 identiques sur 138 069 ; écart max 1,46e-11) ; PC2 déterministe (3 runs identiques) ; `.so` compilés sur PC2, jamais copiés. Rapport de débit PC1/PC2 : 2,6 sur [14 ; 10⁵], 3,2-3,6 en tranche haute ; 5,4-6,2 pour planifier (vitesses moyennes sur la plage propre à chaque machine) ; 2, 4 ou 8 workers sur PC2 : même débit.
+- **Précision V16** : un seul pas de Newton laissait des erreurs de 5e-7 à 1,7e-6 sur les paires proches ; **second pas conditionnel si |Z′| < 3** (`illinois_arb.c`) : maximum des paires d'écart < 0,05 ramené à 2,6e-10, surcoût +4,5 à 5,4 % (PC1), +2,8 % (PC2). **1e-12 absolu est impossible en `float64` au-delà de t ≈ 16 384** ; à ≥ 5·10⁵ la V16 est au plancher du flottant ; entre 2·10⁴ et 6,5·10⁴ il reste jusqu'à 445 pas (seuil |Z′| < 3 insuffisant).
+- **Run distribué réel T = 20 000 (V15)** : 22 491 zéros, Turing complet, 69 s de mur, 6 doublons au pivot. Les positions diffèrent de celles de la V15 seule pour 134 zéros (max 6,2e-9) parce que le pas de balayage dépend des bornes du run ; le run distribué est identique bit à bit à la V15 lancée sur les mêmes bornes de segment. Défaut trouvé et corrigé : le test préalable de PC2 faisait échouer la confirmation (`ssh` consommait le « O ») ; l'enveloppe affichait « run lancé » sans preuve ; la sonde de PC2 du tableau de bord échouait faute de saut par le bastion (rien à voir avec la virgule décimale).
+- **Lecture des CSV** : `pandas.read_csv` par défaut modifie 13 % des valeurs de 1 à 2 pas ; cela expliquait un désaccord de comptage entre deux sessions. Corrigé dans `fusionner_csv` (lecture exacte ; dédup entre sources à 1e-5 au lieu de « tout zéro à moins de 0,01 du précédent »).
+- **Validation de Turing** : `N_exact` valait `⌊θ/π⌋ + 1 + round(S)` ; **faux de −1 quand frac(θ/π) > 0,5** (12 échecs du nouveau test avant correction). Les « SURPLUS +1/+2 » des journaux étaient des artefacts ; le test pouvait masquer un zéro manquant. Corrigé (`round(θ/π + 1 + S)`) et points de contrôle évalués à T + 1e-4 : plus aucun surplus sur 4 runs réels (T = 20 000, 10⁵, 2·10⁵ ×2).
+- **Jeu V13 T = 5·10⁶ : 97 manquants** (le journal de juin disait 96 ; la somme de ses déficits par segment vaut 97). **≈ 85 vraies paires** de zéros distants de 0,003 à 0,0099 supprimées par `dedupliquer(tolerance=0.01)` (la grille les détecte ; 14 paires sur les 21 premiers manques localisés par dichotomie sur `N_exact`) et **≈ 12 zéros isolés** jamais produits : un zéro presque sur un point de la grille fait sortir `illinois_refine_arb` de son crochet, le repli `mpmath.findroot` lève `ValueError`, et `try … except Exception: pass` abandonne le zéro sans trace (reproduit sur 3 zéros). Coïncide avec l'entrée du 15/10 17h30 (mêmes 4 paires de `T1b`) dont elle étend la conclusion à tout le jeu. **L'hypothèse « paires plus serrées que le pas » est réfutée** (écart minimal 1,9 pas V13 ; 0,09 échappement attendu sur tout le run) ; la **cause retenue le 06/09 (formule de Riemann-Siegel tronquée à bas $t$)** n'explique pas l'essentiel du déficit (≈ 85 sur 97 sont des paires supprimées par la déduplication) ; elle reste **compatible, à tester**, pour une partie des ≈ 12 manques isolés, concentrés à t < 8·10⁵.
+
+**Déduit.** Prédiction par la loi de répulsion GUE (écart < 0,01) : 91 paires attendues, 72-79 avec le facteur de taille finie mesuré ; compatible avec ≈ 85. Concentration inexpliquée des manques isolés avant 8·10⁵.
+
+**Hypothèse.** Le coût d'un complément du jeu 5·10⁶ : ≈ 35 min (4 cœurs) à 2,5 h (1 cœur) en ciblé ; ≈ 30 h en complet (extrapolation, non lancé).
+
+**Limites.** Les 76 manques au-delà de 8·10⁵ ne sont pas localisés individuellement ; la fréquence globale des échecs du repli n'est pas mesurée sur un échantillon aléatoire ; le zéro perdu par la V13 n'est pas reproduit avec ses binaires d'origine.
+
+**Commité en local le 01/11 au soir (branche `Riemann_Lab_IA`, non poussé ; un `index.lock` périmé du 30/10 a été supprimé).** `scripts/zeta_distribute.py`, `scripts/zeta_distribute_run.sh`, `scripts/zeta_run_progress.py`, `scripts/zeta_turbo_on.sh` (+ tests turbo, 36 OK), `src/calculs/optimisation/turing_validation.py`, `src/calculs/optimisation/c_modules/illinois_arb.c` et `.so` (suivi par git), nouveau dossier `tests_turing/` ; chaque fichier a sa sauvegarde `.bak*-20261101`. Aucune publication ; wiki non commité. À décider : push et synchronisation des branches, remplacement de la déduplication à 0,01 par la consolidation V17, journalisation des échecs d'affinage, complément du jeu 5·10⁶.
+
 ---
 
 ## 2026-10-23 — Prompts Claude Code locaux (src/ia/prompts) — 9f6f501, 2c30cab, 3fdc4c1, 9f858ab, e203dcf
@@ -4659,4 +4681,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-10-23 · 4 662 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-01 · 4 684 lignes*

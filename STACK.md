@@ -197,6 +197,13 @@ réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
 > soit réduire son nombre de workers pour limiter l'oversubscription. Détail →
 > `JOURNAL.md` 04-05/08/2026.
 
+> **Mise à jour 01/11/2026 (V16, mesuré)** : le ratio dépend de la hauteur et de la plage. PC1/PC2 = **2,6** sur [14 ; 10⁵]
+> (journal : 226 s contre 87 s), **3,2-3,6** en tranche étroite vers 10⁵ et 5·10⁵ ; pour **planifier un pivot** il faut le rapport des
+> vitesses moyennes sur la plage propre à chaque machine : **5,4 à 6,2** à T_MAX = 5·10⁵ (PC2 recevrait 12-16 % des zéros). Passer de
+> 2 à 8 workers sur PC2 ne change pas le débit (2 cœurs saturés dès 2 processus). Premier run distribué réel (V15, T = 20 000) :
+> 22 491 zéros, Turing complet, PC2 facteur limitant (dont 30 s de validation de Turing locale inutile). V16 validée sur PC2 (mêmes zéros que
+> PC1 à ≤ 1 pas de `float64`) ; `.so` toujours compilés sur chaque machine. Détail → `JOURNAL.md` 2026-11-01.
+
 ---
 
 ## 🔧 Infrastructure backup
@@ -582,6 +589,16 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 
 ---
 
+> **Mise à jour 01/11/2026 — le déficit du run v13 T=5M est expliqué (mesuré)** : **97 manquants** (le journal du run disait 96 ; la somme de
+> ses déficits par segment vaut 97 ; l'ancien test de Turing était trop bas de 1). **≈ 85 vraies paires de zéros distants de 0,003 à 0,0099
+> supprimées par `dedupliquer(tolerance=0.01)`** (les listes brutes de `T1b` les contiennent ; la V17, qui consolide, les garde) et **≈ 12 zéros
+> isolés** perdus en silence : un zéro presque sur un point de la grille de détection fait sortir `illinois_refine_arb` de son crochet, le repli
+> `mpmath.findroot` lève `ValueError` et `try … except Exception: pass` abandonne le zéro (mécanisme reproduit). L'hypothèse « paires enjambées par
+> la grille » reste **réfutée** (écart minimal observé 1,9 pas V13 ; 0,09 échappement attendu) ; en revanche **la cause retenue le 06/09 (fragilité de
+> Riemann-Siegel tronquée à bas $t$) n'explique pas l'essentiel du déficit** (≈ 85 sur 97 : paires supprimées par la déduplication) ; **à tester** pour les ≈ 12 manques isolés, concentrés à t < 8·10⁵. Le rescan à STEP/2 ne pouvait rien récupérer (ses zéros repassent par la
+> même déduplication). Le rapport du 12/09 (« aucun risque de fausse fusion pour T < 10⁶ ») est contredit dès 2,7·10⁵. Estimation d'un complément du jeu :
+> ≈ 35 min à 2,5 h (ciblé) ou ≈ 30 h (complet), non lancé. Détail → `JOURNAL.md` 2026-11-01 (et 2026-10-15, 17h30 pour `T1b`).
+
 ## Progression — T = 500 000 zéros
 
 | Version | Temps | Zéros | Statut | Commit |
@@ -641,6 +658,8 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 | `zeta_run.sh` | `33205f2` | ✅ mis à jour | pointe sur `compute_zeros_v12.py` depuis 2026-06-13 (était v4_1) |
 | `zeta_run.sh` (turbo) | `1a9ad0c` | ✅ 16/10 | arrête les services pendant le run seulement ; le turbo CPU reste actif jusqu'au « bye bye » |
 | `zeta_sync_pc2.sh` | `23a79b7` | ⚠️ créé, non testé | rsync sources Python+C vers PC2 + recompile `scan_arb.so`/`illinois_mpfr.so`/`illinois_arb.so` (détection auto `libflint-arb` système via `ldconfig`) — à valider, PC2 injoignable le 23/06 |
+| `zeta_turbo_on.sh` (01/11/2026) | `6263b1e` (local, non poussé) | ✅ `cups-browsed` placé avant `cups` dans la liste des services (il en dépend par `Requires=` et n'était jamais relancé) ; 36 tests · essai réel validé | le script arrête 11 services (CLAUDE.md en annonce 12) ; `zeta_distribute.py` appelle `zeta_turbo_off.sh` sans option en fin de run : le turbo de session est coupé (`zeta-turbo-on` pour le remettre) |
+| `turing_validation.py` (01/11/2026) | `d750e3f` (local, non poussé) | ✅ `N_exact` corrigé (`round(θ/π + 1 + S)`), points de contrôle évalués à T + 1e-4 ; nouveau dossier de tests `tests_turing/` (5 tests, non suivi) | les « SURPLUS » des anciens journaux étaient des artefacts |
 
 > **Découverte v7 :** réduire $N_\text{termes}/4$ invalide les signes Z_rs (faux zéros).
 > Le vrai levier : `prec_fast = 64 bits` → 1 limbe mpfr → SIMD AVX2 automatique.
@@ -668,4 +687,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-10-16 — 671 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-01 — 690 lignes*

@@ -72,7 +72,19 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 16/10/2026 (nuit) — Monitoring Zêta
+## 📍 REPRENDRE ICI — résumé au 01/11/2026 (soir) — PC2/V16, distribution, précision, validation de Turing
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-11-01). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (code commité en local sur `Riemann_Lab_IA`, rien de poussé ; wiki non commité)** : V16 validée sur PC2 (mêmes zéros que PC1 à ≤ 1 pas de flottant ; rapport de débit PC1/PC2 ≈ 2,6 sur [14 ; 10⁵], 5,4-6,2 pour planifier un pivot) ; premier run distribué réel PC1+PC2 à T = 20 000 (22 491 zéros, Turing complet) ; second pas de Newton conditionnel (|Z′| < 3) dans `illinois_arb.c` ; scripts de distribution, d'enveloppe, de suivi et de turbo corrigés ; `turing_validation.N_exact` corrigé (formule fausse de −1 quand frac(θ/π) > 0,5) ; nouveau dossier de tests `tests_turing/`.
+- **Constats** : la tolérance « 1e-12 » absolue est impossible en `float64` au-delà de t ≈ 16 384 (il faut une tolérance relative) ; `pandas.read_csv` sans `float_precision` altère 13 % des valeurs de 1 à 2 pas ; les « surplus » de Turing des journaux étaient des artefacts de `N_exact`.
+- **Jeu V13 à 5·10⁶ : 97 zéros manquants expliqués** — ≈ 85 vraies paires de zéros distants de moins de 0,01 supprimées par `dedupliquer(tolerance=0.01)` (comme au test T1b du 15/10) et ≈ 12 zéros isolés perdus en silence quand l'affinage puis son repli `mpmath` échouent (`except Exception: pass`, mécanisme reproduit). **Nuance** la cause retenue le 06/09 (formule de Riemann-Siegel tronquée à bas $t$) : elle n'explique pas l'essentiel (≈ 85 sur 97) mais reste à tester pour les ≈ 12 manques isolés, concentrés à t < 8·10⁵ ; voir `STACK.md`.
+- **À décider** : pousser / synchroniser les 4 commits locaux (`6263b1e`, `2f5b4be`, `180a63a`, `d750e3f`) et committer le wiki ; remplacer la déduplication à 0,01 par la consolidation V17 et journaliser les échecs d'affinage ; compléter ou non le jeu à 5·10⁶ (estimation : de 35 min à 30 h selon l'option) ; brancher la V16 dans la distribution et lancer un run distribué à T = 100 000 ; choix de la tolérance relative.
+- **Commité en local, non poussé** : `scripts/zeta_distribute.py`, `scripts/zeta_distribute_run.sh`, `scripts/zeta_run_progress.py`, `scripts/zeta_turbo_on.sh`, `tests_turbo/test_zeta_turbo.py`, `src/calculs/optimisation/turing_validation.py`, `src/calculs/optimisation/c_modules/illinois_arb.c` et `.so`, nouveau `tests_turing/` (4 commits, voir ci-dessus). **Non commité** : ce wiki (`Handoff.md`, `JOURNAL.md`, `STACK.md`).
+
+---
+
+## 📍 Historique — résumé au 16/10/2026 (nuit) — Monitoring Zêta
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-10-16 22h30). *Résumé volontairement sans détail d'infrastructure.*
 
@@ -854,4 +866,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-10-15 — 832 lignes*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-01 — 869 lignes · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code commité en local, rien de poussé*
