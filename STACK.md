@@ -14,8 +14,8 @@
 | Branche dév. Python | `Riemann_Lab_IA` ⭐ |
 | Branche dév. C | `Riemann_Lab_C` (Phase C — Illinois en C/libmpfr) |
 | Branche test | `Riemann_Lab_Test` |
-| Branche production | `main` |
-| GitHub Pages | `https://hprzeta.github.io/Riemann_Lab/` (depuis `/docs` sur `Riemann_Lab_IA`) |
+| Branche production | `main` (branche par défaut du dépôt ; **ne sert pas le site** : voir GitHub Pages ci-dessous) |
+| GitHub Pages | `https://hprzeta.github.io/Riemann_Lab/` — **servi depuis la branche `Riemann_Lab_IA`, dossier `/docs`** (vérifié le 01/11/2026 : configuration Pages et dernier build `built`) ; un push sur `main` ne le met pas à jour |
 | Wiki (dépôt séparé) | `~/projet_zeta/Riemann_Lab.wiki/` — branche `master` |
 | Logo PNG | `docs/images/logo_riemann_lab.png` — 500×235 px, 11 Ko, exporté via cairosvg depuis le SVG animé |
 | venv Python | `~/projet_zeta/zeta_env/` (Python 3.12) |
@@ -68,7 +68,7 @@
 | `Riemann_Lab_IA` ⭐ | Développement principal — Python, wiki, docs, benchmarks |
 | `Riemann_Lab_C` | Phase C — module C, libmpfr, Illinois accéléré, ASM |
 | `Riemann_Lab_Test` | Tests ponctuels, Codespaces |
-| `main` | Production — merge depuis `Riemann_Lab_IA` |
+| `main` | Production (branche par défaut) — merge depuis `Riemann_Lab_IA` ; **ne publie pas le site** (GitHub Pages est servi par `Riemann_Lab_IA`, `/docs`) |
 
 > Convention : toutes les branches suivent le préfixe `Riemann_Lab_*`.
 > `phase-C-core` supprimée le 18 mai 2026 → renommée `Riemann_Lab_C`.
