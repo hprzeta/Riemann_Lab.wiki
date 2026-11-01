@@ -10,7 +10,7 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
-## 2026-11-01 — soirée — PC2/V16, premier run distribué réel, précision V16, validation de Turing corrigée, jeu V13 à 5·10⁶ expliqué — code commité en local (non poussé) : `6263b1e`, `2f5b4be`, `180a63a`, `d750e3f`
+## 2026-11-01 — soirée — PC2/V16, premier run distribué réel, précision V16, validation de Turing corrigée, jeu V13 à 5·10⁶ expliqué — code commité et poussé : `6263b1e`, `2f5b4be`, `180a63a`, `d750e3f` sur `Riemann_Lab_IA`, portés sur `Riemann_Lab_C`, `main` et `Riemann_Lab_Test` par `cherry-pick -x`
 
 **Contexte.** Préparation du « run distribué PC1 + PC2 » (fiche 2.3 du guide de formation). Audit de PC2 puis une série de mesures et de corrections par étapes, chacune après accord de hprzeta ; une seule session. Rapport détaillé (sections 1 à 31) : dossier privé de diagnostics, hors dépôt. *Résumé sans détail d'infrastructure.*
 
@@ -28,7 +28,7 @@
 
 **Limites.** Les 76 manques au-delà de 8·10⁵ ne sont pas localisés individuellement ; la fréquence globale des échecs du repli n'est pas mesurée sur un échantillon aléatoire ; le zéro perdu par la V13 n'est pas reproduit avec ses binaires d'origine.
 
-**Commité en local le 01/11 au soir (branche `Riemann_Lab_IA`, non poussé ; un `index.lock` périmé du 30/10 a été supprimé).** `scripts/zeta_distribute.py`, `scripts/zeta_distribute_run.sh`, `scripts/zeta_run_progress.py`, `scripts/zeta_turbo_on.sh` (+ tests turbo, 36 OK), `src/calculs/optimisation/turing_validation.py`, `src/calculs/optimisation/c_modules/illinois_arb.c` et `.so` (suivi par git), nouveau dossier `tests_turing/` ; chaque fichier a sa sauvegarde `.bak*-20261101`. Aucune publication ; wiki non commité. À décider : push et synchronisation des branches, remplacement de la déduplication à 0,01 par la consolidation V17, journalisation des échecs d'affinage, complément du jeu 5·10⁶.
+**Commité puis poussé le 01/11 au soir (`Riemann_Lab_IA`, puis `cherry-pick -x` sur `Riemann_Lab_C`, `main` et `Riemann_Lab_Test` ; un `index.lock` périmé du 30/10 a été supprimé).** `scripts/zeta_distribute.py`, `scripts/zeta_distribute_run.sh`, `scripts/zeta_run_progress.py`, `scripts/zeta_turbo_on.sh` (+ tests turbo, 36 OK), `src/calculs/optimisation/turing_validation.py`, `src/calculs/optimisation/c_modules/illinois_arb.c` et `.so` (suivi par git), nouveau dossier `tests_turing/` ; chaque fichier a sa sauvegarde `.bak*-20261101`. Site GitHub Pages non vérifié. À décider : remplacement de la déduplication à 0,01 par la consolidation V17, journalisation des échecs d'affinage, complément du jeu 5·10⁶.
 
 ---
 
