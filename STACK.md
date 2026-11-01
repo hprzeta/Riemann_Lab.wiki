@@ -644,6 +644,7 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 | `monitoring/zeta_monitoring_alias.sh` | — (non suivi) | ✅ chargé par `~/.bashrc` | fonctions `zeta-mon-on/off/status`, `zeta-run-hint`, `zeta-live`, `zeta-metrics`, `zeta-gue`, `zeta-report`, `zeta-index`, `zeta-runs` |
 | `monitoring/README.md` | `2de45af` | ✅ | menu `zeta-script` + procédure avant / pendant / après un run |
 | `scripts/zeta_script.py` | `2de45af` | ✅ testé (n° 39) | lit aussi les fonctions du monitoring (n° 37-46) |
+| `monitoring/scripts/zeta_mon_run.py` + `scripts/zeta_proc_sample.py`, `zeta_plot_proc.py`, `zeta_log_live.py`, `zeta_log_graphes.py` (01/11/2026) | `a1708fc` (IA, C, main, Test) | ✅ option `ZETA_MON_EXTRA=oui` (défaut `non`) : échantillonneur de processus, graphique des processus, journal en direct, 6 graphiques du journal ; `--help` vérifié sur les 4 branches | aucun test dans le dépôt ; l'index `monitoring/Monitoring-Runs.md` reste modifié et non commité (décision en attente) |
 
 > Test sur un run court prévu le 17/10 ; le rapport **ne remplace pas** la validation Turing–Backlund. Détail : [[JOURNAL]] entrée 2026-10-16 (22h30).
 
@@ -687,4 +688,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-01 — 690 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-01 — 691 lignes*

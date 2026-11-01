@@ -30,6 +30,8 @@
 
 **Commité puis poussé le 01/11 au soir (`Riemann_Lab_IA`, puis `cherry-pick -x` sur `Riemann_Lab_C`, `main` et `Riemann_Lab_Test` ; un `index.lock` périmé du 30/10 a été supprimé).** `scripts/zeta_distribute.py`, `scripts/zeta_distribute_run.sh`, `scripts/zeta_run_progress.py`, `scripts/zeta_turbo_on.sh` (+ tests turbo, 36 OK), `src/calculs/optimisation/turing_validation.py`, `src/calculs/optimisation/c_modules/illinois_arb.c` et `.so` (suivi par git), nouveau dossier `tests_turing/` ; chaque fichier a sa sauvegarde `.bak*-20261101`. Site GitHub Pages non vérifié. À décider : remplacement de la déduplication à 0,01 par la consolidation V17, journalisation des échecs d'affinage, complément du jeu 5·10⁶.
 
+**Suite (nuit, poussée sur les 4 branches).** Commits portés par `cherry-pick -x` sur `Riemann_Lab_C`, `main` et `Riemann_Lab_Test` (PDF et scripts d'infra restent sur IA) : `CLAUDE.md` corrigé, 11 services arrêtés par `zeta_turbo_on.sh --services` et non 12 (`1d5b8f1`) ; outils d'observation d'un run (`a1708fc`) : option `ZETA_MON_EXTRA=oui` de `zeta_mon_run.py` (défaut `non`, comportement inchangé) et 4 scripts en lecture seule, audités (aucune IP ni jeton, aucune commande système, `ssh` ni suppression), sans tests dans le dépôt. **GitHub Pages vérifié (mesuré)** : servi par `Riemann_Lab_IA`, dossier `/docs` (pas `main`) ; dernier build « built » ; page d'accueil identique à `docs/index.html` ; 9 liens internes sur 9 en HTTP 200. Le STACK précise désormais que `main` ne publie pas le site. **À décider** : l'index `monitoring/Monitoring-Runs.md` (réécrit par chaque run, modifié, non commité ; ses liens visent ≈ 30 Mo de dossiers de runs non suivis) : le committer avec les runs, le restaurer, ou le sortir du suivi.
+
 ---
 
 ## 2026-10-23 — Prompts Claude Code locaux (src/ia/prompts) — 9f6f501, 2c30cab, 3fdc4c1, 9f858ab, e203dcf
@@ -4681,4 +4683,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-01 · 4 684 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-01 · 4 686 lignes*
