@@ -72,7 +72,21 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 03/11/2026 — la production lance la V17
+## 📍 REPRENDRE ICI — résumé au 03/11/2026 (après-midi) — run V17 T = 400 000, élargissement du bracket validé
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (mesuré)** : run V17 à T = 400 000 (10 h 24) → 640 523 zéros, Turing-Backlund INCOMPLET (3 manquants) ; les 3 zéros étaient hors de leur bracket de ≈ 2,5·10⁻⁷ (Z sans changement de signe aux bornes, l'affinage échouait) ; ajoutés au CSV → **640 526 zéros, Turing COMPLET**.
+- **Correctif** : `_elargir_bracket` dans `compute_zeros_v17.py` (marges 0,25/0,5/1/2 × largeur, première avec vrai changement de signe) ; méthode `arb_C_elargi` tracée. Commit `d7fd9ac` (+3 tests, 28 OK).
+- **Validation en conditions réelles (4 échecs sur 4)** : rejeu des workers 5 et 7 avec leur grille d'origine (même `t_start`, même `STEP`) → 0 échec, `arb_C_elargi` se déclenche et retrouve 286 692,102335 ; 306 086,798287 ; 381 076,737150 ; 385 415,724270, valeurs identiques à celles ajoutées à la main.
+- **Piège** : rejouer par `--t-min/--t-max` ne teste PAS le correctif (le découpage décale la grille de scan et les zéros sortent par le chemin normal).
+- **Vérifié** : 3 paires mises en quarantaine AMBIGUOUS par ce rejeu (écarts 0,006 à 0,010) sont de vrais zéros distincts (`mpmath.siegelz`, signes −/+/−, racines recalculées identiques) ; cause : la consolidation ne recevait pas `STEP`.
+- **Non fait** : fournir `STEP` à la consolidation ; complément 5·10⁶ ; `zeta_distribute` appelle encore la V16.
+- **Prochaine action (OK de hprzeta requis)** : décider pour `STEP` à la consolidation, puis les actions 3 à 6 du résumé du 01/11 ci-dessous.
+
+---
+
+## (matin) 📍 REPRENDRE ICI — résumé au 03/11/2026 — la production lance la V17
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
 
