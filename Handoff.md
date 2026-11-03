@@ -72,7 +72,19 @@
 
 ---
 
-## 📍 REPRENDRE ICI — résumé au 01/11/2026 (soir) — PC2/V16, distribution, précision, validation de Turing
+## 📍 REPRENDRE ICI — résumé au 03/11/2026 — la production lance la V17
+
+**Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait** : `scripts/zeta_run.sh` lance désormais `compute_zeros_v17.py` (consolidation `consolider()` à la place de `dedupliquer(0,01)`, journal JSONL des échecs d'affinage à la place de `except: pass`, checkpoints atomiques). Commit `43134dd` sur `Riemann_Lab_IA`, porté par `cherry-pick -x` sur `Riemann_Lab_C` (`7e45de5`), `main` (`eb960a4`) et `Riemann_Lab_Test` (`d9636dd`), le tout poussé. Retour arrière : copie locale `.bak-20261103` du script.
+- **Validation (mesurée)** : run T = 20 000 → 22 491 zéros ; Turing-Backlund complet (0 manquant) ; LMFDB 20/20 (écart max 1,27·10⁻⁹) ; consolidation 22 497 → 22 491 (6 doublons aux pivots entre workers, 0 ambigu, 0 invalide) ; 0 échec journalisé.
+- **Limite** : le gain de la V17 sur les paires serrées à grande hauteur (T ≥ 100 000) n'est **pas mesuré** (le run V17 à 5·10⁶ n'a jamais été lancé). Résultat observé sur un seul intervalle, pas une preuve de correction à toute hauteur.
+- **Non fait** : la règle de voisin à 0,01 du rescan V17 (`compute_zeros_v17.py:1270`) est inchangée (elle ne retire que des zéros issus du rescan) ; `zeta_distribute` appelle encore la V16.
+- **Prochaine action (OK de hprzeta requis)** : run V17 à T = 200 000 ou 400 000 pour comparer les manquants à la V16 (5 à T = 400 000), puis les actions 3 à 6 du résumé du 01/11 ci-dessous.
+
+---
+
+## 📍 Historique — résumé au 01/11/2026 (soir) — PC2/V16, distribution, précision, validation de Turing
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md` (entrée 2026-11-01). *Résumé volontairement sans détail d'infrastructure.*
 
