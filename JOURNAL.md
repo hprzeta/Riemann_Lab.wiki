@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-01
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-03
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,28 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-11-03 — soir — `STEP` fourni à la consolidation, `zeta_distribute` en V17, tolérance k = 2 — code NON commité
+
+**Contexte.** Suite des « prochaines actions » du bloc du 01/11, après « bye bye » n° 3. Chaque modification précédée d'une copie `.bak-20261103*`.
+
+**Mesuré.**
+- **Les 3 paires AMBIGUOUS du run T = 400 000** (`worker_005`, t ≈ 270 071,29 / 273 193,66 / 302 700,30 ; écarts 0,0086 / 0,0057 / 0,0096) sont en quarantaine uniquement parce que `consolider()` n'avait pas `STEP` (« aucun STEP fourni »). Rejeu T1b (`resultats_v17/p0_rejeu_t1b_20261015b`) : variante sans STEP = 4 AMBIGUOUS / 0 DISTINCT ; variante avec STEP = 0 AMBIGUOUS / 4 DISTINCT, 7 DUPLICATE_CONFIRMED dans les deux cas.
+- **Doublons confirmés** : 32 sur 8 jeux de calcul V17 (T = 10³ à 5·10⁶), **tous d'écart exactement 0** (identiques au bit près). `eps_dup = 1e-9` (≈ 1 ulp à 5·10⁶) n'a donc pas besoin d'être élargi.
+- **Patch C `illinois_arb.c` (tolérance de position `max(tol, 2·ulp(t))`)** compilé à part et comparé à l'actuel sur 900 zéros réels du run T = 400 000 (300 par tranche 10³–2·10⁴, 2·10⁴–10⁵, 10⁵–4·10⁵, brackets décalés) : positions identiques à 0 ulp, temps identiques. Cause : le test `|delta| < tol` porte sur le pas de Newton qui vient d'être appliqué (~10⁻⁷), jamais sur la précision finale. **Patch non appliqué** (copie de travail dans le scratchpad de session, volatile).
+- **Tests** : 28 tests V17 OK (`unittest` ; `pytest` n'est pas installé dans `zeta_env`).
+
+**Modifié (non commité).**
+- `compute_zeros_v17.py` : `consolider(..., ParamsConsolidation(overlap=0.5, step=STEP))`, variante tracée `B_avec_STEP` ; nouvelle `_marge_bracket(t) = max(1e-10, K_ULP·ulp(t))`, `K_ULP = 2.0`, aux deux tests « zéro dans son bracket » (élargissement et affinage principal). La marge est inchangée jusqu'à t = 2^18 ≈ 2,6·10⁵ ; elle vaut 1,86·10⁻⁹ à 5·10⁶ (le `±1e-10` absolu y valait moins d'1 ulp, soit aucune marge).
+- `scripts/zeta_distribute.py` : v15 → v17 (script cible, noms de dossiers et de CSV, test d'import PC2, `pkill`), `step` du CSV fusionné « adaptatif » au lieu de `0.010` codé en dur. Vitesses mesurées en V15 (lignes 77-93) conservées comme historique.
+
+**Décidé (hprzeta).** k = 2 pour la tolérance de position en ulp.
+
+**Hypothèse / non mesuré.** Gain sur les paires serrées à T ≥ 10⁵ : non mesuré (aucun run complet avec `STEP` fourni). `zeta_distribute` V17 : jamais exécuté ; sur PC2 le test d'import échouera si `scripts_v17/` n'y est pas synchronisé (`compute_zeros_v17` importe `consolider_v17`).
+
+**Limites.** Pas de run complet depuis ces modifications ; rien de commité ni de poussé. Complément du jeu 5·10⁶ non fait : il faut d'abord écrire le script de localisation par dichotomie sur `N_exact` (estimation du Handoff : 35 min à 2,5 h).
+
 ---
 
 ## 2026-11-01 — soirée — PC2/V16, premier run distribué réel, précision V16, validation de Turing corrigée, jeu V13 à 5·10⁶ expliqué — code commité et poussé : `6263b1e`, `2f5b4be`, `180a63a`, `d750e3f` sur `Riemann_Lab_IA`, portés sur `Riemann_Lab_C`, `main` et `Riemann_Lab_Test` par `cherry-pick -x`
@@ -4683,4 +4705,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-01 · 4 686 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-03 · 4 708 lignes*

@@ -72,6 +72,16 @@
 
 ---
 
+## 📍 REPRENDRE ICI — résumé au 03/11/2026 (soir) — `STEP` à la consolidation, distribution V17, tolérance k = 2 (NON commité)
+
+**Détail complet** : `JOURNAL.md` (entrée 2026-11-03 — soir). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (mesuré, non commité)** : `consolider()` reçoit `step=STEP` (les 3 paires de `worker_005` du run T = 400 000 sortent de la quarantaine ; rejeu T1b : AMBIGUOUS 4→0) ; `zeta_distribute.py` passé de la V15 à la V17 ; `_marge_bracket = max(1e-10, 2·ulp(t))` aux deux tests « zéro dans son bracket » (`compute_zeros_v17.py`). 28 tests OK.
+- **Décidé** : k = 2. Le patch C `illinois_arb.c` est sans effet mesurable (0 ulp d'écart sur 900 zéros) et n'est **pas** appliqué.
+- **Reste** : audit des lignes ajoutées puis commit + `cherry-pick -x` sur les 3 autres branches (sur « go ») ; tester `zeta_distribute` V17 (synchroniser `scripts_v17/` sur PC2 avant) ; complément du jeu 5·10⁶ (script de dichotomie à écrire d'abord) ; gain de `STEP` à T ≥ 10⁵ non mesuré par un run complet.
+
+---
+
 ## 📍 REPRENDRE ICI — résumé au 03/11/2026 (après-midi) — run V17 T = 400 000, élargissement du bracket validé
 
 **Détail complet** : suivi privé du projet (hors dépôt) · `JOURNAL.md`. *Résumé volontairement sans détail d'infrastructure.*
