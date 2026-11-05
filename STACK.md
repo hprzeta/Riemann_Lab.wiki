@@ -599,6 +599,13 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 > même déduplication). Le rapport du 12/09 (« aucun risque de fausse fusion pour T < 10⁶ ») est contredit dès 2,7·10⁵. Estimation d'un complément du jeu :
 > ≈ 35 min à 2,5 h (ciblé) ou ≈ 30 h (complet), non lancé. Détail → `JOURNAL.md` 2026-11-01 (et 2026-10-15, 17h30 pour `T1b`).
 
+> **Mise à jour 05/11/2026 — jeu 5·10⁶ complété, référence retenue (mesuré)** : les **97 manquants ont été retrouvés** (`scripts_v17/localiser_manques.py`,
+> 3 557 s), tous confirmés par `mpmath.siegelz` (97/97) : **84 paires** (supprimées par `dedupliquer(0.01)`) et **13 isolés** (et non ≈ 12). Jeu fusionné :
+> **10 016 474 zéros**, SHA-256 `b3a98a34…`, `valider_turing` complet (original : 15 / 27 / 51 / 70 / 97 manquants), gardé comme **référence 5·10⁶** (hors
+> dépôt ; publication non décidée). Les 13 isolés sont tous à 1,1·10⁻⁷ – 5,7·10⁻⁷ d'un point de grille d'un worker V13 (association confirmée ; mécanisme non rejoué),
+> tous à t ≤ 1,77·10⁶ (inexpliqué). **Rescan décalé en phase V17** (`RESCAN_PHASE = 1/3`, `7e583d4`) : **aucun gain mesuré** (le scan principal V17 retrouve déjà
+> les 13 sur petites fenêtres ; run V17 complet non fait). Détail → `analyse_problemes_v16_v17.md` §6 et `JOURNAL.md` 2026-11-05.
+
 ## Progression — T = 500 000 zéros
 
 | Version | Temps | Zéros | Statut | Commit |
@@ -688,4 +695,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-01 — 691 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-05 — 699 lignes*
