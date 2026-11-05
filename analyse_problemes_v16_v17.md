@@ -227,6 +227,27 @@ nombre de workers), un changement isolé à la fois, avec retour possible à V16
   fait tout perdre ; prévoir une progression dans le log.
 - Corriger `CLAUDE.md` (marge, seuil) et `Plancher-Hardware-Architecture` **sur validation de hprzeta**.
 
+## 6. Suite du 03–05/11/2026 — complément du jeu V13 à 5·10⁶ et rescan décalé
+
+Statuts : **[mesuré]** résultat obtenu, **[hypothèse]** cohérent mais non démontré, **[non testé]**.
+
+### 6.1 Les 97 zéros manquants du jeu V13 [mesuré]
+- Localisés par `scripts_v17/localiser_manques.py` (dichotomie sur `N_exact(milieu) − zéros du CSV`, puis balayage de Z et bissection) : 97 fenêtres, 1 651 évaluations, 3 557 s, 0 doublon.
+- Tous confirmés par `mpmath.siegelz` (dps 30, changement de signe de Z) : 97/97.
+- Répartition : **84 paires** (voisin du CSV à moins de 0,01, donc retirés par `dedupliquer(0.01)`, cohérent avec §3.1) et **13 isolés**. GUE attendu : 91 ; 72–79 avec l'effet de taille finie.
+- Jeu fusionné : 10 016 474 zéros, SHA-256 `b3a98a34…`, gardé comme **référence 5·10⁶** (décision hprzeta, 05/11). Publication non décidée. `valider_turing` (5 points) : fusionné complet, original à 15/27/51/70/97 manquants.
+
+### 6.2 Les 13 isolés et la grille du worker [mesuré pour l'association, hypothèse pour le mécanisme]
+- Tous à 1,1·10⁻⁷ – 5,7·10⁻⁷ d'un point de la grille d'un worker V13 (KS contre uniforme p ≈ 3·10⁻⁴¹) ; les 84 paires sont uniformes (p = 0,32), donc d'une autre cause (déduplication).
+- Mécanisme proposé [hypothèse] : signe de Z faux au point de grille, bracket qui n'encadre plus le zéro, sortie du crochet, repli `mpmath.findroot` qui lève `ValueError`.
+- Inexpliqué : pourquoi les 13 sont tous à t ≤ 1,77·10⁶.
+
+### 6.3 Rescan décalé en phase (`RESCAN_PHASE = 1/3`, commit `7e583d4`) [mesuré : aucun gain]
+- Avant : la grille du rescan (STEP/2) contenait celle du scan principal, donc un zéro collé à un point de grille échappait aux deux. Après : départ à `seg_a + STEP/3`, grille à au moins STEP/6 de la principale.
+- Rejeu ciblé (grille exacte du worker V13, 13 isolés, petites fenêtres) : scan principal 13/13, rescan ancien 13/13, rescan décalé 13/13. Le scan principal V17 les retrouve déjà : **aucun gain mesurable**.
+- Cause plausible [non testé] : correctifs V17 absents de la V13 (`931a5bf`, marge 2 ulp, `_elargir_bracket`). V13 et V17 non comparées.
+- Limite : pas de run V17 complet sur [14 ; 1,77·10⁶] (~3,25 M zéros, ~2 h 15 à 400 z/s), jugé non nécessaire. `RESCAN_PHASE` reste comme garantie théorique.
+
 ---
 
-*analyse_problemes_v16_v17.md · wiki racine · branche master · hprzeta · MAJ 2026-10-15 · 232 lignes*
+*analyse_problemes_v16_v17.md · wiki racine · branche master · hprzeta · MAJ 2026-11-05 · 254 lignes*
