@@ -72,6 +72,16 @@
 
 ---
 
+## 📍 REPRENDRE ICI — résumé au 05/11/2026 — jeu 5·10⁶ complété (référence), rescan décalé en phase
+
+**Détail complet** : `JOURNAL.md` (entrée 2026-11-05). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (commité et poussé, 4 branches à niveau)** : 97 zéros manquants du jeu V13 à 5·10⁶ retrouvés (`localiser_manques.py`) et fusionnés (10 016 474 zéros, Turing complet) ; le jeu fusionné est la **référence 5·10⁶** (hors dépôt, publication non décidée). Rescan décalé en phase dans la V17 (`RESCAN_PHASE = 1/3`, commit `7e583d4`).
+- **Mesuré** : 84 paires + 13 isolés ; les 13 isolés sont collés à la grille d'un worker V13 (≤ 6·10⁻⁷ d'un point). Rejeu V17 sur ces 13 : le scan principal les retrouve déjà → **aucun gain mesurable du décalage de phase** (cause plausible, non testée : correctifs V17 absents de la V13).
+- **Reste** : run V17 complet sur [14 ; 1,77·10⁶] seulement si on veut une validation de bout en bout (non jugé nécessaire) ; publication éventuelle du jeu de référence = décision à part.
+
+---
+
 ## 📍 REPRENDRE ICI — résumé au 03/11/2026 (soir) — `STEP` à la consolidation, distribution V17, tolérance k = 2 (NON commité)
 
 **Détail complet** : `JOURNAL.md` (entrée 2026-11-03 — soir). *Résumé volontairement sans détail d'infrastructure.*

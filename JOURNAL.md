@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-03
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-05
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,32 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-11-05 — Complément du jeu V13 à 5·10⁶ (97 zéros), fusion retenue comme référence, rescan décalé en phase — commits `7874e73`, `c92c202`, `d4a5bca`, `7e583d4` (4 branches à niveau)
+
+**Contexte.** Suite des « prochaines actions » du 03/11 soir : compléter le jeu V13 à T = 5·10⁶ (96-97 zéros manquants connus), expliquer les manques isolés, décider du sort du jeu fusionné et d'un rescan décalé en phase pour la V17.
+
+**Mesuré.**
+- **`zeta_distribute` V17** : le script appelait `zeta_turbo_off.sh` sans `--services` et coupait le turbo de session ; corrigé (`d4a5bca`, option `--yes` ajoutée). Run réel T = 1000 : 649 zéros, Turing complet.
+- **Localisation des manquants** (`scripts_v17/localiser_manques.py`, dichotomie sur le déficit `N_exact(milieu) − zéros du CSV`, puis balayage de Z et bissection). Testé sur T = 20 000 avec 4 zéros retirés : 4/4 retrouvés. Run réel sur le jeu V13 : déficit 97, 97 fenêtres, 1 651 évaluations, 3 557 s ; 97 zéros retrouvés, 0 incomplet, 0 doublon (t de 270 071,30 à 4 958 530,10). Positions en double précision via Arb (plancher `float64` à cette hauteur).
+- **Analyse des 97** : tous confirmés par `mpmath.siegelz` (dps 30, changement de signe). **84 paires** (voisin du CSV V13 à moins de 0,01, tolérance de `dedupliquer`) et **13 isolés**. GUE attendu : 91 ; 72-79 avec l'effet de taille finie. Écart minimal 1,48 pas (1,9 pas au journal du 01/11 : écart non creusé).
+- **Fusion** : 10 016 474 zéros, triée, `n` renuméroté, 97 lignes marquées `version=v13+complement`, écart minimal 0,002323, 0 écart < 10⁻⁶. `valider_turing` en 5 points de contrôle : fusionné = complet (0 manquant), original = 15 / 27 / 51 / 70 / 97 manquants. CSV V13 d'origine intact (somme de contrôle identique avant/après).
+- **Hypothèse de la grille** (13 isolés) : tous à 1,1·10⁻⁷ – 5,7·10⁻⁷ d'un point de la grille d'un worker V13 (≤ 3,7·10⁻⁴ pas ; KS contre uniforme p ≈ 3·10⁻⁴¹) ; les 84 paires sont uniformes (p = 0,32), donc d'une autre cause (déduplication à 0,01). Association confirmée, mécanisme non rejoué.
+- **Rejeu ciblé V17** (grille exacte du worker V13, 13 isolés, petites fenêtres) : scan principal 13/13, rescan ancien 13/13, rescan décalé 13/13. Le scan principal de la V17 retrouve déjà les 13.
+
+**Modifié (commité et poussé).**
+- `compute_zeros_v17.py` : `RESCAN_PHASE = 1/3` ; les workers de rescan démarrent à `seg_a + STEP/3` (pas STEP/2 inchangé). Avant, la grille du rescan contenait celle du scan principal ; elle est maintenant à au moins STEP/6 de celle-ci. Commit `7e583d4` sur `Riemann_Lab_IA`, porté sur les 3 autres branches ; sans `--force`.
+- `scripts_v17/localiser_manques.py` et correctif du tampon de sortie (`7874e73`, `c92c202`).
+
+**Décidé (hprzeta).** Le jeu fusionné est la **référence 5·10⁶** (hors dépôt, `calculs/` ignoré par git ; sa publication est une décision à part, non prise). Rejeu long de validation abandonné (option 1) : le rejeu ciblé suffit.
+
+**Hypothèse / non mesuré.**
+- Le décalage de phase n'a **aucun gain mesuré** sur les 13 isolés : le test ne reproduit pas l'échec du scan. Cause plausible, **non testée** : les correctifs V17 absents de la V13 (marge de bracket de 2 ulp, `_elargir_bracket`, commit `931a5bf`) ; la V13 et la V17 n'ont pas été comparées. `RESCAN_PHASE` reste en place comme garantie théorique.
+- Pourquoi les 13 isolés sont tous à t ≤ 1,77·10⁶ et aucun au-delà : inexpliqué.
+
+**Limites.** Test sur de petites fenêtres, pas un run V17 complet ; un run sur [14 ; 1,77·10⁶] (~3,25 millions de zéros, ~2 h 15 à 400 z/s) n'a pas été fait. `valider_turing` en 5 points seulement : une compensation manque/surplus entre deux points passerait inaperçue (la dichotomie, +1 dans chacune des 97 fenêtres, est le contrôle plus fin).
+
 ---
 
 ## 2026-11-03 — soir — `STEP` fourni à la consolidation, `zeta_distribute` en V17, tolérance k = 2 — code NON commité
@@ -4705,4 +4731,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-03 · 4 708 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-05 · 4 735 lignes*
