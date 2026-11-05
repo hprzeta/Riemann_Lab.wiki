@@ -78,6 +78,7 @@
 
 - **Fait (commité et poussé, 4 branches à niveau)** : 97 zéros manquants du jeu V13 à 5·10⁶ retrouvés (`localiser_manques.py`) et fusionnés (10 016 474 zéros, Turing complet) ; le jeu fusionné est la **référence 5·10⁶** (hors dépôt, publication non décidée). Rescan décalé en phase dans la V17 (`RESCAN_PHASE = 1/3`, commit `7e583d4`).
 - **Mesuré** : 84 paires + 13 isolés ; les 13 isolés sont collés à la grille d'un worker V13 (≤ 6·10⁻⁷ d'un point). Rejeu V17 sur ces 13 : le scan principal les retrouve déjà → **aucun gain mesurable du décalage de phase** (cause plausible, non testée : correctifs V17 absents de la V13).
+- **Documentation faite (poussée)** : `analyse_problemes_v16_v17.md` §6 (`989fd38`), `STACK.md` (`a725226`), en plus de `JOURNAL.md` et de ce fichier (`c388cd7`). Non fait : documentation dans le dépôt de code ; comparaison V13 vs V17 (cause plausible des 13 isolés, non testée).
 - **Reste** : run V17 complet sur [14 ; 1,77·10⁶] seulement si on veut une validation de bout en bout (non jugé nécessaire) ; publication éventuelle du jeu de référence = décision à part.
 
 ---
