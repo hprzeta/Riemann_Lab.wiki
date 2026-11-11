@@ -1,30 +1,11 @@
-# Riemann Lab – Documentation Générale
+# Projet Zêta — page déplacée
 
-Bienvenue sur le Wiki du projet d'exploration de l'Hypothèse de Riemann et de ζ(s).
+> Cette page est devenue une **redirection** : son contenu (état de mai 2026) était périmé.
+> L'état à jour du projet (V17 en production, résultats, animations, branches) est sur la page d'accueil :
+>
+> 👉 **[[Home]]**
 
-## 📚 Navigation
-
-| Page | Description | Théorie Mathématiques |
-|------|-------------|---------------|
-| [[Etape-1-Calcul-des-zéros-non-triviaux]] | Résultats numériques: 206 zéros validés puis 10142 après la correction du crash overflow à t ≈ 432| [[Partie-1-La-Théorie-Étape_1]] |
-| [[Étape-2-Visualisations-avancées]] | Graphiques 2D/3D (à venir) | |
-| [[Étape-3-Intelligence-artificielle]] | IA locale avec Ollama (à venir) | |
-| [[Étape-4-Preuves-formelles-Lean]] | Formalisation en Lean 4 (à venir) | |
-
-## 🎯 État d'avancement
-
-- ✅ Infrastructure configurée (Ubuntu, Python, mpmath)
-- ✅  **Étape 1** : 10421 zéros calculés – [Voir détails](https://github.com/hprzeta/Riemann_Lab/wiki/Etape-1-Calcul-des-zéros-non-triviaux)
-- ⚪ Étape 2 : Non démarrée
-- ⚪ Étape 3 : Non démarrée
-- ⚪ Étape 4 : Non démarrée
-
-## 🔗 Liens utiles
-
-- [README principal](https://github.com/hprzeta/Riemann_Lab)
-- [Issues](https://github.com/hprzeta/Riemann_Lab/issues)
-- [Code source](https://github.com/hprzeta/Riemann_Lab/tree/main/src)
-- [VsCode Guide](https://github.com/hprzeta/Riemann_Lab/wiki/Guide-VSCode-Bonnes-Pratiques)
+Pour le détail du calcul des zéros : [[Etape-1-Calcul-des-zéros-non-triviaux]] · feuille de route : [[Roadmap]].
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 30 lignes*
+*Dernière mise à jour : 11 novembre 2026 — 11 lignes*

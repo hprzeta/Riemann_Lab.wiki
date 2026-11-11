@@ -6,6 +6,8 @@
 > Calcul numérique · Visualisation · Intelligence Artificielle · Preuves formelles
 > — *hprzeta, 2025–2026*
 
+> 📍 **État au 11/11/2026** — pipeline **V17** en production (depuis le 03/11/2026) · T=100 000 : **138 069 zéros** (distribué PC1+PC2 : 1,84 min ; PC1 seul : 2 min 40 s) · T=5·10⁶ complété : **10 016 474 zéros** (référence interne, publication non décidée).
+
 ---
 
 ## 📚 Navigation principale
@@ -18,10 +20,10 @@
 | [🖥️ Guide Vscode WorkSpaces](Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
 | [📐 Symboles mathématiques](Tableau-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
-| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | ✅ | v4.1 — 10 141 zéros validés en 9 min (T=10 000), Phase C Option B |
+| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | ✅ | v1 → V17 — 138 069 zéros à T=100 000 ; 10 016 474 zéros à T=5·10⁶ ; V17 en production |
 | [Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Théorie-Étape_1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
-| [Étape 2 — Visualisations avancées](Étape-2-Visualisations-avancées) | ⚪ | Graphiques 2D/3D *(à venir)* |
-| [Étape 3 — Intelligence artificielle](Étape-3-Intelligence-artificielle) | ⚪ | Réseaux de neurones, FrobeniusLearner *(à venir)* |
+| [Étape 2 — Visualisations avancées](Étape-2-Visualisations-avancées) | 🔄 | 12 animations en ligne (GitHub Pages) ; graphiques 2D/3D *(en cours)* |
+| [Étape 3 — Intelligence artificielle](Étape-3-Intelligence-artificielle) | 🔄 | RAG BrainVault (1258 passages, `rag_query.py`) ; réseaux de neurones, FrobeniusLearner *(en cours / à venir)* |
 | [Étape 4 — Preuves formelles Lean](Étape-4-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
 | [🏗️ Architecture hardware & mur de latence](Plancher-Hardware-Architecture) | ✅ | i7 schéma ASCII · mur de latence · tableau v1→v12 · planchers absolus |
 | [🗂️ Structure projet complète](Structure-Projet-Complet) | ✅ | Arbre des dossiers · rôles fichiers clés · liens wiki · branches |
@@ -44,7 +46,7 @@
 
 ## 🎬 Animations interactives
 
-Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.github.io/Riemann_Lab/) :
+Douze animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.github.io/Riemann_Lab/) :
 
 | Animation | Description | Niveau |
 |-----------|-------------|--------|
@@ -56,6 +58,10 @@ Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.git
 | [Distribution des zéros](https://hprzeta.github.io/Riemann_Lab/animation_distribution_zeros.html) | $N(T)$, GUE vs Poisson | 4-5 |
 | [Zéros non triviaux](https://hprzeta.github.io/Riemann_Lab/animation_zeros_non_triviaux.html) | Plan ℂ + $Z(t)$ + HR | 4 |
 | [Mur de latence](https://hprzeta.github.io/Riemann_Lab/animation_mur_latence.html) | Goulot $O(\sqrt{t})$, performance v4.1 | 5 |
+| [Distribution des gaps — GUE vs STEP](https://hprzeta.github.io/Riemann_Lab/animation_gaps_gue.html) | Écarts entre zéros, GUE, pas de scan | 5 |
+| [Illinois adaptatif — v7 : 2 phases de calcul](https://hprzeta.github.io/Riemann_Lab/animation_illinois_adaptatif.html) | Affinage Illinois en deux phases | 5 |
+| [Coût RS — N_termes et bottleneck illinois_C](https://hprzeta.github.io/Riemann_Lab/animation_ntermes_rs.html) | Nombre de termes Riemann-Siegel, goulot de l'affinage | 5 |
+| [Précision mpfr & limbs — le vrai levier v7](https://hprzeta.github.io/Riemann_Lab/animation_prec_mpfr.html) | Précision mpfr, limbs, effet sur la vitesse | 5 |
 
 → Voir [[Animations]] pour la description complète de chaque animation.
 
@@ -67,13 +73,13 @@ Huit animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.git
 ✅ Infrastructure   Ubuntu · Python 3.12 · mpmath · zeta_env · Phase C (libmpfr)
 ✅ Théorie          ζ(s), Z(t), θ(t), Γ, équation fonctionnelle documentées
 ✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
-✅ Étape 1          v12 — ~138 080 zéros (T=100 000) · 8.8 min · 0 manquant ✅
-                    Illinois hybride 2-phases (Z_rs_double + 2 Newton Z_arb) · ×16.9 vs v10
-                    Turing COMPLET ✅ · LMFDB 20/20 ✅
-✅ Animations       8 animations pédagogiques GitHub Pages (juin 2026, vérifiées Playwright)
+✅ Étape 1          V17 en production (03/11/2026) — 138 069 zéros à T=100 000 · Turing COMPLET ✅
+                    T=400 000 : 640 526 zéros · T=5·10⁶ : 10 016 474 zéros (97 retrouvés le 05/11)
+                    Historique : v12 8.8 min · v15 4.4 min · v16 1.6 min (voir Étape 1)
+✅ Animations       12 animations pédagogiques GitHub Pages (8 en juin 2026 + 4 ajoutées depuis)
 ✅ Logo SVG         Logo animé (ζ doré, ligne critique Re(s)=½, 6 zéros pulsants) — juin 2026
-⚪ Étape 2          Visualisations avancées
-⚪ Étape 3          IA — ZetaCoeffNet, FrobeniusLearner
+🔄 Étape 2          Visualisations avancées — 12 animations en ligne, graphiques 2D/3D à poursuivre
+🔄 Étape 3          IA — RAG BrainVault réingéré (1258 passages, 04/10/2026) ; ZetaCoeffNet, FrobeniusLearner à venir
 ⚪ Étape 4          Preuves formelles Lean 4
 ```
 
@@ -110,7 +116,7 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 
 ---
 
-## 🔬 Derniers résultats — Run T=100 000 v2 (10 juin 2026)
+## 🔬 Derniers résultats — V17 (mesures du 03 au 05/11/2026) ; historique v2 / v12
 
 | # | Partie imaginaire $t$ | Écart vs LMFDB |
 |---|----------------------|----------------|
@@ -126,10 +132,17 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 | 10 | 49.773832477672 | 7.11e-15 ✅ |
 | … | T=10 000 | **10 141 zéros** — 2.60 min — Turing COMPLET ✅ |
 | … | T=100 000 v2 | **138 039 zéros** — 105.1 min — 68 manquants ❌ |
-| … | T=100 000 **v12** | **~138 080 zéros** — **8.8 min** — **0 manquant ✅** · ×16.9 vs v10 · Turing COMPLET ✅ |
+| … | T=100 000 **v12** (13 juin 2026) | **~138 080 zéros** — **8.8 min** — **0 manquant ✅** · ×16.9 vs v10 · Turing COMPLET ✅ |
+| … | T=100 000 **V17 distribué PC1+PC2** (05/11/2026) | **138 069 zéros** — **1,84 min** — Turing COMPLET ✅ |
+| … | T=100 000 **V17 PC1 seul** (05/11/2026) | **138 069 zéros** — **2 min 40 s** |
+| … | T=20 000 **V17 distribué** (05/11/2026) | **22 491 zéros** — 0,53 min — Turing COMPLET ✅ |
+| … | T=400 000 **V17** (03/11/2026) | **640 526 zéros** — 10 h 24 — Turing COMPLET ✅ (3 zéros hors bracket corrigés) |
+| … | T=5·10⁶ jeu V13 + 97 (05/11/2026) | **10 016 474 zéros** — Turing COMPLET ✅ — référence interne, publication non décidée |
 
 > **v4.1** : Z(t) vectorisé numpy + Illinois C/libmpfr (PREC=170) + Arb/FLINT ×27 · 4 workers · STEP adaptatif.
 > LMFDB : 19/20 à ≤ 10⁻¹⁰ · score standard Turing-Backlund.
+>
+> **V17** : `consolider()` à la place de la déduplication à 0,01, journal JSONL des échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé. Les temps « distribué » utilisent PC1+PC2 ; « PC1 seul » utilise PC1 uniquement. Détail : [[Etape-1-Calcul-des-zéros-non-triviaux]] et [[analyse_problemes_v16_v17]].
 
 ---
 
@@ -153,4 +166,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 13 juin 2026 — v12 terminée · 0 manquant · 8.8 min · Turing COMPLET ✅ · LMFDB 20/20 ✅*
+*Dernière mise à jour : 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations — 169 lignes*

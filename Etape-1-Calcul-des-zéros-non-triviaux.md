@@ -15,7 +15,7 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 
 
 ## Statut actuel
-✅ **Optimisation v1 → v15 validée** — v1 : 206 zéros, crash à t≈432 · v2 : 10 142 zéros en 21h · v3 : 10 142 zéros en 47 mn · … · v12 : T=100k en 8.8 min (0 manquant) · v13 : T=5M — 10 016 377 zéros (96 manquants) · v14 : T=100k en 7.7 min · **v15 : T=100k en 4.4 min — 🎯 Objectif 2 atteint (×28 600+ vs v1)**.
+✅ **Optimisation v1 → V17 validée** (V17 en production depuis le 03/11/2026) — v1 : 206 zéros, crash à t≈432 · v2 : 10 142 zéros en 21h · v3 : 10 142 zéros en 47 mn · … · v12 : T=100k en 8.8 min (0 manquant) · v13 : T=5M — 10 016 377 zéros (96 manquants au journal de juin ; **97 retrouvés et fusionnés le 05/11/2026 → 10 016 474**) · v14 : T=100k en 7.7 min · **v15 : T=100k en 4.4 min — 🎯 Objectif 2 atteint (×28 600+ vs v1)** · v16 : T=100k en 1.6 min · **V17 : T=100k en 1,84 min (distribué PC1+PC2), 2 min 40 s (PC1 seul) ; T=400 000 : 640 526 zéros**.
 
 ## Résultats obtenus
 
@@ -463,4 +463,53 @@ Gain vs v13 : **×1.93**
 - [[Bibliotheques]] §17
 
 ---
-*Dernière mise à jour : **4 juillet 2026** — v15 Phase 2 adaptative · 4.4 min · ×28 600+ vs v1 · Turing COMPLET ✅ · LMFDB 20/20 ✅ · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math)*
+
+## v16 — Z_arb à précision fixe (8 août 2026)
+
+Levier : remplacer `arb_fpwrap_cdouble_hardy_z` (précision escaladée, ~10⁻¹⁶) par **`acb_dirichlet_hardy_z` en précision fixe de 64 bits**, sans escalade.
+
+| Run | T | Zéros | Durée | Gain | Contrôles |
+|---|---|---|---|---|---|
+| v16 | 100 000 | 138 069 | **1.6 min** | **×2.75 vs v15** (×1.98 à T=10 000 : 20.2 → 10.2 s) | LMFDB 20/20 · Turing COMPLET |
+
+**Commit :** `00abe5c` (08/08/2026). *Sources : `STACK.md` (lignes v16, tableau v1→v16), `analyse_problemes_v16_v17.md` §1.*
+
+---
+
+## V17 — pipeline durci en production (3 novembre 2026) ⭐
+
+`compute_zeros_v17.py` = la V16 (détection et affinage inchangés, avec second pas de Newton `180a63a`) **durcie** : traçabilité, checkpoints, consolidation. En production depuis le **03/11/2026** (commit `43134dd`). Document de référence : `docs/V17.md` ; analyse : [[analyse_problemes_v16_v17]].
+
+| Ajout | Contenu |
+|---|---|
+| v17-a | journal d'échecs JSONL (`checkpoints/echecs_worker_NNN.jsonl`) ; Turing et LMFDB seulement si `t_min <= 14` |
+| v17-b | `worker_NNN.csv` enrichi (provenance, bracket, `prec_bits`) |
+| v17-c | checkpoints atomiques (`.partial.csv`, `progress_worker_NNN.json`) |
+| v17-d | `consolider()` à la place de la déduplication à 0,01 ; `step=STEP` fourni (`931a5bf`) |
+| bracket | marge `max(1e-10, 2·ulp(t))` aux deux tests « zéro dans son bracket » ; `_elargir_bracket` si Z ne change pas de signe (`d7fd9ac`) |
+| rescan | `RESCAN_PHASE = 1/3` : rescan décalé de STEP/3 (`7e583d4`) ; **gain non mesurable en conditions réelles** (rejeu sur 13 isolés : le scan principal les retrouve déjà) |
+
+### Résultats V17
+
+| Run | T | Zéros | Durée | Contrôles |
+|---|---|---|---|---|
+| V17 | 400 000 (03/11) | **640 526** | 10 h 24 | Turing COMPLET après correction de 3 zéros hors bracket (≈ 2,5·10⁻⁷) |
+| V17 distribué PC1+PC2 | 20 000 (05/11) | 22 491 | 0,53 min | Turing COMPLET |
+| V17 distribué PC1+PC2 | 100 000 (05/11) | 138 069 | **1,84 min** | Turing COMPLET |
+| V17 PC1 seul | 100 000 (05/11) | 138 069 | 2 min 40 s | — |
+| V17 distribué PC1+PC2 | 1 000 000 (07/11) | 1 747 146 | 49,34 min (mur) | Turing COMPLET |
+
+*Sources : `Handoff.md` (section du 03/11, après-midi), `docs/V17.md` §4 et §6.* Les écarts entre le jeu distribué et le jeu PC1 seul (max 3,35·10⁻⁸, 473 zéros à plus de 2 pas à T=100 000) viennent de la partition de la grille et de la précision de l'affinage sur les zéros de faible pente, pas de PC2.
+
+### T = 5·10⁶ : 97 zéros retrouvés (05/11/2026)
+
+Le jeu V13 (10 016 377 zéros) avait 96 manquants au journal de juin ; la somme des déficits par segment vaut **97**. Les 97 ont été localisés (`localiser_manques.py`), confirmés par `mpmath.siegelz` (dps 30) et fusionnés : **10 016 474 zéros, Turing COMPLET** (SHA-256 `b3a98a34…`). Ce jeu est la **référence interne 5·10⁶ ; publication non décidée**.
+
+**Cause réelle** (mesurée, `JOURNAL.md` 2026-11-05) : ≈ 85 vraies paires de zéros distants de 0,003 à 0,0099 supprimées par `dedupliquer(0,01)`, et ≈ 12 zéros isolés perdus en silence (`except: pass` après échec du repli `mpmath.findroot`). L'hypothèse « paires plus serrées que le pas » est réfutée ; la cause retenue le 06/09 (RS tronquée à bas $t$) n'explique pas l'essentiel du déficit. *Levé le 05/11/2026 : le chiffre « 96 manquants » ci-dessus est conservé comme historique.*
+
+**Liens :**
+- [[analyse_problemes_v16_v17]]
+- [[Formules_zeta]] · [[Bibliotheques]]
+
+---
+*Dernière mise à jour : **11 novembre 2026** — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) — 515 lignes*

@@ -1,5 +1,5 @@
 > **Fichier :** Roadmap.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-12
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-11
 
 # 🗺️ Roadmap — Riemann Lab
 
@@ -13,8 +13,8 @@ et **pourquoi chaque version compte**.
 ```
 Objectif 1 ──────────────────────────────────────────► Objectif 2
 Calcul industriel des zéros                          Agent autonome
-T=100k validé ✅                                     IA locale + publication
-→ T=1M fiable < 5 min/100k                          automatique
+T=100k validé ✅ · V17 en prod. (11/11/2026)         IA locale + publication
+T=100k en 1,84 min ✅ (cible < 5 min atteinte)       automatique (RAG en cours)
 ```
 
 ---
@@ -65,16 +65,24 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v7 | 30.9min | ×4.2 vs v6 | `illinois_refine_adaptive` prec=64 SIMD | 2026-06 |
 | v8 | ~29min | ~×1.06 vs v7 | prec_full=80 bits | 2026-06 |
 | v9 | **26.6min** (turbo) | **×4 500** | `brent_refine_adaptive` C/mpfr 2 phases | 2026-06-12 |
+| v10 | 23.7 min | ×1.12 vs v9 | W=8 workers forcés (hyper-threading) | 2026-06-12 |
+| v11 | — | — | jamais implémentée (numéro sauté) | — |
+| v12 | 8.8 min | ×2.69 vs v10 | Illinois hybride 2 phases (`Z_rs_double` + 2 Newton `Z_arb`) | 2026-06-13 |
+| v13 | 8.50 min | — | `T_SEUIL_PETIT_T`=65, rescan des segments en déficit, run T=5M | 2026-06-17/27 |
+| v14 | 7.7 min | ×1.10 vs v13 | cache RS `log_n`/`isqrt_n` | 2026-07-04 |
+| v15 | 4.4 min | ×1.93 vs v13 | 1 seul Newton pour t ≥ 20 000 → Objectif 2 atteint | 2026-07-04 |
+| v16 | 1.6 min | ×2.75 vs v15 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | 2026-08-08 |
+| **V17** | **1,84 min** (distribué PC1+PC2) · 2 min 40 s (PC1 seul) | durcissement, pas un gain de vitesse | `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé | **2026-11-03** (prod.) |
 
-### Versions planifiées
+### Versions planifiées — historique (plan de juin 2026, **réalisé ou abandonné**)
 
-| Ver. | Gain estimé | Algo clé | Cible |
+| Ver. | Gain estimé (juin) | Algo clé prévu | Sort |
 |---|---|---|---|
-| **v10** | ×1.6–1.9 | W=8 workers HT + cache (fa,fb) scan→Brent | ~14 min |
-| **v11** | ×1.3 | Scan vectorisé AVX2 (4 pts simultanés) | ~10 min |
-| **v12** | ×1.5–2 | Précision adaptative par t (prec=48 à petit t) | ~5 min ✅ |
+| v10 | ×1.6–1.9 | W=8 workers HT + cache (fa,fb) scan→Brent | réalisé : ×1.12 mesuré |
+| v11 | ×1.3 | Scan vectorisé AVX2 (4 pts simultanés) | jamais implémentée |
+| v12 | ×1.5–2 | Précision adaptative par t | remplacée par l'Illinois hybride 2 phases (8.8 min) |
 
-**Cible finale Objectif 1 : v12 < 5 min T=100k → ×~5 400 vs v1**
+**Cible Objectif 1 (< 5 min à T=100k) : atteinte dès v15 (4.4 min), largement dépassée par v16 (1.6 min) et V17 (1,84 min distribué).**
 
 ---
 
@@ -107,13 +115,21 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 
 ---
 
+## Objectifs en cours (11/11/2026)
+
+- **Objectif 2** : RAG BrainVault (1258 passages), agent autonome — en cours.
+- **Run V17 complet** sur [14 ; 1,77·10⁶] : validation de bout en bout, **optionnelle** (non jugée nécessaire au 05/11).
+- **Publication du jeu de référence 5·10⁶** (10 016 474 zéros) : **décision à part**, non prise.
+
+---
+
 ## Objectif 2 — Agent autonome de recherche
 
 ### Prérequis
 
 - ✅ Objectif 1 atteint (< 5 min T=100k)
 - ✅ Pipeline 100% fiable (0 zéro manquant, Turing automatisé)
-- ✅ BrainVault RAG opérationnel (26 pavés ingérés, RAG WIP)
+- 🔄 BrainVault RAG : réingéré le 04/10/2026 (**1258 passages**), `rag_query.py` utilisable (`--k 4`) ; garde anti-hallucination en cours de validation
 
 ### Stack prévu
 
@@ -180,10 +196,10 @@ Une fois l'agent autonome opérationnel :
 
 - [[STACK]] — outils, matériel, formation détaillée
 - [[JOURNAL]] — historique daté session par session
-- [[Etape-1-Calcul-des-zéros-non-triviaux]] — détail technique v1→v9
+- [[Etape-1-Calcul-des-zéros-non-triviaux]] — détail technique v1→V17
 - [[Formules_zeta]] — toutes les formules clés
 - [Site du projet ↗](https://hprzeta.github.io/Riemann_Lab/)
 
 ---
 
-*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-06-12 · 147 lignes*
+*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 205 lignes*
