@@ -19,9 +19,9 @@
 | [Distribution des zéros](#-animationdistribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert]] |
 | [Zéros non triviaux](#-animationzeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta]] |
 | [Mur de latence](#-animationmur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert]] |
-| [Distribution des gaps — GUE vs STEP](#-animation_gaps_gue--distribution-des-gaps--gue-vs-step) | Loi de Wigner (GUE), choix de STEP, zéros manquants | — |
-| [Illinois adaptatif — v7](#-animation_illinois_adaptatif--illinois-adaptatif--v7--2-phases-de-calcul) | Affinage Illinois en 2 phases (v6 contre v7) | — |
-| [Coût RS — N_termes](#-animation_ntermes_rs--coût-rs--n_termes-et-bottleneck-illinois_c) | $N_{\text{termes}}$, goulot de l'affinage, vitesse en $1/\sqrt{t}$ | — |
+| [Distribution des gaps — GUE vs STEP](#-animation_gaps_gue--distribution-des-gaps--gue-vs-step) | Loi de Wigner (GUE), choix de STEP, zéros manquants | [[niveau-5-expert]] |
+| [Illinois adaptatif — v7](#-animation_illinois_adaptatif--illinois-adaptatif--v7--2-phases-de-calcul) | Affinage Illinois en 2 phases (v6 contre v7) | [[niveau-4-zeta]] |
+| [Coût RS — N_termes](#-animation_ntermes_rs--coût-rs--n_termes-et-bottleneck-illinois_c) | $N_{\text{termes}}$, goulot de l'affinage, vitesse en $1/\sqrt{t}$ | [[niveau-4-zeta]] |
 | [Précision mpfr & limbs](#-animation_prec_mpfr--précision-mpfr--limbs--le-vrai-levier-v7) | Précision binaire, limbs, SIMD | — |
 
 ---

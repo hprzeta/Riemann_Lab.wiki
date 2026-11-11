@@ -1,5 +1,5 @@
 > **Fichier :** Configuration-Materielle-Logicielle.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-13
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-11
 
 # 💡 Configuration Matérielle & Logicielle — Riemann_Lab
 
@@ -14,7 +14,7 @@ Le projet tourne sur **Ubuntu 24.04.5 LTS** (PC1, mesuré le 11/11/2026) — con
 
 | Composant | Détails réels | État |
 |-----------|--------------|------|
-| Disque 1 To | 3 partitions ≈ 908 Go | ✅ OK |
+| Disque 1 To (ST1000LM035, 931,5 Gio) | 5 partitions : `/` 73 Go, `/home` 183 Go, `/mnt/data` 651 Go (ext4, ≈ 907 Go utilisables), EFI 1 Go, swap 7,5 Go — mesuré le 11/11/2026 (`lsblk`, `df -h`) | ✅ OK |
 | RAM 16 Go (2 × 8 Go DDR4) | 15 Gi (soit 16 Go), mesuré le 11/11/2026 | ✅ OK |
 | GPU GTX 960M | nvidia-smi (4 Go VRAM) | ✅ OK |
 | Intel Core i7 | i7-7500U (2,7–3,5 GHz) | ✅ OK |
@@ -91,7 +91,7 @@ Exécution : `python -m src.main` ou `./scripts/run_computation.sh`
 | Calcul vectoriel | numpy, scipy | 🔴 Haute |
 | Visualisation | matplotlib, plotly | 🔴 Haute |
 | Gestion données | pandas, pyarrow | 🟡 Moyenne |
-| Parallélisation | multiprocessing (4 workers) | 🟡 Moyenne |
+| Parallélisation | multiprocessing (8 workers depuis v10 ; 4 jusqu'à v9) | 🟡 Moyenne |
 | IA locale (LLM) | Ollama — mathstral, deepseek-coder:6.7b, phi3 | 🟡 Moyenne |
 | Preuves formelles | Lean 4 | 🟢 Optionnelle |
 
@@ -118,4 +118,4 @@ Exécution : `python -m src.main` ou `./scripts/run_computation.sh`
 
 ---
 
-*Configuration-Materielle-Logicielle.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 11 novembre 2026 (compteur de lignes corrigé : 95 → 121 ; RAM et Ubuntu de PC1 corrigés d'après mesure du 11/11/2026) · 121 lignes*
+*Configuration-Materielle-Logicielle.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 11 novembre 2026 (compteur de lignes corrigé : 95 → 121 ; RAM et Ubuntu de PC1 corrigés d'après mesure du 11/11/2026) · 11 novembre 2026 (en-tête MAJ ; disque mesuré ; 8 workers) · 121 lignes*

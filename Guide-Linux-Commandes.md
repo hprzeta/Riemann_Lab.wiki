@@ -288,8 +288,8 @@ doas wg set wg0 peer CLE_PUBLIQUE \
 
 | Champ | Ce qu'il indique |
 |---|---|
-| `endpoint: 93.1.105.194:51820` | Résolution en **IPv4** — vérifier le DNS (`A` périmé ?) |
-| `endpoint: [2a02:...]:51820` | Résolution en **IPv6** |
+| `endpoint: [IP_PC4]:51820` | Résolution en **IPv4** — vérifier le DNS (`A` périmé ?) |
+| `endpoint: [IPv6_PC4]:51820` | Résolution en **IPv6** |
 | *(pas de ligne `latest handshake`)* | **Aucun** échange établi |
 | `latest handshake: 7 seconds ago` | Tunnel opérationnel (contrôle uniquement — ne garantit pas le transport de données, cf. [[Diagnostic-WireGuard-Hotspot]] §7) |
 | `transfer: 0 B received, N KiB sent` | Émission seule → blocage sur le trajet retour |
@@ -1653,4 +1653,4 @@ une garde a été ajoutée en tête du bloc déplacement — voir [[Diagnostic-W
 §9 et [[Guide-WireGuard-Acces-Distant]] §3.4 pour le détail et le diff complet.
 
 ---
-*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-09-05 (§28 — diagnostic IPv6 vs VPN tiers, session Proton VPN du 05/09) · 1656 lignes*
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 (adresses masquées) · 2026-09-05 (§28 — diagnostic IPv6 vs VPN tiers, session Proton VPN du 05/09) · 1656 lignes*

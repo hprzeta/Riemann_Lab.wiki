@@ -1131,7 +1131,7 @@ pendant un run ou un `rsync`.
 
 Passage en `Manual` via NetworkManager (connexions renommées
 `zeta-calc-second-LAN2` et `zeta-backup-LAN3`), DNS harmonisé sur
-`109.0.66.10` / `109.0.66.20`. Piège rencontré sur PC2 : un `nmcli con reload`
+`[IP_DNS1]` / `[IP_DNS2]`. Piège rencontré sur PC2 : un `nmcli con reload`
 seul ne suffit pas à appliquer un profil modifié — il faut `nmcli con up`.
 
 ### PC2 — désinstallation de CTparental (machine de récupération Emmaüs)
@@ -1160,7 +1160,7 @@ IPv6 temporaires désactivées (`inet6 autoconf -temporary` dans
 `/etc/hostname.re0` — `AUTOCONF6TEMP` n'était pas exploité par `duck.sh`, qui
 filtre déjà correctement, mais la source du risque est supprimée).
 `resolvd` désactivé (réécrivait `/etc/resolv.conf` à chaque RA de la box) au
-profit d'un DNS statique `109.0.66.10` / `109.0.66.20`.
+profit d'un DNS statique `[IP_DNS1]` / `[IP_DNS2]`.
 
 ### Incohérence documentaire corrigée
 

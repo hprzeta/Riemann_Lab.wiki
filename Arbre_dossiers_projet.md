@@ -120,7 +120,7 @@
 │   │   │   ├── compute_zeros_v2.py     ← référence (21h) — NE PAS MODIFIER
 │   │   │   ├── compute_zeros_v3.py     ← orchestrateur Phase 0
 │   │   │   ├── compute_zeros_v4.py     ← Phase C hybride — NE PAS MODIFIER
-│   │   │   ├── compute_zeros_v4_1.py   ← ACTIF (STEP adaptatif + Arb + Illinois C)
+│   │   │   ├── compute_zeros_v4_1.py   ← historique (v4.1), remplacé par la V17 (voir Structure-Projet-Complet)
 │   │   │   ├── compute_zeros_v5.py     ← Voie B pure — NE PAS MODIFIER
 │   │   │   ├── parallel_scanner.py
 │   │   │   ├── riemann_siegel_batch.py ← Z(t) vectorisé numpy + GPU fallback
@@ -165,4 +165,4 @@
 | `*.pyc` | bytecode compilé |
 
 ---
-*Arbre_dossiers_projet.md · wiki master · hprzeta · MAJ 10 juin 2026*
+*Arbre_dossiers_projet.md · wiki master · hprzeta · MAJ 10 juin 2026 · 11 novembre 2026 (v4_1 marqué historique)*

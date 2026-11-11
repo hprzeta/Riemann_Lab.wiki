@@ -1,5 +1,5 @@
 > **Fichier :** Plancher-Hardware-Architecture.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-13
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-11
 
 # 🏗️ Plancher Hardware & Architecture — Riemann_Lab
 
@@ -105,6 +105,8 @@ $$
 
 ## 4. Pourquoi v12 est le plancher de l'i7
 
+> ⚠️ **État de juin 2026, dépassé depuis v16 (1,6 min à T=100 000, 08/08/2026) et V17 (1,84 min en distribué PC1+PC2, 2 min 40 s sur PC1 seul, 03/11/2026).** Texte conservé tel quel : à lire comme l'historique du plancher v12. *(encadré du 11/11/2026)*
+
 ### Résultat mesuré v12
 
 ```
@@ -150,6 +152,8 @@ Plancher absolu i7-7500U avec v12 :
 
 ## 5. Pourquoi Arb coûte $O(\sqrt{t})$ — tableau complet
 
+> ⚠️ **État de juin 2026, dépassé depuis v16 (1,6 min à T=100 000, 08/08/2026) et V17 (1,84 min en distribué PC1+PC2, 2 min 40 s sur PC1 seul, 03/11/2026).** Texte conservé tel quel : à lire comme l'historique du plancher v12. *(encadré du 11/11/2026)*
+
 $$
 Z(t) \approx 2 \sum_{n=1}^{N(t)} \frac{\cos(\theta(t) - t\ln n)}{\sqrt{n}} + R(t) \quad \text{avec} \quad N(t) = \left\lfloor\sqrt{\frac{t}{2\pi}}\right\rfloor
 $$
@@ -168,6 +172,8 @@ $$
 ---
 
 ## 6. Projection T=1 000 000 sur i7 (v12)
+
+> ⚠️ **État de juin 2026, dépassé depuis v16 (1,6 min à T=100 000, 08/08/2026) et V17 (1,84 min en distribué PC1+PC2, 2 min 40 s sur PC1 seul, 03/11/2026).** Texte conservé tel quel : à lire comme l'historique du plancher v12. *(encadré du 11/11/2026)*
 
 ### Étape 1 — Nombre de zéros
 
@@ -230,6 +236,8 @@ $$
 | v13 OS (blocs FFT) | $O(\log^2 M)$ par point | **~2–4 h** (estimé) |
 | v13 OS + cloud 16 vCPU | idem | **~15–30 min** |
 
+> ⚠️ **« v13 OS » : planifié, non réalisé** (état au 11/11/2026). Le v13 réellement livré est autre chose (T_SEUIL=65, rescan des segments en déficit — voir §3). Les durées ci-dessus restent des estimations de juin 2026. *(note du 11/11/2026)*
+
 ### Références
 
 - **Odlyzko & Schönhage (1988)** — *"Fast algorithms for multiple evaluations of the Riemann zeta function"*, Trans. AMS — paper fondateur
@@ -277,4 +285,4 @@ Phase cloud     ──► OS + cloud spot (AWS c5.4xlarge, ~0.34 $/h)
 
 ---
 
-*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 280 lignes*
+*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 288 lignes*

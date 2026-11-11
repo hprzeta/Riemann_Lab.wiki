@@ -1,5 +1,5 @@
 > **Fichier :** Structure-Projet-Complet.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-06-13
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-11
 
 # 🗂️ Structure Complète du Projet — Riemann_Lab
 
@@ -44,8 +44,9 @@ Avant l'arbre, comprendre la géographie complète (voir [[ORGANISATION_FICHIERS
 │   │   │   ├── compute_zeros_v2.py      # référence v2 — NE PAS MODIFIER
 │   │   │   ├── compute_zeros_v3.py      # Phase 0 orchestrateur
 │   │   │   ├── compute_zeros_v4.py      # Phase C hybride — NE PAS MODIFIER
-│   │   │   ├── compute_zeros_v4_1.py    # ⭐ ACTIF (STEP adaptatif + Arb + Illinois C)
+│   │   │   ├── compute_zeros_v4_1.py    # historique (v4.1) — remplacé par la V17
 │   │   │   ├── compute_zeros_v5.py      # Voie B pure — NE PAS MODIFIER
+│   │   │   ├── compute_zeros_v17.py     # ⭐ ACTIF (V17, lancé par scripts/zeta_run.sh)
 │   │   │   ├── parallel_scanner.py      # segmentation + multiprocessing
 │   │   │   ├── riemann_siegel_batch.py  # Z(t) vectorisé numpy
 │   │   │   └── turing_validation.py     # Turing-Backlund post-calcul
@@ -161,11 +162,12 @@ Et sur `/mnt/data/` (données volumineuses, hors git) :
 
 | Fichier | Statut | Rôle |
 |---------|--------|------|
-| `compute_zeros_v4_1.py` | ⭐ ACTIF | Pipeline principal — Z vectorisé + Arb + Illinois C |
+| `compute_zeros_v17.py` | ⭐ ACTIF | Pipeline de production V17 (lancé par `scripts/zeta_run.sh` ; outils : `scripts_v17/`) |
+| `compute_zeros_v4_1.py` | historique | Pipeline v4.1 (Z vectorisé + Arb + Illinois C), remplacé par la V17 |
 | `arb_wrapper.py` | ⭐ actif | Interface Python → `arb_fpwrap_cdouble_hardy_z` (×27) |
 | `illinois_mpfr.c` + `.so` | ⭐ actif | Raffinement C/libmpfr PREC=170 (chargé post-fork) |
 | `turing_validation.py` | actif | Validation Turing-Backlund N(T) |
-| `parallel_scanner.py` | actif | Segmentation $1/\sqrt{t}$ + multiprocessing 4 workers |
+| `parallel_scanner.py` | actif | Segmentation $1/\sqrt{t}$ + multiprocessing (4 workers à l'origine, 8 depuis v10) |
 | `compute_zeros_v2.py` | archivé | Référence v2 — NE PAS MODIFIER |
 
 ### Scripts système
@@ -239,4 +241,4 @@ Le wiki est un **dépôt séparé** (`master`). Toutes les pages sont à la raci
 
 ---
 
-*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 11 novembre 2026 (ajout de `scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`, 4 animations) · 242 lignes*
+*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 11 novembre 2026 (ajout de `scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`, 4 animations) · 11 novembre 2026 (en-tête MAJ ; `compute_zeros_v4_1.py` marqué historique, V17 désignée active) · 244 lignes*
