@@ -341,7 +341,7 @@ npx flowise start   # http://localhost:3000
 ### Objectif 1 — finalisation (10 000 zéros → 100 000 zéros)
 - [x] Run `compute_zeros_v4_1` à T=10 000 — **10 141 zéros, Turing COMPLET, 18.65 z/s** ✅
 - [x] Comparer aux tables LMFDB — 19/20 précision ≤ 1e-10 ✅
-- [x] Visualisations dans `/docs` — 8 animations HTML + index.html, validées Playwright ✅
+- [x] Visualisations dans `/docs` — 8 animations HTML à l'époque (juin 2026 ; 12 depuis le 11/11/2026) + index.html, les 8 premières validées Playwright ✅
 - [x] Logo PNG statique `docs/images/logo_riemann_lab.png` — README + wiki Home.md, 4 branches ✅
 - [x] Run T=100 000 — **138 069 zéros, Turing COMPLET, 30.9 min, 74.49 z/s (v7)** ✅
 - [x] Site GitHub Pages mis à jour v6+v7 — commit `9dc0d23`, vérifié 11 juin 2026 ✅
