@@ -78,14 +78,14 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 | Rôle | Calcul secondaire · Gigabit ethernet stable |
 | Statut SSH | ✅ Connecté depuis PC1 |
 
-### 🟡 Node 3 — Compaq Presario SG3210FR (backup)
+### 🟡 Node 3 — Acer Aspire M3203 (backup)
 
 | Composant | Détail |
 |-----------|--------|
-| Modèle | Compaq Presario SG3210FR · carte mère ECS Livermore8 |
-| OS | Ubuntu 14.04 LTS — kernel 4.4.0-210 i686 32-bit |
+| Modèle | Acer Aspire M3203 · carte mère RS780HVF (DMI, mesuré le 11/11/2026 ; l'ancienne mention « Compaq Presario SG3210FR / ECS Livermore8 » était celle de `pcfix2`, un autre PC) |
+| OS | Linux Lite 3.8 (base Ubuntu 16.04.7 LTS) — kernel 4.4.0-210 i686 32-bit (mesuré le 11/11/2026) |
 | CPU | AMD Athlon II X2 215 · 2C · 2.7 GHz · 64 bits |
-| RAM | 3 Go DDR2 667 MHz · 2 slots pleins · pas d'upgrade |
+| RAM | 6 Go DDR2 667 MHz (2 × 2 Go + 2 × 1 Go, 4 slots pleins, capacité max 8 Go) — 5,7 Go visibles, mesuré le 11/11/2026 |
 | DD | 250 Go Hitachi |
 | Réseau | Realtek RTL810xE · **100 Mbit/s** · `enp1s0` |
 | IP locale | *(interne, non divulguée)* ✅ |
@@ -96,7 +96,7 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 | Alias SSH | `zeta-backup` |
 | Rôle | Backup nocturne (rsync+rclone) · monitor cluster |
 | Statut SSH | ✅ Connecté depuis PC1 |
-| Python | **3.5.2** (Ubuntu 14.04 LTS) — f-strings interdits, `.format()` obligatoire |
+| Python | **3.5.2** (Ubuntu 16.04 LTS) — f-strings interdits, `.format()` obligatoire |
 | Monitor | ✅ `zeta_monitor.py` opérationnel (PYTHONNOUSERSITE=1 dans CMD_LINUX) |
 
 ---
@@ -784,4 +784,4 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 787 lignes*

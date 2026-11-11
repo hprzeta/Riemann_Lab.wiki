@@ -10,6 +10,24 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-11-11 — suite — décisions de hprzeta : stats du site, gains cumulés à T égal, v11, matériel de PC3, issues GitHub, copie du guide RAG, README
+
+**Décisions prises et appliquées (point par point).**
+- **Statistiques du haut du site** : « 10 016 474 zéros · Turing complet » et « t max atteint 5 000 000 » (au lieu de 138 069 et 99 999) ; précision 10⁻¹⁵ inchangée.
+- **Gains cumulés (référence retenue : T égal)** : les « gains depuis v1 » comparaient 21 h mesurées à **T = 10 000** à des durées à **T = 100 000** ; les rapports annoncés étaient en outre incohérents (×143, ×286, ×787,5 par division brute ; ×5 040, ×5 628, ×28 600+ non reproductibles). Nouvelle section « Gains cumulés à T égal » dans `Etape-1-…` (T = 10 000, v2 = 1 273,6 min = 76 416 s : v4.1+Arb 2,60 min ≈ ×490 ; v10 16,2 s ≈ ×4 720 ; v12 25,8 s ≈ ×2 960 ; v15 20,2 s ≈ ×3 780 ; **v16 10,2 s ≈ ×7 490**) ; site : tuile « Gain v2 → v16 à T=10 000 : ×7 490 » à la place de ×787,5 ; anciens rapports barrés et annotés dans `Etape-1-…`, `Roadmap`, `STACK.md` (valeurs brutes conservées, signalées « non comparables »).
+- **v11** : retenue = cache (fa, fb) scan→Brent (analyse v10→v12 §2), étape intermédiaire sans script dédié, gain marginal (~3–5 % du coût) ; `Plancher`, `Roadmap` et deux passages du `Handoff` harmonisés. *Il n'existe aucun `compute_zeros_v11.py` ni commit portant ce nom.*
+- **PC3 (matériel)** : DMI mesuré = **Acer Aspire M3203, carte RS780HVF** (Athlon II X2 215, 6 Go DDR2, Linux Lite 3.8). `STACK.md` et `Architecture-Cluster-Zeta.md` le décrivaient comme « Compaq Presario SG3210FR / ECS Livermore8 », description de `pcfix2` (`materielunixlitepc2.txt`, Pentium E2140, 3 Go), **un autre PC** (le JOURNAL parlait déjà d'une clé `id_acer` et de « rclone Acer→ProtonDrive »). Corrigés : modèle, OS (Ubuntu 14.04 → Linux Lite 3.8 / base 16.04.7), Python (3.5.2 = Ubuntu 16.04), RAM. Non vérifiés : disque « 250 Go Hitachi », carte réseau.
+- **Issues GitHub #2 à #5** : un commentaire d'état factuel posté sur chacune (aucune fermée, aucune modifiée) ; liens vers `Roadmap`, `Etape-1`, `Animations`, `Guide-RAG`, `Handoff` du wiki.
+- **Copie `pdf/vault/Guide-RAG-BrainVault-Debutant`** (suivie par git) : `.md` reconstruit depuis la version wiki à jour (838 → 1258), en conservant ses 4 lignes d'adresses anonymisées (`[IP_inventée]`) ; PDF régénéré (9 pages au lieu de 12 : le script de génération a changé depuis juillet) ; ancien PDF archivé dans `pdf/archive/`.
+- **README** : voir l'entrée précédente (`fcf4921`).
+
+**Reste.**
+- **Gains cumulés** : une vingtaine d'autres fichiers du wiki (analyses datées `analyse_problemes_*`, `Bibliotheques`, `Formules_zeta`, `knowledge_base_obj2`…) contiennent encore d'anciens rapports « depuis v1 » : historiques, **non corrigés** (liste dans `ERREURS_NON_CORRIGEES`).
+- **Jeu de référence 5·10⁶** : publication toujours non décidée.
+- `scripts/build_pdf_riemann_CM.sh` : à corriger durablement (prétraitement des caractères non ASCII dans le code en ligne) ; autorisation de l'extension Chrome pour le contrôle JavaScript.
+
+---
+
 ## 2026-11-11 — Mise à jour complète du site et du wiki (V17, 12 animations, RAG, run 5·10⁶), matériel du cluster mesuré — wiki `d0edac9`, `c0cb21a` ; code `4400a80`, `5b18d3c` (4 branches à niveau pour ces deux derniers)
 
 **Contexte.** Le site était resté à l'état d'août (v16) ; audit en lecture seule du 07/11. Travail en 4 lots, un arrêt avant chaque commit et chaque push, sans `--force`. Détail des diffs : PDF `MAJ_SITE_ZETA_AAAAMMJJ_HHMM.pdf` (hors dépôt).
@@ -4758,4 +4776,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 761 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 779 lignes*

@@ -15,7 +15,7 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 
 
 ## Statut actuel
-✅ **Optimisation v1 → V17 validée** (V17 en production depuis le 03/11/2026) — v1 : 206 zéros, crash à t≈432 · v2 : 10 142 zéros en 21h · v3 : 10 142 zéros en 47 mn · … · v12 : T=100k en 8.8 min (0 manquant) · v13 : T=5M — 10 016 377 zéros (96 manquants au journal de juin ; **97 retrouvés et fusionnés le 05/11/2026 → 10 016 474**) · v14 : T=100k en 7.7 min · **v15 : T=100k en 4.4 min — 🎯 Objectif 2 atteint (×28 600+ vs v1)** · v16 : T=100k en 1.6 min · **V17 : T=100k en 1,84 min (distribué PC1+PC2), 2 min 40 s (PC1 seul) ; T=400 000 : 640 526 zéros**.
+✅ **Optimisation v1 → V17 validée** (V17 en production depuis le 03/11/2026) — v1 : 206 zéros, crash à t≈432 · v2 : 10 142 zéros en 21h · v3 : 10 142 zéros en 47 mn · … · v12 : T=100k en 8.8 min (0 manquant) · v13 : T=5M — 10 016 377 zéros (96 manquants au journal de juin ; **97 retrouvés et fusionnés le 05/11/2026 → 10 016 474**) · v14 : T=100k en 7.7 min · **v15 : T=100k en 4.4 min — 🎯 Objectif 2 atteint (gains cumulés : voir « Gains cumulés à T égal »)** · v16 : T=100k en 1.6 min · **V17 : T=100k en 1,84 min (distribué PC1+PC2), 2 min 40 s (PC1 seul) ; T=400 000 : 640 526 zéros**.
 
 ## Résultats obtenus
 
@@ -260,7 +260,7 @@ Voir [[analyse_problemes_v6_v7]] pour l'analyse complète.
 | T=100 000 | ~29 min estimé · ×1,06 vs v7 |
 | Plancher | i7-7500U dual-core HT · W=8 contre-productif (nproc=4) |
 
-**Gain total v1 → v8 : ×5 628** (21h → ~29 min)
+~~Gain total v1 → v8 : ×5 628~~ — **corrigé le 11/11/2026** : ce rapport comparait 21 h (T=10 000) à ~29 min (T=100 000) et ne correspond pas à 21 h / 29 min (≈ ×43) ; voir « Gains cumulés à T égal ».
 
 > Plancher hardware atteint sur i7-7500U.
 > Prochains leviers : CPU 8 cœurs physiques (×2) ou Arb `acb_dirichlet_hardy_z`.
@@ -299,7 +299,7 @@ Brent garantit `|f(b)| ≤ |f(a)|` à chaque itération (swap systématique) et 
 | Durée T=100k | ~50.5 min | **26.6 min** | **×1.89** |
 | Vitesse | ~45.6 z/s | 86.5 z/s | **×1.89** |
 | brent_C % | — | 99.9% | — |
-| Gain cumulé v1→v9 | ×4 500 | — | — |
+| Gain cumulé v1→v9 | ~~×4 500~~ (non reproductible, corrigé le 11/11/2026) | — | — |
 
 > Gain turbo v9 = ×1.05 (vs ×1.63 en v7) : Brent est limité par bande passante mémoire MPFR, pas par fréquence CPU.
 
@@ -332,11 +332,11 @@ Hypothèse : à grand t, Brent coûte ~64 ms/appel → le worker titulaire est s
 | Durée T=100k | 26.6 min | **23.7 min** | **×1.12** |
 | Vitesse | 86.5 z/s | **97.08 z/s** | **×1.12** |
 | brent_C ms/appel | — | 64.09 ms | — |
-| Gain cumulé v1→v10 | ×4 500 | — | **×5 040** |
+| Gain cumulé v1→v10 | ~~×4 500~~ | — | ~~×5 040~~ (non reproductible, corrigé le 11/11/2026) |
 
 > W=8 bénéfique (×1.12) malgré l'hyperthreading : le coût élevé de Brent à grand t dilue l'overhead de context-switch. Benchmark v8 prédisait ×0.99 pour W=8 avec Illinois (coût faible/iter) — la différence est cohérente.
 
-**Gain total v1 → v10 : ×5 040** (21h → 23.7 min, T=100 000, Turing COMPLET)
+~~Gain total v1 → v10 : ×5 040~~ — **corrigé le 11/11/2026** : 21 h (T=10 000) → 23.7 min (T=100 000), T différents ; 21 h / 23.7 min = ×53,2 en valeur brute, non comparable (Turing COMPLET à T=100 000).
 
 > Prochains leviers (v11) : cache (fa,fb) scan→Brent (×1.1–1.3 estimé) · `acb_dirichlet_hardy_z` Arb pour la détection.
 
@@ -375,7 +375,7 @@ Levier : **remplacer le backend MPFR par Arb/FLINT double natif** dans un algori
 
 > ×16.9 mesuré sur le benchmark T=10k (comparaison Z_arb pur vs hybride). ×2.69 mesuré direct T=100k.
 
-**Gain total v1 → v12 mesuré T=100k :** ×143 (21h → 8.8 min)
+**Gain total v1 → v12 :** ×143 en valeur brute (21 h à T=10 000 → 8.8 min à T=100 000) — **non comparable (T différents), corrigé le 11/11/2026**
 
 Voir [[analyse_problemes_v10_v12]] pour l'analyse complète.
 
@@ -453,7 +453,7 @@ Gain vs v13 : **×1.93**
 
 ### 🎯 CONDITION OBJECTIF 2 ATTEINTE : T=100k < 5 min
 
-**Gain cumulé v1 → v15 : ×28 600+** (21h → 4.4 min)
+~~Gain cumulé v1 → v15 : ×28 600+~~ — **corrigé le 11/11/2026** : 21 h (T=10 000) / 4.4 min (T=100 000) = ×286 en valeur brute, non comparable ; l'ancien « ×28 600+ » n'était pas reproductible.
 
 **Commit :** `adf5d2a`
 
@@ -461,6 +461,23 @@ Gain vs v13 : **×1.93**
 - [[analyse_problemes_v13_v15]]
 - [[Formules_zeta]] §30
 - [[Bibliotheques]] §17
+
+---
+
+## Gains cumulés à T égal (référence retenue le 11/11/2026)
+
+Les « gains cumulés depuis v1 » de juin à août comparaient **21 h mesurées à T = 10 000** à des durées mesurées à **T = 100 000** : ces rapports ne sont pas comparables (ils ont aussi varié d'une page à l'autre : ×143, ×286, ×787,5, ×5 040, ×28 600+). La seule comparaison mesurée à T identique est faite à T = 10 000, avec v2 (1 273,6 min) comme référence :
+
+| Version | Durée à T = 10 000 | Gain vs v2 (même T) | Source |
+|---|---|---|---|
+| v2 | 1 273,6 min (≈ 21 h) | ×1 | § v2 ci-dessus |
+| v4.1 + Arb | 2,60 min | ≈ ×490 (×484 avec 21 h arrondi) | `STACK.md` (mesuré le 10/06, `50837f7`) |
+| v10 | 16,2 s | ≈ ×4 720 | § v10 |
+| v12 | 25,8 s | ≈ ×2 960 | § v12 |
+| v15 | 20,2 s | ≈ ×3 780 | § v16 (« 20.2 → 10.2 s ») |
+| v16 | 10,2 s | **≈ ×7 490** | § v16 |
+
+> Mesures de sessions différentes (charge, turbo) : à lire comme des ordres de grandeur. v12 apparaît plus lente que v10 à T = 10 000 (écart non expliqué). V17 n'a pas été mesurée à T = 10 000 ; à T = 100 000 il n'existe pas de référence v1 (v1 plante à t ≈ 432). Calcul : 1 273,6 min = 76 416 s ; 76 416 / 10,2 = 7 492.
 
 ---
 
@@ -512,4 +529,4 @@ Le jeu V13 (10 016 377 zéros) avait 96 manquants au journal de juin ; la somme 
 - [[Formules_zeta]] · [[Bibliotheques]]
 
 ---
-*Dernière mise à jour : **11 novembre 2026** — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) — 515 lignes*
+*Dernière mise à jour : **11 novembre 2026** — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) — 532 lignes*

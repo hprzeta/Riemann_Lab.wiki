@@ -64,9 +64,9 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v6 | ~130min | — | `scan_arb.c` Z_double C inline | 2026-06 |
 | v7 | 30.9min | ×4.2 vs v6 | `illinois_refine_adaptive` prec=64 SIMD | 2026-06 |
 | v8 | ~29min | ~×1.06 vs v7 | prec_full=80 bits | 2026-06 |
-| v9 | **26.6min** (turbo) | **×4 500** | `brent_refine_adaptive` C/mpfr 2 phases | 2026-06-12 |
+| v9 | **26.6min** (turbo) | ~~×4 500~~ (non reproductible, corrigé le 11/11/2026) | `brent_refine_adaptive` C/mpfr 2 phases | 2026-06-12 |
 | v10 | 23.7 min | ×1.12 vs v9 | W=8 workers forcés (hyper-threading) | 2026-06-12 |
-| v11 | — | — | jamais implémentée (numéro sauté) | — |
+| v11 | — | gain marginal (~3–5 %) | cache (fa, fb) scan→Brent : étape intermédiaire, absorbée dans v12 (pas de script dédié) | 2026-06 |
 | v12 | 8.8 min | ×2.69 vs v10 | Illinois hybride 2 phases (`Z_rs_double` + 2 Newton `Z_arb`) | 2026-06-13 |
 | v13 | 8.50 min | — | `T_SEUIL_PETIT_T`=65, rescan des segments en déficit, run T=5M | 2026-06-17/27 |
 | v14 | 7.7 min | ×1.10 vs v13 | cache RS `log_n`/`isqrt_n` | 2026-07-04 |
@@ -74,12 +74,14 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v16 | 1.6 min | ×2.75 vs v15 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | 2026-08-08 |
 | **V17** | **1,84 min** (distribué PC1+PC2) · 2 min 40 s (PC1 seul) | durcissement, pas un gain de vitesse | `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé | **2026-11-03** (prod.) |
 
+> Gains cumulés : les rapports « depuis v1 » comparaient 21 h (T=10 000) à des durées à T=100 000 ; référence retenue le 11/11/2026 : comparaison à T égal (v2 → v16 : ≈ ×7 490 à T=10 000), voir [[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal ».
+
 ### Versions planifiées — historique (plan de juin 2026, **réalisé ou abandonné**)
 
 | Ver. | Gain estimé (juin) | Algo clé prévu | Sort |
 |---|---|---|---|
 | v10 | ×1.6–1.9 | W=8 workers HT + cache (fa,fb) scan→Brent | réalisé : ×1.12 mesuré |
-| v11 | ×1.3 | Scan vectorisé AVX2 (4 pts simultanés) | jamais implémentée |
+| v11 | ×1.3 | Scan vectorisé AVX2 (4 pts simultanés) | non réalisé (la v11 effective est le cache (fa, fb), gain marginal) |
 | v12 | ×1.5–2 | Précision adaptative par t | remplacée par l'Illinois hybride 2 phases (8.8 min) |
 
 **Cible Objectif 1 (< 5 min à T=100k) : atteinte dès v15 (4.4 min), largement dépassée par v16 (1.6 min) et V17 (1,84 min distribué).**
@@ -202,4 +204,4 @@ Une fois l'agent autonome opérationnel :
 
 ---
 
-*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 205 lignes*
+*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 207 lignes*

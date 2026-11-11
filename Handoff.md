@@ -59,7 +59,7 @@
 > « 64→80 bits » → **« 116→80 bits »** (confirmé par 2 sources), Gain « — » →
 > **« ×1.06 vs v7 »** (documenté mais absent du site). **Ligne v6 manquante ajoutée**
 > (vérification demandée des colonnes Temps/Ver. : v4 et v11 légitimement absents
-> — v4 défaillant, v11 jamais implémenté — mais v6 était un jalon réel et validé,
+> — v4 défaillant, v11 jamais implémenté [corrigé le 11/11/2026 : cache (fa,fb), voir `analyse_problemes_v10_v12` §2] — mais v6 était un jalon réel et validé,
 > déjà référencé par la ligne v7 « ×4.2 vs v6 » sans exister lui-même) — le PDF
 > `analyse_problemes_v6_v7.pdf` (pré-existant, c'est le fichier dont le doublon
 > `docs/pdf/` avait été nettoyé plus tôt) sert enfin de lien Analyse. **Vérification
@@ -79,10 +79,10 @@
 
 **Détail complet** : `JOURNAL.md` (entrée 2026-11-11). *Résumé volontairement sans détail d'infrastructure.*
 
-- **Fait (commité et poussé)** : wiki `d0edac9` (Lot 1) et `c0cb21a` (Lot 2) ; site `4400a80`, `5b18d3c` sur les 4 branches du dépôt (`Riemann_Lab_C` `8bf38d6`, `main` `74069f5`, `Riemann_Lab_Test` `c78e97d`). Site : V17 en production, 12 animations, RAG (1258 passages), run 5·10⁶ complété (10 016 474 zéros, 97 retrouvés), issues réelles. PDF `analyse_problemes_v16_v17` régénéré.
+- **Fait (commité et poussé)** : wiki `d0edac9` (Lot 1) et `c0cb21a` (Lot 2) ; site `4400a80`, `5b18d3c` sur les 4 branches du dépôt (`Riemann_Lab_C` `8bf38d6`, `main` `74069f5`, `Riemann_Lab_Test` `c78e97d`). Site : V17 en production, 12 animations, RAG (1258 passages), run 5·10⁶ complété (10 016 474 zéros, 97 retrouvés), issues réelles. PDF `analyse_problemes_v16_v17` régénéré. Poussés ensuite le 11/11 : wiki `daedaa7` (clôture), code `96cccc2` (ancre) et `fcf4921` (README), sur les 4 branches.
 - **Mesuré (11/11)** : RAM / OS des 5 machines (PC1 16 Go Ubuntu 24.04.5 ; PC2 8 Go Debian 12 ; PC3 6 Go Linux Lite 3.8 ; PC4 4 Go OpenBSD 7.9 ; PC5 2 Go Debian 12) ; `STACK.md`, page Configuration et carte PC1 du site corrigés ; listes matériel privées dans `~/zeta_inventaire/MATERIEL/`. Liens du site : 61 externes en HTTP 200, PDF valides ; rendu des pages vérifié (Playwright).
-- **Commité, non poussé** : wiki (commit de clôture : pavé du JOURNAL, ce résumé, notes « levé le 05/11 » sur 3 analyses) ; code `96cccc2` (ancre `Bibliotheques#17bis`) et `fcf4921` (README mis à jour), portés sur `Riemann_Lab_C`, `main` et `Riemann_Lab_Test` par `cherry-pick -x`.
-- **Décisions en attente de hprzeta** : (`README.md` mis à jour le 11/11, décision prise) ; bloc de statistiques du haut du site (« t max 99 999 ») ; contradictions sur les gains cumulés depuis v1 et sur v11 (voir `JOURNAL.md`) ; publication du jeu de référence 5·10⁶ (toujours non décidée).
+- **Commité, non poussé (suite du 11/11)** : wiki (commit « gains cumulés à T égal, v11, PC3 ») ; code `38fea36` (stats et gain à T égal du site) et `9c1c7bc` (guide RAG MD + PDF) sur `Riemann_Lab_IA`, portés par `cherry-pick -x` sur `Riemann_Lab_C` (`fd23ffa`, `2861da4`), `main` (`7085472`, `89af609`) et `Riemann_Lab_Test` (`59657da`, `5db94e9`).
+- **Décisions de hprzeta appliquées le 11/11 (commitées, non poussées)** : README ; statistiques du site (10 016 474 zéros, t max 5 000 000) ; gains cumulés à T égal (v2 → v16 ≈ ×7 490 à T=10 000, section dans `Etape-1-…`) ; v11 = cache (fa,fb) ; matériel de PC3 = Acer Aspire M3203 ; commentaires d'état sur les issues #2 à #5 ; copie `pdf/vault/Guide-RAG` mise à niveau (MD + PDF). **Encore en attente** : publication du jeu de référence 5·10⁶ ; correction des anciens « gains depuis v1 » des analyses datées (historique) ; correction durable de `build_pdf_riemann_CM.sh`.
 - **Prochaine action (OK de hprzeta requis)** : pousser le wiki et les 4 branches du code (sans `--force`) ; l'autorisation de l'extension Chrome pour le contrôle de la console JavaScript reste en attente.
 
 ---
@@ -509,7 +509,7 @@ intro/avancé → Subagents → Agent Skills, pas commencé).
   indépendantes pour v15/v16 — 517 z/s et 1407 z/s exacts, pas de simple arrondi).
   Ver. : 3 versions absentes du tableau — `v4` (défaillant, 5 erreurs
   architecturales documentées, immédiatement remplacé par v4.1 : exclusion
-  légitime) et `v11` (**aucune trace nulle part** dans le wiki — planifié
+  légitime) et `v11` (~~aucune trace nulle part dans le wiki~~ [corrigé le 11/11/2026 : décrite dans `analyse_problemes_v10_v12` §2] — planifié
   « cache scan→Brent » mais jamais implémenté, directement remplacé par v12 :
   exclusion légitime) sont des exclusions justifiées ; mais **`v6` était un
   jalon réel et validé** (`STACK.md:389` — 130 min, 138 069 zéros, 0 manquant ✅,

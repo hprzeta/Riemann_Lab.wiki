@@ -156,7 +156,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 |---|---|---|---|---|---|
 | `zeta-lab` | Machine principale | Intel Core i7-7500U · 2 cœurs / 4 threads | 16 GB + 16 GB swap | WiFi | Calcul + orchestration |
 | `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 8 GB DDR3 (4 × 2 GB ; 7,6 Gi visibles, mesuré le 11/11/2026) | Gigabit ETH | Nœud calcul auxiliaire |
-| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 6 GB DDR2 (2 × 2 GB + 2 × 1 GB ; 5,7 Go visibles, mesuré le 11/11/2026) | 100 Mbit ETH · Linux Lite 3.8 (base Ubuntu 16.04.7) i686 (32 bits, **fin de support**) | Relais backup → ProtonDrive |
+| `zeta-backup` | Acer Aspire M3203 · CM RS780HVF (DMI, mesuré le 11/11/2026) | AMD Athlon II X2 215 2.7 GHz | 6 GB DDR2 (2 × 2 GB + 2 × 1 GB ; 5,7 Go visibles, mesuré le 11/11/2026) | 100 Mbit ETH · Linux Lite 3.8 (base Ubuntu 16.04.7) i686 (32 bits, **fin de support**) | Relais backup → ProtonDrive |
 | **`zeta-secure`** | **Compaq CQ58 Notebook PC — bastion VPN/pare-feu** | **Celeron B830 · 2C · 1.8 GHz** | **4 GB** | **ETH · OpenBSD 7.9 amd64** | **Point d'entrée VPN externe ✅** |
 | `zeta-monitor` | Compaq CQ57 Notebook PC | AMD série E (`k10temp`) | 2 GB | Debian 12 | Monitoring (`lm-sensors`) |
 
@@ -342,7 +342,7 @@ npx flowise start   # http://localhost:3000
 - [x] Benchmark v8 — prec_fast/prec_full + W=4 vs W=8 → plancher hardware i7 atteint ✅
 - [x] Fix lien PDF cassé dans `Phase-Optimisation-compute_zeros_v3.md` + `git push origin master`. ✅ corrigé (raw.githubusercontent.com)
 - [x] v9 Brent C/mpfr : 26.6 min (turbo) · ×1.80 vs v8 ✅
-- [x] v10 W=8 forcé : 23.7 min · ×5040 vs v1 ✅
+- [x] v10 W=8 forcé : 23.7 min · ×5040 vs v1 ✅ — ⚠️ ×5040 non reproductible (21h / 23.7 min = ×53,2 brut ; T différents), corrigé le 11/11/2026
 - [x] v12 : Illinois hybride 2-phases (illinois_arb.c) — **8.8 min T=100k · 0 manquant · Turing COMPLET ✅**
 - [x] **v13 + rescan ciblé par déficit** — Section 3b `rescan_segments_deficit()`, STEP/2 parallèle — validé T=1000 ✅ — commit `77efd10`
 - [x] **Run T=5 000 000 terminé** (04/07/2026, PC1 turbo, ~38h) — **10 016 377 / 10 016 473 zéros · 96 manquants** · cause : fragilité RS à bas $t$ ($N$ petit / reste $R(t)$ ), **PAS** des paires enjambées (M₁≈0,08, réfuté par test A/B le 06/09/2026 — voir [[JOURNAL]] et [[Formules_zeta]] §33) — ⚠️ **chiffre et cause révisés** : voir les mises à jour du 01/11/2026 et du 05/11/2026 plus bas (97 manquants ; ≈ 85 paires supprimées par `dedupliquer` + ≈ 12 zéros isolés perdus).
@@ -500,10 +500,10 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | **v10 (W=8 forcé)** | **23.7 min (turbo)** | **×1.12 vs v9** | **138 069** | **W=8 forcé — Brent grand t dilue overhead HT** | `c9fad76` |
 | **v12 (Illinois hybride 2-phases)** | **8.8 min (turbo) ✅ mesuré** | **×2.69 vs v10 · ×16.9 benchmark** | **~138 080** | **Z_rs_double Phase 1 (0.015 ms) + 2 Newton Z_arb Phase 2** | `f0e8430` |
 | **v13 PC1 seul** | **8.50 min ✅** | **×1.04 vs v12** | **138 069** | **T_SEUIL_PETIT_T 200→65 · TOL_ARB 1e-9→1e-12 · scan_arb C** | `77efd10` |
-| **v13 distribué PC1+PC2** | **8.50 min mur ✅** | **×148 vs v1** | **138 069** | **zeta_distribute.py · pivot N(T) marge −15% · Turing COMPLET** | `98de98e` |
+| **v13 distribué PC1+PC2** | **8.50 min mur ✅** | **×148 vs v1 (brut, T différents)** | **138 069** | **zeta_distribute.py · pivot N(T) marge −15% · Turing COMPLET** | `98de98e` |
 | **v14 (cache log_n/isqrt_n)** | **7.7 min ✅** | **×1.10 vs v13** | **138 069** | **Cache RS statique 33 KB · init post-fork · Phase 2 inchangée (2 Newton early-exit)** | `d4b3611` |
-| **v15 (SEUIL_1NEWTON=20k)** | **4.4 min ✅** | **×1.93 vs v13 · ×286 vs v1** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
-| **v16 (Z_arb précision fixe 64 bits) ⭐** | **1.6 min ✅** | **×2.75 vs v15 · ×787.5 vs v1** | **138 069** | **`acb_dirichlet_hardy_z` fixe 64 bits (vs `arb_fpwrap` escalade ~1e-16) · LMFDB 20/20 · Turing COMPLET** | `00abe5c` |
+| **v15 (SEUIL_1NEWTON=20k)** | **4.4 min ✅** | **×1.93 vs v13 · ×286 vs v1 (brut, T différents)** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
+| **v16 (Z_arb précision fixe 64 bits) ⭐** | **1.6 min ✅** | **×2.75 vs v15 · ×787.5 vs v1 (brut ; à T égal ×7 490, voir Etape-1)** | **138 069** | **`acb_dirichlet_hardy_z` fixe 64 bits (vs `arb_fpwrap` escalade ~1e-16) · LMFDB 20/20 · Turing COMPLET** | `00abe5c` |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*
 *v10 : W=8 forcé sur i7-7500U (2 cœurs physiques, 4 logiques). Gain ×1.12 > ×0.99 benchmark v8 — car Brent grand t (~64 ms/appel) dilue l'overhead HT du context-switch.*
@@ -529,6 +529,8 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 **Gain global v1 → v13 distribué PC1+PC2 : ×148** (21h → 8.5 min mur)
 **Gain global v1 → v15 (PC1 local) : ×286** (21h → 4.4 min) — Condition Objectif 2 atteinte le 2026-07-04
 **Gain global v1 → v16 (PC1 local) : ×787.5** (21h → 1.6 min) — **Condition Objectif 2 largement dépassée ✅ le 2026-08-08**
+
+> ⚠️ **Corrigé le 11/11/2026** : les « gains globaux » ci-dessus comparent 21 h (T=10 000) à des durées à T=100 000 : valeurs brutes, non comparables. À T égal : v2 → v16 = ≈ ×7 490 à T=10 000 ([[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal »).
 
 > ⚠️ Correction 06/09/2026 : les valeurs précédentes (×4 300 à ×78 650+) étaient
 > erronées d'un facteur ~100 (erreur de calcul, jamais ×N réel). Valeurs ci-dessus
@@ -695,4 +697,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-11 — 698 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-11 — 700 lignes*
