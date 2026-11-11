@@ -1,5 +1,7 @@
 # Analyse v1 → v16 — Trajectoire complète de l'optimisation Phase C
 
+> 📌 **Note du 11/11/2026** — le chiffre « 96 manquants » est celui du journal de juin 2026. Les **97 manquants** du jeu V13 à T=5·10⁶ ont été retrouvés et fusionnés le 05/11/2026 (10 016 474 zéros, Turing complet) ; cause mesurée : 84 vraies paires supprimées par `dedupliquer(0,01)` + 13 zéros isolés (voir [[JOURNAL]] 2026-11-05 et [[analyse_problemes_v16_v17]]). Le texte ci-dessous est conservé tel quel (historique daté).
+
 **Date :** 2026-08-08  
 **Branche :** Riemann_Lab_C (synchronisée main / Riemann_Lab_IA / Riemann_Lab_Test)  
 **Auteur :** hprzeta  
@@ -409,4 +411,4 @@ T=100000 réels.
 
 ---
 
-*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · ~340 lignes*
+*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 414 lignes*

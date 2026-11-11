@@ -1,5 +1,7 @@
 # Analyse v13 → v15 — Cache RS statique + Phase 2 adaptative SEUIL_1NEWTON
 
+> 📌 **Note du 11/11/2026** — le chiffre « 96 manquants » est celui du journal de juin 2026. Les **97 manquants** du jeu V13 à T=5·10⁶ ont été retrouvés et fusionnés le 05/11/2026 (10 016 474 zéros, Turing complet) ; cause mesurée : 84 vraies paires supprimées par `dedupliquer(0,01)` + 13 zéros isolés (voir [[JOURNAL]] 2026-11-05 et [[analyse_problemes_v16_v17]]). Le texte ci-dessous est conservé tel quel (historique daté).
+
 **Date :** 2026-07-04  
 **Branche :** Riemann_Lab_C  
 **Auteur :** hprzeta  
@@ -300,4 +302,4 @@ permettra d'investiguer avec un STEP réduit dans le temps économisé.
 
 ---
 
-*analyse_problemes_v13_v15.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-07-04 · ~170 lignes*
+*analyse_problemes_v13_v15.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-07-04 · note du 11/11/2026 · 305 lignes*

@@ -10,7 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **5 novembre 2026** — voir « REPRENDRE ICI — résumé au 05/11/2026 » ci-dessous ;
+> Mis à jour : **11 novembre 2026** — voir « REPRENDRE ICI — résumé au 11/11/2026 » ci-dessous ;
+> l'état du 05/11 est archivé juste après ;
 > les états du 03/11 (soir, après-midi, matin) sont archivés juste après ;
 > l'état du 16/10 (nuit) est archivé juste après ;
 > l'état du 15/10 (soir) est archivé juste après ;
@@ -71,6 +72,18 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 11/11/2026 — site et wiki remis à l'état réel (V17), matériel du cluster mesuré
+
+**Détail complet** : `JOURNAL.md` (entrée 2026-11-11). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (commité et poussé)** : wiki `d0edac9` (Lot 1) et `c0cb21a` (Lot 2) ; site `4400a80`, `5b18d3c` sur les 4 branches du dépôt (`Riemann_Lab_C` `8bf38d6`, `main` `74069f5`, `Riemann_Lab_Test` `c78e97d`). Site : V17 en production, 12 animations, RAG (1258 passages), run 5·10⁶ complété (10 016 474 zéros, 97 retrouvés), issues réelles. PDF `analyse_problemes_v16_v17` régénéré.
+- **Mesuré (11/11)** : RAM / OS des 5 machines (PC1 16 Go Ubuntu 24.04.5 ; PC2 8 Go Debian 12 ; PC3 6 Go Linux Lite 3.8 ; PC4 4 Go OpenBSD 7.9 ; PC5 2 Go Debian 12) ; `STACK.md`, page Configuration et carte PC1 du site corrigés ; listes matériel privées dans `~/zeta_inventaire/MATERIEL/`. Liens du site : 61 externes en HTTP 200, PDF valides ; rendu des pages vérifié (Playwright).
+- **Commité, non poussé** : wiki (commit de clôture : pavé du JOURNAL, ce résumé, notes « levé le 05/11 » sur 3 analyses) ; code `96cccc2` (ancre `Bibliotheques#17bis`) et `fcf4921` (README mis à jour), portés sur `Riemann_Lab_C`, `main` et `Riemann_Lab_Test` par `cherry-pick -x`.
+- **Décisions en attente de hprzeta** : (`README.md` mis à jour le 11/11, décision prise) ; bloc de statistiques du haut du site (« t max 99 999 ») ; contradictions sur les gains cumulés depuis v1 et sur v11 (voir `JOURNAL.md`) ; publication du jeu de référence 5·10⁶ (toujours non décidée).
+- **Prochaine action (OK de hprzeta requis)** : pousser le wiki et les 4 branches du code (sans `--force`) ; l'autorisation de l'extension Chrome pour le contrôle de la console JavaScript reste en attente.
 
 ---
 
@@ -915,4 +928,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 — 918 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 — 931 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*

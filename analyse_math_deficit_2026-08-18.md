@@ -1,5 +1,7 @@
 # Analyse mathématique — Déficit de zéros, grille de scan et comptage
 
+> 📌 **Note du 11/11/2026** — le chiffre « 96 manquants » est celui du journal de juin 2026. Les **97 manquants** du jeu V13 à T=5·10⁶ ont été retrouvés et fusionnés le 05/11/2026 (10 016 474 zéros, Turing complet) ; cause mesurée : 84 vraies paires supprimées par `dedupliquer(0,01)` + 13 zéros isolés (voir [[JOURNAL]] 2026-11-05 et [[analyse_problemes_v16_v17]]). Le texte ci-dessous est conservé tel quel (historique daté).
+
 > **Fichier :** analyse\_math\_deficit\_2026-08-18.md · **Dossier :** wiki racine
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-18
 
@@ -422,4 +424,4 @@ rien à récupérer par cette voie.
 - [[STACK]] — pipeline et paramètres actifs
 
 ---
-*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 420 lignes*
+*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 427 lignes*

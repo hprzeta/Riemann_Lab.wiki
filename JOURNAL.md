@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-05
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,33 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-11-11 — Mise à jour complète du site et du wiki (V17, 12 animations, RAG, run 5·10⁶), matériel du cluster mesuré — wiki `d0edac9`, `c0cb21a` ; code `4400a80`, `5b18d3c` (4 branches à niveau pour ces deux derniers)
+
+**Contexte.** Le site était resté à l'état d'août (v16) ; audit en lecture seule du 07/11. Travail en 4 lots, un arrêt avant chaque commit et chaque push, sans `--force`. Détail des diffs : PDF `MAJ_SITE_ZETA_AAAAMMJJ_HHMM.pdf` (hors dépôt).
+
+**Fait (commité et poussé).**
+- **Lot 1 (wiki `d0edac9`)** : `Home` (bandeau V17, 12 animations, résultats V17), `Projet-Zêta` (redirection vers `Home`), `Etape-1-…` (sections v16 et V17, T = 400 000, 97 retrouvés à 5·10⁶), `Roadmap` (v10 → V17, objectifs en cours).
+- **Lot 2 (wiki `c0cb21a`)** : `Animations` (4 fiches), `Plancher-Hardware-Architecture` (v13 → V17), `Structure-Projet-Complet` (`scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`), RAG 838 → 1258 passages (`Guide-RAG-…`, note dans `etat_rag_…`), en-tête du `Handoff`, renvois dans `STACK.md` (lignes 348 et 391), compteurs de lignes des `niveau-1` à `niveau-5`.
+- **Lot 3 (code `4400a80`, `5b18d3c`)** : `docs/index.html` (bandeau, section 01 avec les vitesses V17 et leurs conditions, 12 animations, RAG, bloc de mesures V17, run 5·10⁶ complété, issues réelles, date) et PDF `analyse_problemes_v16_v17.pdf` régénéré (l'ancien, du 15/10, archivé dans `pdf/archive/`). Portés par `cherry-pick -x` : `Riemann_Lab_C` `8bf38d6`, `main` `74069f5`, `Riemann_Lab_Test` `c78e97d`.
+
+**Mesuré.**
+- **Matériel (D4)** : PC1 15 Gi (2 × 8 Go DDR4), Ubuntu 24.04.5 ; PC2 7,6 Gi (4 × 2 Go DDR3), Debian 12 ; PC3 5,7 Go (2 × 2 + 2 × 1 Go DDR2), Linux Lite 3.8, i686, Athlon II X2 215 ; PC4 4,16 Go, OpenBSD 7.9 ; PC5 1,5 Gi (1 × 2 Go DDR3), Debian 12. Corrigés : page `Configuration-Materielle-Logicielle`, `STACK.md` (PC2 « 4 GB » → 8 GB, PC3 « 3 GB » → 6 GB), carte PC1 du site (« 8 GB » → 16 GB). Listes complètes (extrait matériel de l'inventaire du 03/10 + mesures du jour) : `~/zeta_inventaire/MATERIEL/zeta_pc1_lab.txt` … `zeta_pc5_monitor.txt` (privées, mode 600).
+- **Liens du site** : 61 liens externes testés, tous en HTTP 200 ; 12 PDF d'analyse et le PDF de cours valides (en-tête `%PDF`, vérifiés sur les fichiers bruts). **Une ancre morte, antérieure à cette mise à jour** : `Bibliotheques#17--v13v15…` au lieu de `#17bis--v13v15…` (corrigée dans `docs/index.html`, voir « Reste »).
+- **Rendu (Playwright sans interface)** : site, 4 nouvelles animations, `Home`, `Etape-1`, `Roadmap`, `Animations`, `Plancher` : 0 erreur de console, 0 requête ≥ 400, 0 erreur de formule ; 12 cartes et 12 cours-cards sur le site.
+- **Chiffre arbitré** : 84 paires + 13 isolés (mesuré le 05/11) au lieu de « ≈ 85 + ≈ 12 » (analyse du 01/11), affiché avec la mention de l'ancienne estimation.
+- **Piège PDF** : `scripts/build_pdf_riemann_CM.sh` échoue (`\lstinline`) sur les caractères non ASCII dans du code en ligne (`≤`, `é`, `…`) : le PDF a été compilé depuis une copie temporaire du `.md` ; le wiki n'est pas modifié. **GitHub MCP** : « Bad credentials » (non touché) ; issues lues par l'API publique.
+
+**Occurrences de « 96 manquants », « 838 », « v15 », « 8 animations » restantes (justifiées).** Historique daté, conservé : `JOURNAL.md`, sections archivées du `Handoff`, `STACK.md` (lignes 413, 427, 338, 543, 570-574, cases de la feuille de route), `analyse_problemes_v13_v15`, `analyse_problemes_v1_v16`, `analyse_math_deficit_2026-08-18` (ces trois : note « levé le 05/11/2026 » ajoutée en tête), diagnostic du 03/10 (avant la réingestion du 04/10). Les nombres 838 des CSV et logs sont des coïncidences. `v15` / `v16` sont des noms de versions historiques.
+
+**Reste.**
+- **Pousser (non fait)** : wiki (commit de clôture : ce pavé, le `Handoff`, les trois notes « levé le 05/11/2026 ») ; code : `96cccc2` (ancre `Bibliotheques#17bis`) et `fcf4921` (README) sur `Riemann_Lab_IA`, portés par `cherry-pick -x` sur `Riemann_Lab_C` (`a6824d5`, `0f9a917`), `main` (`e2fa466`, `1a0b9cc`) et `Riemann_Lab_Test` (`f03ddb5`, `a500b4b`).
+- **README.md** (section « État actuel — juillet 2026 » périmée : 10 016 377 / 96 manquants, v15, 517 z/s, RAM 8 Go) : **mis à jour le 11/11 sur décision de hprzeta** (`fcf4921`) : V17, 10 016 474 zéros, T=100k en 1,84 min distribué / 2 min 40 s PC1 seul, RAM 16 Go.
+- Bloc de statistiques du haut du site (« t max atteint 99 999 ») : décrit le run T = 100k, **non modifié**.
+- Contradictions non tranchées : gains cumulés depuis v1 (base 48 h dans `Plancher`, 21 h ailleurs : ×143 / ×787,5 / ×28 600+) ; v11 (prototype dans `Plancher`, « jamais implémentée » ailleurs) ; origine du fichier `pcfix2` (Pentium E2140) de juin.
+- Contrôle visuel par l'extension Chrome (console JavaScript) : en attente de l'autorisation de l'utilisateur ; remplacé ici par Playwright.
+
 ---
 
 ## 2026-11-05 — Complément du jeu V13 à 5·10⁶ (97 zéros), fusion retenue comme référence, rescan décalé en phase — commits `7874e73`, `c92c202`, `d4a5bca`, `7e583d4` (4 branches à niveau)
@@ -4731,4 +4758,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-05 · 4 735 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 761 lignes*
