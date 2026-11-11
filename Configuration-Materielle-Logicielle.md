@@ -10,12 +10,12 @@
 
 ## 1. Matériel (hardware)
 
-Le projet tourne sur **Ubuntu 24.04.4 LTS** — configuration matérielle ultra-légère :
+Le projet tourne sur **Ubuntu 24.04.5 LTS** (PC1, mesuré le 11/11/2026) — configuration matérielle ultra-légère :
 
 | Composant | Détails réels | État |
 |-----------|--------------|------|
 | Disque 1 To | 3 partitions ≈ 908 Go | ✅ OK |
-| RAM 8 Go | 7,6 Gi (soit 8 Go) | ✅ OK |
+| RAM 16 Go (2 × 8 Go DDR4) | 15 Gi (soit 16 Go), mesuré le 11/11/2026 | ✅ OK |
 | GPU GTX 960M | nvidia-smi (4 Go VRAM) | ✅ OK |
 | Intel Core i7 | i7-7500U (2,7–3,5 GHz) | ✅ OK |
 
@@ -111,11 +111,11 @@ Exécution : `python -m src.main` ou `./scripts/run_computation.sh`
 
 ## Voir aussi
 
-- [[Plancher-Hardware-Architecture]] — limites hardware, mur de latence, tableau v1→v12
+- [[Plancher-Hardware-Architecture]] — limites hardware, mur de latence, tableau v1→V17
 - [[Structure-Projet-Complet]] — arbre enrichi avec rôles et liens wiki
 - [[Bibliotheques]] — bibliothèques détaillées (versions, install, benchmarks)
 - [[STACK]] — roadmap, outils, matériel, formation
 
 ---
 
-*Configuration-Materielle-Logicielle.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 95 lignes*
+*Configuration-Materielle-Logicielle.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 11 novembre 2026 (compteur de lignes corrigé : 95 → 121 ; RAM et Ubuntu de PC1 corrigés d'après mesure du 11/11/2026) · 121 lignes*

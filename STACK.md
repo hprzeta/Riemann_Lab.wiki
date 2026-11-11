@@ -155,8 +155,8 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 | Hostname | Matériel | CPU | RAM | Réseau | Rôle |
 |---|---|---|---|---|---|
 | `zeta-lab` | Machine principale | Intel Core i7-7500U · 2 cœurs / 4 threads | 16 GB + 16 GB swap | WiFi | Calcul + orchestration |
-| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 4 GB DDR3 | Gigabit ETH | Nœud calcul auxiliaire |
-| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 3 GB DDR2 | 100 Mbit ETH · Ubuntu 16.04.7 i686 (32 bits, **fin de support**) | Relais backup → ProtonDrive |
+| `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 8 GB DDR3 (4 × 2 GB ; 7,6 Gi visibles, mesuré le 11/11/2026) | Gigabit ETH | Nœud calcul auxiliaire |
+| `zeta-backup` | Compaq-Presario SG3210FR · CM ECS Livermore8 | AMD Athlon II X2 215 2.7 GHz | 6 GB DDR2 (2 × 2 GB + 2 × 1 GB ; 5,7 Go visibles, mesuré le 11/11/2026) | 100 Mbit ETH · Linux Lite 3.8 (base Ubuntu 16.04.7) i686 (32 bits, **fin de support**) | Relais backup → ProtonDrive |
 | **`zeta-secure`** | **Compaq CQ58 Notebook PC — bastion VPN/pare-feu** | **Celeron B830 · 2C · 1.8 GHz** | **4 GB** | **ETH · OpenBSD 7.9 amd64** | **Point d'entrée VPN externe ✅** |
 | `zeta-monitor` | Compaq CQ57 Notebook PC | AMD série E (`k10temp`) | 2 GB | Debian 12 | Monitoring (`lm-sensors`) |
 
@@ -345,7 +345,7 @@ npx flowise start   # http://localhost:3000
 - [x] v10 W=8 forcé : 23.7 min · ×5040 vs v1 ✅
 - [x] v12 : Illinois hybride 2-phases (illinois_arb.c) — **8.8 min T=100k · 0 manquant · Turing COMPLET ✅**
 - [x] **v13 + rescan ciblé par déficit** — Section 3b `rescan_segments_deficit()`, STEP/2 parallèle — validé T=1000 ✅ — commit `77efd10`
-- [x] **Run T=5 000 000 terminé** (04/07/2026, PC1 turbo, ~38h) — **10 016 377 / 10 016 473 zéros · 96 manquants** · cause : fragilité RS à bas $t$ ($N$ petit / reste $R(t)$ ), **PAS** des paires enjambées (M₁≈0,08, réfuté par test A/B le 06/09/2026 — voir [[JOURNAL]] et [[Formules_zeta]] §33)
+- [x] **Run T=5 000 000 terminé** (04/07/2026, PC1 turbo, ~38h) — **10 016 377 / 10 016 473 zéros · 96 manquants** · cause : fragilité RS à bas $t$ ($N$ petit / reste $R(t)$ ), **PAS** des paires enjambées (M₁≈0,08, réfuté par test A/B le 06/09/2026 — voir [[JOURNAL]] et [[Formules_zeta]] §33) — ⚠️ **chiffre et cause révisés** : voir les mises à jour du 01/11/2026 et du 05/11/2026 plus bas (97 manquants ; ≈ 85 paires supprimées par `dedupliquer` + ≈ 12 zéros isolés perdus).
 - [x] **v14 — Cache RS statique log_n/isqrt_n** — gain ×1.10 · T=100k 7.7 min · commit `d4b3611` ✅
 - [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20k** — gain ×1.93 vs v13 · T=100k 4.4 min · **Condition Obj2 atteinte ✅** · commit `adf5d2a`
 - [x] **v16 — Z_arb à précision fixe (acb_dirichlet_hardy_z, 64 bits)** — gain ×2.75 vs v15 · T=100k **1.6 min** · LMFDB 20/20 · Turing COMPLET · commit `00abe5c` (08/08/2026)
@@ -388,7 +388,7 @@ npx flowise start   # http://localhost:3000
   - **T=100k : 4.4 → 1.6 min (×2.75)** · **T=10000 : 20.2 → 10.2s (×1.98)**
 - [ ] **v17 — Odlyzko-Schönhage** (long terme) — O(N log²N) vs O(N × √T) → gain ×50+ à T=5M
 - [x] Rapport `analyse_problemes_v13_v15.md` + PDF — confirmés existants (09/08/2026)
-- [x] **Diagnostic 96 manquants T=5M — clos le 06/09/2026** : cause = fragilité RS à bas $t$
+- [x] **Diagnostic 96 manquants T=5M — clos le 06/09/2026** : cause = fragilité RS à bas $t$ — ⚠️ **chiffre et cause révisés** : voir les mises à jour du 01/11/2026 et du 05/11/2026 plus bas (97 manquants ; ≈ 85 paires supprimées par `dedupliquer` + ≈ 12 zéros isolés perdus).
       (voir note corrigée dans le tableau « Progression T=5M » ci-dessus). Reste ouvert si
       repris : test discriminant canal $N$ vs canal $R(t)$ (léger, non exécuté), v17 (long
       terme).
@@ -695,4 +695,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-05 — 699 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-11 — 698 lignes*

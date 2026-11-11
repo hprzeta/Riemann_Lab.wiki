@@ -10,7 +10,9 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **16 octobre 2026 (nuit)** — voir « REPRENDRE ICI — résumé au 16/10/2026 (nuit) » ci-dessous ;
+> Mis à jour : **5 novembre 2026** — voir « REPRENDRE ICI — résumé au 05/11/2026 » ci-dessous ;
+> les états du 03/11 (soir, après-midi, matin) sont archivés juste après ;
+> l'état du 16/10 (nuit) est archivé juste après ;
 > l'état du 15/10 (soir) est archivé juste après ;
 > l'état du 10/10 est archivé juste après ;
 > l'état du 06/10 (soir) est archivé juste après ;
@@ -913,4 +915,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-01 — 869 lignes · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 — 918 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*

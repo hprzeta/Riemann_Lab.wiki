@@ -1,6 +1,8 @@
 > **Fichier :** etat_rag_brainvault_20260704.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-07-05
 
+> 📌 **Note du 11/11/2026** — ce bilan est un état daté (juillet 2026), conservé tel quel. La collection a depuis été **réingérée le 04/10/2026 : 1258 passages** (838 à l'ingestion initiale du 05/07). État courant : [[Guide-RAG-BrainVault-Debutant]] et `STACK.md`.
+
 # Bilan RAG / BrainVault — état des lieux avant Objectif 2
 
 > Rapport de lecture seule. Aucun commit, aucune modification effectuée pendant cette

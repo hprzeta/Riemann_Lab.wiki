@@ -570,4 +570,4 @@ graph TD
 densité des zéros et théorème des nombres premiers.
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 564 lignes*
+*Dernière mise à jour : 22 mai 2026 — 573 lignes (compteur corrigé le 11 novembre 2026)*

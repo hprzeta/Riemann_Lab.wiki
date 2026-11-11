@@ -433,4 +433,4 @@ graph TD
 **Prochaine session :** Analyse complexe — holomorphie, théorème de Cauchy et prolongement analytique de $\zeta(s)$ au-delà de $\text{Re}(s) > 1$.
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 427 lignes*
+*Dernière mise à jour : 22 mai 2026 — 436 lignes (compteur corrigé le 11 novembre 2026)*

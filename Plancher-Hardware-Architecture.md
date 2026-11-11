@@ -72,7 +72,7 @@ $$
 
 ---
 
-## 3. Tableau de progression v1 → v12 (mesures réelles)
+## 3. Tableau de progression v1 → V17 (mesures réelles)
 
 | Version | Description | Durée T=100k | Gain cumulé | Levier |
 |---------|-------------|-------------|-------------|--------|
@@ -89,8 +89,17 @@ $$
 | v10 | W=8 forcé + Brent grand t | **23.7 min** ✅ mesuré | ×122 | 8 workers HT |
 | v11 | Illinois Z_rs + 2 Newton Z_arb (prototype) | ~15–20 min | ×144–192 | Newton hybride |
 | v12 | Illinois hybride 2-phases `illinois_refine_arb` | **8.8 min** ✅ mesuré | **×720** | Phase 1 gratuite |
+| v13 | `T_SEUIL_PETIT_T`=65 + rescan des segments en déficit (à ne pas confondre avec le « v13 OS » planifié au §7) | 8.50 min | — | Complétude (run T=5M) |
+| v14 | Cache RS `log_n` / `isqrt_n` | 7.7 min | — | ×1.10 vs v13 |
+| v15 | 1 seul Newton pour $t \geq 20000$ | **4.4 min** | — | ×1.93 vs v13 · Objectif 2 atteint |
+| v16 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | **1.6 min** | — | ×2.75 vs v15 |
+| V17 | Pipeline durci : `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket` | **1,84 min** distribué PC1+PC2 · 2 min 40 s PC1 seul | — | Fiabilité (pas un gain de vitesse) |
 
 > ✅ = mesuré sur i7-7500U local · 8 workers · turbo CPU actif
+>
+> **Lignes v13 → V17 (ajout du 11/11/2026)** : seuls les gains relatifs mesurés sont donnés (sources : `Etape-1-Calcul-des-zéros-non-triviaux`, `docs/V17.md` §4). La colonne « gain cumulé » part d'une référence v1 ≈ 48 h, alors que l'Étape 1 et `STACK.md` partent de 21 h : les gains cumulés ne sont pas comparables d'une page à l'autre. Le temps « distribué » de la V17 utilise PC1 et PC2.
+>
+> ⚠️ Depuis v16 (1.6 min), le « plancher v12 » des §4 à §6 est dépassé : ces sections décrivent l'état de juin 2026.
 
 ---
 
@@ -268,4 +277,4 @@ Phase cloud     ──► OS + cloud spot (AWS c5.4xlarge, ~0.34 $/h)
 
 ---
 
-*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 195 lignes*
+*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 280 lignes*

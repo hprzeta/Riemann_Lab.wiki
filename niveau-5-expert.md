@@ -591,4 +591,4 @@ graph TD
 | Zéros de $\zeta$ et primalité | AKS, Miller-Rabin sous GRH | Théorie algorithmique |
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 585 lignes*
+*Dernière mise à jour : 22 mai 2026 — 594 lignes (compteur corrigé le 11 novembre 2026)*

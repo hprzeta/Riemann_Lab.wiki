@@ -560,4 +560,4 @@ conjecture de Montgomery, statistiques GUE, corrélations entre zéros
 et connexion avec la physique quantique (matrices aléatoires).
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 553 lignes*
+*Dernière mise à jour : 22 mai 2026 — 563 lignes (compteur corrigé le 11 novembre 2026)*

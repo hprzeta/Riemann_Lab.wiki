@@ -523,4 +523,4 @@ graph TD
 **Prochaine session :** Fonction Γ et séries de Dirichlet — vers la démonstration de l'équation fonctionnelle de $\zeta(s)$.
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 518 lignes*
+*Dernière mise à jour : 22 mai 2026 — 526 lignes (compteur corrigé le 11 novembre 2026)*

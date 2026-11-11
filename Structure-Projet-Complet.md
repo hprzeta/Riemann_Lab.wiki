@@ -65,6 +65,23 @@ Avant l'arbre, comprendre la géographie complète (voir [[ORGANISATION_FICHIERS
 │   ├── install_zeta_complete.sh         # Installation auto étapes 1–10
 │   └── setup_ollama_final.sh            # Installation Ollama + modèles
 │
+├── scripts_v17/                         # Outils V17 (consolidation, zéros manquants)
+│   ├── consolider_v17.py                # consolidation non destructive des candidats-zéros
+│   ├── localiser_manques.py             # localise puis retrouve les zéros manquants d'un jeu
+│   ├── rejeu_t1b.py                     # rejeu de la consolidation sur les données brutes de T1b (lecture seule)
+│   └── zsign_paires.py                  # test Z-sign ciblé sur 4 paires rapprochées de T1b
+│
+├── tests_v17/                           # Tests de la V17
+│   ├── test_compute_zeros_v17.py
+│   ├── test_consolider_v17.py
+│   ├── test_scan_par_blocs.py
+│   └── mesure_rescan_phase.py           # mesure du gain du rescan décalé
+│
+├── tests_turing/                        # Tests de N_exact (turing_validation.py)
+│   └── test_turing_validation.py        # contre les zéros LMFDB et mpmath.nzeros
+│
+├── monitoring/                          # Suivi des runs (≠ src/monitoring/) : scripts, runs, galerie, Monitoring-Runs.md
+│
 ├── calculs/                             # Résultats de runs (CSV, logs)
 │   ├── v4_1_T100000_20260610_105148/    # Run T=100k v2 (138 039 zéros · 68 manquants)
 │   └── v4_1_T10000_20260610_103409/     # Run T=10k v2 (10 141 zéros ✅ Turing complet)
@@ -84,6 +101,10 @@ Avant l'arbre, comprendre la géographie complète (voir [[ORGANISATION_FICHIERS
 │   ├── animation_produit_eulerien.html
 │   ├── animation_series_dirichlet.html
 │   ├── animation_zeros_non_triviaux.html
+│   ├── animation_gaps_gue.html
+│   ├── animation_illinois_adaptatif.html
+│   ├── animation_ntermes_rs.html
+│   ├── animation_prec_mpfr.html
 │   └── index.html                       # ⭐ Page principale GitHub Pages
 │
 ├── handoff/                             # hors git (local uniquement)
@@ -218,4 +239,4 @@ Le wiki est un **dépôt séparé** (`master`). Toutes les pages sont à la raci
 
 ---
 
-*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 170 lignes*
+*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 11 novembre 2026 (ajout de `scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`, 4 animations) · 242 lignes*
