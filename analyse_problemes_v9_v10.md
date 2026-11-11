@@ -1,5 +1,7 @@
 # Analyse v9 → v10 — W=8 forcé sur i7-7500U
 
+> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal ». Le texte ci-dessous est conservé tel quel (historique daté).
+
 **Date :** 2026-06-12  
 **Branche :** Riemann_Lab_C  
 **Auteur :** hprzeta  
@@ -166,4 +168,4 @@ Pour dépasser le plafond MPFR, il faut changer de backend de calcul Z(t) :
 
 ---
 
-*analyse_problemes_v9_v10.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · ~130 lignes*
+*analyse_problemes_v9_v10.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 171 lignes*

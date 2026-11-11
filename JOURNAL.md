@@ -21,10 +21,14 @@
 - **Copie `pdf/vault/Guide-RAG-BrainVault-Debutant`** (suivie par git) : `.md` reconstruit depuis la version wiki à jour (838 → 1258), en conservant ses 4 lignes d'adresses anonymisées (`[IP_inventée]`) ; PDF régénéré (9 pages au lieu de 12 : le script de génération a changé depuis juillet) ; ancien PDF archivé dans `pdf/archive/`.
 - **README** : voir l'entrée précédente (`fcf4921`).
 
+**Les 4 derniers points (décidés dans la foulée).**
+- **Jeu de référence 5·10⁶** : **reste interne** (décision de hprzeta) ; publication à reconsidérer après le run V17 complet de bout en bout (optionnel).
+- **Anciens « gains depuis v1 »** : note « Gains cumulés (11/11/2026) » en tête de 6 analyses datées (`analyse_problemes_v7_v8`, `v8_v9`, `v9_v10`, `v10_v12`, `v13_v15`, `v1_v16`) ; ligne de `Formules_zeta.md` annotée ; copies locales `md/…` synchronisées. Autre anomalie relevée : « ≈ ×78 650 » dans `analyse_problemes_v1_v16` (21 h / 1,6 min = ×787,5 brut, facteur 100 erroné). Les PDF de ces analyses ne sont pas régénérés.
+- **`scripts/build_pdf_riemann_CM.sh`** : corrigé (translittération des caractères non ASCII dans le code en ligne, hors blocs ```), copie `.bak-20261111`, testé sur `analyse_problemes_v16_v17` (même taille de PDF qu'avec le contournement), `Guide-RAG-BrainVault-Debutant` et `analyse_problemes_v7_v8`.
+- **Extension Chrome (JavaScript)** : autorisation donnée en principe, mais la fenêtre n'a pas reçu de clic à temps (2ᵉ tentative) ; remplacé par Playwright et par des captures d'écran du site en ligne (`apres_site_enligne_*`).
+
 **Reste.**
-- **Gains cumulés** : une vingtaine d'autres fichiers du wiki (analyses datées `analyse_problemes_*`, `Bibliotheques`, `Formules_zeta`, `knowledge_base_obj2`…) contiennent encore d'anciens rapports « depuis v1 » : historiques, **non corrigés** (liste dans `ERREURS_NON_CORRIGEES`).
-- **Jeu de référence 5·10⁶** : publication toujours non décidée.
-- `scripts/build_pdf_riemann_CM.sh` : à corriger durablement (prétraitement des caractères non ASCII dans le code en ligne) ; autorisation de l'extension Chrome pour le contrôle JavaScript.
+- Rien de bloquant. Éventuel : régénérer les PDF des analyses annotées ; relancer le contrôle Chrome JavaScript si hprzeta clique « Autoriser » ; run V17 complet sur [14 ; 1,77·10⁶] (optionnel).
 
 ---
 
@@ -4776,4 +4780,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 779 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 783 lignes*

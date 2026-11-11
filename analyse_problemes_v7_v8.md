@@ -1,5 +1,7 @@
 # Analyse v7 → v8 : plancher hardware i7-7500U
 
+> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal ». Le texte ci-dessous est conservé tel quel (historique daté).
+
 > **Auteur :** hprzeta · **Date :** 11 juin 2026
 > Benchmark complet prec_fast/prec_full + W=4 vs W=8
 
@@ -152,4 +154,4 @@ Voir aussi : [[Formules_zeta]] · [[analyse_problemes_v6_v7]] · [[STACK]]
 ---
 
 > **Fichier :** analyse_problemes_v7_v8.md · **Dossier :** wiki master
-> **Auteur :** hprzeta · **MAJ :** 11 juin 2026 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · ~120 lignes
+> **Auteur :** hprzeta · **MAJ :** 11 juin 2026 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 157 lignes
