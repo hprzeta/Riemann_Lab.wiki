@@ -422,6 +422,7 @@ rien à récupérer par cette voie.
 - [[Formules_zeta]] — formulaire général
 - [[Bibliotheques]] — Arb/FLINT, fonctions employées
 - [[STACK]] — pipeline et paramètres actifs
+- [Version PDF (9 pages)](https://github.com/hprzeta/Riemann_Lab/blob/main/pdf/optimisation/analyse_math_deficit_2026-08-18.pdf) — générée le 11/11/2026
 
 ---
-*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 427 lignes*
+*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 11 novembre 2026 (lien vers le PDF publié) · 428 lignes*
