@@ -33,6 +33,12 @@
 > (comparer par date de dernier commit git, pas par mtime disque — le wiki est un dépôt
 > séparé). Ne jamais laisser deux copies diverger. Détail → `Handoff.md` § Contraintes actives.
 
+> 🔁 **Règle permanente — dossier de mise à jour du site (11/11/2026).** Chaque mise à jour
+> du site ou du wiki ajoute son dossier de livrables **`pdf/site/maj_site_AAAAMMJJ/`** (branche
+> `Riemann_Lab_IA` uniquement) : PDF récapitulatif horodaté (`page | ligne in | ligne out | date heure`,
+> vert / rouge), `ERREURS_NON_CORRIGEES_AAAAMMJJ.md`, `captures/`. Jamais ailleurs. Historique :
+> `maj_site_20260912/`, `maj_site_20261111/`. Détail → `CLAUDE.md` § « Mises à jour du site ».
+
 > 🔁 **Règle permanente — KaTeX sur le wiki GitHub, 4 causes de rendu cassé (corrigées
 > le 12/09/2026 sur tout le wiki, [[JOURNAL]] entrée 2026-09-12).** GitHub casse le
 > rendu KaTeX de 4 façons indépendantes, silencieusement (aucune erreur, juste du LaTeX
@@ -697,4 +703,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-11 — 700 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-11 — 706 lignes*

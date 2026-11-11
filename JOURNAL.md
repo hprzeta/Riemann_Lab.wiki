@@ -10,6 +10,14 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-11-11 — rangement : dossier unique `pdf/site/maj_site_AAAAMMJJ/` pour les mises à jour du site (règle de hprzeta)
+
+- `maj_site_20261111/` (PDF récapitulatif, fichier des points non corrigés, 9 captures) déplacé de la racine du dépôt vers `pdf/site/maj_site_20261111/` ; les deux fichiers du 12/09 (`corrections_wiki_katex_2026-09-12.md`, `recap_maj_wiki_2026-09-12.pdf`) rangés dans un nouveau dossier `pdf/site/maj_site_20260912/` (`git mv`).
+- Règle permanente ajoutée à `CLAUDE.md` (§ « Mises à jour du site ») et à `STACK.md` ; mémoire de session mise à jour. Les copies locales `md/site/` et `md/cpmd/recap_maj_wiki_2026-09-12.md` citent le nouveau chemin.
+- **Commité, non poussé** : code `54204b1` (`pdf/site/`, branche `Riemann_Lab_IA` seule) et `d764bfc` (`CLAUDE.md`, portée par `cherry-pick -x` sur `Riemann_Lab_C` `1a5c8e1`, `main` `7309b7f`, `Riemann_Lab_Test` `543900e`) ; wiki : commit de ce pavé, de `STACK.md` et du `Handoff`.
+
+---
+
 ## 2026-11-11 — suite — décisions de hprzeta : stats du site, gains cumulés à T égal, v11, matériel de PC3, issues GitHub, copie du guide RAG, README
 
 **Décisions prises et appliquées (point par point).**
@@ -4780,4 +4788,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 783 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 791 lignes*
