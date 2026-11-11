@@ -3443,7 +3443,7 @@ depuis l'extérieur (4G/téléphone).
    - PC4 (`re0`) ne recevait aucune adresse IPv6, même locale-lien : il
      manquait `inet6 autoconf` dans `/etc/hostname.re0`.
    - Après ajout de `inet6 autoconf` + `netstart re0` : adresse locale-lien
-     obtenue (`fe80::240:f4ff:fecc:36a0`), mais toujours pas d'adresse
+     obtenue (`fe80::[ID_lien_local]`), mais toujours pas d'adresse
      globale → RA (Router Advertisement, ICMPv6 type 134) bloquées par
      `pf` (`block in` par défaut, aucune règle ICMPv6).
    - **Fix pf** : ajout de
