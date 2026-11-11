@@ -22,7 +22,7 @@
 | [Distribution des gaps — GUE vs STEP](#-animation_gaps_gue--distribution-des-gaps--gue-vs-step) | Loi de Wigner (GUE), choix de STEP, zéros manquants | [[niveau-5-expert]] |
 | [Illinois adaptatif — v7](#-animation_illinois_adaptatif--illinois-adaptatif--v7--2-phases-de-calcul) | Affinage Illinois en 2 phases (v6 contre v7) | [[niveau-4-zeta]] |
 | [Coût RS — N_termes](#-animation_ntermes_rs--coût-rs--n_termes-et-bottleneck-illinois_c) | $N_{\text{termes}}$, goulot de l'affinage, vitesse en $1/\sqrt{t}$ | [[niveau-4-zeta]] |
-| [Précision mpfr & limbs](#-animation_prec_mpfr--précision-mpfr--limbs--le-vrai-levier-v7) | Précision binaire, limbs, SIMD | — |
+| [Précision mpfr & limbs](#-animation_prec_mpfr--précision-mpfr--limbs--le-vrai-levier-v7) | Précision binaire, limbs, SIMD | [[niveau-4-zeta]] |
 
 ---
 
@@ -214,4 +214,4 @@ Ces animations sont référencées dans chaque page de cours au niveau concerné
 | [[niveau-5-expert]] | animation_distribution_zeros · animation_mur_latence |
 
 ---
-*Animations.md · wiki racine · branche master · hprzeta · MAJ 11 novembre 2026 (4 animations ajoutées) · 6 juin 2026 : version initiale · 217 lignes*
+*Animations.md · wiki racine · branche master · hprzeta · MAJ 11 novembre 2026 (4 animations ajoutées ; cours associé de prec_mpfr) · 6 juin 2026 : version initiale · 217 lignes*
