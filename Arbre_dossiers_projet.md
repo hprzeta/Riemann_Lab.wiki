@@ -165,4 +165,4 @@
 | `*.pyc` | bytecode compilé |
 
 ---
-*Arbre_dossiers_projet.md · wiki master · hprzeta · MAJ 10 juin 2026 · 11 novembre 2026 (v4_1 marqué historique)*
+*Arbre_dossiers_projet.md · wiki master · hprzeta · MAJ 10 juin 2026 · 11 novembre 2026 (v4_1 marqué historique) · 168 lignes*
