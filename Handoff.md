@@ -863,6 +863,8 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ## 🔍 96 zéros manquants T=5M — diagnostic définitif
 
+> 📌 **Note du 11/11/2026** — état du 04/07/2026, section conservée telle quelle (historique). Chiffre révisé : **97 manquants** retrouvés et fusionnés le 05/11/2026 (10 016 474 zéros, Turing complet) ; cause mesurée : 84 vraies paires supprimées par `dedupliquer(0,01)` + 13 zéros isolés (voir `JOURNAL.md` 2026-11-05).
+
 | Indicateur | Valeur |
 |---|---|
 | Zéros attendus N(5M) | 10 016 473 |
@@ -930,4 +932,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 — 932 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 — 935 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*

@@ -7,7 +7,7 @@
 
 > 🧭 **Rôle de ce document.** Il rassemble et démontre les résultats mathématiques
 > établis lors de la session du 18/08/2026, à l'occasion de l'investigation du déficit
-> de zéros du run T=5M (v13 : 96 manquants ; v16 : 176–177 manquants).
+> de zéros du run T=5M (chiffres d'août 2026 — v13 : 96 manquants ; v16 : 176–177 manquants).
 > Trois hypothèses ont été réfutées quantitativement, et la question posée depuis v13
 > s'est révélée mal formulée. Ce document est la **référence** pour tout raisonnement
 > futur sur la résolution de grille et le comptage.
@@ -263,7 +263,7 @@ C'est la seule méthode qui fait foi dans ce projet. Elle a validé :
 
 - v15 à T=100k : **COMPLET**, 138 069 zéros
 - v16 à T=100k : **COMPLET**, 138 069 zéros, CSV bit-à-bit identique à v15
-- v13 à T=5M : **INCOMPLET**, 96 manquants — déficit réel, confirmé
+- v13 à T=5M : à l'époque (août 2026), **INCOMPLET**, 96 manquants. Mesure corrigée le 05/11/2026 : 97 manquants (84 paires retirées par la déduplication + 13 isolés), tous retrouvés avec la V17 (10 016 474 zéros, Turing complet).
 
 Elle n'a **jamais** été exécutée sur le run v16 T=5M.
 
@@ -425,4 +425,4 @@ rien à récupérer par cette voie.
 - [Version PDF (9 pages)](https://github.com/hprzeta/Riemann_Lab/blob/main/pdf/optimisation/analyse_math_deficit_2026-08-18.pdf) — générée le 11/11/2026
 
 ---
-*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 11 novembre 2026 (lien vers le PDF publié) · 428 lignes*
+*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 11 novembre 2026 (lien vers le PDF publié ; section 8 et rôle mis au passé) · 428 lignes*

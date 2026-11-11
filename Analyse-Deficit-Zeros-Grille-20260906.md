@@ -3,6 +3,8 @@
 > **Fichier :** Analyse-Deficit-Zeros-Grille-20260906.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-06
 
+> 📌 **Note du 11/11/2026** — le chiffre « 96 manquants » est celui du journal de juin 2026. Les **97 manquants** du jeu V13 à T=5·10⁶ ont été retrouvés et fusionnés le 05/11/2026 (10 016 474 zéros, Turing complet) ; cause mesurée : 84 vraies paires supprimées par `dedupliquer(0,01)` + 13 zéros isolés (voir [[JOURNAL]] 2026-11-05 et [[analyse_problemes_v16_v17]]). Le texte ci-dessous est conservé tel quel (historique daté).
+
 > 🎯 **Rôle.** Consigne le diagnostic **définitif** des 96 zéros manquants du run T=5M,
 > établi par un test A/B expérimental + trois expertises mathématiques indépendantes
 > (2 moteurs externes convergents). Contient les formules à intégrer dans
@@ -198,4 +200,4 @@ Cohérent avec l'horizon Odlyzko-Schönhage.
 
 ---
 
-*Analyse-Deficit-Zeros-Grille-20260906.md · wiki racine · branche master · hprzeta · MAJ 2026-09-06 · 221 lignes*
+*Analyse-Deficit-Zeros-Grille-20260906.md · wiki racine · branche master · hprzeta · MAJ 2026-09-06 · 11 novembre 2026 (note sur le chiffre 96, révisé en 97) · 203 lignes*

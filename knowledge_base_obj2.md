@@ -124,7 +124,7 @@ L'HR implique : $|\pi(x) - \text{li}(x)| = O(\sqrt{x}\ln x)$
 
 | Calcul | Résultat |
 |---|---|
-| Total cumulé | **10 016 377 zéros** non-triviaux calculés |
+| Total cumulé (état du 04/07/2026) | **10 016 377 zéros** non-triviaux calculés — 10 016 474 depuis le 05/11/2026 (97 manquants retrouvés, Turing complet) |
 | T = 100 000 | 4.4 min, 517 z/s (v15, SEUIL_1NEWTON=20k) |
 | T = 5 000 000 | Run complet terminé (juillet 2026) |
 | Affinage Illinois | Porté en C (`illinois_arb.c`/`.so`), gain majeur vs mpmath pur — Phase C **terminée et en production** (le goulot 80-90% décrit en §3.4 est résolu) |
@@ -381,4 +381,4 @@ make && python test_illinois.py
 *Mettre à jour à chaque transition de version vN→vN+1.*
 
 ---
-*Auteur : hprzeta · Dernière mise à jour : 5 juillet 2026 — 384 lignes*
+*Auteur : hprzeta · Dernière mise à jour : 5 juillet 2026 · 11 novembre 2026 (total cumulé daté et révisé) — 384 lignes*
