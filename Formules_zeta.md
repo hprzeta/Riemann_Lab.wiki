@@ -1408,7 +1408,7 @@ double brent_refine_adaptive(
 - Avec turbo : 26.6 min · 86.5 z/s · gain turbo ×1.05 (bottleneck MPFR/mémoire)
 - Turing-Backlund : COMPLET ✅ · LMFDB : 19/20 ✅
 - Brent C utilisé : 99.9% · fallback mpmath : 0.1% (t < 300)
-- Gain cumulé v1→v9 turbo : ×4 500 *(non reproductible, corrigé le 11/11/2026 : 21 h à T=10 000 / 26,6 min à T=100 000 ≈ ×47 en valeur brute, non comparable ; voir `Etape-1-Calcul-des-zéros-non-triviaux`, « Gains cumulés à T égal »)*
+- Gain cumulé v1→v9 turbo : ×4 500 *(non reproductible, corrigé le 11/11/2026 : 21 h à T=10 000 / 26,6 min à T=100 000 ≈ ×47 en valeur brute, non comparable ; voir `Etape-1-Calcul-des-zeros-non-triviaux`, « Gains cumulés à T égal »)*
 
 ---
 
@@ -1759,4 +1759,4 @@ Objectif 1 reste validé. Test discriminant proposé (instrumentation
 `scan_arb.c`, $N$ calculé vs $N$ exact) non exécuté à ce jour.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · compteur corrigé le 11/11/2026 · 1 762 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · compteur corrigé le 11/11/2026 · 1 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 1762 lignes*

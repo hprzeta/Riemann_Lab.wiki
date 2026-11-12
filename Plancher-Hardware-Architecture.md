@@ -97,7 +97,7 @@ $$
 
 > ✅ = mesuré sur i7-7500U local · 8 workers · turbo CPU actif
 >
-> **Lignes v13 → V17 (ajout du 11/11/2026)** : seuls les gains relatifs mesurés sont donnés (sources : `Etape-1-Calcul-des-zéros-non-triviaux`, `docs/V17.md` §4). La colonne « gain cumulé » part d'une référence v1 ≈ 48 h, alors que l'Étape 1 et `STACK.md` partent de 21 h : les gains cumulés ne sont pas comparables d'une page à l'autre. Référence retenue le 11/11/2026 : gains à T égal (T=10 000), voir `Etape-1-Calcul-des-zéros-non-triviaux`, « Gains cumulés à T égal ». Le temps « distribué » de la V17 utilise PC1 et PC2.
+> **Lignes v13 → V17 (ajout du 11/11/2026)** : seuls les gains relatifs mesurés sont donnés (sources : `Etape-1-Calcul-des-zeros-non-triviaux`, `docs/V17.md` §4). La colonne « gain cumulé » part d'une référence v1 ≈ 48 h, alors que l'Étape 1 et `STACK.md` partent de 21 h : les gains cumulés ne sont pas comparables d'une page à l'autre. Référence retenue le 11/11/2026 : gains à T égal (T=10 000), voir `Etape-1-Calcul-des-zeros-non-triviaux`, « Gains cumulés à T égal ». Le temps « distribué » de la V17 utilise PC1 et PC2.
 >
 > ⚠️ Depuis v16 (1.6 min), le « plancher v12 » des §4 à §6 est dépassé : ces sections décrivent l'état de juin 2026.
 
@@ -278,11 +278,11 @@ Phase cloud     ──► OS + cloud spot (AWS c5.4xlarge, ~0.34 $/h)
 
 ## Voir aussi
 
-- [[Etape-1-Calcul-des-zéros-non-triviaux]] — pipeline v12 complet
+- [[Etape-1-Calcul-des-zeros-non-triviaux]] — pipeline v12 complet
 - [[analyse_problemes_v10_v12]] — transition v10 → v12
 - [[Bibliotheques]] — Arb/FLINT, libmpfr, libgmp
 - [[STACK]] — roadmap, outils, matériel
 
 ---
 
-*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 288 lignes*
+*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes*

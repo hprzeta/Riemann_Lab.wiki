@@ -1,4 +1,4 @@
-# 🎬 Animations et visualisations interactives
+# Animations et visualisations interactives
 
 > **Riemann_Lab · GitHub Pages**
 > [hprzeta.github.io/Riemann_Lab](https://hprzeta.github.io/Riemann_Lab/)
@@ -11,24 +11,24 @@
 
 | Animation | Concept central | Cours associé |
 |-----------|----------------|--------------|
-| [θ(t) de Riemann-Siegel](#-animation_theta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta]] |
-| [Séries de Dirichlet](#-animation_series_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[niveau-1-series]] |
-| [Produit eulérien](#️-animation_produit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[niveau-1-series]] |
-| [Plan complexe](#ℂ-animation_plan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe]] |
-| [Fonction Γ](#γ-animation_gamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[niveau-3-gamma-dirichlet]] |
-| [Distribution des zéros](#-animation_distribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert]] |
-| [Zéros non triviaux](#-animation_zeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta]] |
-| [Mur de latence](#-animation_mur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert]] |
-| [Distribution des gaps — GUE vs STEP](#-animation_gaps_gue--distribution-des-gaps--gue-vs-step) | Loi de Wigner (GUE), choix de STEP, zéros manquants | [[niveau-5-expert]] |
-| [Illinois adaptatif — v7](#-animation_illinois_adaptatif--illinois-adaptatif--v7--2-phases-de-calcul) | Affinage Illinois en 2 phases (v6 contre v7) | [[niveau-4-zeta]] |
-| [Coût RS — N_termes](#-animation_ntermes_rs--coût-rs--n_termes-et-bottleneck-illinois_c) | $N_{\text{termes}}$, goulot de l'affinage, vitesse en $1/\sqrt{t}$ | [[niveau-4-zeta]] |
-| [Précision mpfr & limbs](#-animation_prec_mpfr--précision-mpfr--limbs--le-vrai-levier-v7) | Précision binaire, limbs, SIMD | [[niveau-4-zeta]] |
+| [θ(t) de Riemann-Siegel](#animation_theta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta]] |
+| [Séries de Dirichlet](#animation_series_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[niveau-1-series]] |
+| [Produit eulérien](#animation_produit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[niveau-1-series]] |
+| [Plan complexe](#animation_plan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe]] |
+| [Fonction Γ](#animation_gamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[niveau-3-gamma-dirichlet]] |
+| [Distribution des zéros](#animation_distribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert]] |
+| [Zéros non triviaux](#animation_zeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta]] |
+| [Mur de latence](#animation_mur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert]] |
+| [Distribution des gaps — GUE vs STEP](#animation_gaps_gue--distribution-des-gaps--gue-vs-step) | Loi de Wigner (GUE), choix de STEP, zéros manquants | [[niveau-5-expert]] |
+| [Illinois adaptatif — v7](#animation_illinois_adaptatif--illinois-adaptatif--v7--2-phases-de-calcul) | Affinage Illinois en 2 phases (v6 contre v7) | [[niveau-4-zeta]] |
+| [Coût RS — N_termes](#animation_ntermes_rs--coût-rs--n_termes-et-bottleneck-illinois_c) | $N_{\text{termes}}$, goulot de l'affinage, vitesse en $1/\sqrt{t}$ | [[niveau-4-zeta]] |
+| [Précision mpfr & limbs](#animation_prec_mpfr--précision-mpfr--limbs--le-vrai-levier-v7) | Précision binaire, limbs, SIMD | [[niveau-4-zeta]] |
 
 ---
 
 ## Détail des animations
 
-### 🌀 animation_theta — θ(t) de Riemann-Siegel
+### animation_theta — θ(t) de Riemann-Siegel
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_theta.html)**
 
@@ -45,7 +45,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### 📈 animation_series_dirichlet — Séries de Dirichlet
+### animation_series_dirichlet — Séries de Dirichlet
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_series_dirichlet.html)**
 
@@ -57,7 +57,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### ×️ animation_produit_eulerien — Produit eulérien
+### animation_produit_eulerien — Produit eulérien
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_produit_eulerien.html)**
 
@@ -70,7 +70,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### ℂ animation_plan_complexe — Plan complexe
+### animation_plan_complexe — Plan complexe
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_plan_complexe.html)**
 
@@ -82,7 +82,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### Γ animation_gamma — Fonction Gamma
+### animation_gamma — Fonction Gamma
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_gamma.html)**
 
@@ -95,7 +95,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### ⊞ animation_distribution_zeros — Distribution des zéros
+### animation_distribution_zeros — Distribution des zéros
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_distribution_zeros.html)**
 
@@ -109,7 +109,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### ∅ animation_zeros_non_triviaux — Zéros non triviaux
+### animation_zeros_non_triviaux — Zéros non triviaux
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_zeros_non_triviaux.html)**
 
@@ -121,7 +121,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### ⚡ animation_mur_latence — Mur de latence
+### animation_mur_latence — Mur de latence
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_mur_latence.html)**
 
@@ -133,7 +133,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### 📊 animation_gaps_gue — Distribution des gaps — GUE vs STEP
+### animation_gaps_gue — Distribution des gaps — GUE vs STEP
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_gaps_gue.html)**
 
@@ -147,7 +147,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### 🔁 animation_illinois_adaptatif — Illinois adaptatif — v7 : 2 phases de calcul
+### animation_illinois_adaptatif — Illinois adaptatif — v7 : 2 phases de calcul
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_illinois_adaptatif.html)**
 
@@ -157,11 +157,11 @@ Réécriture complète pédagogique en 5 sections :
 - Durée estimée à $T = 100000$ sur 4 workers : ~130 min (v6) contre ~28 min (v7), avant le run réel
 
 **Interactivité :** slider $t$, 2 graphiques (itérations par phase ; répartition du temps CPU).
-*Page du 11 juin 2026 : chiffres v7 estimés avant mesure ; voir [[Etape-1-Calcul-des-zéros-non-triviaux]].*
+*Page du 11 juin 2026 : chiffres v7 estimés avant mesure ; voir [[Etape-1-Calcul-des-zeros-non-triviaux]].*
 
 ---
 
-### 🧮 animation_ntermes_rs — Coût RS — N_termes et bottleneck illinois_C
+### animation_ntermes_rs — Coût RS — N_termes et bottleneck illinois_C
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_ntermes_rs.html)**
 
@@ -175,7 +175,7 @@ Réécriture complète pédagogique en 5 sections :
 
 ---
 
-### 🎯 animation_prec_mpfr — Précision mpfr & limbs — le vrai levier v7
+### animation_prec_mpfr — Précision mpfr & limbs — le vrai levier v7
 
 **[▶ Ouvrir l'animation](https://hprzeta.github.io/Riemann_Lab/animation_prec_mpfr.html)**
 
@@ -214,4 +214,4 @@ Ces animations sont référencées dans chaque page de cours au niveau concerné
 | [[niveau-5-expert]] | animation_distribution_zeros · animation_mur_latence |
 
 ---
-*Animations.md · wiki racine · branche master · hprzeta · MAJ 12 novembre 2026 (7 ancres du tableau corrigées) · 11 novembre 2026 (4 animations ajoutées ; cours associé de prec_mpfr) · 6 juin 2026 : version initiale · 217 lignes*
+*Animations.md · wiki racine · branche master · hprzeta · MAJ 12 novembre 2026 (7 ancres du tableau corrigées) · 11 novembre 2026 (4 animations ajoutées ; cours associé de prec_mpfr) · 6 juin 2026 : version initiale · 12 novembre 2026 (titres sans symbole, ancres du tableau mises à jour : D27) · 217 lignes*

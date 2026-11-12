@@ -2,7 +2,7 @@
 
 > 📌 **Note du 11/11/2026** — le chiffre « 96 manquants » est celui du journal de juin 2026. Les **97 manquants** du jeu V13 à T=5·10⁶ ont été retrouvés et fusionnés le 05/11/2026 (10 016 474 zéros, Turing complet) ; cause mesurée : 84 vraies paires supprimées par `dedupliquer(0,01)` + 13 zéros isolés (voir [[JOURNAL]] 2026-11-05 et [[analyse_problemes_v16_v17]]). Le texte ci-dessous est conservé tel quel (historique daté).
 
-> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal ». Le « ≈ ×78 650 » du résumé correspond à 21 h / 1,6 min = ×787,5 en valeur brute (facteur 100 erroné). Le texte ci-dessous est conservé tel quel (historique daté).
+> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zeros-non-triviaux]], « Gains cumulés à T égal ». Le « ≈ ×78 650 » du résumé correspond à 21 h / 1,6 min = ×787,5 en valeur brute (facteur 100 erroné). Le texte ci-dessous est conservé tel quel (historique daté).
 
 **Date :** 2026-08-08  
 **Branche :** Riemann_Lab_C (synchronisée main / Riemann_Lab_IA / Riemann_Lab_Test)  
@@ -413,4 +413,4 @@ T=100000 réels.
 
 ---
 
-*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 416 lignes*
+*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 416 lignes*

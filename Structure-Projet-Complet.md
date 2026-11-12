@@ -145,7 +145,7 @@ Et sur `/mnt/data/` (données volumineuses, hors git) :
 
 | Module | Rôle | Wiki associé |
 |--------|------|-------------|
-| `src/calculs/` | Algorithmes sur ζ(s), recherche des zéros | [[Etape-1-Calcul-des-zéros-non-triviaux]] |
+| `src/calculs/` | Algorithmes sur ζ(s), recherche des zéros | [[Etape-1-Calcul-des-zeros-non-triviaux]] |
 | `src/calculs/optimisation/` | Pipeline v4.1 — Arb + Illinois C | [[Phase-C-compute_zeros_v4]] |
 | `src/calculs/optimisation/c_modules/` | Illinois C/libmpfr PREC=170 | [[Bibliotheques]] |
 | `src/visualisation/` | Graphiques statiques et interactifs | [[Visualisations avancées\|Animations]] |
@@ -224,9 +224,9 @@ Le wiki est un **dépôt séparé** (`master`). Toutes les pages sont à la raci
 | Catégorie | Pages principales |
 |-----------|------------------|
 | Navigation | [[Home]], [[ORGANISATION_FICHIERS]], [[STACK]], [[JOURNAL]] |
-| Maths | [[Formules_zeta]], [[Bibliotheques]], [[Tableau-Symboles-Mathématiques]] |
+| Maths | [[Formules_zeta]], [[Bibliotheques]], [[Tableau-Symboles-Mathematiques]] |
 | Cours | [[niveau-0-prerequis]] → [[niveau-5-expert]], [[Parcours-complet]] |
-| Résultats | [[Etape-1-Calcul-des-zéros-non-triviaux]], [[Rapport_validation_T10000]] |
+| Résultats | [[Etape-1-Calcul-des-zeros-non-triviaux]], [[Rapport_validation_T10000]] |
 | Hardware | [[Plancher-Hardware-Architecture]], [[Optimisation-Pourquoi-le-calcul-va-vite]] |
 | Guides | [[Guide-Git-GitHub]], [[Guide-VSCode-Bonnes-Pratiques]], [[Bonnes-Pratiques-Claude-Code]] |
 
@@ -241,4 +241,4 @@ Le wiki est un **dépôt séparé** (`master`). Toutes les pages sont à la raci
 
 ---
 
-*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 11 novembre 2026 (ajout de `scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`, 4 animations) · 11 novembre 2026 (en-tête MAJ ; `compute_zeros_v4_1.py` marqué historique, V17 désignée active) · 244 lignes*
+*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 11 novembre 2026 (ajout de `scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`, 4 animations) · 11 novembre 2026 (en-tête MAJ ; `compute_zeros_v4_1.py` marqué historique, V17 désignée active) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 244 lignes*

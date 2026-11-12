@@ -175,10 +175,10 @@ Un run complet jusqu'à $T = 10 000$ passe ainsi de plusieurs heures à environ 
 
 ### Méthode numérique et phases du projet
 - [[Methode]] — méthodologie générale de calcul des zéros
-- [[Etape-1-Calcul-des-zéros-non-triviaux]] — première approche du calcul
+- [[Etape-1-Calcul-des-zeros-non-triviaux]] — première approche du calcul
 - [[Phase-Optimisation-compute_zeros_v3]] — orchestrateur v3 (Riemann-Siegel + Turing)
 - [[Phase-C-compute_zeros_v4]] — accélération Illinois en C / libmpfr
-- [[Interprétation-des-résultats-de-tests]] — lecture et validation des résultats
+- [[Interpretation-des-resultats-de-tests]] — lecture et validation des résultats
 
 ---
 
@@ -188,4 +188,4 @@ Un run complet jusqu'à $T = 10 000$ passe ainsi de plusieurs heures à environ 
 
 ---
 
-*Page créée le 1er juin 2026 — `Optimisation-Pourquoi-le-calcul-va-vite.md` — 1 fichier MD créé, 190 lignes.*
+*Page créée le 1er juin 2026 — `Optimisation-Pourquoi-le-calcul-va-vite.md` — 1 fichier MD créé · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 191 lignes.*

@@ -1,6 +1,6 @@
 # Analyse v10 → v12 — Illinois hybride 2-phases (Arb/FLINT)
 
-> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal ». Le texte ci-dessous est conservé tel quel (historique daté).
+> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zeros-non-triviaux]], « Gains cumulés à T égal ». Le texte ci-dessous est conservé tel quel (historique daté).
 
 **Date :** 2026-06-13  
 **Branche :** Riemann_Lab_C  
@@ -193,4 +193,4 @@ $$\frac{21 \text{h}}{8.8 \text{min}} = \frac{1 260 \text{min}}{8.8 \text{min}} \
 
 ---
 
-*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 196 lignes*
+*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 196 lignes*

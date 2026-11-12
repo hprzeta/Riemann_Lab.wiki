@@ -147,4 +147,4 @@ Ce graphique illustre directement **l'Hypothèse de Riemann** : tous les zéros 
 > ✅ **Conclusion :** Le script fonctionne correctement. Les 6 zéros sont localisés avec une précision de l'ordre de 10⁻¹⁵, cohérente avec les valeurs de référence LMFDB. Pour observer la distribution GUE de Montgomery de manière statistiquement significative, il est recommandé de relancer avec **T_MAX ≥ 500** (≈ 180 zéros).
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 150 lignes*
+*Dernière mise à jour : 22 mai 2026 · 12 novembre 2026 (page renommée sans accent : D26) — 150 lignes*

@@ -74,7 +74,7 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v16 | 1.6 min | ×2.75 vs v15 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | 2026-08-08 |
 | **V17** | **1,84 min** (distribué PC1+PC2) · 2 min 40 s (PC1 seul) | durcissement, pas un gain de vitesse | `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé | **2026-11-03** (prod.) |
 
-> Gains cumulés : les rapports « depuis v1 » comparaient 21 h (T=10 000) à des durées à T=100 000 ; référence retenue le 11/11/2026 : comparaison à T égal (v2 → v16 : ≈ ×7 490 à T=10 000), voir [[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal ».
+> Gains cumulés : les rapports « depuis v1 » comparaient 21 h (T=10 000) à des durées à T=100 000 ; référence retenue le 11/11/2026 : comparaison à T égal (v2 → v16 : ≈ ×7 490 à T=10 000), voir [[Etape-1-Calcul-des-zeros-non-triviaux]], « Gains cumulés à T égal ».
 
 ### Versions planifiées — historique (plan de juin 2026, **réalisé ou abandonné**)
 
@@ -198,10 +198,10 @@ Une fois l'agent autonome opérationnel :
 
 - [[STACK]] — outils, matériel, formation détaillée
 - [[JOURNAL]] — historique daté session par session
-- [[Etape-1-Calcul-des-zéros-non-triviaux]] — détail technique v1→V17
+- [[Etape-1-Calcul-des-zeros-non-triviaux]] — détail technique v1→V17
 - [[Formules_zeta]] — toutes les formules clés
 - [Site du projet ↗](https://hprzeta.github.io/Riemann_Lab/)
 
 ---
 
-*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 207 lignes*
+*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 207 lignes*

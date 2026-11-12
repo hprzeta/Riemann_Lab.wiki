@@ -774,7 +774,7 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ## Voir aussi
 
 - [[Plancher-Hardware-Architecture]] — limites hardware, mur de latence
-- [[Etape-1-Calcul-des-zéros-non-triviaux]] — pipeline v12
+- [[Etape-1-Calcul-des-zeros-non-triviaux]] — pipeline v12
 - [[STACK]] — roadmap, outils, matériel
 - [[Guide-Linux-Commandes]] — §12 tmux, §15 Python 3.5 compat
 - [[JOURNAL]] — entrée 2026-06-16 : monitor 4/4 + zeta_tmux.sh ; 2026-09-20 : PC5 ajouté (monitor 5/5)
@@ -784,4 +784,4 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 787 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 787 lignes*

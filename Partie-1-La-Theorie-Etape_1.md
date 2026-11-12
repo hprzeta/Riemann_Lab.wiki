@@ -143,4 +143,4 @@ $$\xi(s) = \underbrace{\frac{1}{2} s(s-1)}_{\text{élimine pôles}} \underbrace{
 C'est ce facteur gamma qui **"tord"** le plan complexe pour révéler la symétrie cachée de Riemann !
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 146 lignes*
+*Dernière mise à jour : 22 mai 2026 · 12 novembre 2026 (page renommée sans accent : D26) — 146 lignes*

@@ -15,13 +15,13 @@
 | Page | Statut | Description |
 |------|--------|-------------|
 | [🗺️ Parcours complet — cours niveaux 0→5](Parcours-complet) | ✅ | Tableau récapitulatif des 6 sessions, formules clés, scripts |
-| [🧮 Documentation générale du projet ζ(s)](Projet-Zêta) | ✅ | Vue d'ensemble du projet, état d'avancement |
+| [🧮 Documentation générale du projet ζ(s)](Projet-Zeta) | ✅ | Vue d'ensemble du projet, état d'avancement |
 | [🧭 Guide Git & GitHub](Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
 | [🖥️ Guide Vscode WorkSpaces](Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
-| [📐 Symboles mathématiques](Tableau-Symboles-Mathématiques) | ✅ | Référence rapide — notations d'analyse complexe |
-| [🔬 Interprétation des premiers tests T40](Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
-| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | ✅ | v1 → V17 — 138 069 zéros à T=100 000 ; 10 016 474 zéros à T=5·10⁶ ; V17 en production |
-| [Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Théorie-Étape_1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
+| [📐 Symboles mathématiques](Tableau-Symboles-Mathematiques) | ✅ | Référence rapide — notations d'analyse complexe |
+| [🔬 Interprétation des premiers tests T40](Interpretation-des-resultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
+| [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zeros-non-triviaux) | ✅ | v1 → V17 — 138 069 zéros à T=100 000 ; 10 016 474 zéros à T=5·10⁶ ; V17 en production |
+| [Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Theorie-Etape_1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
 | [Étape 2 — Visualisations avancées](Animations) | 🔄 | 12 animations en ligne (GitHub Pages) ; graphiques 2D/3D *(en cours)* |
 | [Étape 3 — Intelligence artificielle](Guide-Ollama-Pratique) | 🔄 | RAG BrainVault (1258 passages, `rag_query.py`) ; réseaux de neurones, FrobeniusLearner *(en cours / à venir)* |
 | Étape 4 — Preuves formelles Lean | ⚪ | Formalisation Lean 4 *(à venir)* |
@@ -142,7 +142,7 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 > **v4.1** : Z(t) vectorisé numpy + Illinois C/libmpfr (PREC=170) + Arb/FLINT ×27 · 4 workers · STEP adaptatif.
 > LMFDB : 19/20 à ≤ 10⁻¹⁰ · score standard Turing-Backlund.
 >
-> **V17** : `consolider()` à la place de la déduplication à 0,01, journal JSONL des échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé. Les temps « distribué » utilisent PC1+PC2 ; « PC1 seul » utilise PC1 uniquement. Détail : [[Etape-1-Calcul-des-zéros-non-triviaux]] et [[analyse_problemes_v16_v17]].
+> **V17** : `consolider()` à la place de la déduplication à 0,01, journal JSONL des échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé. Les temps « distribué » utilisent PC1+PC2 ; « PC1 seul » utilise PC1 uniquement. Détail : [[Etape-1-Calcul-des-zeros-non-triviaux]] et [[analyse_problemes_v16_v17]].
 
 ---
 
@@ -166,4 +166,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 12 novembre 2026 (liens des Étapes 2 à 4 corrigés) · 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations — 169 lignes*
+*Dernière mise à jour : 12 novembre 2026 (liens des Étapes 2 à 4 corrigés) · 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) — 169 lignes*

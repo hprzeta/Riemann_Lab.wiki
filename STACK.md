@@ -536,7 +536,7 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 **Gain global v1 → v15 (PC1 local) : ×286** (21h → 4.4 min) — Condition Objectif 2 atteinte le 2026-07-04
 **Gain global v1 → v16 (PC1 local) : ×787.5** (21h → 1.6 min) — **Condition Objectif 2 largement dépassée ✅ le 2026-08-08**
 
-> ⚠️ **Corrigé le 11/11/2026** : les « gains globaux » ci-dessus comparent 21 h (T=10 000) à des durées à T=100 000 : valeurs brutes, non comparables. À T égal : v2 → v16 = ≈ ×7 490 à T=10 000 ([[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal »).
+> ⚠️ **Corrigé le 11/11/2026** : les « gains globaux » ci-dessus comparent 21 h (T=10 000) à des durées à T=100 000 : valeurs brutes, non comparables. À T égal : v2 → v16 = ≈ ×7 490 à T=10 000 ([[Etape-1-Calcul-des-zeros-non-triviaux]], « Gains cumulés à T égal »).
 
 > ⚠️ Correction 06/09/2026 : les valeurs précédentes (×4 300 à ×78 650+) étaient
 > erronées d'un facteur ~100 (erreur de calcul, jamais ×N réel). Valeurs ci-dessus
@@ -703,4 +703,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) — 706 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) — 706 lignes*

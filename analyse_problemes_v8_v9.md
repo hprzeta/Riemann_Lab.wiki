@@ -1,6 +1,6 @@
 # Analyse v8 → v9 — Brent C/mpfr vs Illinois
 
-> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zéros-non-triviaux]], « Gains cumulés à T égal ». Le texte ci-dessous est conservé tel quel (historique daté).
+> 📌 **Note du 11/11/2026 (gains cumulés)** — les gains « depuis v1 » de ce document comparent 21 h (mesurées à T=10 000) à des durées à T=100 000 : ils ne sont pas comparables, et certains (×4 500, ×5 040, ×5 628, ×28 600+) ne sont pas reproductibles (21 h divisées par la durée donnent ×53 à ×286). Référence retenue : comparaison à T égal, v2 → v16 ≈ ×7 490 à T=10 000 — voir [[Etape-1-Calcul-des-zeros-non-triviaux]], « Gains cumulés à T égal ». Le texte ci-dessous est conservé tel quel (historique daté).
 
 **Date :** 2026-06-12  
 **Branche :** Riemann_Lab_C  
@@ -173,4 +173,4 @@ Le gain turbo v9 (×1.05) est bien inférieur au gain turbo v7 (×1.63) :
 - Cache (fa,fb) scan→Brent → ×1.1–1.3 (évite 2 évals Z de setup)
 - Cible : ~10 min T=100k
 
-*analyse_problemes_v8_v9.md · Riemann_Lab.wiki/master · MAJ 2026-06-12 soir · résultats réels run turbo · note du 11/11/2026 (gains cumulés) · 176 lignes*
+*analyse_problemes_v8_v9.md · Riemann_Lab.wiki/master · MAJ 2026-06-12 soir · résultats réels run turbo · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 176 lignes*
