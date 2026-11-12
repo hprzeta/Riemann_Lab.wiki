@@ -10,20 +10,20 @@
 
 ## Sommaire
 
-1. [Chapitre 1 — Série de Dirichlet & convergence de ζ(s)](#ch1)
-2. [Chapitre 2 — Critère série ↔ intégrale](#ch2)
-3. [Chapitre 3 — Nombres complexes : module & argument](#ch3)
-4. [Chapitre 4 — Formule d'Euler (deux démonstrations)](#ch4)
-5. [Chapitre 5 — Module |e^{iθ}|=1 et |n⁻ˢ|](#ch5)
-6. [Chapitre 6 — Fonction êta de Dirichlet & prolongement (bande 0<σ≤1)](#ch6)
-7. [Chapitre 7 — Chemins, contours, intégrale de contour](#ch7)
-8. [Chapitre 8 — Théorème de Cauchy & holomorphie](#ch8)
-9. [Chapitre 9 — Singularités, pôles, résidus (ordre 2, 3, n)](#ch9)
-10. [Chapitre 10 — Facteurs Gamma & Stirling (n! et complexe)](#ch10)
-11. [Chapitre 11 — Prolongement analytique & équation fonctionnelle](#ch11)
-12. [Chapitre 12 — Fonction ξ, produit de Hadamard, Ξ(t)](#ch12)
-13. [Chapitre 13 — Produit d'Euler & nombres premiers](#ch13)
-14. [Chapitre 14 — Résidus de ζ'/ζ, principe de l'argument, N(T), Hypothèse de Riemann](#ch14)
+1. [Chapitre 1 — Série de Dirichlet & convergence de ζ(s)](#user-content-ch1)
+2. [Chapitre 2 — Critère série ↔ intégrale](#user-content-ch2)
+3. [Chapitre 3 — Nombres complexes : module & argument](#user-content-ch3)
+4. [Chapitre 4 — Formule d'Euler (deux démonstrations)](#user-content-ch4)
+5. [Chapitre 5 — Module |e^{iθ}|=1 et |n⁻ˢ|](#user-content-ch5)
+6. [Chapitre 6 — Fonction êta de Dirichlet & prolongement (bande 0<σ≤1)](#user-content-ch6)
+7. [Chapitre 7 — Chemins, contours, intégrale de contour](#user-content-ch7)
+8. [Chapitre 8 — Théorème de Cauchy & holomorphie](#user-content-ch8)
+9. [Chapitre 9 — Singularités, pôles, résidus (ordre 2, 3, n)](#user-content-ch9)
+10. [Chapitre 10 — Facteurs Gamma & Stirling (n! et complexe)](#user-content-ch10)
+11. [Chapitre 11 — Prolongement analytique & équation fonctionnelle](#user-content-ch11)
+12. [Chapitre 12 — Fonction ξ, produit de Hadamard, Ξ(t)](#user-content-ch12)
+13. [Chapitre 13 — Produit d'Euler & nombres premiers](#user-content-ch13)
+14. [Chapitre 14 — Résidus de ζ'/ζ, principe de l'argument, N(T), Hypothèse de Riemann](#user-content-ch14)
 
 ---
 
@@ -155,7 +155,7 @@ Pour $\zeta(s)$ ($a_n=1$ pour tout $n$), on a $\sigma_c = \sigma_a = 1$ : il n'e
 
 ## Schéma — Domaine de convergence absolue de la série de Dirichlet
 
-![Domaine de convergence absolue de ζ(s) : σ>1 en vert, bande σ≤1 nécessitant un prolongement](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch01_domaine_convergence.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch01_domaine_convergence.png" alt="Domaine de convergence absolue de ζ(s) : σ>1 en vert, bande σ≤1 nécessitant un prolongement" width="1400" height="1000">
 
 *Source éditable : [figures/ch01_domaine_convergence.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch01_domaine_convergence.svg). Lecture du schéma : la série de Dirichlet définissant $\zeta(s)$ ne « vit » que dans le demi-plan vert $\sigma>1$. Tout le reste du plan complexe — y compris la droite critique $\sigma=1/2$ où se concentre l'intérêt du LAB — est hors de portée de cette série et nécessite un prolongement analytique (chapitres 6 et 11).*
 
@@ -261,7 +261,7 @@ où $B_{2k}$ sont les nombres de Bernoulli. **Piège asymptotique :** ce dévelo
 
 ## Schéma — Comparaison rectangles / aire sous la courbe
 
-![Comparaison série/intégrale pour f(x)=1/x², rectangles encadrant l'aire](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch02_serie_integrale.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch02_serie_integrale.png" alt="Comparaison série/intégrale pour f(x)=1/x², rectangles encadrant l'aire" width="1400" height="1000">
 
 *Source éditable : [figures/ch02_serie_integrale.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch02_serie_integrale.svg). Les rectangles de hauteur $1/n^2$ (série) encadrent l'aire sous la courbe $1/x^2$ (intégrale) : les deux ont la même nature de convergence.*
 
@@ -343,7 +343,7 @@ $$\arg(z_1)\approx1{,}10715,\quad \arg(z_2)\approx-0{,}32175,\quad \text{somme}\
 
 ## Schéma — Module et argument dans le plan complexe
 
-![Module et argument de z=3+4i dans le plan complexe](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch03_module_argument.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch03_module_argument.png" alt="Module et argument de z=3+4i dans le plan complexe" width="1400" height="1120">
 
 *Source éditable : [figures/ch03_module_argument.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch03_module_argument.svg).*
 
@@ -423,7 +423,7 @@ Valeur exacte : $e^{i}\approx0{,}5403023+0{,}8414710i$. La convergence est rapid
 
 ## Schéma — Preuve géométrique par l'équation différentielle
 
-![Cercle unité, vecteur position y=e^{iθ} et vecteur vitesse y'=iy perpendiculaire](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch04_euler_ode.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch04_euler_ode.png" alt="Cercle unité, vecteur position y=e^{iθ} et vecteur vitesse y'=iy perpendiculaire" width="1400" height="1217">
 
 *Source éditable : [figures/ch04_euler_ode.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch04_euler_ode.svg).*
 
@@ -500,7 +500,7 @@ Le choix précis de $\theta(t)$ (justifié par l'équation fonctionnelle, Chapit
 
 ## Schéma — La fonction Z(t) de Hardy
 
-![Fonction Z(t) de Hardy sur [0,40], zéros réels marqués](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch05_fonction_Z.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch05_fonction_Z.png" alt="Fonction Z(t) de Hardy sur [0,40], zéros réels marqués" width="1400" height="1000">
 
 *Source éditable : [figures/ch05_fonction_Z.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch05_fonction_Z.svg). Courbe recalculée point par point via `mpmath.siegelz`.*
 
@@ -578,7 +578,7 @@ $\eta$ s'annule exactement là où le dénominateur s'annule, donnant une forme 
 
 ## Schéma — Cascade du prolongement
 
-![Trois bandes du plan complexe : série de Dirichlet, fonction êta, équation fonctionnelle](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch06_cascade_prolongement.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch06_cascade_prolongement.png" alt="Trois bandes du plan complexe : série de Dirichlet, fonction êta, équation fonctionnelle" width="1400" height="1000">
 
 *Source éditable : [figures/ch06_cascade_prolongement.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch06_cascade_prolongement.svg).*
 
@@ -651,7 +651,7 @@ $$\oint_{|z|=1}\frac{dz}{z} \approx (-1{,}2\times10^{-33}) + 6{,}283185307\,i \q
 
 ## Schéma — Contour paramétré
 
-![Cercle unité paramétré γ(t)=e^{it}, sens positif](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch07_contour_parametre.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch07_contour_parametre.png" alt="Cercle unité paramétré γ(t)=e^{it}, sens positif" width="1400" height="1120">
 
 *Source éditable : [figures/ch07_contour_parametre.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch07_contour_parametre.svg).*
 
@@ -720,7 +720,7 @@ $$\oint_{|z|=1} z^2\,dz \approx 1{,}6\times10^{-32} + 3{,}8\times10^{-26}i \appr
 
 ## Schéma — Le rôle du « trou »
 
-![Domaine simplement connexe (f=z², intégrale nulle) vs domaine troué (f=1/z, intégrale=2πi)](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch08_cauchy_trou.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch08_cauchy_trou.png" alt="Domaine simplement connexe (f=z², intégrale nulle) vs domaine troué (f=1/z, intégrale=2πi)" width="1400" height="950">
 
 *Source éditable : [figures/ch08_cauchy_trou.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch08_cauchy_trou.svg).*
 
@@ -794,7 +794,7 @@ Le théorème des résidus lui-même s'obtient en décomposant le contour en pet
 
 ## Schéma — Contour et pôles multiples
 
-![Contour entourant trois pôles z1, z2, z3, un pôle hors contour ignoré](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch09_residus_poles.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch09_residus_poles.png" alt="Contour entourant trois pôles z1, z2, z3, un pôle hors contour ignoré" width="1400" height="1000">
 
 *Source éditable : [figures/ch09_residus_poles.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch09_residus_poles.svg).*
 
@@ -877,7 +877,7 @@ d'où, en exponentiant, la formule annoncée.
 
 ## Schéma — Décroissance exponentielle de |Γ(1/2+it)|
 
-![Décroissance de ln|Γ(1/2+it)| en fonction de t](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch10_stirling_decay.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch10_stirling_decay.png" alt="Décroissance de ln|Γ(1/2+it)| en fonction de t" width="1400" height="1000">
 
 *Source éditable : [figures/ch10_stirling_decay.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch10_stirling_decay.svg).*
 
@@ -944,7 +944,7 @@ expression manifestement **symétrique** en $s\leftrightarrow1-s$. D'où $\Phi(s
 
 ## Schéma — Symétrie miroir de l'équation fonctionnelle
 
-![Symétrie ξ(s)=ξ(1-s) autour de la droite σ=1/2](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch11_symetrie_miroir.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch11_symetrie_miroir.png" alt="Symétrie ξ(s)=ξ(1-s) autour de la droite σ=1/2" width="1400" height="900">
 
 *Source éditable : [figures/ch11_symetrie_miroir.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch11_symetrie_miroir.svg).*
 
@@ -1015,7 +1015,7 @@ le produit portant sur tous les zéros non triviaux $\rho$ de $\zeta$ (comptés 
 
 ## Schéma — Symétrie des zéros non triviaux
 
-![Zéros ρ et leurs symétriques 1-ρ, ρ̄ sur la droite critique](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch12_symetrie_zeros.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch12_symetrie_zeros.png" alt="Zéros ρ et leurs symétriques 1-ρ, ρ̄ sur la droite critique" width="1400" height="1000">
 
 *Source éditable : [figures/ch12_symetrie_zeros.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch12_symetrie_zeros.svg).*
 
@@ -1084,7 +1084,7 @@ $$\prod_{p<200}\frac1{1-p^{-2}} \approx 1{,}644918 \qquad\text{vs}\qquad \zeta(2
 
 ## Schéma — Convergence du produit d'Euler
 
-![Convergence du produit d'Euler tronqué vers ζ(2)](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch13_produit_euler.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch13_produit_euler.png" alt="Convergence du produit d'Euler tronqué vers ζ(2)" width="1400" height="1000">
 
 *Source éditable : [figures/ch13_produit_euler.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch13_produit_euler.svg).*
 
@@ -1164,12 +1164,12 @@ Si cette inégalité est violée, il manque des zéros dans l'intervalle — c'e
 
 ## Schéma — Comptage réel vs formule asymptotique
 
-![Escalier N(T) réel vs formule asymptotique T/(2π)ln(T/2πe)](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch14_comptage_NT.png)
+<img src="https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch14_comptage_NT.png" alt="Escalier N(T) réel vs formule asymptotique T/(2π)ln(T/2πe)" width="1400" height="1000">
 
 *Source éditable : [figures/ch14_comptage_NT.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch14_comptage_NT.svg).*
 
 ---
 
-*Mis à jour le 13 septembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 12 novembre 2026 (sommaire user-content-chN, images avec taille) — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 1176**
+**Nombre de lignes du fichier : 1175**
