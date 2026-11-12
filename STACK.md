@@ -468,8 +468,8 @@ npx flowise start   # http://localhost:3000
 |---|---|
 | Site du projet | https://hprzeta.github.io/Riemann_Lab/ |
 | Code source | https://github.com/hprzeta/Riemann_Lab/tree/Riemann_Lab_IA/src |
-| LMFDB | https://lmfdb.org/zeros/zeta/ |
-| Odlyzko & Schönhage 1988 | https://doi.org/10.1090/S0002-9947-1988-0936813-0 |
+| LMFDB | https://www.lmfdb.org/zeros/zeta/ |
+| Odlyzko & Schönhage 1988 | https://doi.org/10.1090/S0002-9947-1988-0961614-2 |
 | Turing 1953 | https://doi.org/10.1112/plms/s3-3.1.99 |
 | Titchmarsh — Theory of ζ (§4.12) | https://archive.org/details/theoryofriemann00titc |
 
@@ -703,4 +703,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-11 — 706 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) — 706 lignes*

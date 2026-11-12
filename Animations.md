@@ -12,13 +12,13 @@
 | Animation | Concept central | Cours associé |
 |-----------|----------------|--------------|
 | [θ(t) de Riemann-Siegel](#-animation_theta--θt-de-riemann-siegel) | θ(t), Z(t), équation fonctionnelle, Backlund | [[niveau-4-zeta]] |
-| [Séries de Dirichlet](#-animationseries_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[niveau-1-series]] |
-| [Produit eulérien](#-animationproduit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[niveau-1-series]] |
-| [Plan complexe](#-animationplan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe]] |
-| [Fonction Γ](#-animationgamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[niveau-3-gamma-dirichlet]] |
-| [Distribution des zéros](#-animationdistribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert]] |
-| [Zéros non triviaux](#-animationzeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta]] |
-| [Mur de latence](#-animationmur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert]] |
+| [Séries de Dirichlet](#-animation_series_dirichlet--séries-de-dirichlet) | Convergence $\sum 1/n^s$, frontière $\sigma=1$ | [[niveau-1-series]] |
+| [Produit eulérien](#️-animation_produit_eulerien--produit-eulérien) | $\prod(1-p^{-s})^{-1}$, premiers infinis | [[niveau-1-series]] |
+| [Plan complexe](#ℂ-animation_plan_complexe--plan-complexe) | Heatmap $\lvert\zeta(\sigma+it)\rvert$, bande critique | [[niveau-2-analyse-complexe]] |
+| [Fonction Γ](#γ-animation_gamma--fonction-gamma) | Pôles, réflexion Euler, lien $\xi$ | [[niveau-3-gamma-dirichlet]] |
+| [Distribution des zéros](#-animation_distribution_zeros--distribution-des-zéros) | $N(T)$ von Mangoldt, GUE vs Poisson | [[niveau-5-expert]] |
+| [Zéros non triviaux](#-animation_zeros_non_triviaux--zéros-non-triviaux) | Plan ℂ + $Z(t)$ + HR | [[niveau-4-zeta]] |
+| [Mur de latence](#-animation_mur_latence--mur-de-latence) | Goulot $O(\sqrt{t})$, performance v4.1 | [[niveau-5-expert]] |
 | [Distribution des gaps — GUE vs STEP](#-animation_gaps_gue--distribution-des-gaps--gue-vs-step) | Loi de Wigner (GUE), choix de STEP, zéros manquants | [[niveau-5-expert]] |
 | [Illinois adaptatif — v7](#-animation_illinois_adaptatif--illinois-adaptatif--v7--2-phases-de-calcul) | Affinage Illinois en 2 phases (v6 contre v7) | [[niveau-4-zeta]] |
 | [Coût RS — N_termes](#-animation_ntermes_rs--coût-rs--n_termes-et-bottleneck-illinois_c) | $N_{\text{termes}}$, goulot de l'affinage, vitesse en $1/\sqrt{t}$ | [[niveau-4-zeta]] |
@@ -214,4 +214,4 @@ Ces animations sont référencées dans chaque page de cours au niveau concerné
 | [[niveau-5-expert]] | animation_distribution_zeros · animation_mur_latence |
 
 ---
-*Animations.md · wiki racine · branche master · hprzeta · MAJ 11 novembre 2026 (4 animations ajoutées ; cours associé de prec_mpfr) · 6 juin 2026 : version initiale · 217 lignes*
+*Animations.md · wiki racine · branche master · hprzeta · MAJ 12 novembre 2026 (7 ancres du tableau corrigées) · 11 novembre 2026 (4 animations ajoutées ; cours associé de prec_mpfr) · 6 juin 2026 : version initiale · 217 lignes*

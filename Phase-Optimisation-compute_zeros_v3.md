@@ -13,7 +13,7 @@
 2. [10 problèmes identifiés et résolus](#2-problèmes-résolus)
 3. [Architecture v3 — 5 fichiers](#3-architecture-v3)
 4. [Gains mesurés](#4-gains-mesurés)
-5. [Benchmarks de performance 15 min](#5-benchmarks-15-min)
+5. [Benchmarks de performance 15 min](#5-benchmarks-de-performance-15-min)
 6. [GPU GTX 960M — intégration CuPy](#6-gpu-gtx-960m)
 7. [Fichiers générés](#7-fichiers-générés)
 8. [Prochaines étapes](#8-prochaines-étapes)
@@ -494,11 +494,11 @@ de sa capacité de calcul.
 ## Références
 
 - [Rapport complet PDF](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
-- [LMFDB — Zeros of ζ(s)](https://lmfdb.org/zeros/zeta/)
+- [LMFDB — Zeros of ζ(s)](https://www.lmfdb.org/zeros/zeta/)
 - [Titchmarsh (1986) PDF — Rutgers](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) |
 - [Turing (1953) PDF — UMN/Odlyzko](https://www-users.cse.umn.edu/~odlyzko/doc/turing.zeta.pdf) |
 - [Odlyzko & Schönhage (1988) PDF — UMN officiel](https://www-users.cse.umn.edu/~odlyzko/doc/arch/fast.zeta.eval.pdf) |
 
 
 ---
-*Dernière mise à jour : 12 juin 2026 — liens PDF corrigés (raw), statut mis à jour · 503 lignes*
+*Dernière mise à jour : 12 novembre 2026 (ancre du sommaire et lien LMFDB corrigés) · 12 juin 2026 — liens PDF corrigés (raw), statut mis à jour · 504 lignes*

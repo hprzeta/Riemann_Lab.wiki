@@ -661,7 +661,7 @@ bash ~/projet_zeta/scripts/zeta_turbo_off.sh
 ## 17. Monitoring cluster — zeta_monitor.py + zeta_tmux.sh
 
 > Ajouté le 2026-06-16 — monitor 4/4 opérationnel, session tmux colorée opérationnelle.
-> **MAJ 20/09/2026** — PC5 `zeta-monitor` ajouté au dashboard, monitor 5/5 (voir [[#18-pc5-zeta-monitor-noeud-monitoring]]).
+> **MAJ 20/09/2026** — PC5 `zeta-monitor` ajouté au dashboard, monitor 5/5 (voir [§18 PC5 — zeta-monitor](#18-pc5--zeta-monitor-nœud-monitoring)).
 
 ### zeta_monitor.py — état global 5/5
 
@@ -784,4 +784,4 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 787 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 787 lignes*

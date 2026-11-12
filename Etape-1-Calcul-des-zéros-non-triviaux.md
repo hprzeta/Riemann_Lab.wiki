@@ -139,7 +139,7 @@ La multiplication par `e^{iθ}` annule la rotation de phase → Z(t) est vraimen
 ---
 
 ## Références
-- [LMFDB – Zeros of ζ(s)](https://lmfdb.org/zeros/zeta/)
+- [LMFDB – Zeros of ζ(s)](https://www.lmfdb.org/zeros/zeta/)
 - [Formule de Riemann-von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 
@@ -529,4 +529,4 @@ Le jeu V13 (10 016 377 zéros) avait 96 manquants au journal de juin ; la somme 
 - [[Formules_zeta]] · [[Bibliotheques]]
 
 ---
-*Dernière mise à jour : **12 novembre 2026** (phrase du rescan alignée sur V17.md) · 11 novembre 2026 — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) — 532 lignes*
+*Dernière mise à jour : **12 novembre 2026** (phrase du rescan alignée sur V17.md ; lien LMFDB en www) · 11 novembre 2026 — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) — 532 lignes*

@@ -22,9 +22,9 @@
 | [🔬 Interprétation des premiers tests T40](Interprétation-des-résultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
 | [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zéros-non-triviaux) | ✅ | v1 → V17 — 138 069 zéros à T=100 000 ; 10 016 474 zéros à T=5·10⁶ ; V17 en production |
 | [Partie 1 — La Théorie de l'Étape 1](Partie-1-La-Théorie-Étape_1) | ✅ | ζ(s), Z(t), θ(t), équation fonctionnelle, fonction Γ |
-| [Étape 2 — Visualisations avancées](Étape-2-Visualisations-avancées) | 🔄 | 12 animations en ligne (GitHub Pages) ; graphiques 2D/3D *(en cours)* |
-| [Étape 3 — Intelligence artificielle](Étape-3-Intelligence-artificielle) | 🔄 | RAG BrainVault (1258 passages, `rag_query.py`) ; réseaux de neurones, FrobeniusLearner *(en cours / à venir)* |
-| [Étape 4 — Preuves formelles Lean](Étape-4-Preuves-formelles-Lean) | ⚪ | Formalisation Lean 4 *(à venir)* |
+| [Étape 2 — Visualisations avancées](Animations) | 🔄 | 12 animations en ligne (GitHub Pages) ; graphiques 2D/3D *(en cours)* |
+| [Étape 3 — Intelligence artificielle](Guide-Ollama-Pratique) | 🔄 | RAG BrainVault (1258 passages, `rag_query.py`) ; réseaux de neurones, FrobeniusLearner *(en cours / à venir)* |
+| Étape 4 — Preuves formelles Lean | ⚪ | Formalisation Lean 4 *(à venir)* |
 | [🏗️ Architecture hardware & mur de latence](Plancher-Hardware-Architecture) | ✅ | i7 schéma ASCII · mur de latence · tableau v1→v12 · planchers absolus |
 | [🗂️ Structure projet complète](Structure-Projet-Complet) | ✅ | Arbre des dossiers · rôles fichiers clés · liens wiki · branches |
 
@@ -166,4 +166,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations — 169 lignes*
+*Dernière mise à jour : 12 novembre 2026 (liens des Étapes 2 à 4 corrigés) · 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations — 169 lignes*

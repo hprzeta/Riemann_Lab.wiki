@@ -10,12 +10,12 @@
 ## Sommaire
 
 1. [Contexte — objectif de la Phase C](#1-contexte)
-2. [Problème mathématique — incohérence Z_RS vs vrais zéros](#2-problème-mathématique)
-3. [Solution choisie — Option B hybride](#3-solution-option-b)
-4. [Architecture Phase C — fichiers produits](#4-architecture)
-5. [Benchmark mesuré — gains Illinois C](#5-benchmark)
-6. [Limitations fondamentales connues](#6-limitations)
-7. [Questions ouvertes — v5 et au-delà](#7-questions-ouvertes)
+2. [Problème mathématique — incohérence Z_RS vs vrais zéros](#2-problème-mathématique--incohérence-z_rs-vs-vrais-zéros)
+3. [Solution choisie — Option B hybride](#3-solution-choisie--option-b-hybride)
+4. [Architecture Phase C — fichiers produits](#4-architecture-phase-c--fichiers-produits)
+5. [Benchmark mesuré — gains Illinois C](#5-benchmark-mesuré--gains-illinois-c)
+6. [Limitations fondamentales connues](#6-limitations-fondamentales-connues)
+7. [Questions ouvertes — v5 et au-delà](#7-questions-ouvertes--v5-et-au-delà)
 
 ---
 
@@ -189,4 +189,4 @@ Les zéros calculés par v4 permettent d'étudier la distribution des espacement
 
 ---
 
-*Rapport généré le 24 mai 2026 — Phase C, branche `Riemann_Lab_C` — hprzeta*
+*Rapport généré le 24 mai 2026 — Phase C, branche `Riemann_Lab_C` — hprzeta · MAJ 12 novembre 2026 (ancres du sommaire corrigées) · 192 lignes*
