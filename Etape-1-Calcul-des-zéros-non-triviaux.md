@@ -504,7 +504,7 @@ Levier : remplacer `arb_fpwrap_cdouble_hardy_z` (précision escaladée, ~10⁻¹
 | v17-c | checkpoints atomiques (`.partial.csv`, `progress_worker_NNN.json`) |
 | v17-d | `consolider()` à la place de la déduplication à 0,01 ; `step=STEP` fourni (`931a5bf`) |
 | bracket | marge `max(1e-10, 2·ulp(t))` aux deux tests « zéro dans son bracket » ; `_elargir_bracket` si Z ne change pas de signe (`d7fd9ac`) |
-| rescan | `RESCAN_PHASE = 1/3` : rescan décalé de STEP/3 (`7e583d4`) ; **gain non mesurable en conditions réelles** (rejeu sur 13 isolés : le scan principal les retrouve déjà) |
+| rescan | `RESCAN_PHASE = 1/3` : rescan décalé de STEP/3 (`7e583d4`) ; gain mesuré le 07/11/2026 sur un déficit fabriqué (STEP de scan 0,20 à 0,45, bien au-dessus de la production), non transposable tel quel à la production, où le rescan ne se déclenche presque jamais — détail chiffré dans `V17.md` |
 
 ### Résultats V17
 
@@ -529,4 +529,4 @@ Le jeu V13 (10 016 377 zéros) avait 96 manquants au journal de juin ; la somme 
 - [[Formules_zeta]] · [[Bibliotheques]]
 
 ---
-*Dernière mise à jour : **11 novembre 2026** — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) — 532 lignes*
+*Dernière mise à jour : **11 novembre 2026** — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) · 12 novembre 2026 (phrase du rescan alignée sur V17.md) — 532 lignes*
