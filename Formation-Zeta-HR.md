@@ -14,7 +14,7 @@
 2. [Chapitre 2 — Critère série ↔ intégrale](Formation-Zeta-HR-Ch02)
 3. [Chapitre 3 — Nombres complexes : module & argument](Formation-Zeta-HR-Ch03)
 4. [Chapitre 4 — Formule d'Euler (deux démonstrations)](Formation-Zeta-HR-Ch04)
-5. [Chapitre 5 — Module |e^{iθ}|=1 et |n⁻ˢ|](Formation-Zeta-HR-Ch05)
+5. [Chapitre 5 — Module $`|e^{i\theta}|=1`$ et $`|n^{-s}|`$](Formation-Zeta-HR-Ch05)
 6. [Chapitre 6 — Fonction êta de Dirichlet & prolongement (bande 0<σ≤1)](Formation-Zeta-HR-Ch06)
 7. [Chapitre 7 — Chemins, contours, intégrale de contour](Formation-Zeta-HR-Ch07)
 8. [Chapitre 8 — Théorème de Cauchy & holomorphie](Formation-Zeta-HR-Ch08)
@@ -27,6 +27,6 @@
 
 ---
 
-*Mis à jour le 12 novembre 2026 (une page par chapitre) — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 (une page par chapitre) — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 32**

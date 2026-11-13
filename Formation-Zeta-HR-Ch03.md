@@ -2,7 +2,7 @@
 
 # Chapitre 3 — Nombres complexes : module & argument
 
-*Sources fusionnées : Perplexity (Partie I), Grok (Bloc 5). Fil conducteur : prépare la formule d'Euler (Chapitre 4) et le module de $n^{-s}$ (Chapitre 5).*
+*Sources fusionnées : Perplexity (Partie I), Grok (Bloc 5). Fil conducteur : prépare la formule d'Euler (Chapitre 4) et le module de $`n^{-s}`$ (Chapitre 5).*
 
 ## Formule clé
 
@@ -56,7 +56,7 @@ $$\arg(z_1)\approx1{,}10715,\quad \arg(z_2)\approx-0{,}32175,\quad \text{somme}\
 
 ### 🔴 Niveau Très Expert / Chercheur — M2/doctorat
 
-**Structure de groupe.** L'application $z\mapsto(|z|,\arg z)$ identifie $(\mathbb{C}^*,\times)$ à $(\mathbb{R}_{>0},\times)\times(\mathbb{R}/2\pi\mathbb{Z},+)$ : tout nombre complexe non nul se factorise de façon unique en un **module** (groupe multiplicatif des réels positifs) et un **angle** (groupe additif du cercle). C'est cette décomposition multiplicative qui rend possible, au chapitre 13, le **produit d'Euler** $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ : la factorisation unique d'un entier en facteurs premiers (structure multiplicative de $\mathbb{N}^*$) se traduit terme à terme via cette même décomposition module/argument appliquée à chaque facteur $p^{-s}$.
+**Structure de groupe.** L'application $`z\mapsto(|z|,\arg z)`$ identifie $`(\mathbb{C}^*,\times)`$ à $`(\mathbb{R}_{>0},\times)\times(\mathbb{R}/2\pi\mathbb{Z},+)`$ : tout nombre complexe non nul se factorise de façon unique en un **module** (groupe multiplicatif des réels positifs) et un **angle** (groupe additif du cercle). C'est cette décomposition multiplicative qui rend possible, au chapitre 13, le **produit d'Euler** $`\zeta(s)=\prod_p(1-p^{-s})^{-1}`$ : la factorisation unique d'un entier en facteurs premiers (structure multiplicative de $`\mathbb{N}^*`$) se traduit terme à terme via cette même décomposition module/argument appliquée à chaque facteur $`p^{-s}`$.
 
 ---
 
@@ -85,6 +85,6 @@ $$\arg(z_1)\approx1{,}10715,\quad \arg(z_2)\approx-0{,}32175,\quad \text{somme}\
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 90**

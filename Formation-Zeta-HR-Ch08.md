@@ -44,7 +44,7 @@ $$\oint_{|z|=1} z^2\,dz \approx 1{,}6\times10^{-32} + 3{,}8\times10^{-26}i \appr
 
 ### 🔴 Niveau Très Expert / Chercheur — M2/doctorat
 
-**Le rôle exact de la topologie.** Le contre-exemple $1/z$ sur $\mathbb{C}^*=\mathbb{C}\setminus\{0\}$ montre que « holomorphe » ne suffit pas : $1/z$ **est** holomorphe sur $\mathbb{C}^*$, mais $\mathbb{C}^*$ n'est **pas** simplement connexe (il a un trou en 0), donc le théorème ne s'applique pas. **Piège à garder en tête :** si le contour n'entoure pas le trou (par exemple un petit cercle loin de 0 pour $1/z$), l'intégrale vaut quand même 0 — ce n'est pas la fonction seule qui compte, mais la position relative du contour et des singularités.
+**Le rôle exact de la topologie.** Le contre-exemple $`1/z`$ sur $`\mathbb{C}^*=\mathbb{C}\setminus\{0\}`$ montre que « holomorphe » ne suffit pas : $`1/z`$ **est** holomorphe sur $`\mathbb{C}^*`$, mais $`\mathbb{C}^*`$ n'est **pas** simplement connexe (il a un trou en 0), donc le théorème ne s'applique pas. **Piège à garder en tête :** si le contour n'entoure pas le trou (par exemple un petit cercle loin de 0 pour $`1/z`$), l'intégrale vaut quand même 0 — ce n'est pas la fonction seule qui compte, mais la position relative du contour et des singularités.
 
 ---
 
@@ -72,6 +72,6 @@ $$\oint_{|z|=1} z^2\,dz \approx 1{,}6\times10^{-32} + 3{,}8\times10^{-26}i \appr
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 77**

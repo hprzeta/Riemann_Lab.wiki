@@ -44,7 +44,7 @@ $$\prod_{p<200}\frac1{1-p^{-2}} \approx 1{,}644918 \qquad\text{vs}\qquad \zeta(2
 
 ### 🔴 Niveau Très Expert / Chercheur — M2/doctorat
 
-**Lien avec la structure multiplicative (Chapitre 3).** La décomposition module/argument de $\mathbb{C}^*$ ($\mathbb{C}^*\cong\mathbb{R}_{>0}\times S^1$) et l'unicité de la factorisation première ($\mathbb{N}^*\cong\bigoplus_p\mathbb{N}$, somme directe indexée par les premiers) sont deux instances de la même idée : une structure multiplicative se décompose en facteurs indépendants. Le produit d'Euler *est* cette décomposition appliquée à $\zeta$.
+**Lien avec la structure multiplicative (Chapitre 3).** La décomposition module/argument de $`\mathbb{C}^*`$ ($`\mathbb{C}^*\cong\mathbb{R}_{>0}\times S^1`$) et l'unicité de la factorisation première ($`\mathbb{N}^*\cong\bigoplus_p\mathbb{N}`$, somme directe indexée par les premiers) sont deux instances de la même idée : une structure multiplicative se décompose en facteurs indépendants. Le produit d'Euler *est* cette décomposition appliquée à $`\zeta`$.
 
 ---
 
@@ -72,6 +72,6 @@ $$\prod_{p<200}\frac1{1-p^{-2}} \approx 1{,}644918 \qquad\text{vs}\qquad \zeta(2
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 77**

@@ -1,8 +1,8 @@
 [← Chapitre 4](Formation-Zeta-HR-Ch04) · [Sommaire](Formation-Zeta-HR) · [Chapitre 6 →](Formation-Zeta-HR-Ch06)
 
-# Chapitre 5 — Module |e^{iθ}|=1 et |n⁻ˢ|
+# Chapitre 5 — Module $`|e^{i\theta}|=1`$ et $`|n^{-s}|`$
 
-*Sources fusionnées : Kimi (Screenshot 3-4, deux onglets), Grok (Bloc 5), DeepSeek. Fil conducteur : « règle LAB gravée » — $Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)$.*
+*Sources fusionnées : Kimi (Screenshot 3-4, deux onglets), Grok (Bloc 5), DeepSeek. Fil conducteur : « règle LAB gravée » — $`Z(t)=e^{i\theta(t)}\zeta(\tfrac12+it)`$.*
 
 ## Formule clé
 
@@ -80,6 +80,6 @@ Le choix précis de $\theta(t)$ (justifié par l'équation fonctionnelle, Chapit
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 85**

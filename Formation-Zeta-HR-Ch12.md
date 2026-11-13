@@ -56,7 +56,7 @@ le produit portant sur tous les zéros non triviaux $\rho$ de $\zeta$ (comptés 
 
 > **⚠️ Piège / limite**
 >
-> Les conventions de normalisation de $\xi$ varient selon les auteurs (facteur $\tfrac12$ présent ou non, $\Xi(t)$ définie avec ou sans le facteur $s(s-1)$) — toujours vérifier la convention avant de comparer deux sources. Ne jamais confondre la **preuve** que $\xi$ est symétrique (chapitre 11, prouvé) avec la **conjecture** que ses zéros sont alignés (HR, non prouvée).
+> Les conventions de normalisation de $`\xi`$ varient selon les auteurs (facteur $`\tfrac12`$ présent ou non, $`\Xi(t)`$ définie avec ou sans le facteur $`s(s-1)`$) — toujours vérifier la convention avant de comparer deux sources. Ne jamais confondre la **preuve** que $`\xi`$ est symétrique (chapitre 11, prouvé) avec la **conjecture** que ses zéros sont alignés (HR, non prouvée).
 
 > **🔗 Lien avec le LAB**
 >
@@ -74,6 +74,6 @@ le produit portant sur tous les zéros non triviaux $\rho$ de $\zeta$ (comptés 
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 79**

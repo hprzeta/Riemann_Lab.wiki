@@ -2,7 +2,7 @@
 
 # Chapitre 2 — Critère série ↔ intégrale
 
-*Sources fusionnées : Kimi (Screenshot 2), Grok (Bloc 2-3), DeepSeek. Fil conducteur : cette démonstration rigoureuse justifie le résultat admis au Chapitre 1 (convergence de $\sum n^{-\sigma}$ ssi $\sigma>1$).*
+*Sources fusionnées : Kimi (Screenshot 2), Grok (Bloc 2-3), DeepSeek. Fil conducteur : cette démonstration rigoureuse justifie le résultat admis au Chapitre 1 (convergence de $`\sum n^{-\sigma}`$ ssi $`\sigma>1`$).*
 
 ## Formule clé
 
@@ -73,7 +73,7 @@ C'est une seconde façon — indépendante de l'encadrement rectangles/aire — 
 
 ### 🔴 Niveau Très Expert / Chercheur — M2/doctorat
 
-**Pourquoi ce critère ne s'étend PAS à la bande critique.** Le critère de comparaison série/intégrale exige que $f$ soit **positive et décroissante** — une hypothèse purement réelle. Sur la droite $\sigma$ fixé $\le1$ avec $t\ne0$, les termes de $\zeta(\sigma+it)=\sum n^{-\sigma}e^{-it\ln n}$ **oscillent** en phase (chapitre 1) : il n'existe aucune fonction réelle positive décroissante à comparer. Ce critère élémentaire ne peut donc *jamais* servir à étudier la convergence — ni même à donner un sens — à $\zeta(s)$ dans la bande critique. C'est précisément pour cela que les chapitres 6 (fonction $\eta$), 10 (Stirling/$\Gamma$) et 11 (équation fonctionnelle) sont nécessaires : ils substituent au critère réel des outils d'analyse complexe.
+**Pourquoi ce critère ne s'étend PAS à la bande critique.** Le critère de comparaison série/intégrale exige que $`f`$ soit **positive et décroissante** — une hypothèse purement réelle. Sur la droite $`\sigma`$ fixé $`\le1`$ avec $`t\ne0`$, les termes de $`\zeta(\sigma+it)=\sum n^{-\sigma}e^{-it\ln n}`$ **oscillent** en phase (chapitre 1) : il n'existe aucune fonction réelle positive décroissante à comparer. Ce critère élémentaire ne peut donc *jamais* servir à étudier la convergence — ni même à donner un sens — à $`\zeta(s)`$ dans la bande critique. C'est précisément pour cela que les chapitres 6 (fonction $`\eta`$), 10 (Stirling/$`\Gamma`$) et 11 (équation fonctionnelle) sont nécessaires : ils substituent au critère réel des outils d'analyse complexe.
 
 **Développement d'Euler-Maclaurin général.** Pour $\alpha\ne1$ :
 
@@ -99,7 +99,7 @@ où $B_{2k}$ sont les nombres de Bernoulli. **Piège asymptotique :** ce dévelo
 
 ![Comparaison série/intégrale pour f(x)=1/x², rectangles encadrant l'aire](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch02_serie_integrale.png)
 
-*Source éditable : [figures/ch02_serie_integrale.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch02_serie_integrale.svg). Les rectangles de hauteur $1/n^2$ (série) encadrent l'aire sous la courbe $1/x^2$ (intégrale) : les deux ont la même nature de convergence.*
+*Source éditable : [figures/ch02_serie_integrale.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch02_serie_integrale.svg). Les rectangles de hauteur $`1/n^2`$ (série) encadrent l'aire sous la courbe $`1/x^2`$ (intégrale) : les deux ont la même nature de convergence.*
 
 ---
 
@@ -107,6 +107,6 @@ où $B_{2k}$ sont les nombres de Bernoulli. **Piège asymptotique :** ce dévelo
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 112**

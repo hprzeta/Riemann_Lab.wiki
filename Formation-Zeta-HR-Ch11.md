@@ -34,7 +34,7 @@ $$\zeta(-1) = -\frac1{12} = -0{,}08333\ldots \qquad \zeta(-3)=\frac1{120}=0{,}00
 
 $$\Phi(s) = \frac1{s(s-1)} + \int_1^\infty\left(t^{s/2-1}+t^{(1-s)/2-1}\right)\frac{\theta(t)-1}2\,dt$$
 
-expression manifestement **symétrique** en $s\leftrightarrow1-s$. D'où $\Phi(s)=\Phi(1-s)$, soit (après multiplication par $\tfrac12s(s-1)$) $\xi(s)=\xi(1-s)$ (Chapitre 12).
+expression manifestement **symétrique** en $`s\leftrightarrow1-s`$. D'où $`\Phi(s)=\Phi(1-s)`$, soit (après multiplication par $`\tfrac12s(s-1)`$) $`\xi(s)=\xi(1-s)`$ (Chapitre 12).
 
 **Vérification numérique (dps=25, $s=3+2i$).** $\zeta(s)$ calculé directement et $2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s)$ calculé via la formule coïncident à $5\times10^{-26}$ près.
 
@@ -70,6 +70,6 @@ expression manifestement **symétrique** en $s\leftrightarrow1-s$. D'où $\Phi(s
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 75**

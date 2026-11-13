@@ -63,7 +63,7 @@ Terme complet :
 
 $$\frac{1}{2^{2+3i}} \approx 0{,}25\times(-0{,}487-0{,}8734i) \approx -0{,}1217 - 0{,}2184\,i$$
 
-*(valeur vérifiée par calcul direct en précision arbitraire : $-0{,}12175 - 0{,}21835\,i$, cohérente avec le calcul pas à pas ci-dessus.)*
+*(valeur vérifiée par calcul direct en précision arbitraire : $`-0{,}12175 - 0{,}21835\,i`$, cohérente avec le calcul pas à pas ci-dessus.)*
 
 Son module vaut **exactement** $0{,}25 = 2^{-2}$ — conforme à la formule, indépendamment de $t=3$.
 
@@ -129,7 +129,7 @@ Pour $\zeta(s)$ ($a_n=1$ pour tout $n$), on a $\sigma_c = \sigma_a = 1$ : il n'e
 
 ![Domaine de convergence absolue de ζ(s) : σ>1 en vert, bande σ≤1 nécessitant un prolongement](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/cours/figures/ch01_domaine_convergence.png)
 
-*Source éditable : [figures/ch01_domaine_convergence.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch01_domaine_convergence.svg). Lecture du schéma : la série de Dirichlet définissant $\zeta(s)$ ne « vit » que dans le demi-plan vert $\sigma>1$. Tout le reste du plan complexe — y compris la droite critique $\sigma=1/2$ où se concentre l'intérêt du LAB — est hors de portée de cette série et nécessite un prolongement analytique (chapitres 6 et 11).*
+*Source éditable : [figures/ch01_domaine_convergence.svg](https://github.com/hprzeta/Riemann_Lab/blob/Riemann_Lab_IA/cours/figures/ch01_domaine_convergence.svg). Lecture du schéma : la série de Dirichlet définissant $`\zeta(s)`$ ne « vit » que dans le demi-plan vert $`\sigma>1`$. Tout le reste du plan complexe — y compris la droite critique $`\sigma=1/2`$ où se concentre l'intérêt du LAB — est hors de portée de cette série et nécessite un prolongement analytique (chapitres 6 et 11).*
 
 ---
 
@@ -137,6 +137,6 @@ Pour $\zeta(s)$ ($a_n=1$ pour tout $n$), on a $\sigma_c = \sigma_a = 1$ : il n'e
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 142**

@@ -30,7 +30,7 @@ $$L(\gamma) = \int_0^{2\pi}|\gamma'(t)|\,dt = \int_0^{2\pi}|ie^{it}|\,dt = \int_
 
 $$\int_\gamma f(z)\,dz = F(\gamma(b))-F(\gamma(a))$$
 
-Pour un chemin **fermé** ($\gamma(a)=\gamma(b)$) où $F$ existe globalement : $\oint_\gamma f(z)\,dz=0$.
+Pour un chemin **fermé** ($`\gamma(a)=\gamma(b)`$) où $`F`$ existe globalement : $`\oint_\gamma f(z)\,dz=0`$.
 
 ---
 
@@ -76,6 +76,6 @@ $$\oint_{|z|=1}\frac{dz}{z} \approx (-1{,}2\times10^{-33}) + 6{,}283185307\,i \q
 
 ---
 
-*Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
+*Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
 **Nombre de lignes du fichier : 81**
