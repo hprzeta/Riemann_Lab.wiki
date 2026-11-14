@@ -6,7 +6,7 @@
 ├── .claude/
 │   ├── settings.local.json
 │   └── skills/
-│       ├── phase-c-illinois/           ← skill Phase C (libmpfr, Illinois C)
+│       ├── riemann-phase-c-illinois/   ← skill Phase C (libmpfr, Illinois C)
 │       ├── riemann-code-review/        ← skill revue de code Python/C
 │       ├── riemann-lab/                ← skill principal (KaTeX, wiki, Python, Git)
 │       └── riemann-security-review/    ← skill audit sécurité
@@ -165,4 +165,4 @@
 | `*.pyc` | bytecode compilé |
 
 ---
-*Arbre_dossiers_projet.md · wiki master · hprzeta · MAJ 10 juin 2026 · 11 novembre 2026 (v4_1 marqué historique) · 168 lignes*
+*Arbre_dossiers_projet.md · wiki master · hprzeta · MAJ 10 juin 2026 · 11 novembre 2026 (v4_1 marqué historique) · 14 novembre 2026 (skill Phase C préfixé riemann-) · 168 lignes*
