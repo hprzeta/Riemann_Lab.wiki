@@ -32,7 +32,7 @@ IEEE 754 — aucune allocation heap, registres CPU uniquement :
 
 $$t_{\text{arb}} = 0.77 \text{ms} \quad \Rightarrow \quad T_{\text{arb}} \approx \frac{10 142 \times 8 \times 0.77}{4} \approx 15 600 \text{s} \approx 4.3 \text{h}$$
 
-Avec W=4 et segmentation 1/$\sqrt{t}$, la mesure réelle : **2.60 min** pour T=10 000.
+Avec W=4 et segmentation 1/$`\sqrt{t}`$, la mesure réelle : **2.60 min** pour T=10 000.
 
 | Méthode | $t_{\text{appel}}$ | Speedup | $T_{\text{total}}$ estimé (T=10k) |
 |---|---|---|---|
@@ -149,7 +149,7 @@ $$N(b) - N(a) \approx \frac{b}{2\pi}\ln\frac{b}{2\pi e} - \frac{a}{2\pi}\ln\frac
 Pour T=100 000, Worker 0 traite ~24 900 zéros, Worker 3 traite ~38 200 zéros
 (ratio ~1.5). Le temps total est dominé par le worker le plus chargé.
 
-### Solution : segmentation 1/$\sqrt{t}$
+### Solution : segmentation 1/$`\sqrt{t}`$
 
 Couper l'axe $\sqrt{t}$ en $N$ parts égales revient à égaliser
 $\int_{T_{j-1}}^{T_j} \frac{dt}{\sqrt{t}} = 2\sqrt{T_j} - 2\sqrt{T_{j-1}}$,
@@ -180,7 +180,7 @@ une segmentation par $N(T)$ serait parfaite mais plus coûteuse à calculer.
 | Latence mpmath | MPFR heap, ~1000 malloc/appel | Arb double natif | x27 (0.77 vs 21 ms) |
 | STEP fixe | $\delta(t) = 2\pi/\ln(t/2\pi)$ décroît | STEP adaptatif 0.1/0.05/0.02 | 356 → 0 manquants |
 | GPU nvrtc | sm_50 déprécié CUDA 12.x | Détection CC + fallback CPU | 0 erreur runtime |
-| Load imbalance | Segments égaux, zéros inégaux | Segmentation 1/$\sqrt{t}$ | Workers synchrones |
+| Load imbalance | Segments égaux, zéros inégaux | Segmentation 1/$`\sqrt{t}`$ | Workers synchrones |
 
 ---
 
@@ -210,7 +210,7 @@ Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
    venir du scan en C, pas de la réduction des points de scan.**
 
 2. **Déséquilibre workers à grand $t$.**
-   La segmentation 1/$\sqrt{t}$ équilibre le nombre de zéros mais pas le temps d'affinage
+   La segmentation 1/$`\sqrt{t}`$ équilibre le nombre de zéros mais pas le temps d'affinage
    (Illinois croît en $O(\sqrt{t})$ par zéro). Worker 3 ($[56 700, 100 000]$) est ~4× plus lent.
    **→ v6 : segmenter par temps estimé $N(T) \cdot \sqrt{t_{\text{moyen}}}$.**
 
@@ -224,4 +224,4 @@ Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
    si c'est un zéro proche de $t = 77.14$ ou une limitation de `illinois_refine`.
 
 ---
-*analyse_problemes_v4_1_v5.md · wiki racine · master · hprzeta · MAJ 2026-06-10 (soir) · ~230 lignes*
+*analyse_problemes_v4_1_v5.md · wiki racine · master · hprzeta · MAJ 2026-06-10 (soir) · 14 novembre 2026 (formules non rendues corrigées) · 227 lignes*

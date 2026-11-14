@@ -633,9 +633,9 @@ log), N(T) Riemann-von Mangoldt avec le facteur `e` correct (`:93`, `:241`).
 (hors périmètre calcul — VAULT, GUE, ψ, Lean 4, cartes de phase…), 1 SANS OBJET (C1 : aucune
 série $\sum n^{-s}$ directe dans le pipeline, `grep` négatif confirmé).
 
-Point de vigilance tranché : R1 (colonnes CSV $|\zeta(\rho)|$/$|\Lambda(\rho)-\Lambda(1-\rho)|$)
+Point de vigilance tranché : R1 (colonnes CSV $|\zeta(\rho)|$/$`\lvert\Lambda(\rho)-\Lambda(1-\rho)\rvert`$)
 — sur la droite critique cette égalité est automatique dès que $\Lambda(\rho)$ est réel ;
-l'intérêt réel est le contrôle de branche $\Gamma$/$\theta$, recommandation réduite à une
+l'intérêt réel est le contrôle de branche $\Gamma$/$`\theta`$, recommandation réduite à une
 validation **échantillonnée**, pas une colonne sur 10M lignes.
 
 ### 3. Extension avec les 2 documents du LAB (30 règles, blocs A-F)
@@ -789,8 +789,8 @@ div/mult n'a aucun effet mesurable sur la détection.**
    (accumulation en marche aléatoire sur la somme RS, RMS $=\varepsilon_{\text{mach}}
    \sqrt{\ln N+\gamma}$) contre seuil de détection $|Z|_{\text{grille,min}}\sim10^{-3}$
    — ratio $10^{13}$. Confirmé par le test A/B (écart = 0), par 10 ordres de grandeur.
-2. **Enjambement de paires (loi GUE, Montgomery) : négligeable** — $M_1(h)\approx
-   0{,}06$–$0{,}08$ zéro attendu sur la fenêtre testée, contre 18-51 observés
+2. **Enjambement de paires (loi GUE, Montgomery) : négligeable** — $`M_1(h)\approx 0{,}06`$–$`0{,}08`$
+   zéro attendu sur la fenêtre testée, contre 18-51 observés
    (2 ordres de grandeur d'écart), et **prédit la mauvaise localisation** (croissant
    à haut $t$, alors que le déficit se concentre à >90 % à bas $t$) — doublement écarté.
 3. **Cause retenue : fragilité de la formule de Riemann-Siegel tronquée à bas $t$** —
@@ -3068,7 +3068,7 @@ qu'Illinois). Décision de livrable en attente (vérifier HR vs cataloguer les p
 
 ### Vérif A — comptage (✅ COMPLET)
 - 138/138 zéros · Turing **COMPLET** · LMFDB 19/20 < 1e-10 (zéro #20 = cas limite 8.06e-10).
-- Illinois_C 0 % à T=300 : **normal** (tous les zéros à $t<300 = $ seuil → 100 % fallback mpmath).
+- Illinois_C 0 % à T=300 : **normal** (tous les zéros à $`t<300`$ = seuil → 100 % fallback mpmath).
 
 ### Vérif B — précision des positions (3 itérations)
 | Itération | Méthode finale | Précision (Écart_P) | Vitesse ×4 | Verdict |
@@ -3196,7 +3196,9 @@ ligne ⇒ chaque ligne n'accumule que ses $N(t_k)$ termes exacts.
 ### Diagnostic vitesse — cause racine = affinage Illinois
 
 Décomposition du temps pour T=300 :
-$$\underbrace{138}_{\text{zéros}} \times \underbrace{102}_{\text{appels Illinois}} \times \underbrace{1.5\ \text{ms}}_{\text{siegelz @ dps=35}} \approx 21\ \text{s séquentiel} \times \frac{1}{1.84} \approx 122\ \text{s}$$
+$$
+\underbrace{138}_{\text{zéros}} \times \underbrace{102}_{\text{appels Illinois}} \times \underbrace{1.5\ \text{ms}}_{\text{siegelz @ dps=35}} \approx 21\ \text{s séquentiel} \times \frac{1}{1.84} \approx 122\ \text{s}
+$$
 
 - Callback ctypes `illinois_c_exact` appelle `mpmath.siegelz` à dps=35 → 1.5–10 ms/appel.
 - Sérialisation partielle du callback ⇒ gain parallèle **×1.84** au lieu de ×4
@@ -4788,4 +4790,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 4 791 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées) · 4 793 lignes*

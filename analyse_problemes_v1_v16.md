@@ -13,7 +13,7 @@
 ## 0. Résumé exécutif
 
 Ce rapport synthétise la trajectoire complète d'optimisation du calcul des zéros
-non-triviaux de \(\zeta(s)\), de la version de référence naïve (v1, ~21h pour
+non-triviaux de $`\zeta(s)`$, de la version de référence naïve (v1, ~21h pour
 10 000 zéros) à la version de production actuelle (v16, 1.6 min pour 138 069 zéros
 à T=100 000). Chaque transition majeure fait l'objet d'un rapport dédié
 (`analyse_problemes_vX_vY.md`, listés en fin de document) ; ce document resitue
@@ -44,9 +44,9 @@ largement dépassée le 08/08/2026 (v16, 1.6 min).**
 
 v1 : Newton scalaire séquentiel, 1 worker, ~21h pour 10 000 zéros. v2 introduit la
 méthode d'Illinois (sécante corrigée, convergence super-linéaire ~1.44 vs 1.0 pour
-la bissection) et la fonction de Hardy \(Z(t) = e^{i\theta(t)}\zeta(\tfrac12+it)\).
+la bissection) et la fonction de Hardy $`Z(t) = e^{i\theta(t)}\zeta(\tfrac12+it)`$.
 v3 parallélise sur W=4 workers (découpage T/W, chargement post-fork du `.so`,
-correction de la formule N(T) — le terme `e` dans \(2\pi e\) est obligatoire, son
+correction de la formule N(T) — le terme `e` dans $`2\pi e`$ est obligatoire, son
 omission sous-estime N(T) de 64 % à T=100 000). **Gain : 21h → 45 min (×28).**
 
 ### 1.2 v3 → v4.1 — Illinois en C/libmpfr
@@ -67,8 +67,8 @@ STEP de détection rendu adaptatif (0.05 pour t<5k, 0.010 au-delà, overlap fixe
 
 Découverte contre-intuitive (leçon durable, cf. `Bonnes-Pratiques-Claude-Code.md`
 § Règle benchmark avant implémentation) : réduire le nombre de termes RS
-(\(N_\text{fast} = N_\text{full}/4\)) invalide les signes de \(Z(t)\) pour
-\(N_\text{full} > 10\) — hypothèse théorique fausse. Le vrai levier, trouvé par
+($`N_\text{fast} = N_\text{full}/4`$) invalide les signes de $`Z(t)`$ pour
+$`N_\text{full} > 10`$ — hypothèse théorique fausse. Le vrai levier, trouvé par
 benchmark systématique plutôt que par intuition : `prec_fast = 64 bits` → tient sur
 1 seul limbe MPFR → auto-vectorisation SIMD AVX2 du compilateur. **Gain ×16 en
 benchmark isolé de la Phase 1, ×4.2 global (T=100k : 130 min → 30.9 min).**
@@ -96,10 +96,10 @@ base de toutes les versions suivantes (v12 à v16) :
 
 - **Phase 1 — Illinois avec `Z_rs_double`** (Riemann-Siegel tronquée en double,
   quasi gratuite, ~0.015 ms/appel) : converge vers un *pseudo-zéro* biaisé jusqu'à
-  un bracket serré (\(|b-a| < 10^{-6}\)).
+  un bracket serré ($`|b-a| < 10^{-6}`$).
 - **Phase 2 — Newton avec `Z_arb`** (Arb/FLINT, coûteux mais précis) : 1 à 2 pas de
   Newton depuis le pseudo-zéro Phase 1 pour converger vers le vrai zéro à
-  \(\text{tol}=10^{-12}\).
+  $`\text{tol}=10^{-12}`$.
 
 **Résultat :** l'essentiel du travail (convergence grossière) se fait sur la
 fonction quasi-gratuite ; la fonction coûteuse n'est appelée que 2 à 4 fois par
@@ -113,8 +113,8 @@ en benchmark isolé de l'affinage seul (T=100k : 23.7 min → 8.8 min).**
 ## 3. v12 → v14 — Seuils et cache RS (résumé)
 
 v13 abaisse `T_SEUIL_PETIT_T` de 200 à 65 (le RS a des signes fiables dès
-\(N_\text{RS}=3\) termes, soit \(t \geq 65\)) et resserre `TOL_ARB` de \(10^{-9}\)
-à \(10^{-12}\) (le seuil précédent était trop proche du critère de validation
+$`N_\text{RS}=3`$ termes, soit $`t \geq 65`$) et resserre `TOL_ARB` de $`10^{-9}`$
+à $`10^{-12}`$ (le seuil précédent était trop proche du critère de validation
 LMFDB et causait des faux 16/20). v14 précompute `log(n)` et `1/\sqrt n\)` dans des
 tableaux statiques (`log_n_cache`, `isqrt_n_cache`, 33 KB, tient en cache L2,
 initialisés une fois par worker post-fork) — remplace ~100 cycles/terme
@@ -127,24 +127,24 @@ initialisés une fois par worker post-fork) — remplace ~100 cycles/terme
 
 ## 4. v14 → v15 — Phase 2 adaptative SEUIL_1NEWTON
 
-La Phase 2 (v12-v14) exécute systématiquement 2 pas de Newton, quel que soit \(t\).
+La Phase 2 (v12-v14) exécute systématiquement 2 pas de Newton, quel que soit $`t`$.
 v15 établit que le biais de `Z_rs_double` suit
-\(\text{biais}(t) \approx C \cdot t^{-5/4}\) (\(C \approx 0.305\), calibré sur
+$`\text{biais}(t) \approx C \cdot t^{-5/4}`$ ($`C \approx 0.305`$, calibré sur
 LMFDB), et que l'erreur après **1 seul** pas de Newton
-(\(\varepsilon \approx C^2 \cdot t^{-5/2}\)) descend sous la tolérance
-\(10^{-12}\) dès \(t \gtrsim 16\,000\) :
+($`\varepsilon \approx C^2 \cdot t^{-5/2}`$) descend sous la tolérance
+$`10^{-12}`$ dès $`t \gtrsim 16\,000`$ :
 
-| \(t\) | biais\((t)\) | \(\varepsilon\) 1 Newton | < tol ? |
+| $`t`$ | biais$`(t)`$ | $`\varepsilon`$ 1 Newton | < tol ? |
 |---|---|---|---|
-| 65 | \(5.0\times10^{-3}\) | \(1.75\times10^{-6}\) | ❌ |
-| 10 000 | \(3.7\times10^{-6}\) | \(9.8\times10^{-12}\) | ⚠️ limite |
-| **20 000** | \(6.4\times10^{-7}\) | \(4\times10^{-13}\) | ✅ (marge ×2.4) |
-| 100 000 | \(9.6\times10^{-9}\) | \(9.2\times10^{-17}\) | ✅ |
+| 65 | $`5.0\times10^{-3}`$ | $`1.75\times10^{-6}`$ | ❌ |
+| 10 000 | $`3.7\times10^{-6}`$ | $`9.8\times10^{-12}`$ | ⚠️ limite |
+| **20 000** | $`6.4\times10^{-7}`$ | $`4\times10^{-13}`$ | ✅ (marge ×2.4) |
+| 100 000 | $`9.6\times10^{-9}`$ | $`9.2\times10^{-17}`$ | ✅ |
 
 `SEUIL_1NEWTON = 20 000` retenu (87 % des zéros de T=100k dépassent ce seuil,
 économisant chacun 1 appel `Z_arb`). **Piège confirmé et documenté :** réduire à 1
-Newton pour *tout* \(t\) donne LMFDB 14/20 (erreur \(1.75\times10^{-6}\) à
-\(t\approx65\)) — la règle adaptative est impérative, pas une optimisation
+Newton pour *tout* $`t`$ donne LMFDB 14/20 (erreur $`1.75\times10^{-6}`$ à
+$`t\approx65`$) — la règle adaptative est impérative, pas une optimisation
 optionnelle. **Gain v15 vs v13 : ×1.93 (T=100k : 8.50 min → 4.4 min). Condition
 Objectif 2 (T=100k < 5 min) atteinte le 04/07/2026.**
 
@@ -160,8 +160,8 @@ Objectif 2 (T=100k < 5 min) atteinte le 04/07/2026.**
 Après v15, la Phase 2 (`Z_arb`, appelée via `arb_fpwrap_cdouble_hardy_z(flags=0)`)
 reste le goulot dominant. Plutôt que de deviner un nouveau levier, un profiling
 réel a été mené : `perf record` sur 300 appels représentatifs de
-`illinois_refine_arb` (2 zones — \(t\sim[500,5000]\) branche 2-Newton,
-\(t\sim[50000,150000]\) branche 1-Newton — 85 232 échantillons à 4000 Hz).
+`illinois_refine_arb` (2 zones — $`t\sim[500,5000]`$ branche 2-Newton,
+$`t\sim[50000,150000]`$ branche 1-Newton — 85 232 échantillons à 4000 Hz).
 
 **Résultat du profiling :**
 
@@ -185,7 +185,7 @@ for (wp = 64; ; wp *= 2) {          /* 64 -> 128 -> ... -> 8192 bits (flags=0) *
 }
 ```
 
-`arb_fpwrap` vise systématiquement une précision certifiée **~\(10^{-16}\)**
+`arb_fpwrap` vise systématiquement une précision certifiée **~$`10^{-16}`$**
 (un `double` complet) — largement plus que le besoin réel du pipeline
 (`TOL_ARB = 10^{-12}`, soit ~40 bits utiles, pas 53). **Piste `flags` écartée** :
 `flags=0` (déjà utilisé) est déjà la variante la moins coûteuse de l'API `fpwrap` —
@@ -201,8 +201,8 @@ brackets :
 
 | Méthode | ms/appel | Erreur moyenne vs `mpmath` dps=35 |
 |---|---|---|
-| `illinois_refine_arb` (Arb) | 2.95 | \(4.6\times10^{-11}\) |
-| `illinois_refine` (MPFR pur) | 35.05 | \(9.5\times10^{-5}\) |
+| `illinois_refine_arb` (Arb) | 2.95 | $`4.6\times10^{-11}`$ |
+| `illinois_refine` (MPFR pur) | 35.05 | $`9.5\times10^{-5}`$ |
 
 **MPFR pur est 11.88× plus lent ET ~4 ordres de grandeur moins précis** — le biais
 vient de la formule (Riemann-Siegel tronquée C₀+C₁), pas de la précision de calcul ;
@@ -222,7 +222,7 @@ void acb_dirichlet_hardy_z(acb_ptr res, const acb_t t,
 
 Contrairement à `arb_fpwrap`, cette fonction nécessite `dirichlet_group_t`/
 `dirichlet_char_t` — même pour la fonction zêta pure, il faut initialiser le
-caractère principal du groupe trivial modulo 1 (\(q=1\)), une fois par worker
+caractère principal du groupe trivial modulo 1 ($`q=1`$), une fois par worker
 (pattern confirmé sur le test officiel FLINT `acb_dirichlet/test/t-hardy_z.c`) :
 
 ```c
@@ -277,7 +277,7 @@ présente dans l'environnement Python.
 
 **64 bits retenu** plutôt que 48 (gain max) : coïncide avec `WP_INITIAL` de
 `arb_fpwrap` lui-même, marge ~7 décimales au-dessus du besoin théorique ~40 bits
-(tol=\(10^{-12}\)) contre ~2.4 décimales à 48 bits — jugé plus sûr face à un cas
+(tol=$`10^{-12}`$) contre ~2.4 décimales à 48 bits — jugé plus sûr face à un cas
 limite non couvert par l'échantillon de 300 brackets testé.
 
 ### 5.6 Validation en 2 étapes avant intégration production
@@ -311,7 +311,7 @@ identique à celui appliqué pour v12→v15) :
 | **Gain** | — | **×2.75** |
 
 L'écart entre ×1.98 (T=10000) et ×2.75 (T=100000) s'explique par la part relative
-croissante de la phase Illinois dans le temps mur total à mesure que \(T\)
+croissante de la phase Illinois dans le temps mur total à mesure que $`T`$
 augmente (profil détaillé du run T=100000 : `arb_C` 334.81 s cumulés / 138 061
 appels = 2.43 ms/appel, contre 12.28 ms/appel en v15) — cohérent avec la mesure
 initiale de 91 % du temps dans GMP+FLINT.
@@ -319,10 +319,10 @@ initiale de 91 % du temps dans GMP+FLINT.
 ### 5.7 Découverte annexe (sans impact production)
 
 En validant contre `test_illinois_arb.py` (20 premiers zéros LMFDB, appel isolé
-hors pipeline), 3 échecs constatés à \(t<300\) (17/20 au lieu de 20/20 documenté) —
+hors pipeline), 3 échecs constatés à $`t<300`$ (17/20 au lieu de 20/20 documenté) —
 reproduits à l'identique par le prototype, donc préexistants, pas une régression.
 Confirmé sans impact sur le pipeline réel : `compute_zeros_v16.py` route déjà
-\(t<65\) via un chemin séparé (`arb_hardy_z` + `mpmath`), jamais via
+$`t<65`$ via un chemin séparé (`arb_hardy_z` + `mpmath`), jamais via
 `illinois_refine_arb` directement — vérifié LMFDB 20/20 sur les runs T=1000 et
 T=100000 réels.
 
@@ -367,19 +367,19 @@ T=100000 réels.
   l'échelle T=5M (run v15 arrêté le 06/08/2026, PC2 goulot d'étranglement — décision
   de reprise toujours en attente). Le gain à T=5M pourrait différer : le profil des
   appels `Z_arb` (1 vs 2 Newton selon `SEUIL_1NEWTON`) et la part relative de la
-  phase Illinois évoluent avec \(T\).
+  phase Illinois évoluent avec $`T`$.
 
 - **Investigation des 96 manquants (v13, run T=5M du 27-29/06/2026) :** cause
   identifiée (paires de zéros proches sous la résolution du STEP de scan), pas
   encore corrigée par un nouveau run. Économie de temps désormais disponible (v16)
   pour explorer un STEP plus fin ou un rescan ciblé plus large.
 
-- **v17 — Odlyzko-Schönhage** (long terme, non commencée) : \(O(N\log^2 N)\) vs
-  \(O(N\sqrt T)\) actuel — gain ×50+ estimé à T=5M, nécessaire pour \(T > 10\)M.
+- **v17 — Odlyzko-Schönhage** (long terme, non commencée) : $`O(N\log^2 N)`$ vs
+  $`O(N\sqrt T)`$ actuel — gain ×50+ estimé à T=5M, nécessaire pour $`T > 10`$M.
   Implémentation complexe (FFT non-uniforme).
 
 - **Cache RS au-delà de T=27M :** `N_MAX_CACHE=2100` actuel ; pour T=50M,
-  \(N_\text{RS}\approx2823\) → fallback sans cache. Option : augmenter
+  $`N_\text{RS}\approx2823`$ → fallback sans cache. Option : augmenter
   `N_MAX_CACHE` (48 KB à 3000, toujours en L2) ou `realloc` dynamique.
 
 - **Maintenance de la dépendance FLINT headers :** si `python-flint` est mis à jour
@@ -413,4 +413,4 @@ T=100000 réels.
 
 ---
 
-*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 416 lignes*
+*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (formules non rendues corrigées) · 416 lignes*

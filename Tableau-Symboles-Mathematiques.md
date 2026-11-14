@@ -97,8 +97,8 @@
 |     $\mu(n)$     | **Möbius**                     | `\mu(n)`               | $(-1)^k$ si $n$ produit de $k$ premiers distincts                          |                            |
 |   $\varphi(n)$   | **Euler totient**              | `\varphi(n)`           |  $\text{card}\{k \leq n : \gcd(k,n)=1\}$                                             |                            |
 |     $\tau(n)$    | **Diviseurs**                  | `\tau(n)`              | Nombre de diviseurs de $n$                                                 |                            |
-|   $\sigma_k(n)$  | **Somme diviseurs**            | `\sigma_k(n)`          | \$\sum\_{d                                                                 | n} d^k\$                   |
-|    $\omega(n)$   | **Nombre facteurs premiers**   | `\omega(n)`            | \$\sum\_{p                                                                 | n} 1\$ (sans multiplicité) |
+|   $\sigma_k(n)$  | **Somme diviseurs**            | `\sigma_k(n)`          | $`\sum_{d \mid n} d^k`$ |  |
+|    $\omega(n)$   | **Nombre facteurs premiers**   | `\omega(n)`            | $`\sum_{p \mid n} 1`$ | (sans multiplicité) |
 |    $\Omega(n)$   | **Nombre facteurs avec mult.** | `\Omega(n)`            | $\sum_{p^a \| n} a$                                                        |                            |
 |   $\lambda(n)$   | **Liouville**                  | `\lambda(n)`           | $(-1)^{\Omega(n)}$                                                         |                            |
 |     $\chi(n)$    | **Caractère**                  | `\chi(n)`              | Homomorphisme $(\mathbb{Z}/q\mathbb{Z})^\times \to \mathbb{C}^\times$      |                            |
@@ -143,7 +143,7 @@
 | **Phase θ(t)**                      | Définition complète                            | `\theta(t) = \Im\log\Gamma\left(\frac{1}{4}+\frac{it}{2}\right) - \frac{t}{2}\log\pi`                         |                                        |            |
 | **Fonction Z**                      | Version réelle                                 | `Z(t) = e^{i\theta(t)}\zeta\left(\frac{1}{2}+it\right)`                                                       |                                        |            |
 | **Zêta hardy**                      | Fonction alternative                           | `\zeta_{\text{H}}(t) = Z(t)`                                                                                  |                                        |            |
-| **Moments de zêta**                 | Statistiques                                   | \`I\_k(T) = \int\_0^T \left                                                                                   | \zeta\left(\frac{1}{2}+it\right)\right | ^{2k} dt\` |
+| **Moments de zêta**                 | Statistiques                                   | `I_k(T)` | $`\int_0^T \lvert\zeta(\tfrac{1}{2}+it)\rvert^{2k}\,dt`$ |  |
 | **Conjecture de Lindelöf**          | Bornes sur la droite critique                  | `\zeta\left(\frac{1}{2}+it\right) = O(t^{\varepsilon}) \quad \forall \varepsilon > 0`                         |                                        |            |
 | **Grand écart entre zéros**         | Gaps                                           | `\gamma_{n+1} - \gamma_n \ll \frac{1}{\log\gamma_n}`                                                          |                                        |            |
 | **Petit écart**                     | Minimal gaps                                   | `\liminf_{n\to\infty} (\gamma_{n+1}-\gamma_n)\log\gamma_n = 0`                                                |                                        |            |
@@ -269,4 +269,4 @@
 | `$\#\{k \leq n : ...\}$` | "Cardinaux des $k \leq n$ avec ..."  |
 
 ---
-*Dernière mise à jour : 22 mai 2026 · 12 novembre 2026 (page renommée sans accent : D26) — 272 lignes*
+*Dernière mise à jour : 22 mai 2026 · 12 novembre 2026 (page renommée sans accent : D26) · 14 novembre 2026 (formules non rendues corrigées) — 272 lignes*

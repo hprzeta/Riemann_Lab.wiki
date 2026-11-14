@@ -182,10 +182,5 @@ Un run complet jusqu'à $T = 10 000$ passe ainsi de plusieurs heures à environ 
 
 ---
 
-> ⚠️ **À vérifier avant le push** : les noms entre `[[ ]]` doivent correspondre **exactement**
-> aux titres réels de tes pages wiki (sans le `.md`). Corrige ou retire les liens vers des pages
-> qui n'existent pas encore, sinon ils seront morts.
 
----
-
-*Page créée le 1er juin 2026 — `Optimisation-Pourquoi-le-calcul-va-vite.md` — 1 fichier MD créé · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 191 lignes.*
+*Page créée le 1er juin 2026 — `Optimisation-Pourquoi-le-calcul-va-vite.md` — 1 fichier MD créé · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note de gabarit sur les liens retirée) · 186 lignes.*

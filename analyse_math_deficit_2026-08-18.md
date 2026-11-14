@@ -114,7 +114,7 @@ Avec $\int_{14}^{5\cdot10^{6}} L(t)^{4} dt = 1{,}2980\cdot10^{11}$ (quadrature n
 
 ### 3.3 Application aux runs T=5M
 
-| Run | MARGE | STEP | $s_0$ à $T{=}5$M | $\mathcal{M}$ **prédit** | déficit **observé** | rapport |
+| Run | MARGE | STEP | $s_0$ à $`T{=}5\,\text{M}`$ | $\mathcal{M}$ **prédit** | déficit **observé** | rapport |
 |---|---|---|---|---|---|---|
 | v13 (27–29/06) | 2,0 | $1{,}571\cdot10^{-3}$ | $3{,}40\cdot10^{-3}$ | **0,354** | 96 | ×271 |
 | v16 (16–17/08) | 10,0 | $3{,}142\cdot10^{-4}$ | $6{,}79\cdot10^{-4}$ | **0,0028** | 176–177 | ×62 400 |
@@ -425,4 +425,4 @@ rien à récupérer par cette voie.
 - [Version PDF (9 pages)](https://github.com/hprzeta/Riemann_Lab/blob/main/pdf/optimisation/analyse_math_deficit_2026-08-18.pdf) — générée le 11/11/2026
 
 ---
-*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 11 novembre 2026 (lien vers le PDF publié ; section 8 et rôle mis au passé) · 428 lignes*
+*analyse\_math\_deficit\_2026-08-18.md · wiki racine · branche master · hprzeta · MAJ 2026-08-18 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · 11 novembre 2026 (lien vers le PDF publié ; section 8 et rôle mis au passé) · 14 novembre 2026 (formules non rendues corrigées) · 428 lignes*

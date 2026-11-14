@@ -573,7 +573,7 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 > lecture seule, verrou moteur respecté) : **ce n'est plus seulement une dette de
 > documentation — l'historique git lui-même contredit « 3.0 = validé ».**
 > `MARGE_SECURITE` divise l'estimation du plus petit écart attendu entre zéros pour fixer
-> `STEP` (le pas de la grille de détection de signe de $Z(t)$) — une marge trop petite fait
+> `STEP` (le pas de la grille de détection de signe de $`Z(t)`$) — une marge trop petite fait
 > tomber deux zéros proches dans le même pas et les fait s'annuler silencieusement (mécanisme
 > confirmé comme cause des 96 manquants à `MARGE=2.0`). Chaîne `git blame` reconstituée :
 >
@@ -703,4 +703,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) — 706 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées) — 706 lignes*
