@@ -4791,4 +4791,20 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse) · 4 794 lignes*
+## 2026-11-14 — Formules du wiki corrigées, SSH de PC2 et PC4 mesuré, test automatique V2
+
+**Formules non rendues (wiki).** La nuit du 13/11 : 20 formules et le titre du chapitre 5 corrigés sur 9 pages et l'index (`382c030`, `c81894c`), avec la syntaxe protégée `` $`…`$ ``. Le 14/11, mesure avec `verif_formules_wiki.js` (réécrit, non validé) puis corrections sur 6 pages : `analyse_problemes_v1_v16` (47 formules `\( … \)` converties : GitHub n'interprète pas ces délimiteurs), `Tableau-Symboles-Mathematiques` (barres `|` dans des cellules, remplacées par `\mid` et `\lvert…\rvert`), `JOURNAL`, `analyse_problemes_v4_1_v5`, `analyse_math_deficit_2026-08-18`, `STACK`, et la note de gabarit `[[ ]]` retirée d'Optimisation (`81b0311`). Contrôle en ligne : zéro zone rouge et zéro `.katex-error` sur les pages corrigées.
+
+**Cause nouvelle, mesurée.** Un bloc `$$` posé directement sous une ligne de texte n'est pas rendu : `JOURNAL` ligne 3199 est rendue après l'ajout d'**une ligne vide avant `$$`** (`1b608b2`). Ajoutée comme règle n°5 dans `STACK.md` (`85daa59`). Autres constats : une formule coupée par un retour à la ligne, un `$` fermant précédé d'une espace, ou `1/$…$` collé à `/` ne se rendent pas.
+
+**Clos par décision.** `JOURNAL` 2776 et 4090-4091 (textes bruts), `knowledge_base_obj2`, `analyse_problemes_v8_v9`, `Katex-cheatsheet`. `Formules_zeta` lignes 707, 748, 1591 : rendues correctement (faux positif du détecteur), aucun commit. `Methode`, `niveau-0-prerequis` et `animation_prec_mpfr.html` (points Y1 à Y3) : aucun défaut ; `niveau-0-prerequis` reçoit un pied de page.
+
+**SSH.** Lecture seule, sans modification : PC4 (fichier de configuration et méthodes acceptées) et PC2 (`sshd_config.d`, méthodes acceptées) n'acceptent que la clé publique ; `sshd -T` non lu (droits root requis). `Architecture-Cluster-Zeta.md` : note « Provisoire : passer à `PasswordAuthentication no` » sous l'exemple de dépannage (`5da032d`). Reste, décision de hprzeta : `PermitRootLogin` non défini sur PC2 (défaut `prohibit-password`), à aligner sur PC4.
+
+**Test automatique V2 (local, hors dépôt).** Les contrôles mécaniques (liens, nombre de lignes, secrets, formules) sont faits par un script avant l'appel à Claude, qui n'a plus Bash ; `ZETA_FORCE=1` et `ZETA_DEPUIS` pour les essais. Essai forcé validé (rapport non partiel, aucune valeur identifiante, état du vrai test inchangé).
+
+**Leçon d'outillage.** Un heredoc non protégé développe `$$` en PID et efface les `$` des formules : écrire les `.md` avec l'outil Write ou `<<'EOF'`.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4 810 lignes*

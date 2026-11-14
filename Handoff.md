@@ -10,7 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **11 novembre 2026** — voir « REPRENDRE ICI — résumé au 11/11/2026 » ci-dessous ;
+> Mis à jour : **14 novembre 2026** — voir « REPRENDRE ICI — résumé au 14/11/2026 » ci-dessous ;
+> l'état du 11/11 est archivé juste après ;
 > l'état du 05/11 est archivé juste après ;
 > les états du 03/11 (soir, après-midi, matin) sont archivés juste après ;
 > l'état du 16/10 (nuit) est archivé juste après ;
@@ -72,6 +73,19 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 14/11/2026 — formules du wiki corrigées, SSH de PC2 et PC4 mesuré, test automatique V2
+
+**Détail complet** : `JOURNAL.md` (entrée 2026-11-14). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (commité et poussé, sans `--force`), wiki** : `382c030` et `c81894c` (nuit du 13/11 : 9 pages et l'index) ; `81b0311`, `1b608b2`, `85daa59`, `5da032d` (journée du 14/11 : 6 pages de formules, note de gabarit retirée d'Optimisation, ligne 3199 de JOURNAL, règle KaTeX n°5 dans `STACK.md`, note « Provisoire » sur `PasswordAuthentication` dans `Architecture-Cluster-Zeta.md`). Contrôle en ligne avec Claude in Chrome : pages corrigées à 0 zone rouge, `.katex-error` 0, console sans erreur.
+- **Clos par décision (laissés tels quels)** : `JOURNAL` 2776 et 4090-4091 (textes bruts), `knowledge_base_obj2`, `analyse_problemes_v8_v9`, `Katex-cheatsheet`. **Y1 à Y3** (`Methode`, `niveau-0-prerequis`, `animation_prec_mpfr.html`) : aucun défaut mesuré. **`Formules_zeta` lignes 707, 748, 1591** : rendues correctement (630 formules, 0 erreur), aucun commit nécessaire.
+- **Mesuré en lecture seule** : PC2 et PC4 n'acceptent que la clé publique (authentification « none » : `publickey` seul) ; `sshd -T` non lu (droits root).
+- **Local, non commité** : test automatique V2 du site (contrôles de liens, de lignes, de secrets et de formules faits par un script avant l'appel à Claude, sans Bash pour Claude ; essai forcé validé) ; dossier de livrables `pdf/site/maj_site_20261114/` (rapports, captures, `A_DEPOSER/`).
+- **Leçons** : un bloc `` `$$` `` doit être précédé d'une ligne vide (règle n°5 de `STACK.md`) ; écrire les `.md` avec l'outil Write ou un heredoc protégé `<<'EOF'` (un heredoc non protégé développe `$$` en PID).
+- **Prochaine action (décision de hprzeta)** : PC2 — `PermitRootLogin` non défini = `prohibit-password` (root par clé possible), aligner sur PC4 (`no`) avec le skill `riemann-bastion-hardening` ; commit du dossier `pdf/site/maj_site_20261114/` sur `Riemann_Lab_IA` ; nouvel essai forcé du test automatique pour éprouver la règle 10 ; restes du 12/11 (liens du README, V17 sur PC1 seul avec turbo).
 
 ---
 
@@ -932,4 +946,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 — 935 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) — 949 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
