@@ -200,6 +200,8 @@ AuthorizedKeysFile .ssh/authorized_keys
 PasswordAuthentication yes" > /etc/ssh/sshd_config'
 ```
 
+> **Provisoire :** passer à `PasswordAuthentication no` une fois la clé publique installée et testée.
+
 #### Problème 4 : Privilege separation user sshd manquant
 ```
 Privilege separation user sshd does not exist
@@ -784,4 +786,4 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 787 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 789 lignes*
