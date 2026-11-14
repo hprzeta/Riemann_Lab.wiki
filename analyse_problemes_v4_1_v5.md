@@ -194,7 +194,7 @@ une segmentation par $N(T)$ serait parfaite mais plus coûteuse à calculer.
 | v4.1+Arb STEP v2 | 0.1/0.05/0.02 | 100 000 | 138 001 | 68 | 105 min | INCOMPLET |
 | v4.1+Arb STEP v3 | δ/3 (~0.22 à T=100k) | 100 000 | 135 997 | **2 072 ❌** | 113 min | INCOMPLET |
 
-**Note v3 :** pire que v1 et v2 — STEP=δ/3 ne protège pas contre les gaps GUE ($\delta_{\min} = 0.019 \ll $ STEP=0.22).
+**Note v3 :** pire que v1 et v2 — STEP=δ/3 ne protège pas contre les gaps GUE ($`\delta_{\min} = 0.019 \ll \mathrm{STEP} = 0.22`$).
 
 Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
 
@@ -224,4 +224,4 @@ Gain v1 → v4.1+Arb : **×484** mesuré (21h → 2.60 min pour T=10 000).
    si c'est un zéro proche de $t = 77.14$ ou une limitation de `illinois_refine`.
 
 ---
-*analyse_problemes_v4_1_v5.md · wiki racine · master · hprzeta · MAJ 2026-06-10 (soir) · 14 novembre 2026 (formules non rendues corrigées) · 227 lignes*
+*analyse_problemes_v4_1_v5.md · wiki racine · master · hprzeta · MAJ 2026-06-10 (soir) · 14 novembre 2026 (formules non rendues corrigées, ligne 197 comprise) · 227 lignes*

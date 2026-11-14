@@ -39,9 +39,9 @@
 > vert / rouge), `ERREURS_NON_CORRIGEES_AAAAMMJJ.md`, `captures/`. Jamais ailleurs. Historique :
 > `maj_site_20260912/`, `maj_site_20261111/`. Détail → `CLAUDE.md` § « Mises à jour du site ».
 
-> 🔁 **Règle permanente — KaTeX sur le wiki GitHub, 4 causes de rendu cassé (corrigées
-> le 12/09/2026 sur tout le wiki, [[JOURNAL]] entrée 2026-09-12).** GitHub casse le
-> rendu KaTeX de 4 façons indépendantes, silencieusement (aucune erreur, juste du LaTeX
+> 🔁 **Règle permanente — KaTeX sur le wiki GitHub, 5 causes de rendu cassé (4 corrigées
+> le 12/09/2026 sur tout le wiki, [[JOURNAL]] entrée 2026-09-12 ; la 5ᵉ mesurée le 14/11/2026).** GitHub casse le
+> rendu KaTeX de 5 façons indépendantes, silencieusement (aucune erreur, juste du LaTeX
 > brut affiché) :
 > 1. `\_` `\#` `\,` `\;` `\!` `\%` — le `\` est retiré même en mode math (`\,`/`\;`
 >    deviennent une virgule/point-virgule **visibles**, `\!` un `!` **visible**).
@@ -55,6 +55,8 @@
 > 4. `$` collé sans espace à `)` `~` `-` `–` `—` `*` casse la reconnaissance du
 >    délimiteur. Toujours une espace entre un `$` et la ponctuation adjacente, ou
 >    déplacer le séparateur à l'intérieur du mode math (`\sim`, `\text{–}`).
+> 5. Un bloc `$$` doit être précédé d'une ligne vide : posé directement sous une ligne de
+>    texte, il n'est pas rendu (mesuré le 14/11/2026, [[JOURNAL]] ligne 3199, commit `1b608b2`).
 >
 > **Vérification fiable** : le rendu KaTeX de GitHub est asynchrone et **déclenché par
 > interaction** (clic + scroll), pas par le temps — une page chargée sans interaction
@@ -703,4 +705,4 @@ documentée, écart max 1,455e-11 en production ; rapport
 `rapports/marge_securite_et_precision_2026-09-12.md` (non commité), détail [[JOURNAL]]
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées) — 706 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée) — 708 lignes*

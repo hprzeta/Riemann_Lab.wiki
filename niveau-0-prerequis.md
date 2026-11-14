@@ -260,3 +260,6 @@ graph TD
 | Cercle unité | $\lvert e^{i\theta} \rvert = 1$ | Garantit que $Z(t)$ est réelle |
 
 **Prochaine session :** Suites, limites et séries — vers la convergence de $\zeta(s)$ pour $\text{Re}(s) > 1$.
+
+---
+*niveau-0-prerequis.md · wiki racine · branche master · hprzeta · MAJ 2026-11-14 · 265 lignes*

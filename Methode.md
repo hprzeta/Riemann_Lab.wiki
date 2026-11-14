@@ -147,4 +147,4 @@ Toujours liés à $\zeta(s)$. Exemple :
 Chaque exercice produit un module Python réutilisable rangé dans `src/`.
 
 ---
-*Methode.md · wiki racine · branche master · hprzeta · MAJ 2026-06-03 · 150 lignes*
+*Methode.md · wiki racine · branche master · hprzeta · MAJ 2026-06-03 · 14 novembre 2026 (date du pied de page mise à jour) · 150 lignes*
