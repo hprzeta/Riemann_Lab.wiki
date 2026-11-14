@@ -3196,6 +3196,7 @@ ligne ⇒ chaque ligne n'accumule que ses $N(t_k)$ termes exacts.
 ### Diagnostic vitesse — cause racine = affinage Illinois
 
 Décomposition du temps pour T=300 :
+
 $$
 \underbrace{138}_{\text{zéros}} \times \underbrace{102}_{\text{appels Illinois}} \times \underbrace{1.5\ \text{ms}}_{\text{siegelz @ dps=35}} \approx 21\ \text{s séquentiel} \times \frac{1}{1.84} \approx 122\ \text{s}
 $$
@@ -4790,4 +4791,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées) · 4 793 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse) · 4 794 lignes*
