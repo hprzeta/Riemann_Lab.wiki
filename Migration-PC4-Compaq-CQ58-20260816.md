@@ -1,5 +1,5 @@
 > **Fichier :** Migration-PC4-Compaq-CQ58-20260816.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-16
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-15 (note §7 : clé privée remplacée, O8b) · 2026-08-16
 
 # Migration PC4 (`zeta-secure`) — Dell Dimension 4500 → Compaq CQ58
 
@@ -294,6 +294,12 @@ peer: [CLE_PUB_PC1]
   allowed ips: [WG_PC1]/32
 ```
 
+> 🔑 **Note du 15/11/2026 (O8b).** La clé privée de PC4 (`/etc/wireguard/privatekey`) avait été
+> **restaurée telle quelle depuis le Dell** par cette migration ; elle a été **remplacée le 15/11/2026**
+> par une nouvelle clé, et la clé publique de PC4 a donc changé (PC1 et le téléphone mis à jour).
+> Procédure : [[Guide-Linux-Commandes]] §5 (« rotation de la clé de PC4 »). Un tunnel du téléphone
+> qui échoue après cette migration ou cette rotation : [[Diagnostic-WireGuard-Hotspot]] §10.
+
 ---
 
 ## 8. Restauration du pare-feu `pf`
@@ -465,4 +471,4 @@ python3 ~/projet_zeta/scripts/zeta_monitor.py
 - [[Guide-Linux-Commandes]]
 
 ---
-*Migration-PC4-Compaq-CQ58-20260816.md · wiki racine · branche master · hprzeta · MAJ 2026-08-16 · 468 lignes*
+*Migration-PC4-Compaq-CQ58-20260816.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (note §7 clé privée remplacée) · 2026-08-16 · 474 lignes*

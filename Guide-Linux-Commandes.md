@@ -1,5 +1,5 @@
 > **Fichier :** Guide-Linux-Commandes.md · **Dossier :** wiki racine
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-05 (§28 diagnostic IPv6 vs VPN tiers Proton) · 2026-08-22 (référence rapide correspondance Linux↔OpenBSD ; §27 diagnostic réseau WireGuard/IPv6 ; §1/§5/§6 enrichis) · 2026-08-18 (§26 post-mortem crash machine — journalctl --list-boots, smartctl, upower, dmesg, systemd-inhibit) · 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-15 (§5 rotation de clé WireGuard de PC4 ; §6 capture réseau, effacement sûr, journaux ; §8 DuckDNS : enregistrement A, `duck.sh` ; leçons du 15/11) · 2026-09-05 (§28 diagnostic IPv6 vs VPN tiers Proton) · 2026-08-22 (référence rapide correspondance Linux↔OpenBSD ; §27 diagnostic réseau WireGuard/IPv6 ; §1/§5/§6 enrichis) · 2026-08-18 (§26 post-mortem crash machine — journalctl --list-boots, smartctl, upower, dmesg, systemd-inhibit) · 2026-08-16 (§6 OpenBSD — diagnostic arrêt brutal : logs, last/last -x, sysctl hw.sensors ; §2 exemple `uname -a` mis à jour — migration PC4 Compaq CQ58)
 
 # Guide Linux/BSD — Commandes du projet Riemann_Lab
 
@@ -284,6 +284,59 @@ doas wg set wg0 peer CLE_PUBLIQUE \
   allowed-ips [RESEAU_WG],[LAN]
 ```
 
+### OpenBSD — rotation de la clé de PC4 sans jamais l'afficher (15/11/2026)
+
+Sur ce PC4, la clé privée n'est **pas** une ligne `wgkey` de `/etc/hostname.wg0` : elle
+est dans le fichier `/etc/wireguard/privatekey`, chargé par la ligne
+`!/usr/local/bin/wg set wg0 private-key /etc/wireguard/privatekey … peer …` de
+`hostname.wg0`. Le premier pair est défini dans cette ligne `wg set`, les autres par des
+lignes `wgpeer`.
+
+```bash
+# 1. Voir la structure du fichier SANS afficher de clé (masque clés, PSK, endpoint, IPv4)
+doas sed -E 's/(wgkey )[^ ]+/\1XXX/g; s/(wgpsk )[^ ]+/\1XXX/g; s/(wgendpoint )[^ ]+( [0-9]+)?/\1XXX/g; s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/IP/g' /etc/hostname.wg0
+# ⚠️ grep -c 'wgpeer ' ne compte PAS le pair défini dans la ligne « wg set »
+
+# 2. Sauvegarder (la copie de privatekey contient l'ANCIENNE clé privée : à effacer ensuite)
+doas cp -p /etc/wireguard/privatekey /etc/wireguard/privatekey.bak.AAAAMMJJ
+
+# 3. Nouvelle clé privée, écrite directement dans le fichier, jamais affichée
+doas sh -c 'umask 077; /usr/local/bin/wg genkey > /etc/wireguard/privatekey.new && mv /etc/wireguard/privatekey.new /etc/wireguard/privatekey'
+
+# 4. Régénérer publickey et lire la nouvelle clé publique (la seule clé à afficher)
+doas sh -c '/usr/local/bin/wg pubkey < /etc/wireguard/privatekey > /etc/wireguard/publickey' && doas cat /etc/wireguard/publickey
+
+# 5. Contrôles sans lire la clé : cmp -s ne renvoie QUE le code retour
+doas cmp -s /etc/wireguard/privatekey /etc/wireguard/privatekey.bak.AAAAMMJJ; echo $?   # 1 = les clés diffèrent
+doas wc -c /etc/wireguard/privatekey       # 45 octets
+doas ls -l /etc/wireguard/                 # privatekey en 600, publickey en 644
+
+# 6. Retirer un pair : supprimer SA ligne wgpeer (wgpsk et wgaip sont sur la même ligne)
+doas sed -i '/^wgpeer DÉBUT_DE_LA_CLÉ/d' /etc/hostname.wg0
+doas grep -c 'wgpsk' /etc/hostname.wg0     # 0 si le pair retiré était le seul avec PSK
+
+# 7. Recharger : destroy PUIS netstart (à la console : le tunnel est coupé un instant)
+doas ifconfig wg0 destroy
+doas sh /etc/netstart wg0
+doas ifconfig wg0 | grep -E 'wgpubkey|wgpeer'   # nouvelle clé publique, pairs restants
+```
+
+> ⚠️ **Après le changement, chaque client doit recevoir la nouvelle clé publique de PC4**
+> (ligne `PublicKey =` du bloc `[Peer]` sous Linux, champ « Clé publique » du pair dans
+> l'appli Android). Tant que ce n'est pas fait, le tunnel de ce client ne monte pas.
+>
+> ⚠️ Le `destroy` est une précaution : `netstart wg0` seul n'enlève pas, à ma connaissance,
+> un pair déjà présent sur l'interface (comportement non testé ici).
+>
+> ⚠️ N'utiliser **jamais** `diff` entre `hostname.wg0` et sa sauvegarde : la ligne retirée
+> contient la PSK, que `diff` afficherait.
+
+```bash
+# Lire le trafic d'un pair (tx, rx, last handshake) sans afficher d'endpoint complet
+doas ifconfig wg0 | grep -A3 'wgpeer DÉBUT_DE_LA_CLÉ'
+# tx: 0, rx: 0 et AUCUNE ligne « last handshake » = aucun paquet valide reçu de ce pair
+```
+
 ### Lecture de `wg show`
 
 | Champ | Ce qu'il indique |
@@ -308,6 +361,9 @@ doas whoami                # vérifier → doit afficher "root"
 # Configurer doas
 echo 'permit persist hprzeta' > /etc/doas.conf
 # persist = pas de re-demande pendant un moment
+# (man doas.conf : « pendant un certain temps », durée non précisée ; constaté le
+#  15/11 : le mot de passe est redemandé à la 1re commande doas de chaque nouvelle
+#  session SSH)
 ```
 
 > 💡 Exécution via SSH non-interactif : voir §4 « SSH à distance avec doas/sudo —
@@ -520,6 +576,71 @@ sysctl hw.sensors
 > (chipsets pré-2005, ex. Intel 82845) — aucun capteur exposé à l'OS, pas de
 > monitoring hardware logiciel possible sur ces machines.
 
+### Capture réseau, relecture masquée, effacement sûr (15/11/2026)
+
+```bash
+# Capturer UDP 51820 dans un fichier, en arrière-plan (re0 = interface Ethernet de PC4)
+doas sh -c 'nohup tcpdump -n -i re0 -w /tmp/wg_test.pcap udp port 51820 > /dev/null 2>&1 & echo $! > /tmp/wg_test.pid'
+pgrep -l tcpdump                      # vérifier qu'il tourne ; l'arrêter : doas kill $(cat /tmp/wg_test.pid)
+```
+
+**Relire sans afficher d'adresse** : la capture contient les adresses IP des deux côtés. Ce
+`sed` remplace chaque IPv6 par `IPV6` (l'heure et les ports restent visibles) :
+
+```bash
+F=/tmp/wg_test.pcap
+doas tcpdump -n -r $F 2>/dev/null | sed -E 's/([0-9a-f]{1,4}:){4,}[0-9a-f]{0,4}/IPV6/g' | head -8
+# 16:11:23.592831 IPV6.40272 > IPV6.51820: [wg] data length 96 to 0xf3955858 nonce 1424 [class 0x20]
+# 16:11:23.593136 IPV6.51820 > IPV6.40272: [wg] data length 96 to 0xeb593ae3 nonce 1252
+```
+
+- `tcpdump` décode le trafic comme `[wg] data length N to 0x… nonce N`. Un filtre `grep 'udp'`
+  ne trouve **rien** : le mot n'apparaît pas dans cette sortie.
+- **Sens** : `IPV6.<port client> > IPV6.51820:` = paquet **reçu** par PC4 ; `IPV6.51820 > …` = paquet
+  **envoyé** par PC4. Les paquets entrants portent `[class 0x20]` (observé le 15/11).
+- Les autres types de message WireGuard (`initiation`, `response`, `keepalive`) sont à
+  repérer sur une capture réelle : seuls les paquets `data` ont été relus dans ce guide.
+- `nonce` croissant sur un même identifiant `0x…` = une session déjà établie ; un nouveau port
+  client et de nouveaux identifiants = une nouvelle session (nouveau handshake).
+
+**Compter, sans adresse :**
+
+```bash
+doas tcpdump -n -r $F 2>/dev/null | grep -c '\.51820: '    # paquets REÇUS par PC4
+doas tcpdump -n -r $F 2>/dev/null | grep -c '\.51820 > '   # paquets ENVOYÉS par PC4
+doas tcpdump -n -r $F 2>/dev/null | awk '{print substr($1,1,5)}' | sort | uniq -c    # par minute (HH:MM)
+doas tcpdump -n -r $F 2>/dev/null | sed -E 's/([0-9a-f]{1,4}:){4,}[0-9a-f]{0,4}/IPV6/g' | grep '\.51820: ' | awk '{print $2}' | sed -E 's/.*\.//' | sort | uniq -c   # par port source (≈ 1 par client)
+doas tcpdump -n -r $F 2>/dev/null | grep -o '\[wg\] [a-z]*' | sort | uniq -c           # par type
+```
+
+> ⚠️ **`-tttt` n'a pas le même sens sous OpenBSD et sous Linux.** `man tcpdump` (OpenBSD) :
+> `-ttt` ajoute le jour et le mois, `-tttt` affiche l'**écart entre paquets**. Sous Linux,
+> `-tttt` affiche la date complète. Relire le `man` de la machine avant de réutiliser une option.
+
+**Effacer la capture** (elle contient des adresses) puis chercher les copies égarées :
+
+```bash
+doas rm -P /tmp/wg_test.pcap /tmp/wg_test.pid
+doas find /tmp /var /home /root -xdev \( -name 'wg_test*' -o -name 'privatekey*' \) 2>/dev/null
+doas find / -xdev \( -name 'duck.sh*' -o -name 'hostname.wg0*' -o -name 'privatekey*' \) 2>/dev/null
+```
+
+- `-xdev` **ne sort pas de la partition** : sur l'installation par défaut d'OpenBSD, `/tmp`, `/var`
+  et `/home` sont des partitions séparées (à vérifier avec `df -h`), donc un `find / -xdev` ne les
+  parcourt pas. Les nommer explicitement, comme ci-dessus.
+- `rm -P` (man) écrase une fois les fichiers réguliers avant de les supprimer, **à condition**
+  que le système de fichiers et le support écrivent « en place » : ce n'est pas garanti sur
+  SSD ou mémoire flash, et les fichiers à liens multiples ne sont pas écrasés.
+
+**Plafonner et contrôler la rotation d'un journal :**
+
+```bash
+# Ligne de /etc/newsyslog.conf : fichier, propriétaire:groupe, droits, archives, taille max (Ko), quand, options
+/var/log/duckdns.log    root:wheel    600    4    64    *    Z
+doas newsyslog -nv                    # simulation (-n) et détail (-v) : n'écrit rien
+# → « size (KB): 0.04 [64] --> skipping » = fichier sous le plafond, rien à faire
+```
+
 ---
 
 ## 7. Pare-feu pf — Règles types (OpenBSD PC4)
@@ -571,9 +692,52 @@ doas cat /var/log/duckdns.log
 # → "OK" = succès, "KO" = échec
 
 # Vérifier la résolution DNS (depuis n'importe quelle machine)
-host -t A [DDNS_PC4]     # IPv4 (inutile car CGNAT)
+host -t A [DDNS_PC4]     # IPv4 : doit être VIDE (inutile car CGNAT ; un A périmé casse WireGuard Android, cf. mode n°6)
 host -t AAAA [DDNS_PC4]  # IPv6 (celle utilisée)
 ```
+
+### `duck.sh` actuel, contrôles et pièges (15/11/2026)
+
+```bash
+# Ligne d'envoi de /etc/duckdns/duck.sh (inchangée depuis le 15/11 à 12h19, 279 octets)
+ftp -V -o /var/log/duckdns.log "https://www.duckdns.org/update?domains=[DDNS_NOM]&token=TOKEN&ip=&ipv6=${IP6}" 2>/dev/null || echo "$(date) : echec ftp" >&2
+```
+
+- `-V` coupe la sortie verbeuse : sans elle, en cas d'erreur, `ftp` recopie l'URL (donc le **token**)
+  sur la sortie d'erreur, que le cron envoie dans le journal.
+- `2>/dev/null` masque les messages de `ftp` ; en cas d'échec, une seule ligne propre
+  `… : echec ftp` est écrite (le cron l'ajoute au journal).
+- **`ftp -o` n'écrase pas le fichier en cas d'échec** (constaté le 15/11) : un `OK` en fin de journal
+  ne prouve pas que le **dernier** passage a réussi. Lire la ligne `echec ftp` et l'heure du fichier.
+
+```bash
+# Contrôle de fin de journée : échecs et fraîcheur du journal
+doas grep -c 'echec ftp' /var/log/duckdns.log
+doas ls -l /var/log/duckdns.log          # heure de modification ≈ dernier passage réussi
+
+# Compter les enregistrements du nom (ne montre aucune adresse) — attendu : A: 0 et AAAA: 1
+for t in A AAAA; do echo "$t: $(dig +short $t [DDNS_PC4] | grep -c .)"; done
+
+# IP publique IPv4 vue de PC4 (service tiers) — à COMPARER avec l'adresse du A, sans la recopier
+ftp -4 -V -o - https://api.ipify.org
+```
+
+**Effacer l'enregistrement A sans afficher le token.** `clear=true` efface **A et AAAA** : il faut
+relancer `duck.sh` tout de suite pour republier l'AAAA (le nom n'a plus d'adresse entre-temps).
+
+```bash
+doas sh -c 'U=$(grep -o "token=[^&\"]*" /etc/duckdns/duck.sh | head -1); D=$(grep -o "domains=[^&\"]*" /etc/duckdns/duck.sh | head -1); ftp -V -o - "https://www.duckdns.org/update?${D}&${U}&clear=true" 2>/dev/null; echo; /etc/duckdns/duck.sh; tail -c 3 /var/log/duckdns.log'
+# attendu : OK (effacement) puis OK (republication)
+```
+
+> ⚠️ Le token apparaît brièvement dans la liste des processus (`ps`) pendant l'appel.
+
+- **Doc DuckDNS** (page de spécification) : la détection automatique de `ip` ne concerne que l'IPv4 ;
+  `ipv6=` renseigné désactive cette détection ; `clear=true` efface les deux enregistrements.
+- **`ftp -6` est inutilisable ici** : essayé le 15/11, échec. `ping6 www.duckdns.org` répond
+  « no address associated with name » : le résolveur de PC4 ne renvoie aucune adresse IPv6 pour le
+  serveur DuckDNS, malgré une route IPv6 par défaut. Cause non élucidée ; garder l'appel par défaut.
+- Un contrôle par `code=$?` d'un script qui se termine par `echo` renvoie toujours 0 : ne prouve rien.
 
 ---
 
@@ -903,6 +1067,17 @@ if len(p) >= 5:
 | `nc -u ... succeeded` | UDP sans connexion : « succeeded » dès qu'aucun ICMP d'erreur ne revient, même sur port filtré | Tester depuis l'extérieur du LAN, jamais depuis le même `/64` que la cible |
 | `pfctl -sn` pour voir le NAT | Obsolète — les règles `nat-to` sont intégrées aux règles normales | Utiliser `pfctl -sr` |
 | Règle IPv6 manuelle de la box périmée | Ne suit pas automatiquement un changement d'adresse IPv6 de PC4 (contrairement au `AAAA` DuckDNS) | Comparer `dig +short AAAA <domaine>` avec la règle box à chaque nouvelle panne — voir [[Diagnostic-WireGuard-Hotspot]] §2 |
+| Joker `*.conf` dans un dossier réservé à root | `sudo grep … /etc/wireguard/*.conf` : le joker est développé par **ton** shell, sans `sudo` → « Aucun fichier » alors que les fichiers existent | `sudo ls /etc/wireguard/` puis le nom explicite, ou `sudo sh -c 'grep … /etc/wireguard/*.conf'` |
+| `diff` entre une config WireGuard et sa sauvegarde | Affiche les lignes qui changent, donc une **PSK** ou une clé privée | `cmp -s` (code retour seul), `wc -l`, `grep -c` |
+| `code=$?` d'un script qui finit par `echo` | Renvoie 0 même si `ftp` a échoué : le code ne prouve rien | Lire le journal (`echec ftp`) et son heure de modification |
+| `ftp -o` après un échec | Le fichier n'est pas écrasé : l'ancien `OK` reste | Chercher `echec ftp`, ne pas se fier au dernier mot du journal |
+| `tcpdump -tttt` | OpenBSD : écart entre paquets ; Linux : date complète | Relire `man tcpdump` de la machine ; `-ttt` ajoute jour et mois sous OpenBSD |
+| `grep udp` sur une capture WireGuard | `tcpdump` affiche `[wg] data`, le mot `udp` n'apparaît pas : le compte vaut 0 à tort | Filtrer sur `\.51820: ` (reçus) et `\.51820 > ` (envoyés) |
+| `find -xdev` sous OpenBSD | Ne sort pas de la partition : `/tmp`, `/var`, `/home` ne sont pas parcourus depuis `/` | Les nommer : `find /tmp /var /home /root -xdev …` |
+| `rm -P` | N'écrase que si le support écrit « en place » ; pas garanti sur SSD ou flash ; liens multiples non écrasés | Vérifier le type de disque avant de s'y fier |
+| `ftp -6` vers DuckDNS | Échec : le résolveur de PC4 ne renvoie pas d'AAAA pour le serveur DuckDNS | Garder l'appel par défaut avec `ipv6=` |
+| `wg show` « No such device » sur PC1 à la maison | Le hook `nm-dispatcher` coupe `wg0` volontairement sur le Wi-Fi de la box (message « MAISON — WireGuard DÉSACTIVÉ »), le service reste `active (exited)` | Ce n'est pas une panne : tester le tunnel sur un autre réseau (partage de 4G) ; ne pas relancer `wg-quick` à la main à la maison |
+| Test d'un tunnel en coupant l'autre client | La session SSH vers PC4 qui passait par ce tunnel se fige (`Timeout, server … not responding`) | Se connecter à PC4 par le LAN ou à la console avant de couper un tunnel |
 
 ---
 
@@ -1653,4 +1828,4 @@ une garde a été ajoutée en tête du bloc déplacement — voir [[Diagnostic-W
 §9 et [[Guide-WireGuard-Acces-Distant]] §3.4 pour le détail et le diff complet.
 
 ---
-*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 (adresses masquées) · 2026-09-05 (§28 — diagnostic IPv6 vs VPN tiers, session Proton VPN du 05/09) · 1656 lignes*
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (§5 rotation de clé PC4, §6 capture et effacement, §8 DuckDNS, leçons) · 2026-11-11 (adresses masquées) · 2026-09-05 (§28 — diagnostic IPv6 vs VPN tiers, session Proton VPN du 05/09) · 1831 lignes*

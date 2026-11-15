@@ -1,7 +1,7 @@
 # 🛰️ Guide WireGuard — accès distant au cluster (dépannage complet)
 
 > **Fichier :** Guide-WireGuard-Acces-Distant.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-05
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-15 (§4 renvoi mode n°6 : enregistrement A périmé) · 2026-09-05
 
 > 🧭 **Rôle.** Guide de référence pour joindre le cluster **à distance** via WireGuard,
 > du concept (débutant) au dépannage fin (expert). Écrit après la session du 05/09/2026
@@ -169,6 +169,10 @@ Cluster injoignable à distance ?
 ├─ 2. Endpoint OK ?
 │     dig +short AAAA <hostname>.duckdns.org   (compare à l'IPv6 connue de PC4)
 │     └─ AAAA périmée → chantier rotation DuckDNS (côté PC4).
+│     UN SEUL client échoue (le téléphone) alors que PC1 marche ? Compter les enregistrements :
+│     for t in A AAAA; do echo "$t: $(dig +short $t <hostname>.duckdns.org | grep -c .)"; done
+│     └─ A: 1 (il devrait être 0) → A périmé préféré par WireGuard Android
+│        = MODE N°6 (15/11) → [[Diagnostic-WireGuard-Hotspot]] §10
 │
 └─ 3. Tunnel vivant ?
       sudo wg show                            (handshake récent ?)
@@ -178,6 +182,10 @@ Cluster injoignable à distance ?
 
 **Règle d'or diagnostic :** `dig AAAA` OK **+** `ip -6` KO = presque toujours un **VPN
 tiers** ou un **réseau sans IPv6** — **pas** un problème de clé/config/PC4.
+
+**Corollaire (15/11/2026) :** si PC1 fonctionne et que le téléphone seul échoue (Tx qui monte, Rx à 0),
+ne cherchez ni la box ni la clé de PC4 : comptez les enregistrements `A` et `AAAA` du nom
+([[Diagnostic-WireGuard-Hotspot]] §10, mode n°6).
 
 ---
 
@@ -274,4 +282,4 @@ Retour arrière : restaurer la sauvegarde datée de `~/.ssh/config`.
 - [[STACK]] — avertissement Proton VPN dans la fiche cluster.
 
 ---
-*Guide-WireGuard-Acces-Distant.md · wiki racine · branche master · hprzeta · MAJ 2026-09-05 · 222 lignes*
+*Guide-WireGuard-Acces-Distant.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (§4 renvoi mode n°6) · 2026-09-05 · 285 lignes*

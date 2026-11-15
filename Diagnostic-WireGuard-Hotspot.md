@@ -1,5 +1,5 @@
 > **Fichier :** Diagnostic-WireGuard-Hotspot.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-05
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-11-15 (§10 mode n°6 : enregistrement A périmé ; §5.5 corrigé) · 2026-09-05
 
 # Diagnostic — Panne récurrente d'accès distant WireGuard ⚠️ INCIDENT RÉCURRENT
 
@@ -8,11 +8,11 @@
 > **journal détaillé des incidents** (causes racines, correctifs, chronologie) ;
 > pour la marche à suivre en cas de panne, se référer d'abord au guide.
 
-## 1. Résumé — quatre occurrences distinctes
+## 1. Résumé — six occurrences distinctes
 
 Le même symptôme (« aucun accès distant au cluster ») s'est produit plusieurs fois,
 pour des **causes racines différentes**. Les modes de défaillance sont
-désormais identifiés et documentés séparément ci-dessous (§2 à §5 et §9), avec un
+désormais identifiés et documentés séparément ci-dessous (§2 à §5, §9 et §10), avec un
 mode plus ancien (§4, juillet) qui reste possible mais moins probable
 statistiquement.
 
@@ -23,6 +23,7 @@ statistiquement.
 | Août 2026 (22/08) | Handshake OK, PC2/PC3 injoignables (PC4 seul répond) | `net.inet.ip.forwarding=0` sur PC4 | ✅ Résolu — voir §5.4 |
 | Août 2026 (30/08) | Retour de déplacement : `wg0` monté sans IP, PC2/PC3 injoignables | 4 causes cumulées (boot prématuré, script de reprise non fiable, collision de sous-réseau, IP LAN en dur) | ✅ Résolu — voir §8 |
 | Septembre 2026 (05/09) | En déplacement : aucune IPv6 globale (`fe80::` seul), donc aucun handshake | VPN tiers (Proton VPN) qui interceptait/bloquait l'IPv6 côté client | ✅ Résolu — voir §9 |
+| Novembre 2026 (15/11) | Téléphone en 4G : Tx qui monte, **Rx à 0**, aucun handshake ; PC4 voit `tx: 0, rx: 0` pour ce pair ; PC1 fonctionne | Enregistrement `A` périmé du nom DuckDNS, préféré par l'appli WireGuard Android (cause retenue par recoupement) | ✅ Résolu — voir §10 (questions ouvertes) |
 
 > **En déplacement, vérifier d'abord un VPN tiers actif (§9) ; à la maison,
 > le mode §2 (règle IPv6 box périmée) reste le plus probable.** Ce dernier se
@@ -30,6 +31,9 @@ statistiquement.
 > PC4 change côté box — c'est un mode de défaillance structurel de cette
 > architecture, pas un incident isolé. Procédure de dépannage à jour, dans
 > l'ordre : [[Guide-WireGuard-Acces-Distant]] §4.
+>
+> **Si un seul client échoue (le téléphone) alors qu'un autre (PC1) fonctionne sur le
+> même chemin, la cause est propre au client : voir le mode n°6 (§10).**
 
 ---
 
@@ -257,6 +261,14 @@ valeur IPv4. `wg-quick up` résolvait alors le nom en IPv4 périmée, imposant u
 forçage manuel de l'endpoint IPv6 à chaque montage. **Suppression volontaire**
 de l'enregistrement `A` → la résolution part désormais directement en IPv6,
 sans forçage manuel.
+
+> **Correction du 15/11/2026.** Cette suppression n'a **pas tenu** : le 15/11, le nom portait
+> de nouveau un enregistrement `A` (`dig` : `A: 1`), périmé, figé et différent de l'IPv4 actuelle
+> (rapporté). Il faisait échouer WireGuard Android (voir §10). L'enregistrement a été **effacé de
+> nouveau** (`clear=true`, puis `duck.sh`), `A: 0` constaté et resté ainsi plus d'une heure.
+> L'explication ci-dessus (« `&ip=` vide, donc DuckDNS conserve l'ancienne valeur ») n'est pas
+> confirmée par la doc DuckDNS, qui indique que `ipv6=` renseigné désactive la détection de `ip` ;
+> **pourquoi le `A` est revenu reste non élucidé.**
 
 ### 5.6 Configuration finale de référence (22/08/2026)
 
@@ -518,6 +530,74 @@ actif sur le client, invisible depuis PC1 sans vérification explicite.
 
 ---
 
+## 10. Mode de défaillance n°6 (15/11/2026) — enregistrement `A` périmé préféré par WireGuard Android
+
+### Contexte
+
+Après la rotation de la clé de PC4 ([[Guide-Linux-Commandes]] §5), PC1 se reconnecte avec la
+nouvelle clé, mais le tunnel `zeta-vpn` du téléphone (4G) ne monte pas.
+
+### Symptôme
+
+| Côté | Observation |
+|---|---|
+| Appli du téléphone | **Tx augmente, Rx reste à 0**, aucune poignée de main |
+| PC4 | le pair du téléphone affiche `tx: 0, rx: 0` et **aucune** ligne `last handshake` |
+| Clés | celle de PC4 dans l'appli et celle du téléphone sont bonnes (vérifiées par hprzeta) |
+| PC1 | fonctionne, y compris sur le partage de 4G du téléphone |
+
+### Pour départager (dans l'ordre)
+
+| # | Test | Lecture |
+|---|---|---|
+| 1 | PC4 : `doas ifconfig wg0 \| grep -A3 'wgpeer <début de clé du téléphone>'` | `tx: 0, rx: 0` sans `last handshake` : PC4 n'a reçu **aucun paquet valide** de ce pair |
+| 2 | Un autre client (PC1) fonctionne sur le même chemin (4G comprise) | PC4, la box, `pf` et la nouvelle clé de PC4 sont bons : le défaut est **propre au client** |
+| 3 | Capture sur PC4 pendant que les autres clients sont coupés ([[Guide-Linux-Commandes]] §6) | aucun paquet du téléphone (rapporté ; capture effacée, non rejouable) : ses paquets partent ailleurs que vers PC4 |
+| 4 | Remplacer l'endpoint du téléphone par l'**adresse IPv6 courante** de PC4 | le tunnel **monte** (Rx 124 o, Tx 212 o, rapporté) : le problème est la **résolution du nom** |
+| 5 | Compter les enregistrements : `for t in A AAAA; do echo "$t: $(dig +short $t [DDNS_PC4] \| grep -c .)"; done` | `A: 1` et `AAAA: 1` : un enregistrement `A` existe ; son adresse différait de l'IPv4 actuelle de la box (rapporté) |
+
+> ⚠️ Couper l'autre client pour l'étape 3 coupe aussi la session SSH qui passait par lui : se
+> connecter à PC4 par le **LAN** ou à la console avant de le faire.
+
+### Cause (retenue par recoupement, non prouvée dans le code de l'appli)
+
+- Le nom avait un `A` **périmé** (la box n'accepte que l'IPv6 en entrée, voir §5.6) et un `AAAA` valide.
+- L'appli WireGuard Android envoie ses paquets à l'adresse IPv4 quand le nom en a une ; PC1, sous
+  Linux, prend l'`AAAA`. Les paquets du téléphone partaient donc vers une adresse inutilisable.
+- L'adresse IPv6 écrite en dur dans `zeta-vpn` était celle de l'**ancien PC4** (Dell) : le tunnel du
+  téléphone était cassé depuis la migration du 16/08 ([[Migration-PC4-Compaq-CQ58-20260816]]),
+  indépendamment de la rotation de clé.
+
+### Correctif appliqué
+
+1. Essai de `ftp -6` dans `duck.sh` pour empêcher toute détection IPv4 : **échec**, abandonné (le
+   résolveur de PC4 ne renvoie pas d'`AAAA` pour le serveur DuckDNS) ; `duck.sh` remis à l'identique.
+2. Effacement **unique** de l'enregistrement `A` (`clear=true`, suivi tout de suite de `duck.sh` pour
+   republier l'`AAAA`) : [[Guide-Linux-Commandes]] §8.
+3. Contrôle `dig` : `A: 0` et `AAAA: 1`, resté ainsi plus d'une heure (plusieurs passages du cron).
+4. `zeta-vpn` remis sur le **nom DuckDNS** : le tunnel monte en 4G (Rx 124 o, Tx 180 o).
+
+### Questions ouvertes
+
+- **Pourquoi l'enregistrement `A` existait-il encore le 15/11**, alors qu'il avait été supprimé le
+  22/08 (§5.5) ? Non élucidé.
+- **Pourquoi le résolveur de PC4 ne renvoie-t-il pas d'adresse IPv6 pour le serveur DuckDNS** (`ping6` :
+  « no address associated with name »), malgré une route IPv6 par défaut ? Non creusé.
+- Le comportement « l'appli Android préfère l'IPv4 » est déduit de l'observation, pas du code.
+- À revérifier dans quelques jours : `A: 0` toujours vrai.
+
+### Leçon
+
+Quand **un seul client** échoue et qu'un autre fonctionne sur le même chemin, la cause est dans ce
+que ce client fait de **sa configuration** (ici la résolution du nom), pas dans la box ni dans PC4.
+Et « supprimer un enregistrement » ne vaut que s'il est relu plus tard par `dig`.
+
+> 💡 Piège voisin : sur PC1, **à la maison**, `wg show` répond « No such device » parce qu'un hook
+> `nm-dispatcher` coupe volontairement le tunnel sur le Wi-Fi de la box. Ce n'est pas une panne
+> ([[Guide-Linux-Commandes]] — leçons apprises).
+
+---
+
 ## Voir aussi
 
 - [[Guide-WireGuard-Acces-Distant]] — procédure de dépannage à jour (TL;DR,
@@ -530,7 +610,7 @@ actif sur le client, invisible depuis PC1 sans vérification explicite.
   bastion de PC4
 - [[JOURNAL]] — historique daté, append-only
 - [[STACK]] — outils, roadmap, matériel, formation
-- [[Guide-Linux-Commandes]] — §18, §27-§28, commandes réseau
+- [[Guide-Linux-Commandes]] — §5 (rotation de clé), §6 (capture), §8 (DuckDNS), §18, §27-§28, commandes réseau
 
 ---
-*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-09-05 · 536 lignes*
+*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (§10 mode n°6, §5.5 corrigé) · 2026-09-05 · 616 lignes*
