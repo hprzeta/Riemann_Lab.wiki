@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-11
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-15 (entrée du 15/11) · 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -4807,4 +4807,22 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4 810 lignes*
+## 2026-11-15 — Sécurité du bastion : clé WireGuard de PC4 changée, panne du tunnel du téléphone, wiki à jour
+
+**Clé WireGuard de PC4 (O8b).** La clé privée de PC4 avait été restaurée telle quelle depuis l'ancien PC4 lors de la migration du 16/08 ([[Migration-PC4-Compaq-CQ58-20260816]]) ; elle est remplacée. Écart constaté avec la procédure prévue : la clé n'est pas une ligne `wgkey` de `/etc/hostname.wg0` mais un fichier séparé, chargé par une ligne `wg set`. Nouvelle clé générée et écrite sans jamais être affichée, clé publique régénérée, un pair inutilisé retiré, rechargement par `destroy` puis `netstart`, PC1 et téléphone mis à jour. Toutes les sorties de PC4 ont été collées par hprzeta (Claude Code n'a pas de session sur PC4 : `doas` demande un mot de passe) : elles sont rapportées, non revérifiées. Procédure : [[Guide-Linux-Commandes]] §5.
+
+**Panne du tunnel du téléphone (mode n°6).** Après la rotation, le téléphone en 4G affichait Tx qui monte et Rx à 0, PC4 voyait `tx: 0, rx: 0`, alors que PC1 fonctionnait. Cause retenue par recoupement : le nom DDNS portait un enregistrement `A` périmé, que l'appli WireGuard Android préfère à l'`AAAA` ; l'adresse IPv6 écrite en dur dans l'appli était de plus celle de l'ancien PC4 (tunnel cassé depuis le 16/08). Enregistrement effacé une fois, tunnel rétabli avec le nom. **Non élucidé** : pourquoi le `A` existait encore après sa suppression du 22/08 ; pourquoi le résolveur de PC4 ne renvoie pas d'`AAAA` pour le serveur DuckDNS (`ftp -6` essayé puis abandonné). Détail : [[Diagnostic-WireGuard-Hotspot]] §10.
+
+**Suivi du cron DuckDNS (O10).** Relevé de fin de journée : 0 `echec ftp`, journal en 600, rotation plafonnée par `newsyslog` ; `duck.sh` identique à sa version du matin (`ftp -V`, `2>/dev/null`).
+
+**Établi.** Le disque de PC4 est un disque dur mécanique Hitachi (inventaire matériel du 11/11) : `rm -P` y est fiable ; `/`, `/home`, `/tmp`, `/usr` et `/var` sont des partitions séparées, donc `find / -xdev` ne les traverse pas. PC1 coupe volontairement son tunnel sur le Wi-Fi de la box (hook `nm-dispatcher`) : « No such device » à la maison n'est pas une panne.
+
+**Wiki.** Commit `6b317e2` (4 pages), sans `--force` : `Guide-Linux-Commandes` (§5, §6, §8, leçons), `Diagnostic-WireGuard-Hotspot` (§10, §5.5 corrigé), `Guide-WireGuard-Acces-Distant` (§4), `Migration-PC4-Compaq-CQ58-20260816` (note du §7). Contrôle en ligne avec Claude in Chrome : 200, `.katex-error` 0, console sans erreur, tableaux intacts.
+
+**Leçons d'outillage.** Joker `*.conf` dans un dossier root (développé sans `sudo`) ; `diff` d'une config WireGuard qui afficherait une PSK ; `code=$?` d'un script qui finit par `echo` ; `tcpdump -tttt` (écart entre paquets sous OpenBSD, date sous Linux) ; `ftp -o` qui n'écrase pas le fichier en cas d'échec — détail dans les « Leçons importantes » du guide.
+
+**Local, non commité.** Rapports O10 et O8b, Handoff sécurité, diagnostic privé, dossier `pdf/site/maj_site_20261115/` (diffs, captures `_apres`).
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (entrée du 15/11 ajoutée) · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4 828 lignes*

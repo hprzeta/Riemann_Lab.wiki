@@ -10,8 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **14 novembre 2026** — voir « REPRENDRE ICI — résumé au 14/11/2026 » ci-dessous ;
-> l'état du 11/11 est archivé juste après ;
+> Mis à jour : **15 novembre 2026** — voir « REPRENDRE ICI — résumé au 15/11/2026 » ci-dessous ;
+> l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
 > l'état du 05/11 est archivé juste après ;
 > les états du 03/11 (soir, après-midi, matin) sont archivés juste après ;
 > l'état du 16/10 (nuit) est archivé juste après ;
@@ -73,6 +73,20 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 15/11/2026 — sécurité du bastion : clé WireGuard de PC4 changée, panne du téléphone corrigée, wiki à jour
+
+**Détail complet** : `JOURNAL.md` (entrée 2026-11-15). *Résumé volontairement sans détail d'infrastructure.*
+
+- **Fait (commité et poussé, sans `--force`), wiki** : `6b317e2` (4 pages : `Guide-Linux-Commandes` §5, §6, §8 et leçons ; `Diagnostic-WireGuard-Hotspot` §10 mode n°6 et §5.5 corrigé ; `Guide-WireGuard-Acces-Distant` §4 ; `Migration-PC4-Compaq-CQ58-20260816` note du §7). Contrôle en ligne avec Claude in Chrome : 4 pages à 200, `.katex-error` 0, console sans erreur, tableaux intacts.
+- **Fait sur le bastion (rapporté par hprzeta, non revérifié par Claude Code)** : clé WireGuard de PC4 régénérée sans affichage, ancienne clé et sauvegardes effacées, un pair inutilisé retiré, PC1 et téléphone remis à jour ; suivi du cron DDNS : 0 échec relevé à 18h45.
+- **Cause trouvée** : le tunnel du téléphone échouait à cause d'un enregistrement `A` périmé du nom DDNS (préféré par l'appli Android) ; effacé, tunnel rétabli avec le nom. **Non élucidé** : pourquoi ce `A` existait encore après sa suppression du 22/08.
+- **Établi** : le disque de PC4 est un disque dur mécanique (inventaire matériel du 11/11) : `rm -P` y est fiable ; `/`, `/home`, `/tmp`, `/usr`, `/var` sont des partitions séparées. PC1 coupe volontairement son tunnel sur le Wi-Fi de la box (hook réseau) : « No such device » à la maison n'est pas une panne.
+- **Local, non commité** : rapports O10 et O8b, Handoff sécurité, diagnostic privé, dossier `pdf/site/maj_site_20261115/` (diffs, captures `_apres`).
+- **Leçons** : voir « Leçons importantes » de `Guide-Linux-Commandes` (joker `*.conf` dans un dossier root, `diff` qui afficherait une PSK, `code=$?`, `tcpdump -tttt`, `find -xdev`).
+- **Prochaine action (décision de hprzeta)** : les points sécurité restants vivent dans le suivi privé ; le reste de la mise à jour du site est confié à claude.ai ; commit du dossier `pdf/site/maj_site_20261115/` après audit (aucun `git add` sans validation).
 
 ---
 
@@ -946,4 +960,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) — 949 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) · 15 novembre 2026 (section « REPRENDRE ICI » du 15/11) — 963 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*

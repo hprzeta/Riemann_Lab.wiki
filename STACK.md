@@ -173,13 +173,14 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 > Renommage 2026-06-16 : `zeta-hp3647h` → `zeta-calc-second` · `zeta-livermore8` → `zeta-backup` · `zeta-del.local` → `zeta-secure` (PC4).
 > Préfixe `zeta-` uniforme sur tout le cluster.
 > PC5 `zeta-monitor` ajouté le 20/09/2026 — nœud monitoring, joignable via bastion comme PC2/PC3.
-> Accès externe : DDNS dédié sur le bastion (AAAA — CGNAT IPv4 sur la box SFR, adresse non divulguée ici).
+> Accès externe : DDNS dédié sur le bastion (AAAA — CGNAT IPv4 sur la box SFR, adresse non divulguée ici). **Le nom ne doit porter aucun enregistrement `A`** : un `A` périmé fait échouer WireGuard Android (15/11/2026, [[Diagnostic-WireGuard-Hotspot]] §10).
 > ⚠️ **VPN tiers (Proton VPN) incompatible avec l'accès distant** : bloque l'IPv6
 > nécessaire au tunnel WireGuard côté client. Toujours couper Proton avant de joindre
 > le cluster en déplacement — détail : [[Guide-WireGuard-Acces-Distant]].
 > **Migration matérielle 2026-08-16** : Dell Dimension 4500 → Compaq CQ58 (2 crashes matériels
 > isolés le même jour) — même hostname/IP/rôle, détail complet :
 > `Migration-PC4-Compaq-CQ58-20260816.md`.
+> **Stockage de PC4 (inventaire matériel du 11/11/2026)** : disque dur mécanique (HDD) Hitachi HTS54757 ; partitions séparées pour `/`, `/home`, `/tmp`, `/usr` et `/var`. `rm -P` y est fiable (écriture en place) ; `find / -xdev` ne traverse pas ces partitions ([[Guide-Linux-Commandes]] §6).
 > Doc complète : `Architecture-Cluster-Zeta.md` §10-15.
 
 ### Ratio de vitesse PC1/PC2 (mesuré 02/08/2026, v15 T=1000)
@@ -706,4 +707,5 @@ documentée, écart max 1,455e-11 en production ; rapport
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
 **14 novembre 2026 — formules non rendues corrigées sur 15 pages du wiki (commits wiki `382c030`, `c81894c`, `81b0311`, `1b608b2`, `85daa59`, `5da032d`), règle KaTeX n°5 (`$$` précédé d'une ligne vide), SSH de PC2 et PC4 mesuré en clé seule, test automatique V2 du site (local) ; détail [[JOURNAL]] entrée 2026-11-14** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) — 709 lignes*
+**15 novembre 2026 — sécurité du bastion : clé WireGuard de PC4 remplacée, mode de défaillance n°6 (enregistrement `A` périmé) documenté (wiki `6b317e2`), PC4 = disque dur mécanique (inventaire du 11/11) ; détail [[JOURNAL]] entrée 2026-11-15** ·
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) — 711 lignes*
