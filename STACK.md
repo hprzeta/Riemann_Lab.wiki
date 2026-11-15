@@ -301,7 +301,19 @@ ollama pull phi3:mini
 | `riemann-phase-c-illinois` | ✅ | Phase C — libmpfr, Illinois C, ctypes |
 | `riemann-code-review` | ✅ | Audit code Python/C |
 | `riemann-security-review` | ✅ | Vérif sécurité scripts et `.so` |
+| `riemann-agent-bridge` | ✅ | Coordination multi-agents (Claude Code, Codex, Ollama) et passation de tâches |
+| `riemann-bastion-hardening` | ✅ | Durcissement et maintenance du bastion OpenBSD PC4 ; rotation de la clé WireGuard, DuckDNS, hygiène des sorties (MAJ 15/11/2026) |
+| `riemann-literature-scout` | ✅ | Veille bibliographique (arXiv, publications) sur ζ(s) et l'HR |
+| `riemann-proof-status` | ✅ | Registre du statut des affirmations mathématiques (prouvé, conjecture, heuristique, vérifié numériquement) |
+| `riemann-site-check` | ✅ | Vérification en lecture seule du site et du wiki (« Test site ») |
+| `riemann-site-update` | ✅ | Mise à jour du site et du wiki (dossier `maj_site_AAAAMMJJ`, KaTeX, liens) |
+| `riemann-statistics-gue` | ✅ | Analyse statistique des zéros : écarts normalisés, corrélation de paires, GUE vs Poisson |
+| `riemann-wireguard-diagnostic` | ✅ (nouveau, 15/11/2026) | Diagnostic du tunnel WireGuard : tous ou un seul client, 6 modes de panne, tests sans valeur sensible |
+| `riemann-zeta-diagnostic` | ✅ | Diagnostics du cluster : où les ranger, gabarit, publication sans IP |
 | `mattpocock/skills` | 🔜 (Obj. 2) | Skills communautaires généralistes |
+
+> Tableau complété le 15/11/2026 : les 8 skills qui manquaient et `riemann-wireguard-diagnostic`. Les skills
+> vivent dans `.claude/skills/` (dépôt) ; la copie du compte est alignée par claude.ai.
 
 > **Audit 3 emplacements (06/07/2026)** : global `~/.claude/skills/`, repo tracké
 > `.claude/skills/`, `skills_export/`. 2 désync réelles trouvées et corrigées —
@@ -707,5 +719,5 @@ documentée, écart max 1,455e-11 en production ; rapport
 entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
 **14 novembre 2026 — formules non rendues corrigées sur 15 pages du wiki (commits wiki `382c030`, `c81894c`, `81b0311`, `1b608b2`, `85daa59`, `5da032d`), règle KaTeX n°5 (`$$` précédé d'une ligne vide), SSH de PC2 et PC4 mesuré en clé seule, test automatique V2 du site (local) ; détail [[JOURNAL]] entrée 2026-11-14** ·
-**15 novembre 2026 — sécurité du bastion : clé WireGuard de PC4 remplacée, mode de défaillance n°6 (enregistrement `A` périmé) documenté (wiki `6b317e2`), PC4 = disque dur mécanique (inventaire du 11/11) ; détail [[JOURNAL]] entrée 2026-11-15** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) — 711 lignes*
+**15 novembre 2026 — sécurité du bastion : clé WireGuard de PC4 remplacée, mode de défaillance n°6 (enregistrement `A` périmé) documenté (wiki `6b317e2`), PC4 = disque dur mécanique (inventaire du 11/11), tableau des skills complété ; détail [[JOURNAL]] entrée 2026-11-15** ·
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) · 15 novembre 2026 (tableau des skills complété : 8 skills manquants et `riemann-wireguard-diagnostic`) — 723 lignes*
