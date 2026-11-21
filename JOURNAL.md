@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-15 (entrée du 15/11) · 2026-11-11
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,19 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-11-21 — migration des instructions des 14 projets claude.ai au MODELE, 9 règles `.claude/rules/`, un ETAT par dossier — commits `9b67d3c`, `cb6901a`, `7c6bc09` (Riemann_Lab_IA)
+
+- **Migration.** Les instructions des 14 projets claude.ai (ZETA FORMATION, VAULT, SITE, OPTIMISATION, MATOS, CLONAGE, DEBUG, RESEAU, MATH, HR, MONITO & UPDATE, BACKUP, SKILLS, SECURITE) ont été alignées sur `claude/MODELE_INSTRUCTIONS_PROJET.md` (sections 1 à 7 communes, section 8 propre au projet) ; anciennes versions sauvegardées côté claude.ai.
+- **Règles Claude Code.** 9 règles path-scoped créées dans `.claude/rules/` (site, optimisation, matos, clone, diagnostics, cluster, cours, script, archive) sur le modèle de `formation.md` et `vault.md` (`cb6901a`) ; `paths:` limités à `md/<d>/**` et `pdf/<d>/**` (aucun `src/<d>`). `settings.json` : `ask` sur `git push`, `deny` sur `--force` et `-f` (`cb6901a`).
+- **ETAT par dossier.** 14 ETAT livrés par claude.ai ; 12 copiés dans `pdf/<dossier>/` avec un bloc « État en bref » (valeurs non trouvées : « à confirmer »), plus SECURITE (`pdf/secur/`) et SKILLS (`pdf/audits_skills/`) sans ce bloc. `pdf/cluster/` et `pdf/script/` restent hors git.
+- **Correspondance projets ↔ dossiers** : annexe ajoutée au MODELE (73 → 93 lignes), sections 1 à 7 inchangées.
+- **Valeurs sensibles masquées** dans les projets claude.ai et dans les ETAT (IP, DDNS, clés publiques WireGuard, e-mail : marqueurs `[IP-…]`, `[DDNS_…]`, `[WG-PUB-…]`, `[E-MAIL]`) ; audit des lignes ajoutées avant commit : rien d'autre.
+- **Contrôles.** 45 captures CLONAGE sur 45 retrouvées sur PC1 (36 sous le format de nom `2026-06-20 17-20-13`) ; 3 scripts CLONAGE du dépôt plus récents que les copies claude.ai ; `ORGANISATION_FICHIERS.md` du wiki (169 lignes, 18/10) plus récent que la copie de HR ZETA (150 lignes, 03/06). Captures BACKUP renommées et exclues du dépôt public (`.git/info/exclude`).
+- **Commits.** `9b67d3c` (fiches vers `formation/fiches`), `cb6901a` (règles `formation` et `vault`, garde-fous `git push`), `7c6bc09` (9 règles, ETAT, MODELE, rapport) — `Riemann_Lab_IA` seule, poussés sans `--force`.
+- **Reste.** Dépôt des `.md` de `A_DEPOSER/` dans claude.ai par hprzeta ; nettoyage claude.ai (CLONAGE : 46 captures et 2 scripts ; SKILLS : doublons ; anciens ETAT de SITE et de SECURITE) ; tunnel WireGuard distant toujours mort (O12), réparation sur place.
+
 ---
 
 ## 2026-11-11 — rangement : dossier unique `pdf/site/maj_site_AAAAMMJJ/` pour les mises à jour du site (règle de hprzeta)
@@ -4825,4 +4838,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (entrée du 15/11 ajoutée) · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4 828 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-21 (entrée du 21/11 ajoutée) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4 841 lignes*
