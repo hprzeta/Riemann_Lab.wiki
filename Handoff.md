@@ -10,7 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **15 novembre 2026** — voir « REPRENDRE ICI — résumé au 15/11/2026 » ci-dessous ;
+> Mis à jour : **21 novembre 2026** — voir « REPRENDRE ICI — résumé au 21/11/2026 » ci-dessous ;
+> l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
 > l'état du 05/11 est archivé juste après ;
 > les états du 03/11 (soir, après-midi, matin) sont archivés juste après ;
@@ -73,6 +74,17 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 21/11/2026 — tri TELANDROID terminé (comptages seulement)
+
+**Détail** : `JOURNAL.md` (entrée 2026-11-21 « TELANDROID »). *Résumé sans nom de fichier, sans adresse, sans chemin de média.*
+
+- **Fait** : tri TELANDROID terminé : 2 018 fichiers copiés depuis le téléphone (1 048 captures, 970 de l'appareil photo), classés par liens physiques (0 octet en double) ; 19 fichiers « a_trier » supprimés de la copie locale seulement (statut `supprime_local` au registre, téléphone intact) : **1 999 fichiers dans `brut/`**. **23 rapports de comptage poussés** (`80d5a4a`, `Riemann_Lab_IA`, sans `--force`). **74 idées** réparties par projet claude.ai (fichiers `IDEES_POUR_<PROJET>.md`, local, dépôt à la main). ETAT TELANDROID mis à jour (local).
+- **Chiffres** : 152 fichiers marqués sensibles au registre ; 1 988 classés, 30 exclus (messagerie et VPN) ; 125 fichiers classés « zeta » (ζ et hypothèse de Riemann) ; les « preuves de HR par IA » vues dans les vidéos sont une **affirmation non vérifiée**.
+- **Local, non commité** : médias, registre, ETAT, `A_DEPOSER/`, deux outils de tri et un script de synchronisation adapté (hors dépôt).
+- **Prochaines étapes** : (1) **O13 secrets** : risque accepté, à revoir ; (2) fiches de cours depuis les dossiers `zeta/` et `math/` ; (3) nettoyage des planches et images de vidéos (113 Mo, régénérables) ; (4) `docs/archive` option B ; (5) audit des 52 archives publiques ; (6) déposer les `IDEES_POUR_*.md` dans les projets claude.ai.
 
 ---
 
@@ -960,4 +972,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) · 15 novembre 2026 (section « REPRENDRE ICI » du 15/11) — 963 lignes · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) · 15 novembre 2026 (section « REPRENDRE ICI » du 15/11) — 975 lignes · **21 novembre 2026** (section « REPRENDRE ICI » du 21/11, tri TELANDROID) · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*

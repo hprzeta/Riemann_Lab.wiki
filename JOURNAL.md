@@ -10,6 +10,12 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-11-21 — TELANDROID : tri des médias du téléphone terminé, 23 rapports poussés (`80d5a4a`, Riemann_Lab_IA)
+
+- 2 018 fichiers copiés et classés (1 048 captures, 970 de l'appareil photo ; 1 988 classés, 30 exclus), 19 supprimés en local (1 999 dans `brut/`), 152 sensibles au registre, 74 idées réparties par projet ; local seulement : médias, registre, ETAT, outils de tri.
+
+---
+
 ## 2026-11-21 — migration des instructions des 14 projets claude.ai au MODELE, 9 règles `.claude/rules/`, un ETAT par dossier — commits `9b67d3c`, `cb6901a`, `7c6bc09` (Riemann_Lab_IA)
 
 - **Migration.** Les instructions des 14 projets claude.ai (ZETA FORMATION, VAULT, SITE, OPTIMISATION, MATOS, CLONAGE, DEBUG, RESEAU, MATH, HR, MONITO & UPDATE, BACKUP, SKILLS, SECURITE) ont été alignées sur `claude/MODELE_INSTRUCTIONS_PROJET.md` (sections 1 à 7 communes, section 8 propre au projet) ; anciennes versions sauvegardées côté claude.ai.
@@ -4838,4 +4844,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-21 (entrée du 21/11 ajoutée) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4 841 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4847 lignes*

@@ -266,6 +266,10 @@ réel est bien plus faible qu'estimé. `V_PC1_DEFAULT`/`V_PC2_DEFAULT` dans
 
 ---
 
+### ⏳ En attente de réparation à la maison — tunnel WireGuard distant (21/11/2026)
+
+Le tunnel vers le bastion PC4 ne monte plus depuis l'extérieur : ni le portable, ni le téléphone en 4G n'obtiennent de handshake (les deux avaient la configuration à jour). Le défaut est donc côté PC4 ou box, pas côté client. Hypothèse (non prouvée) : l'interface `wg0` de PC4 n'est pas remontée après son redémarrage ; un échec de `wg-quick` au démarrage avait déjà été vu le 15/11, cause non élucidée. Un « changed » ancien sur DuckDNS et un ping IPv6 sans réponse ne suffisent pas à conclure (l'adresse peut être stable, l'ICMPv6 filtré). **À faire sur place :** vérifier PC4 allumé et en réseau, l'état de `wg0`, les règles `pf` et le pare-feu IPv6 de la box, puis retester le téléphone en 4G. **Ne pas** démarrer le clone de secours : il contient l'ancienne configuration. Détail : `Handoff.md` (bloc du 21/11).
+
 ## 🤖 Stack « Second Cerveau IA »
 
 ### LLM locaux (Ollama)
@@ -678,6 +682,13 @@ supérieur à T=100k. Voir Handoff.md/JOURNAL.md wiki, entrée 08/08/2026, pour 
 
 > Test sur un run court prévu le 17/10 ; le rapport **ne remplace pas** la validation Turing–Backlund. Détail : [[JOURNAL]] entrée 2026-10-16 (22h30).
 
+### Outils locaux — tri TELANDROID (21/11/2026, hors dépôt)
+
+| Outil | État | Note |
+|---|---|---|
+| `tri_lot.py`, `tri_camera.py` | ✅ local, non commités | planches de 20 vignettes, classement par liens physiques, registre (colonnes `theme`, `sensible`), copie `.bak` à chaque lot |
+| `sync_zeta_android.sh` | ✅ local, adapté d'un script d'octobre (original inchangé) | deux dossiers d'images seulement, téléphone en lecture seule, jamais `--delete` ; **correctif du 21/11** : les fichiers au statut `supprime_local` ne sont jamais recopiés |
+
 ### Infrastructure — zeta_turbo (cycle de vie PAR SESSION depuis le 16/10/2026)
 
 | Script | Commit | État | Note |
@@ -720,4 +731,4 @@ entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
 **14 novembre 2026 — formules non rendues corrigées sur 15 pages du wiki (commits wiki `382c030`, `c81894c`, `81b0311`, `1b608b2`, `85daa59`, `5da032d`), règle KaTeX n°5 (`$$` précédé d'une ligne vide), SSH de PC2 et PC4 mesuré en clé seule, test automatique V2 du site (local) ; détail [[JOURNAL]] entrée 2026-11-14** ·
 **15 novembre 2026 — sécurité du bastion : clé WireGuard de PC4 remplacée, mode de défaillance n°6 (enregistrement `A` périmé) documenté (wiki `6b317e2`), PC4 = disque dur mécanique (inventaire du 11/11), tableau des skills complété ; détail [[JOURNAL]] entrée 2026-11-15** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) · 15 novembre 2026 (tableau des skills complété : 8 skills manquants et `riemann-wireguard-diagnostic`) — 723 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) · 15 novembre 2026 (tableau des skills complété : 8 skills manquants et `riemann-wireguard-diagnostic`) · 21 novembre 2026 (outils locaux du tri TELANDROID) — 734 lignes*
