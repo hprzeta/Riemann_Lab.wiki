@@ -314,10 +314,12 @@ ollama pull phi3:mini
 | `riemann-statistics-gue` | ✅ | Analyse statistique des zéros : écarts normalisés, corrélation de paires, GUE vs Poisson |
 | `riemann-wireguard-diagnostic` | ✅ (nouveau, 15/11/2026) | Diagnostic du tunnel WireGuard : tous ou un seul client, 6 modes de panne, tests sans valeur sensible |
 | `riemann-zeta-diagnostic` | ✅ | Diagnostics du cluster : où les ranger, gabarit, publication sans IP |
-| `mattpocock/skills` | 🔜 (Obj. 2) | Skills communautaires généralistes |
+| `grilling` | ✅ tiers (MIT, 22/11/2026) | Entretien par tours pour éprouver un plan ou une décision ; copie identique à `mattpocock/skills` `abeeaf9` (voir `SOURCE.md`) |
+| `grill-me` | ✅ tiers (MIT, 22/11/2026) | Appel manuel `/grill-me`, renvoie à `grilling` ; copie identique à l'amont |
 
-> Tableau complété le 15/11/2026 : les 8 skills qui manquaient et `riemann-wireguard-diagnostic`. Les skills
-> vivent dans `.claude/skills/` (dépôt) ; la copie du compte est alignée par claude.ai.
+> Tableau complété le 15/11/2026 (8 skills manquants et `riemann-wireguard-diagnostic`), puis le 22/11/2026 (skills tiers
+> `grill-me` et `grilling`, D17 : nom d'origine, avec `LICENSE` et `SOURCE.md`). Les skills vivent dans `.claude/skills/`
+> (dépôt, 4 branches) ; la copie du compte est alignée par claude.ai. Règle D20 : réponse recommandée chiffrée = « non vérifiée ».
 
 > **Audit 3 emplacements (06/07/2026)** : global `~/.claude/skills/`, repo tracké
 > `.claude/skills/`, `skills_export/`. 2 désync réelles trouvées et corrigées —
@@ -731,4 +733,4 @@ entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
 **14 novembre 2026 — formules non rendues corrigées sur 15 pages du wiki (commits wiki `382c030`, `c81894c`, `81b0311`, `1b608b2`, `85daa59`, `5da032d`), règle KaTeX n°5 (`$$` précédé d'une ligne vide), SSH de PC2 et PC4 mesuré en clé seule, test automatique V2 du site (local) ; détail [[JOURNAL]] entrée 2026-11-14** ·
 **15 novembre 2026 — sécurité du bastion : clé WireGuard de PC4 remplacée, mode de défaillance n°6 (enregistrement `A` périmé) documenté (wiki `6b317e2`), PC4 = disque dur mécanique (inventaire du 11/11), tableau des skills complété ; détail [[JOURNAL]] entrée 2026-11-15** ·
-STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) · 15 novembre 2026 (tableau des skills complété : 8 skills manquants et `riemann-wireguard-diagnostic`) · 21 novembre 2026 (outils locaux du tri TELANDROID) — 734 lignes*
+STACK.md (hprzeta) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) · 15 novembre 2026 (tableau des skills complété : 8 skills manquants et `riemann-wireguard-diagnostic`) · 21 novembre 2026 (outils locaux du tri TELANDROID) · 22 novembre 2026 (skills tiers `grill-me` et `grilling`, D17) — 736 lignes*

@@ -10,6 +10,19 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-11-22 — Skills tiers `grill-me` et `grilling` adoptés
+
+- Audit en bac à sable (projet ZETA-TELANDROID, TEL-D10, TEL-D15) : `mattpocock/skills` commit `abeeaf9`, MIT, aucun script, aucun réseau ; test `/grill-me` concluant dans Claude Code.
+- SHA-256 recoupés avant copie (amont, copie du bac à sable de l'audit, clone neuf) ; `POUR_SKILLS_ZETA_grill_me_20261122.md` absent : écart de procédure noté.
+- D17 : les skills tiers gardent leur nom d'origine, avec `LICENSE` et `SOURCE.md` (exception écrite à D11).
+- D19 : skills, tiers compris, sur les 4 branches ; la règle D52 de SITE ZETA ne vise que `docs/`.
+- D20 : ligne ajoutée à `CLAUDE.md` et `AGENTS.md` (réponse recommandée chiffrée = « non vérifiée ») ; copies tierces identiques à l'amont.
+- `riemann-wireguard-diagnostic` (absent depuis le 15/11), `grilling` et `grill-me` à importer dans le compte claude.ai. Catalogue du dépôt : 15 skills (13 `riemann-*` + 2 tiers).
+- Site non modifié (D18 : pas de nombre de skills affiché).
+
+---
+
+
 ## 2026-11-22 — 13h20 — Journée du site : vérification, masquage D37/D38, inventaire D46, report D49, rangement D50/D58/D47 — commits wiki `4778c7a`, `a80b20e`, code `43b6b48`, `6b83ce7`, `4875f2d`, `c2330e2`
 
 - **Vérification du site** : 15 pages lues, SHA déployé = `HEAD`. Correctif de `pdf/secur/ETAT_SECURITE_ZETA.md` (préfixe de clé remplacé par `[CLÉ]`), commit `43b6b48` sur `Riemann_Lab_IA`.
@@ -4868,4 +4881,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4871 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4884 lignes*
