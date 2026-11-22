@@ -3537,7 +3537,7 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
   - Vérification : `host -t AAAA [DDNS_PC4]` → `[IPv6_PC4]`
     = adresse `autoconf` non-`temporary` courante de `re0` ✅
   - `/var/log/duckdns.log` : contenu `OK` (2 octets), timestamp `Jun 16 00:50` ✅
-  - L'adresse a changé depuis la session initiale (`ad39:...` → `c10d:...`) — DuckDNS
+  - L'adresse a changé depuis la session initiale (`[IPv6_PC4]` → `[IPv6_PC4]`) — DuckDNS
     a suivi, ce qui prouve que le cron `*/5` fonctionne en conditions réelles.
   - Note : sous OpenBSD `inet6 autoconf`, l'adresse stable n'est PAS EUI-64 mais
     générée (RFC 7217). Elle change sur reboot ou changement de préfixe `/56`.

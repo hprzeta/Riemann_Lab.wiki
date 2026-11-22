@@ -85,6 +85,7 @@
 - **Chiffres** : 152 fichiers marqués sensibles au registre ; 1 988 classés, 30 exclus (messagerie et VPN) ; 125 fichiers classés « zeta » (ζ et hypothèse de Riemann) ; les « preuves de HR par IA » vues dans les vidéos sont une **affirmation non vérifiée**.
 - **Local, non commité** : médias, registre, ETAT, `A_DEPOSER/`, deux outils de tri et un script de synchronisation adapté (hors dépôt).
 - **Prochaines étapes** : (1) **O13 secrets** : risque accepté, à revoir ; (2) fiches de cours depuis les dossiers `zeta/` et `math/` ; (3) nettoyage des planches et images de vidéos (113 Mo, régénérables) ; (4) `docs/archive` option B ; (5) audit des 52 archives publiques ; (6) déposer les `IDEES_POUR_*.md` dans les projets claude.ai.
+- **O12** : accès distant en panne, suivi dans `pdf/secur/ETAT_SECURITE_ZETA.md`
 
 ---
 
@@ -972,4 +973,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) · 15 novembre 2026 (section « REPRENDRE ICI » du 15/11) — 975 lignes · **21 novembre 2026** (section « REPRENDRE ICI » du 21/11, tri TELANDROID) · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits)*
+*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) · 15 novembre 2026 (section « REPRENDRE ICI » du 15/11) — 976 lignes · **21 novembre 2026** (section « REPRENDRE ICI » du 21/11, tri TELANDROID) · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits) · **22 novembre 2026** : ligne O12 ajoutée*
