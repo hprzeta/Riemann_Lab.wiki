@@ -170,7 +170,7 @@ WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
 ```
 **Solution** :
 ```bash
-ssh-keygen -f '/home/riemann/.ssh/known_hosts' -R '[IP_PC4]'
+ssh-keygen -f ~/.ssh/known_hosts -R '[IP_PC4]'
 ssh zeta-secure   # accepter la nouvelle empreinte
 ```
 
@@ -471,4 +471,4 @@ python3 ~/projet_zeta/scripts/zeta_monitor.py
 - [[Guide-Linux-Commandes]]
 
 ---
-*Migration-PC4-Compaq-CQ58-20260816.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (note §7 clé privée remplacée) · 2026-08-16 · 474 lignes*
+*Migration-PC4-Compaq-CQ58-20260816.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (chemin absolu remplacé par ~/, D38) · 2026-11-15 (note §7 clé privée remplacée) · 2026-08-16 · 474 lignes*

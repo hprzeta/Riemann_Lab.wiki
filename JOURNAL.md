@@ -1184,9 +1184,9 @@ profit d'un DNS statique `[IP_DNS1]` / `[IP_DNS2]`.
 ### Incohérence documentaire corrigée
 
 Le wiki [[Architecture-Cluster-Zeta]] §11 affichait une adresse IPv6 de PC4
-périmée (`...ad39:37b9:a638:126c`), jamais mise à jour depuis la migration
+périmée (`...[IPv6_PC4]`), jamais mise à jour depuis la migration
 matérielle du 16/08 ni l'incident du 22/08. Corrigée vers l'adresse courante
-(`...3fee:331d:c08b:1956`), cohérente avec la règle box
+(`...[IPv6_PC4]`), cohérente avec la règle box
 `WireGuard-ipV6-Newpc4` (vérifiée **Activée**, correspondance confirmée
 23/08/2026).
 
@@ -3492,7 +3492,7 @@ depuis l'extérieur (4G/téléphone).
      du NAT/redirection de ports IPv4. Vide par défaut = tout trafic entrant
      IPv6 non sollicité bloqué, indépendamment du pf de PC4.
    - Création d'une règle : `WireGuard-IPv6 / UDP / [IPV6]
-     ad39:37b9:a638:126c / ports 51820-51820 / source: toute / activée`.
+     [IPv6_PC4] / ports 51820-51820 / source: toute / activée`.
 
 6. **Test bout-en-bout réussi** (téléphone Android, 4G, WiFi off) :
    - Tunnel `zeta-vpn` (clé pub `[CLE_PUB_TEL]`,
@@ -3534,7 +3534,7 @@ opérationnel, accessible en IPv6 depuis l'extérieur, avec DDNS auto-maintenu.
   - Cause du blocage SSH : agent présentant 3 clés avant `zeta_cluster` → OpenBSD
     atteint MaxAuthTries. Fix : `IdentitiesOnly yes` ajouté dans `~/.ssh/config`
     pour l'alias `zeta-del`.
-  - Vérification : `host -t AAAA [DDNS_PC4]` → `c10d:e4a1:c992:9918`
+  - Vérification : `host -t AAAA [DDNS_PC4]` → `[IPv6_PC4]`
     = adresse `autoconf` non-`temporary` courante de `re0` ✅
   - `/var/log/duckdns.log` : contenu `OK` (2 octets), timestamp `Jun 16 00:50` ✅
   - L'adresse a changé depuis la session initiale (`ad39:...` → `c10d:...`) — DuckDNS
@@ -4844,4 +4844,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4847 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4847 lignes*
