@@ -973,4 +973,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · **16 août 2026** · fusion Guide-Linux-Commandes.md (session admin 15/08 : SSH+doas, OpenBSD, apt PC2/PC3, users cluster, vi) · commit wiki `166b7ba` · T=5M v15 toujours en attente de décision · **5 octobre 2026** (résumé d'état) · Mis à jour le 2026-11-11 · 14 novembre 2026 (section « REPRENDRE ICI » du 14/11) · 15 novembre 2026 (section « REPRENDRE ICI » du 15/11) — 976 lignes · **21 novembre 2026** (section « REPRENDRE ICI » du 21/11, tri TELANDROID) · **11 novembre 2026** : en-tête « Mis à jour » aligné sur la section du 05/11 · **1er novembre 2026** : section « REPRENDRE ICI » réécrite (PC2/V16, distribution, précision, validation de Turing, jeu V13 à 5·10⁶) ; code et wiki poussés (4 branches à niveau pour ces 4 commits) · **22 novembre 2026** : ligne O12 ajoutée*
+*Handoff.md · MAJ 2026-11-22 · 976 lignes — historique : voir JOURNAL.md*

@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -9,6 +9,18 @@
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
+
+## 2026-11-22 — 13h20 — Journée du site : vérification, masquage D37/D38, inventaire D46, report D49, rangement D50/D58/D47 — commits wiki `4778c7a`, `a80b20e`, code `43b6b48`, `6b83ce7`, `4875f2d`, `c2330e2`
+
+- **Vérification du site** : 15 pages lues, SHA déployé = `HEAD`. Correctif de `pdf/secur/ETAT_SECURITE_ZETA.md` (préfixe de clé remplacé par `[CLÉ]`), commit `43b6b48` sur `Riemann_Lab_IA`.
+- **Wiki** : D37 (4 IPv6 de PC4 du JOURNAL remplacées par `[IPv6_PC4]`), D38 (chemin `/home/` de `Migration-PC4`), pieds de page ; commits `4778c7a` puis `a80b20e` (ligne O12 ajoutée au Handoff).
+- **D44 et D45** : PDF d'archives du 15 et du 21/11 régénérés depuis les `.md` masqués ; hook `depot_projet_site_zeta.sh` corrigé (`.md` seulement, contrôle par motifs, échec fermé), fichier de motifs hors dépôt.
+- **D46, inventaire en lecture seule** : 97 commits de `Riemann_Lab_IA` absents des 3 autres branches par identité, **28 par contenu** (les mêmes sur les 3), 69 déjà présents par cherry-pick. Sens inverse analysé : aucune perte de contenu, sauf `zeta_test.py` et `testwk/` qui restent sur `Riemann_Lab_Test` (D55).
+- **D49, report** : `cb6901a` (règles `.claude/rules/formation.md` et `vault.md`, `.claude/settings.json` avec garde-fous `git push`) reporté en `cherry-pick -x` sur `main` (`6b83ce7`), `Riemann_Lab_C` (`4875f2d`) et `Riemann_Lab_Test` (`c2330e2`), sans `--force` ; `2c30cab` sauté (ligne `src/ia/prompts/` déjà présente). 26 commits non reportés par choix (D52 : règle des 4 branches limitée) ; `fc6aada` différé (D54).
+- **Rangement** : 20 PDF et JSON sortis des `A_DEPOSER/` (suffixe `.dup-20261122`, D50) ; 312 `.bak` locaux supprimés, les 2 copies de retour en arrière d'un script non suivi par git conservées (D58) ; pied du Handoff réduit à une ligne et entrées du 05/10 et du 22/11 ajoutées à ce JOURNAL (D47).
+
+---
+
 
 ## 2026-11-21 — TELANDROID : tri des médias du téléphone terminé, 23 rapports poussés (`80d5a4a`, Riemann_Lab_IA)
 
@@ -385,6 +397,18 @@ contactée ; la clé d'hôte (`known_hosts`) la refuserait. Forcer le saut : `ss
 Non testé sur un réseau réel.
 
 ---
+
+## 2026-10-05 — journée — Session 03→05/10 (entrée ajoutée le 22/11 par D47) : audit de l'historique, documentation, carte CLAUDE.md et skills — commits `43222bf`, `fcbafd1`, wiki `792e776`, `b1e83c4`, `14026b1`
+
+Entrée reconstituée le 22/11/2026 d'après le Handoff local, `git log` du code et du wiki, afin que ces repères ne dépendent plus du pied du Handoff.
+
+- **Audit de l'historique du dépôt de code** : aucun secret réel (token, clé privée, `ghp_`, mot de passe) ; le texte des PDF n'a pas été examiné.
+- **Sauvegardes avant purge** (04/10) : bundles gardés hors GitHub car ils contiennent les anciennes valeurs ; bundle après purge copié sur le disque Toshiba (sha256 identique, `git bundle verify` correct).
+- **Documentation du 05/10** : `STACK.md` (matériel, disque de clone, coffre, RAG 1258 chunks, sauvegarde hors git) `792e776` ; `Handoff.md` résumé d'état `b1e83c4` puis précisions `14026b1` ; `CLAUDE.md` racine et global ; skills `riemann-agent-bridge` (`12b0439`) et `riemann-security-review` (`e392054`, `141ae26`, section sur ce que GitHub garde après un `filter-repo`).
+- **Fin de session** : carte « CLAUDE.md et skills » rangée (`fcbafd1`) ; archive de session du 04/10 complétée par une partie B (`43222bf`, scan d'identifiants propre).
+
+---
+
 
 ## 2026-09-27 — 21h30 — Chantier MCP OmniRoute clos : validation end-to-end + service systemd + doc à jour — commit `3e352a3`
 
@@ -4844,4 +4868,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4847 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 4871 lignes*
