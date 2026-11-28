@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-28 (entrée TELANDROID du 28/11) · 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,20 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-11-28 — 15h — TELANDROID : lots renommés, `ScreenLot2` copié et trié, boîte à idées à 82 idées, scripts adaptés, doublons à thème divergent traités — aucun commit
+
+**Fait.** (1) Les deux lots anciens de la copie locale sont renommés (`Camera` → `ScreenLot1`, 956 fichiers ; `Screenshots` → `CaptureLot1`, 1 043), liens physiques conservés, 1 661 chemins du registre mis à jour. (2) Copie incrémentale du nouveau lot du téléphone (114 médias, 817 Mo, empreintes identiques, rien d'écrit sur le téléphone) ; registre à 2 133 lignes, 2 113 présents et 19 supprimés en local (les 114 lignes « copie » sont passées à « présent »). (3) Tri du nouveau lot par liens physiques (IA 65, ζ 20, maths 17, informatique 5, autre 6, à trier 1 ; 66 nouveaux liens ; 48 doublons de contenu déjà classés). (4) Boîte à idées : 74 → **82 idées**, 460 médias ; certitude « à vérifier » partout. (5) Scripts adaptés : liste de lots, refus des lots anciens, garde contre la recopie d'un contenu connu (statut « doublon »), détection des fichiers disparus limitée aux lots scannés. (6) 5 doublons à thème divergent examinés (et non 6) : un seul reclassé (maths → ζ). (7) `--dry-run` réel avec le téléphone, lecture seule : 114 fichiers connus, 0 à copier. (8) 83 fiches de la boîte (une par idée, plus l'index) copiées avec leur rangement pour un autre projet : 0 écart d'empreinte, archive de 166 entrées.
+
+**Établi.** Les 30 fichiers à un seul lien sont les 30 captures exclues du tri (messagerie et VPN) ; aucun script ne traite mal le nouveau statut ; la source des 2 vidéos non classées est une plateforme de vidéos courtes (prouvé).
+
+**Non établi.** Le sujet exact de ces 2 vidéos (3 images clés chacune, sans transcription) ; le fonctionnement de la garde contre la recopie sur un vrai fichier nouveau (aucun fichier nouveau pendant le test).
+
+**Leçons.** Remplacer seulement la liste des sources d'un script de synchronisation aurait marqué 1 999 lignes comme « disparues du téléphone » : limiter les jugements aux lots scannés. Un contenu personnel déjà classé n'est pas un conflit de thème (5 doublons, pas 6). La définition d'une option doit être écrite dans un fichier du projet avant d'être citée dans un prompt. Un `--dry-run` sans fichier nouveau ne prouve pas une garde. Le registre s'écrit en CRLF. Un test textuel mal construit peut signaler un faux écart : préférer des contrôles par colonne et par taille exacte.
+
+**Local, non commité.** Médias, registre, ETAT, rapports, scripts, dossier copié et son archive (hors dépôt ou non suivis par git).
+
 ---
 
 ## 2026-11-22 — Skills tiers `grill-me` et `grilling` adoptés

@@ -77,6 +77,18 @@
 
 ---
 
+## 📍 REPRENDRE ICI — résumé au 28/11/2026 — TELANDROID : lots renommés, nouveau lot trié, boîte à idées à 82 idées (comptages seulement)
+
+**Détail** : `JOURNAL.md` (entrée 2026-11-28 « TELANDROID »). *Résumé sans nom de fichier, sans adresse, sans chemin de média.*
+
+- **Fait** : les deux lots anciens de la copie locale sont renommés (956 et 1 043 fichiers) et un nouveau lot de 114 médias est copié depuis le téléphone (lecture seule, empreintes identiques), puis classé par liens physiques ; le registre compte 2 133 lignes (2 113 présents, 19 supprimés en local) ; la boîte à idées passe de 74 à **82 idées** et 460 médias ; les scripts de synchronisation et de tri sont adaptés aux nouveaux noms de lots, avec un refus des lots anciens et une garde contre la recopie d'un contenu déjà connu ; 5 médias à thème divergent examinés, un seul reclassé.
+- **Chiffres** : thèmes du nouveau lot : IA 65, ζ 20, maths 17, informatique 5, autre 6, à trier 1 ; 48 des 114 médias étaient des doublons de contenu déjà classés ; 83 fiches (une par idée, plus l'index) copiées pour un autre projet, 0 écart d'empreinte.
+- **Établi / non établi** : la source des 2 vidéos non classées est une plateforme de vidéos courtes (prouvé), le sujet est probable ; la garde contre la recopie n'a pas été exercée sur un vrai fichier nouveau.
+- **Local, non commité** : médias, registre, ETAT, rapports, scripts et dossier copié (hors dépôt ou non suivis par git).
+- **Prochaines étapes** : (1) relecture des idées 75 à 82 ; (2) thème de la dernière vidéo non classée ; (3) test de la garde sur un vrai fichier nouveau ; (4) secrets visibles des anciens lots (risque accepté, à revoir) ; (5) **O12** : accès distant en panne, suivi dans `pdf/secur/ETAT_SECURITE_ZETA.md`.
+
+---
+
 ## 📍 REPRENDRE ICI — résumé au 21/11/2026 — tri TELANDROID terminé (comptages seulement)
 
 **Détail** : `JOURNAL.md` (entrée 2026-11-21 « TELANDROID »). *Résumé sans nom de fichier, sans adresse, sans chemin de média.*
