@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-28 (entrée TELANDROID du 28/11) · 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-28 soir (entrée traducteur de vidéo) · 2026-11-28 (entrée TELANDROID du 28/11) · 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,20 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-11-28 — 20h30 — Traducteur de vidéo EN→FR : application web locale (traduction, voix, MP3), hors dépôt — aucun commit
+
+**Fait.** (1) Application locale créée à la demande de hprzeta, dans un dossier à part (hors dépôt) : récupération des sous-titres anglais d'une vidéo YouTube, traduction par lots de 60 lignes avec le modèle Fable 5, sorties `.srt` et `.md` horodatées. (2) Interface web (serveur local, adresse locale seulement) avec barre de progression, rechargement d'un fichier déjà téléchargé, lecture à voix haute (voix du navigateur, Pause, vitesse). (3) Fichier MP3 fabriqué sur la machine : moteur Piper, voix française de 63 221 984 octets (téléchargée avec l'accord explicite de hprzeta), encodeur MP3 pur Python (pas de ffmpeg sur la machine). (4) Test de bout en bout dans Chrome avec la clé de hprzeta, qui l'a exportée dans son propre terminal : elle n'a jamais été vue ni écrite.
+
+**Établi (mesuré).** Vidéo test : 1 107 segments, traduction en ≈ 8 à 10 min, « Terminé » sans segment resté en anglais ; 1 voix française détectée dans Chrome, 450 morceaux de lecture ; MP3 de 19 363 840 octets, 450 phrases en ≈ 4 min 30 (essais : 4,9 s d'audio en 0,5 s ; 46 phrases en 19,5 s). Voix, pause et MP3 écoutés et validés par hprzeta.
+
+**Non établi.** La pause n'est pas confirmée par le navigateur (état `paused` resté à faux juste après le clic) ; le coût en crédits du test (à lire dans la page d'usage de la console) ; la qualité de la lecture MP3 hors de l'oreille de hprzeta ; l'évaluation de l'annonce de preuve de l'hypothèse de Riemann faite par la vidéo test (non évaluée, à passer par le registre de statut avant toute consignation).
+
+**Leçons.** Un serveur de développement garde l'ancienne page en mémoire tant qu'il n'est pas relancé : vérifier le contenu réellement servi avant de tester dans le navigateur (deux fois constaté ce soir). Dans le navigateur, l'état annoncé de la pause n'est pas fiable juste après le clic : seul l'essai à l'oreille a tranché. Les sous-titres automatiques de YouTube déforment les noms propres : la traduction les reprend telle quelle.
+
+**Local, non commité.** Tout : le dossier de l'application (hors dépôt), l'archive de session fusionnée avec la Partie A, la mémoire du projet. Aucun fichier du dépôt Riemann_Lab modifié par ce chantier.
+
 ---
 
 ## 2026-11-28 — 15h — TELANDROID : lots renommés, `ScreenLot2` copié et trié, boîte à idées à 82 idées, scripts adaptés, doublons à thème divergent traités — aucun commit

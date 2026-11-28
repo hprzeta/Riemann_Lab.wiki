@@ -10,7 +10,8 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **21 novembre 2026** — voir « REPRENDRE ICI — résumé au 21/11/2026 » ci-dessous ;
+> Mis à jour : **28 novembre 2026 (soir)** — voir « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
+> l'état du 21/11 est archivé juste après ;
 > l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
 > l'état du 05/11 est archivé juste après ;
@@ -74,6 +75,19 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 28/11/2026 (soir) — outil annexe : traducteur de vidéo EN→FR (hors dépôt)
+
+**Détail** : `JOURNAL.md` (entrée 2026-11-28 « Traducteur de vidéo »). *Résumé sans adresse ni chemin personnel ; le calcul des zéros n'a pas été touché.*
+
+- **Fait** : une petite application web locale, hors du dépôt, traduit les sous-titres anglais d'une vidéo YouTube en français avec le modèle Fable 5, lit le texte à voix haute (voix du navigateur) et fabrique un fichier MP3 avec une voix locale (Piper) ; testée de bout en bout dans Chrome sur une vidéo de 1 107 segments.
+- **Chiffres mesurés** : traduction ≈ 8 à 10 min ; MP3 de 450 phrases en ≈ 4 min 30, fichier de 19 363 840 octets ; la voix, la pause et le MP3 ont été écoutés et validés par hprzeta.
+- **Établi / non établi** : la pause n'est pas confirmée par le navigateur (validée seulement à l'oreille) ; le coût en crédits du test n'est pas mesuré ; les noms propres des sous-titres automatiques restent déformés (non corrigés).
+- **Statut mathématique** : la vidéo test annonce une preuve de l'hypothèse de Riemann ; cette annonce n'a pas été évaluée (à passer par le registre de statut avant toute consignation).
+- **Local, non commité** : tout (aucun commit ni push).
+- **Prochaines étapes** : rien d'obligatoire ; pistes : correction des noms propres, voix calée sur les horodatages. Les étapes TELANDROID du résumé suivant et le point **O12** restent valables.
 
 ---
 
