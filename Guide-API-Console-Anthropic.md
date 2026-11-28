@@ -14,7 +14,7 @@ Légende des statuts : 🟢 vu à l'écran ou documenté · 🟡 à vérifier av
 | Pourquoi une clé API ? | Mon application (le traducteur) parle à Claude par programme. La clé prouve qui paie. |
 | Où la créer ? | Dans la Console : menu **Clés → Clés API → Créer une clé**. 🟢 |
 | Est-ce gratuit ? | Non. L'API se paie en crédits achetés à part de l'abonnement Claude. 🟢 |
-| Où mettre la clé ? | Seulement dans la variable `ANTHROPIC_API_KEY` d'un terminal normal. Jamais dans le code, Git, le wiki, un chat. |
+| Où mettre la clé ? | Seulement dans le fichier privé `~/.config/zeta-secrets/anthropic.env` (droits 600), créé par `zeta-cle-installer`. Jamais dans le code, Git, le wiki, un chat. |
 | Si elle fuit ? | La révoquer dans la Console, en créer une autre. |
 
 ---
@@ -105,23 +105,39 @@ Les choix d'expiration proposés : 3 heures, 1 jour, 7 jours, 30 jours, Personna
 
 Après « Créer une clé », la clé (elle commence par `sk-ant-`) s'affiche **une seule fois**. Il faut la copier tout de suite. Si on la perd, on ne la retrouve pas : on en crée une autre. 🟢
 
-### Étape 8. La mettre dans le terminal
+### Étape 8. Ranger la clé dans un fichier privé
 
 Dans un **terminal normal** de VS Code (bouton **+** du panneau Terminal), pas dans le chat de Claude Code :
 
 ```bash
-cd ~/traducteur_video
-export ANTHROPIC_API_KEY=[API-KEY]
-./venv/bin/python app.py
+zeta-cle-installer
 ```
 
-| Ligne | Ce qu'elle fait |
-|---|---|
-| `cd ~/traducteur_video` | Va dans le dossier de l'application |
-| `export ANTHROPIC_API_KEY=…` | Place la clé dans la mémoire de **ce terminal** ; elle disparaît quand on le ferme |
-| `./venv/bin/python app.py` | Lance le serveur ; on attend `Running on http://127.0.0.1:5000` |
+L'alias lance le script `scripts/tools/zeta_cle_installer.sh`. Il demande la clé **sans rien afficher**, vérifie qu'elle commence par `sk-ant-`, puis l'écrit dans `~/.config/zeta-secrets/anthropic.env`.
 
-Ensuite : ouvrir `http://127.0.0.1:5000`, coller l'URL de la vidéo, cliquer sur **Traduire**. 🟢
+| Élément | Choix | Pourquoi |
+|---|---|---|
+| Dossier `~/.config/zeta-secrets/` | droits `700` | Seul ton compte y entre |
+| Fichier `anthropic.env` | droits `600`, une seule ligne `ANTHROPIC_API_KEY=…` | Seul ton compte le lit |
+| Dossier voisin de `~/.config/zeta/`, pas dedans | | La sauvegarde nocturne (`zeta_backup_horsgit.sh`, jeu 7) copie `~/.config/zeta/` chez Proton **sans chiffrement** : la clé y serait partie. 🟢 vérifié dans le script |
+
+Limite à connaître : les droits `600` empêchent les **autres comptes** de lire le fichier, pas un programme qui tourne sous ton propre compte. 🟡
+
+Ensuite, on lance le traducteur :
+
+```bash
+zeta-traducteur
+```
+
+| Ce que fait l'alias | Détail |
+|---|---|
+| Lit la clé | Dans le fichier ci-dessus, sans l'afficher ; refuse de démarrer si les droits ne sont pas `600` |
+| Lance le serveur | Seul le serveur reçoit la clé ; adresse `http://127.0.0.1:5000` |
+| Ouvre le navigateur | Chrome (navigateur par défaut), page du traducteur |
+| `Ctrl+C` | Arrête le serveur |
+| Serveur déjà actif | Ouvre seulement la page |
+
+Ensuite : coller l'URL de la vidéo, cliquer sur **Traduire**. 🟡 le lancement par `zeta-traducteur` (ouverture de Chrome, lecture du fichier) n'est pas encore confirmé par un essai ; le fichier de clé, lui, a été vérifié (droits 700 et 600, 125 octets, contenu jamais lu).
 
 ### Étape 9. Résultat de l'essai réel (28/11/2026)
 
@@ -140,7 +156,7 @@ Ensuite : ouvrir `http://127.0.0.1:5000`, coller l'URL de la vidéo, cliquer sur
 
 ### La variable d'environnement
 
-Une variable d'environnement est un **post-it collé sur un terminal** : le programme lancé depuis ce terminal peut le lire, rien d'autre. La clé n'est donc écrite dans aucun fichier du projet. Le programme la lit avec `os.environ["ANTHROPIC_API_KEY"]`. C'est pour cela qu'on la tape à chaque nouveau terminal (ou qu'on utilise l'alias du niveau 3).
+Une variable d'environnement est un **post-it collé sur un processus** : le programme lancé la lit, rien d'autre. La clé n'est écrite dans aucun fichier du projet. Le programme la lit avec `os.environ["ANTHROPIC_API_KEY"]`. L'alias `zeta-traducteur` colle ce post-it **seulement sur le serveur** qu'il lance, en la lisant dans le fichier privé de l'étape 8.
 
 ### Le modèle, les tokens, le coût
 
@@ -163,15 +179,17 @@ Une variable d'environnement est un **post-it collé sur un terminal** : le prog
 | Jamais dans le chat (Claude.ai, Claude Code) | Elle resterait dans l'historique de la conversation |
 | Jamais dans une capture d'écran | Idem |
 | Une copie dans un gestionnaire de mots de passe | Elle ne se réaffiche pas dans la Console |
-| Terminal normal, pas Claude Code, pour `export` | Claude Code enverrait la ligne dans la conversation |
+| Terminal normal, pas Claude Code, pour `zeta-cle-installer` | Claude Code enverrait la saisie dans la conversation |
+| Fichier privé hors des dossiers sauvegardés | `~/.config/zeta-secrets/` (700) n'est repris par aucune sauvegarde ; ne jamais y ajouter de lien depuis `~/.config/zeta/` |
 
-**L'alias qui évite de taper la clé en clair** (installé par le script du dossier `scripts/`) :
+**Les alias** (installés par `scripts/tools/installer_alias_tools_zeta.sh`) :
 
 ```bash
-zeta-traducteur
+zeta-cle-installer   # une fois : range la clé (saisie invisible)
+zeta-traducteur      # lance le serveur et ouvre Chrome
 ```
 
-Si la clé n'est pas déjà dans le terminal, il la demande avec une saisie **invisible**, puis lance le serveur. La clé n'est écrite ni dans `~/.bashrc` ni dans l'historique des commandes.
+La clé n'est écrite ni dans `~/.bashrc`, ni dans l'historique des commandes, ni dans le dépôt. Le dépôt de PDF et de pages du site est protégé par un contrôle : `depot_projet_site_zeta.sh` refuse tout fichier contenant une chaîne qui ressemble à une vraie clé (`sk-ant-` suivi d'au moins 20 caractères). 🟢 testé avec une fausse clé
 
 ### Si la clé a fuité ou si tu as un doute
 
@@ -251,7 +269,9 @@ Les options « Aucune clé requise » de l'étape 5 (connexion par l'outil `ant`
 | Symptôme | Cause probable | Remède |
 |---|---|---|
 | « Je ne vois pas de clé » | On est encore dans « Create organization » | Finir ou ignorer l'achat, puis Clés > Clés API |
-| Le script s'arrête en disant que la clé manque | `export` oublié dans ce terminal | Relancer `zeta-traducteur` |
+| `Clé absente : lance d'abord zeta-cle-installer` | Le fichier `~/.config/zeta-secrets/anthropic.env` n'existe pas | Lancer `zeta-cle-installer` |
+| `Droits … différents de 600 : arrêt` | Les droits du fichier ont changé | `chmod 600 ~/.config/zeta-secrets/anthropic.env` |
+| `Serveur déjà actif` et la page ne se charge pas | Un ancien serveur occupe le port 5000 | `Ctrl+C` dans son terminal, puis relancer `zeta-traducteur` |
 | Erreur d'authentification | Clé fausse, tronquée ou supprimée | En créer une autre |
 | Erreur de crédit insuffisant 🟡 | Solde à 0 | Ajouter des fonds dans la Console |
 | Pas de ligne `Running on` | Mauvais dossier ou erreur Python | Coller l'erreur (sans la clé) à Claude |
@@ -266,6 +286,8 @@ Les options « Aucune clé requise » de l'étape 5 (connexion par l'outil `ant`
 | Tarifs et coût du test | 🟡 non vérifiés |
 | Recharge automatique désactivée | 🟡 à confirmer |
 | Expiration « Jamais » | 🟡 risque accepté, à revoir |
+| Clé rangée dans `~/.config/zeta-secrets/` (700 / 600) | 🟢 droits et taille vérifiés, contenu non lu |
+| Lancement par `zeta-traducteur` + ouverture de Chrome | 🟡 non confirmé par un essai |
 | Exemple Python du niveau 5 | 🟡 non exécuté |
 
 ## Pour continuer
@@ -277,4 +299,4 @@ Les options « Aucune clé requise » de l'étape 5 (connexion par l'outil `ant`
 Sources officielles à consulter : https://docs.claude.com et https://support.claude.com (rubriques API, clés, facturation).
 
 ---
-*Mis à jour le 2026-11-28 — 280 lignes*
+*Mis à jour le 2026-11-28 — 302 lignes*
