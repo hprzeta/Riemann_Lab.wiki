@@ -16,6 +16,7 @@ Légende des statuts : 🟢 vu à l'écran ou documenté · 🟡 à vérifier av
 | Est-ce gratuit ? | Non. L'API se paie en crédits achetés à part de l'abonnement Claude. 🟢 |
 | Où mettre la clé ? | Seulement dans le fichier privé `~/.config/zeta-secrets/anthropic.env` (droits 600), créé par `zeta-cle-installer`. Jamais dans le code, Git, le wiki, un chat. |
 | Si elle fuit ? | La révoquer dans la Console, en créer une autre. |
+| Combien ça coûte ? | Le traducteur affiche une **jauge** (estimation locale) ; la facture réelle est dans la Console. Voir le niveau 6. |
 
 ---
 
@@ -161,7 +162,7 @@ Une variable d'environnement est un **post-it collé sur un processus** : le pro
 ### Le modèle, les tokens, le coût
 
 - Chaque appel indique un **modèle**. Le traducteur utilise `claude-fable-5-2`. 🟢 (vu dans le code)
-- Le texte est découpé en **tokens** (morceaux de mots). On paie les tokens envoyés *et* les tokens reçus. Le tarif par modèle est sur la page **Pricing** : **non vérifié ici**, ne retiens aucun prix de ce guide.
+- Le texte est découpé en **tokens** (morceaux de mots). On paie les tokens envoyés *et* les tokens reçus. Le tarif par modèle est sur la page **Pricing** : les deux prix du traducteur sont relevés au niveau 6 (**non vérifiés** dans la Console, à ne pas retenir sans les confirmer).
 - Le traducteur envoie **60 lignes numérotées par appel** : 1107 segments font environ 19 appels. Les petits lots évitent les réponses trop longues et permettent de ne refaire qu'un lot en cas d'erreur.
 
 ### Limites
@@ -208,7 +209,7 @@ La clé n'est écrite ni dans `~/.bashrc`, ni dans l'historique des commandes, n
 | Console > Paramètres (rubrique Facturation) | État de la **recharge automatique** (désactiver si on veut que le solde soit un plafond) | 🟡 vu « activée » sur le tableau de bord ; désactivation à confirmer |
 | Tableau de bord | Solde de crédits et dépenses du mois | 🟢 |
 
-Réflexe avant chaque nouvelle traduction : « combien d'appels ? ». Pour la vidéo test : environ 19. Pour un essai moins cher : limiter aux 120 premiers segments.
+Réflexe avant chaque appel payant : regarder la **jauge** du traducteur (niveau 6) et se demander « combien d'appels ? ». Pour la vidéo test : environ 19 pour une traduction entière. Pour un essai moins cher : le champ **« Essai : N premiers segments »**.
 
 ---
 
@@ -231,20 +232,117 @@ print(rep.content[0].text)
 ### Architecture du traducteur
 
 ```
-URL YouTube ─▶ sous-titres anglais (1107 segments)
-              ─▶ lots de 60 lignes ─▶ API Claude (clé dans l'environnement)
-              ─▶ français ─▶ .srt + .md ─▶ lecture Chrome ou MP3 (Piper, local)
+URL YouTube ─▶ sous-titres anglais (gratuit) ─▶ texte source .md
+   ├─▶ lots de 60 lignes ─▶ API Claude ─▶ français ─▶ .srt + .md
+   │        puis lecture dans Chrome ou MP3 (Piper, local)
+   └─▶ 1 appel ─▶ fiche de cours .md ─▶ PDF
+(la clé n'est lue que par le serveur ; chaque appel alimente la jauge)
 ```
 
 | Fichier | Rôle |
 |---|---|
-| `traduire_video.py` | Récupère les sous-titres, traduit par lots, écrit `.srt` et `.md` |
+| `traduire_video.py` | Récupère les sous-titres, traduit par lots, écrit les `.srt` et `.md` |
 | `app.py` | Petite page web locale (Flask, adresse `127.0.0.1` : visible de ce PC seulement) |
 | `audio_mp3.py` | Voix française Piper, encodage MP3, aucun envoi en ligne |
+| `jauge.py` + `jauge_tarifs.json` | Jauge de dépense (estimation), tarifs, budget, confirmation à 100 % |
+| `fiche.py` | Fiche de cours : un seul appel par vidéo, plan imposé |
+| `fiche_pdf.py` | Fiche en PDF (ReportLab) |
+| `noms.py` | Nom de base commun des fichiers d'une vidéo |
+| `test_*.py` | Tests avec faux client : aucun appel réel, aucune clé |
 
 ### Se passer de clé longue durée
 
 Les options « Aucune clé requise » de l'étape 5 (connexion par l'outil `ant`, fédération d'identité de charge de travail) donnent des identifiants à durée courte. La Console les recommande pour les usages sérieux. 🟡 non testées : à explorer plus tard, pas nécessaires pour un usage perso en local.
+
+---
+
+## Niveau 6 : utiliser le traducteur au quotidien
+
+La page du traducteur (`http://127.0.0.1:5000`) propose trois actions, un champ d'essai et une jauge.
+
+### Les trois boutons
+
+| Bouton | Ce qu'il fait | Coût |
+|---|---|---|
+| **Transcrire** | Lit les sous-titres anglais de la vidéo et enregistre le texte source (`.md`) | **Gratuit** : aucun appel à l'API Anthropic 🟢 |
+| **Traduire** | Traduit les sous-titres en français, par lots de 60 lignes (modèle `claude-fable-5-2`) | **Payant** : 1 appel par lot de 60 segments |
+| **Créer la fiche** | Rédige une fiche de cours en français (modèle `claude-sonnet-5-5`), puis son PDF | **Payant** : **1 seul appel** par vidéo, sans relance automatique 🟢 |
+
+Le champ **« Essai : N premiers segments »** limite la traduction aux N premiers segments : 120 segments font 2 appels. Vide = vidéo entière. 🟢 testé en réel (2 appels)
+
+### Le marque-page « Envoyer à Zeta »
+
+Il évite de copier-coller le lien : un clic sur une page YouTube ouvre le traducteur et lance la **transcription gratuite**.
+
+**Installer (une seule fois)**
+1. Affiche la barre de favoris de Chrome : `Ctrl` + `Maj` + `B`.
+2. Sur la page du traducteur, glisse le lien bleu **Envoyer à Zeta** dans la barre (clic maintenu, puis déposer). Un simple clic ne l'installe pas.
+3. Sinon : clic droit sur la barre, **Ajouter une page…**, nom `Envoyer à Zeta`, URL `javascript:void(window.open('http://127.0.0.1:5000/?url='+encodeURIComponent(location.href)))`.
+
+**Utiliser**
+1. Lance le serveur (`zeta-traducteur`).
+2. Ouvre une **vidéo YouTube** dans un onglet.
+3. Clique le favori **depuis cet onglet** (jamais depuis le traducteur lui-même : il enverrait sa propre adresse).
+
+Chrome peut bloquer la nouvelle fenêtre : l'icône « fenêtres bloquées » dans la barre d'adresse permet de l'autoriser. 🟡 le clic réel depuis YouTube n'a pas été vu ; l'adresse qu'il ouvre, elle, est testée.
+
+### La jauge de consommation
+
+Une barre en haut de la page affiche « X € dépensés / 12 € · NN % · **estimation locale** ». Elle lit les jetons réellement consommés dans la réponse de chaque appel et les multiplie par le tarif.
+
+| Zone | Couleur |
+|---|---|
+| jusqu'à 50 % du budget | verte |
+| de 50 % à 80 % | orange |
+| au-delà de 80 % | rouge |
+
+| Modèle | Entrée (US$ par million de jetons) | Sortie |
+|---|---|---|
+| `claude-fable-5-2` (Claude Fable 5.2) | 8 | 40 |
+| `claude-sonnet-5-5` (Claude Sonnet 5.5) | 2 | 10 |
+
+🟡 **Non vérifié dans la Console.** Source : `https://platform.claude.com/docs/en/about-claude/pricing`, lue le 28/11/2026 (la page n'affiche pas de date). Les identifiants d'API sont, eux, vérifiés sur `https://platform.claude.com/docs/en/about-claude/models/overview`. D'après ces prix, Fable 5.2 coûte 4 fois plus cher que Sonnet 5.5 : le choix du modèle de traduction reste à décider.
+
+- **Taux US$ vers €** : réglé à **1,0**, valeur prudente qui surestime plutôt la dépense en euros (réglable dans `jauge_tarifs.json`). 🟡
+- **Recalibrer** : le bouton ouvre un champ où l'on saisit le montant dépensé lu dans **Console > Dépenses et utilisation** (en US$). L'écart corrige le cumul, et l'historique des recalibrages est gardé. **À faire dès le premier lancement** : la jauge part de 0 et ignore ce qui a été dépensé avant elle. 🟢
+- **À 100 %** : plus aucun appel sans confirmation explicite (bouton « Continuer quand même »). Pendant une traduction, dès que la jauge atteint 100 %, elle s'arrête **avant l'appel suivant** (elle ne devine pas le coût de l'appel à venir). 🟢 testé avec un faux client
+- **Où est le cumul ?** `~/.local/share/zeta-traducteur/jauge.json` (droits 600), hors du dépôt et hors de `~/.config/zeta/` (que la sauvegarde copie chez Proton sans chiffrement). 🟢
+- **Limite** : c'est une estimation. La facture réelle est celle de la Console, qui fait foi.
+
+### La fiche de cours
+
+Le bouton **Créer la fiche** produit, en un seul appel, une fiche en français qui reprend le plan d'une fiche de référence : réponse directe en 5 lignes, rappels, développement, **statuts** (théorème prouvé, conjecture, heuristique, observation numérique…), à retenir, exercices. Les horodatages de la vidéo sont cités dans le texte, et tout ajout du modèle doit commencer par « Précision hors vidéo : ».
+
+| Point | Détail |
+|---|---|
+| Frontmatter, `statut: généré, non vérifié`, pied de page | Écrits **par le code**, jamais par le modèle |
+| Chaîne et date de la vidéo | « non renseignée » : elles ne sont pas dans les sous-titres et ne sont pas inventées |
+| Coût mesuré (essai réel du 29/11/2026) | 1 appel, 9 306 jetons d'entrée, 6 683 de sortie, soit **environ 0,085 €** d'après la jauge 🟢 mesuré, 🟡 à comparer à la Console |
+| Plafond de sortie | 8 000 jetons ; s'il est atteint, la page affiche **« RÉPONSE TRONQUÉE »** et le fichier porte `reponse_tronquee: oui` 🟢 testé avec un faux client |
+| Vidéo trop longue | Au-delà de 120 000 caractères de transcription, refus **avant** tout appel |
+| Double clic | Une seconde demande pour la même vidéo est refusée tant que la première tourne |
+| PDF | En-tête et pied de page datés, auteur hprzeta. **Limite : les formules restent en LaTeX brut** (ReportLab ne les compose pas) ; le `.md` est la référence |
+
+> **Une fiche générée n'est pas vérifiée.** Dans l'essai réel, les sous-titres de la vidéo donnaient « 710/(2π) = 113.000095 », alors que le calcul donne 113,0000096. Le modèle a recopié la valeur, et la fiche la répète à trois endroits, dont un exercice. Toujours relire les chiffres avant de s'y fier. 🔴
+
+### Où sont les fichiers, et comment ils s'appellent
+
+Tous les fichiers d'une vidéo partagent un **nom de base** : `AAAAMMJJ_<identifiant de la vidéo>_<titre-court>`. L'identifiant de 11 caractères est la clé : il permet de tout retrouver.
+
+| Fichier | Nom | Dossier (sur ce PC) |
+|---|---|---|
+| Texte source anglais | `<base>_en.md` | `md/tools/transcriptions/` |
+| Fiche française | `<base>_fr.md` | `md/tools/fiches/` |
+| PDF de la fiche | `<base>_fr.pdf` | `pdf/tools/fiches/` |
+| Traduction | `<base>_fr.srt` et `<base>_fr.md` | dossier de téléchargement du navigateur |
+| MP3 | `<base>_fr.mp3` | dossier de téléchargement du navigateur |
+
+- Le **titre court** vient du titre de la fiche : minuscules, sans accents, 40 caractères au plus. Sans fiche, le nom n'a pas de titre court.
+- Le MP3 n'est pas enregistré par le serveur : seul le **nom du téléchargement** suit la règle. Un texte chargé depuis un fichier n'a pas d'identifiant de vidéo et garde le nom `traduction_fr.mp3`.
+- Une fiche régénérée avec un titre différent crée de nouveaux fichiers à côté des anciens. Les fichiers créés avant le 29/11/2026 gardent leur ancien nom (sans titre court).
+- 🟡 Le nom avec titre court est testé avec un faux client, mais n'a pas encore été vu sur le serveur réel.
+
+---
 
 ---
 
@@ -262,6 +360,11 @@ Les options « Aucune clé requise » de l'étape 5 (connexion par l'outil `ant`
 | Variable d'environnement | Valeur attachée à un terminal, lisible par ses programmes |
 | SDK | Bibliothèque qui simplifie les appels (ici `anthropic`) |
 | SRT | Format de sous-titres horodatés |
+| Segment | Une ligne de sous-titre avec son horodatage |
+| Transcription | Texte des sous-titres d'une vidéo, sans traduction |
+| Fiche de cours | Résumé restructuré d'une vidéo, en français, avec statuts mathématiques |
+| Jauge | Barre d'estimation de la dépense, calculée localement (la Console fait foi) |
+| Recalibrer | Aligner la jauge sur le montant lu dans la Console |
 | Piper | Moteur de voix qui tourne sur ton PC |
 
 ## Erreurs fréquentes
@@ -276,18 +379,34 @@ Les options « Aucune clé requise » de l'étape 5 (connexion par l'outil `ant`
 | Erreur de crédit insuffisant 🟡 | Solde à 0 | Ajouter des fonds dans la Console |
 | Pas de ligne `Running on` | Mauvais dossier ou erreur Python | Coller l'erreur (sans la clé) à Claude |
 | Clé perdue | Elle ne s'affiche qu'une fois | Créer une nouvelle clé |
+| « L'adresse reçue n'est pas une vidéo YouTube » | Le favori a été cliqué ailleurs que sur un onglet YouTube | Le cliquer depuis l'onglet de la vidéo |
+| « Cette vidéo n'a aucun sous-titre anglais » | Pas de piste de sous-titres anglais | Choisir une autre vidéo |
+| « YouTube bloque la requête » | Blocage temporaire depuis cette machine | Réessayer plus tard |
+| « Budget atteint » + bouton « Continuer quand même » | La jauge est à 100 % | Vérifier la Console, recalibrer, ou confirmer en connaissance de cause |
+| « Transcription trop longue » | Plus de 120 000 caractères | Aucun appel n'a été fait ; choisir une vidéo plus courte |
+| « Une fiche est déjà en cours pour cette vidéo » | Double clic | Attendre la fin de la première fiche |
+| « RÉPONSE TRONQUÉE » | La fiche a atteint le plafond de 8 000 jetons | Fiche incomplète : ne pas s'y fier |
+| La jauge affiche 0 alors qu'on a déjà dépensé | Elle n'a pas été recalibrée | Bouton **Recalibrer** avec le montant de la Console |
 
 ## Tableau de validation
 
 | Point | Statut |
 |---|---|
 | Parcours Console décrit (organisation, crédits, tableau de bord, clés) | 🟢 vu à l'écran |
-| Essai réel de traduction + MP3 | 🟢 réalisé et écouté |
-| Tarifs et coût du test | 🟡 non vérifiés |
+| Essai réel de traduction + MP3 | 🟢 réalisé et écouté (28/11/2026) |
+| Essai réel du champ « Essai », 120 segments, 2 appels | 🟢 réalisé (28/11/2026) |
+| Tarifs (Fable 5.2 : 8/40, Sonnet 5.5 : 2/10 US$ par million) | 🟡 relevés sur la page officielle, non vérifiés dans la Console |
+| Coût du test de traduction | 🟡 non vérifié : à lire dans la Console |
 | Recharge automatique désactivée | 🟡 à confirmer |
 | Expiration « Jamais » | 🟡 risque accepté, à revoir |
 | Clé rangée dans `~/.config/zeta-secrets/` (700 / 600) | 🟢 droits et taille vérifiés, contenu non lu |
-| Lancement par `zeta-traducteur` + ouverture de Chrome | 🟡 non confirmé par un essai |
+| Lancement par `zeta-traducteur`, lecture de la clé dans le fichier, appels API réussis | 🟢 vérifié (traduction et fiche réelles) |
+| Ouverture automatique de Chrome par l'alias | 🟡 non vérifiée par Claude Code |
+| Transcription gratuite (333 segments, sous-titres manuels) | 🟢 testée dans Chrome, aucun appel API |
+| Marque-page « Envoyer à Zeta » | 🟡 l'adresse qu'il ouvre est testée ; le clic depuis YouTube non |
+| Jauge : affichage, recalibrage, confirmation à 100 % | 🟢 affichage et recalibrage vus dans Chrome ; 🟡 confirmation et couleurs orange/rouge testées avec faux client seulement |
+| Fiche de cours (1 appel réel, 0,085 € estimés) | 🟢 générée ; 🔴 une valeur fausse recopiée des sous-titres ; 🟡 non relue en entier |
+| Détection de troncature, nom avec titre court, MP3 nommé | 🟡 testés avec faux client, pas en réel |
 | Exemple Python du niveau 5 | 🟡 non exécuté |
 
 ## Pour continuer
@@ -295,8 +414,11 @@ Les options « Aucune clé requise » de l'étape 5 (connexion par l'outil `ant`
 - Correction automatique des noms propres dans la traduction (demandée à Claude Code le 28/11/2026).
 - Choix d'autres langues cibles.
 - Voix calée sur les horodatages de la vidéo.
+- Formules composées dans le PDF des fiches (pandoc et lualatex plutôt que ReportLab).
+- Choix du modèle de traduction (Fable 5.2 ou Sonnet 5.5, selon le prix et la qualité).
+- Copie serveur du MP3 ; sauvegarde des fiches et PDF.
 
 Sources officielles à consulter : https://docs.claude.com et https://support.claude.com (rubriques API, clés, facturation).
 
 ---
-*Mis à jour le 2026-11-28 — 302 lignes*
+*Mis à jour le 2026-11-29 — 424 lignes*
