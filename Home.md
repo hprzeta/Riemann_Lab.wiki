@@ -18,6 +18,7 @@
 | [🧮 Documentation générale du projet ζ(s)](Projet-Zeta) | ✅ | Vue d'ensemble du projet, état d'avancement |
 | [🧭 Guide Git & GitHub](Guide-Git-GitHub) | ✅ | Workflow complet, branches, commits, wiki |
 | [🖥️ Guide Vscode WorkSpaces](Guide-VSCode-Bonnes-Pratiques) | ✅ | Techniques complet  |
+| [🔑 Guide API Console Anthropic](Guide-API-Console-Anthropic) | ✅ | Créer et protéger une clé API, usage et facturation |
 | [📐 Symboles mathématiques](Tableau-Symboles-Mathematiques) | ✅ | Référence rapide — notations d'analyse complexe |
 | [🔬 Interprétation des premiers tests T40](Interpretation-des-resultats-de-tests) | ✅ | Résultats T40 — 6 zéros validés vs LMFDB |
 | [Étape 1 — Calcul des zéros](Etape-1-Calcul-des-zeros-non-triviaux) | ✅ | v1 → V17 — 138 069 zéros à T=100 000 ; 10 016 474 zéros à T=5·10⁶ ; V17 en production |
@@ -166,4 +167,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 12 novembre 2026 (liens des Étapes 2 à 4 corrigés) · 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) — 169 lignes*
+*Dernière mise à jour : 12 novembre 2026 (liens des Étapes 2 à 4 corrigés) · 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) — 170 lignes*
