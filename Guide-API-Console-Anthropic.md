@@ -138,7 +138,7 @@ zeta-traducteur
 | `Ctrl+C` | Arrête le serveur |
 | Serveur déjà actif | Ouvre seulement la page |
 
-Ensuite : coller l'URL de la vidéo, cliquer sur **Traduire**. 🟡 le lancement par `zeta-traducteur` (ouverture de Chrome, lecture du fichier) n'est pas encore confirmé par un essai ; le fichier de clé, lui, a été vérifié (droits 700 et 600, 125 octets, contenu jamais lu).
+Ensuite : coller l'URL de la vidéo, cliquer sur **Traduire**. 🟢 le lancement par `zeta-traducteur` (lecture du fichier de clé, appels API réels) est confirmé par les essais du 28 au 29/11/2026 (traduction de 120 segments, puis fiche) ; le fichier de clé a été vérifié (droits 700 et 600, 125 octets, contenu jamais lu). 🟡 l'ouverture automatique de Chrome par l'alias n'a pas été vérifiée par Claude Code.
 
 ### Étape 9. Résultat de l'essai réel (28/11/2026)
 
