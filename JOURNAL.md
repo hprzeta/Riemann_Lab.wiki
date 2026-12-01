@@ -10,6 +10,16 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-12-01 — 23h — Skills : colonne « compte » du manifeste remplie d'après la copie synchronisée du compte — aucun commit
+
+- **Relevé** (copie locale `~/.claude/skills/synced/`, synchronisée le 01/12 vers 15:27 UTC, 27 skills) : sur les 20 skills du dépôt, **13 identiques**, **1 différent** (`riemann-site-check` : compte `e1b41003561e`, ancien hash du manifeste, jamais mis à jour après la modification du 28/11 ; dépôt `93bca3dae449`), **6 absents du compte** (`skill-install-audit`, `grill-me`, `riemann-explicit-formula`, `riemann-viz`, `zeta-token-hygiene`, `zeta-video-digest`). Le compte a de plus `skill-creator`, absent du dépôt.
+- **Fait** : colonne « compte » de `MANIFEST.md` remplie (copie `.bak-20261201b`) : 14 hashs complets, « — » pour les 6 absents (valeur ignorée par le contrôle ; « absent » aurait été lu comme un hash différent), convention notée dans l'en-tête ; 47 lignes inchangées.
+- **Conséquence voulue** : `skills_manifest_check.sh` renvoie de nouveau le code 1, avec **une seule dérive** : `riemann-site-check` « COMPTE ≠ ». Elle disparaîtra quand le compte aura reçu le `SKILL.md` du dépôt (action manuelle dans claude.ai : aucun outil pour modifier le compte).
+- **Non établi** : l'état réel du compte en ligne (lecture d'une copie locale, pas de l'interface) ; si les 5 autres skills absents doivent figurer dans le compte (décision de hprzeta). Les lignes du plugin superpowers restent « à renseigner ».
+- **Local, non commité** : `MANIFEST.md`, Handoff, JOURNAL.
+
+---
+
 ## 2026-12-01 — 22h — Fonctions de couleurs renommées : `zeta_set_bg` devient `zeta-set-bg`, `zeta_reset_bg` devient `zeta-reset-bg` — aucun commit
 
 - **Fait** : les deux fonctions de `~/zeta_colors.sh` (copie `.bak-20261201`) suivent maintenant la règle « tout commence par `zeta-` » ; 16 occurrences remplacées (définitions, appels de `zeta-hp`, `zeta-acer`, `zeta-del`, `zeta-color-test`, alias `zeta-reset`). `zeta_script.py` (4 occurrences) et le guide des scripts (anciens noms mentionnés « ex » et dans l'historique du test du 17/10) mis à jour.
