@@ -10,6 +10,15 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-12-01 — 20h — Vérification du Guide Run (v0.20) et correction d'une erreur du guide des scripts — aucun commit
+
+- **Erreur corrigée** : l'entrée de 18h (et le guide des scripts publié, PDF `…_20261201b_public.pdf`) donnait comme défauts de `zeta_distribute.py` « 1121,0 et 472,0 z/s ». C'était faux : ces constantes existent, mais le défaut réel est calculé par `vitesses_defaut(T_MAX)` (interpolation en ln T entre trois mesures v17 : T = 1e5 : 1123 / 496 ; T = 5e5 : 858 / 173 ; T = 1e6 : 506 / 97 z/s, valeurs figées hors de [1e5 ; 1e6]). Guide des scripts corrigé ; nouveaux PDF `…_20261201c` (privé et public, contrôle résiduel : 0).
+- **Guide Run** : 29 alias cités vérifiés (tous existent), 10 écarts de l'annexe C retestés contre le code. Périmés, corrigés : D31, E42, E48 et fiche 2.2 (`zeta_sync_pc2.sh` adapté à la V17 le 05/11), D30 (commité, `6263b1e`), précision sur E41 ; nouvel écart E56 (touche r). Guide à v0.20, 2 132 lignes, 64 pages ; ancien PDF archivé (`pdf/archive/…_avant_v020.pdf`).
+- **Non vérifié** : les mesures des fiches (durées, débits, comptes de zéros) sont des captures datées, non rejouées ; `zeta_sync_pc2.sh` non relancé.
+- **Local, non commité** : tout.
+
+---
+
 ## 2026-12-01 — 18h — Guides de scripts, seconde passe : 8 écarts corrigés, alias préfixés `zeta-` — aucun commit
 
 - **Fait** : relecture du code des scripts modifiés du 01 au 11/11 face au guide ; correction de `zeta_run.sh` (v17), `zeta_distribute.py` (v17, dossiers `v17_distribue_*`, vitesses par défaut 1121,0 et 472,0 z/s, turbo de session conservé), `zeta_run_progress.py` (touche r), `zeta_sync_pc2.sh` (V17, FLINT 3.3.1), `zeta_diag_publier.sh` (e-mails), `build_pdf_riemann*.sh` et `capture.sh` (notes). Guide à 1 677 lignes ; PDF `…_20261201b` privé et public (37 pages, contrôle résiduel : 0).
