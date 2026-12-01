@@ -1250,7 +1250,7 @@ donc désactiver `wg0` quand PC4 est joignable en direct, et l'activer sinon.
 ### Utilisation
 
 ```bash
-wg-auto                       # alias ~/.bashrc — affiche le message dans le terminal
+zeta-wg-auto                  # alias ~/.bashrc (ex-wg-auto, renommé le 01/12/2026) — affiche le message dans le terminal
 bash scripts/wg_auto.sh       # équivalent direct
 bash scripts/wg_auto.sh --quiet   # pas d'affichage terminal si déjà dans le bon état
                                    # (utilisé par le dispatcher NetworkManager)

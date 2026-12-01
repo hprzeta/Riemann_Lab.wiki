@@ -10,6 +10,14 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-12-01 — 18h — Guides de scripts, seconde passe : 8 écarts corrigés, alias préfixés `zeta-` — aucun commit
+
+- **Fait** : relecture du code des scripts modifiés du 01 au 11/11 face au guide ; correction de `zeta_run.sh` (v17), `zeta_distribute.py` (v17, dossiers `v17_distribue_*`, vitesses par défaut 1121,0 et 472,0 z/s, turbo de session conservé), `zeta_run_progress.py` (touche r), `zeta_sync_pc2.sh` (V17, FLINT 3.3.1), `zeta_diag_publier.sh` (e-mails), `build_pdf_riemann*.sh` et `capture.sh` (notes). Guide à 1 677 lignes ; PDF `…_20261201b` privé et public (37 pages, contrôle résiduel : 0).
+- **Alias** : `wg-auto`, `vpn-on`, `vpn-off` renommés `zeta-wg-auto`, `zeta-vpn-on`, `zeta-vpn-off` dans `~/.bashrc` (copie `.bak-20261201`) ; libellés et ⚠ ajoutés à `zeta_script.py` ; menu relu : 70 entrées, 0 sans libellé ; numérotation du §10b recalée sur le menu réel (0 écart). Les alias système (`ls`, `grep`, `ll`, `la`, `l`, `alert`) sont laissés. Les fonctions `zeta_set_bg` et `zeta_reset_bg` (tiret bas) restent à trancher.
+- **Non vérifié** : aucun des alias renommés n'a été lancé ; les nouveaux noms ne sont actifs que dans un NOUVEAU terminal (`source ~/.bashrc`). Local, non commité.
+
+---
+
 ## 2026-12-01 — 16h30 — Guides de scripts : section 8f, wg_auto v3, jeu 6 du hors-git, PDF privé et public — aucun commit
 
 - **Constat** : le guide `Guide_Scripts_Cluster_Zeta` datait du 01/11 ; 36 fichiers de `scripts/` avaient changé depuis (hors `.bak`), dont 12 scripts et un dossier `tools/` absents du guide. Le wiki ne mentionnait presque aucun d'eux.
