@@ -10,6 +10,16 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-12-01 — 22h — Fonctions de couleurs renommées : `zeta_set_bg` devient `zeta-set-bg`, `zeta_reset_bg` devient `zeta-reset-bg` — aucun commit
+
+- **Fait** : les deux fonctions de `~/zeta_colors.sh` (copie `.bak-20261201`) suivent maintenant la règle « tout commence par `zeta-` » ; 16 occurrences remplacées (définitions, appels de `zeta-hp`, `zeta-acer`, `zeta-del`, `zeta-color-test`, alias `zeta-reset`). `zeta_script.py` (4 occurrences) et le guide des scripts (anciens noms mentionnés « ex » et dans l'historique du test du 17/10) mis à jour.
+- **Vérifié** : `bash -n` OK ; `type` : les deux noms sont des fonctions, `zeta-reset` est un alias vers `zeta-reset-bg`, `zeta-hp` appelle les nouveaux noms ; menu `zeta-script` : 70 entrées, 0 sans libellé, mêmes numéros (64 à 66). **Non lancé** : aucune des fonctions n'a été exécutée (elles changent la couleur du terminal).
+- **Non touché** : `md/cpmd/Guide_Scripts_Cluster_Zeta.md` (copie exacte de l'ancien guide du 17/10) et l'archive `riemann_handoff/archive/PROMPT_REPRISE_…20261128.md` citent encore les anciens noms : historique.
+- **Aussi** : guide des scripts : résolution des 2 dérives de skills inscrite ; nouveaux PDF `…_20261201d` (privé et public, 37 pages, contrôle résiduel : 0). Les nouveaux noms ne sont actifs que dans un nouveau terminal (`source ~/.bashrc`).
+- **Local, non commité** : `zeta_script.py`, PDF public `d`, Handoff, JOURNAL ; `~/zeta_colors.sh` est hors dépôt.
+
+---
+
 ## 2026-12-01 — 21h — Deux dérives de skills résolues : manifeste remis à jour — aucun commit
 
 - **Cause** : `riemann-site-check` et `skill-install-audit` avaient été modifiés le 28/11 à 17:58 (règle « tous les rapports en français, accents complets » ; `skill-install-audit` passé en v1.1) après la rédaction du manifeste, qui portait encore les anciens hashs. Les modifications étaient voulues (copies `.bak-20261128` présentes) : le skill n'a donc pas été rétabli.
