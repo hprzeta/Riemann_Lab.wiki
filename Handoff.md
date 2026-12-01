@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **28 novembre 2026 (soir)** — voir « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
+> Mis à jour : **1er décembre 2026** — voir « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
 > l'état du 21/11 est archivé juste après ;
 > l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
@@ -75,6 +75,18 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 01/12/2026 — guides de scripts remis à jour (comptages seulement)
+
+**Détail** : `JOURNAL.md` (entrée 2026-12-01 « Guides de scripts »). *Résumé sans adresse ni chemin personnel ; le calcul des zéros n'a pas été touché.*
+
+- **Fait** : le guide privé des scripts passe de 1 476 à **1 670 lignes** (37 pages en PDF). Nouvelle section **8f** : 12 scripts jusque-là absents du guide (tableau de diagnostic, hook de dépôt SITE ZETA, contrôle des skills, suivi des runs dans git, log lisible, chaîne d'observation d'un run, deux générateurs de PDF) et les outils `tools/` (clé API, alias, renvoi au README du traducteur). Deux descriptions périmées corrigées : `wg_auto.sh` (v3, anti-boucle du 29/11) et `zeta_backup_horsgit.sh` (le jeu 6 inclut le document secret du cluster). Le menu `zeta-script` est aussi remis à jour (`zeta_script.py`) : 8 alias sans libellé corrigés, 67 entrées, numérotation du guide (§10b) recalée. Deux nouveaux PDF datés du 01/12 : privé et **publiable** (contrôle résiduel : 0 IP, 0 MAC, 0 DDNS).
+- **Établi / non établi** : syntaxe vérifiée (`bash -n` / analyse Python) pour les 16 scripts ajoutés ou modifiés ; seuls `skills_manifest_check.sh` et la simulation de `zeta_runs_suivre.sh` ont été exécutés (lecture seule). L'anti-boucle de `wg_auto.sh` n'a pas été rejoué ; `check_proton.sh` et `fix_proton.sh` (sur PC3) n'ont pas été revérifiés. Les scripts modifiés entre le 01 et le 11/11 (distribution, progression, sync PC2) n'ont pas été relus ligne à ligne face au guide.
+- **À traiter** : `skills_manifest_check.sh` signale **2 dérives** de skills (`riemann-site-check`, `skill-install-audit`) : non corrigées. **O12** : résolu le 29/11 (voir `STACK.md`) ; la mention « accès distant en panne » des résumés du 21/11 et du 28/11 est périmée.
+- **Local, non commité** : guide `.md` (hors git), deux PDF, ce Handoff et le JOURNAL ; aucun commit ni push.
+- **Prochaines étapes** : (1) valider puis déposer les PDF ; (2) trancher les 2 dérives de skills ; (3) relire les scripts du 01-11/11 face au guide ; (4) mettre à jour le Guide Run (même retard possible).
 
 ---
 

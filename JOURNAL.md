@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-11-28 soir (entrée traducteur de vidéo) · 2026-11-28 (entrée TELANDROID du 28/11) · 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-12-01 (entrée guides de scripts) · 2026-11-28 soir (entrée traducteur de vidéo) · 2026-11-28 (entrée TELANDROID du 28/11) · 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,17 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-12-01 — 16h30 — Guides de scripts : section 8f, wg_auto v3, jeu 6 du hors-git, PDF privé et public — aucun commit
+
+- **Constat** : le guide `Guide_Scripts_Cluster_Zeta` datait du 01/11 ; 36 fichiers de `scripts/` avaient changé depuis (hors `.bak`), dont 12 scripts et un dossier `tools/` absents du guide. Le wiki ne mentionnait presque aucun d'eux.
+- **Fait** : sauvegarde `.bak-20261201` ; 8 lignes ajoutées au tableau §1 ; section **8f** (diagnostic, observation d'un run, dépôt SITE, outils) ; `wg_auto.sh` passé en v3 dans le guide (verrou, délai de 180 s puis 900 s après 3 échecs) ; `zeta_backup_horsgit.sh` : jeu 6 étendu au document secret du cluster ; en-tête et pied de page resynchronisés (1 670 lignes). **`zeta_script.py` (menu `zeta-script`) mis à jour** (copie `.bak-20261201`) : libellés de 8 alias (`zeta-proc`, `zeta-proc-plot`, `zeta-log-graph`, `zeta-log-live`, `zeta-cle-installer`, `zeta-tools`, `zeta-diag`, `zeta-diag-stop`), marqueurs ⚠ ajoutés ; `--liste` : 67 entrées, 0 sans libellé ; §10b du guide renuméroté (anciens n° 37-58 devenus 46-67). PDF `…_20261201.pdf` (privé) et `…_20261201_public.pdf` (37 pages chacun, contrôle résiduel du PDF public : 0 motif).
+- **Incidents rencontrés** : (1) l'ancien générateur de PDF plante sur un astérisque dans la prose : motifs reformulés ; (2) le générateur public exige « DDNS » une seule fois et refuse toute IPv4, boucle locale comprise : reformulé en « localhost » ; (3) il exige la chaîne exacte « (révision de l'édition du 19/09/2026) » : rétablie.
+- **Constaté, non corrigé** : `skills_manifest_check.sh` (exécuté) : code 1, 2 dérives sur 20 skills du dépôt (`riemann-site-check`, `skill-install-audit`).
+- **Non vérifié** : comportement réel de l'anti-boucle ; scripts du 01 au 11/11 non relus ligne à ligne ; `check_proton.sh` / `fix_proton.sh` (PC3).
+- **Local, non commité** : tout. Rien n'a été supprimé : les anciens PDF et `.bak` sont conservés.
+
 ---
 
 ## 2026-11-28 — 20h30 — Traducteur de vidéo EN→FR : application web locale (traduction, voix, MP3), hors dépôt — aucun commit
