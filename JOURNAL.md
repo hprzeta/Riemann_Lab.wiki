@@ -10,6 +10,15 @@
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
 ---
 
+## 2026-12-01 — 21h — Deux dérives de skills résolues : manifeste remis à jour — aucun commit
+
+- **Cause** : `riemann-site-check` et `skill-install-audit` avaient été modifiés le 28/11 à 17:58 (règle « tous les rapports en français, accents complets » ; `skill-install-audit` passé en v1.1) après la rédaction du manifeste, qui portait encore les anciens hashs. Les modifications étaient voulues (copies `.bak-20261128` présentes) : le skill n'a donc pas été rétabli.
+- **Fait** : hashs et version recalculés avec l'algorithme du script de contrôle (12 premiers caractères identiques à ceux annoncés par le contrôle : `93bca3dae449` et `af00cbd761b3`) ; `MANIFEST.md` mis à jour (copie `.bak-20261201`, pied de page recalé, 47 lignes). `skills_manifest_check.sh` : code 0, 20 skills du dépôt, 4 du plugin, 0 dérive.
+- **Reste** : repasser les deux skills modifiés dans le compte claude.ai (règle du manifeste : dépôt, puis compte, puis manifeste) ; la colonne « compte » reste « à renseigner » pour toutes les lignes. Le guide des scripts et ses PDF du 01/12 disent encore « 2 dérives » (vrai à l'heure du constat).
+- **Local, non commité** : `MANIFEST.md`, les deux `SKILL.md`, Handoff, JOURNAL.
+
+---
+
 ## 2026-12-01 — 20h — Vérification du Guide Run (v0.20) et correction d'une erreur du guide des scripts — aucun commit
 
 - **Erreur corrigée** : l'entrée de 18h (et le guide des scripts publié, PDF `…_20261201b_public.pdf`) donnait comme défauts de `zeta_distribute.py` « 1121,0 et 472,0 z/s ». C'était faux : ces constantes existent, mais le défaut réel est calculé par `vitesses_defaut(T_MAX)` (interpolation en ln T entre trois mesures v17 : T = 1e5 : 1123 / 496 ; T = 5e5 : 858 / 173 ; T = 1e6 : 506 / 97 z/s, valeurs figées hors de [1e5 ; 1e6]). Guide des scripts corrigé ; nouveaux PDF `…_20261201c` (privé et public, contrôle résiduel : 0).
