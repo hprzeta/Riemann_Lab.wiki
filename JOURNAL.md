@@ -4996,7 +4996,7 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 **Non établi.** La cause du retrait des 2 fichiers ; la transmission à SKILLS ZETA de l'audit des skills du 28/11 (aucune trace locale) et de la fiche `grill-me` (dépôt manuel, non prouvable localement) ; le sens du « R12 » du prompt (R12 de l'ETAT SKILLS ZETA vise une autre question).
 
-**Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `e4d213c..019ad28` (6 fichiers : rapports de vérification et de copie, 2 handoffs, en `.md` et `.pdf` ; audit préalable : 0 motif sensible). **Local, non commité :** médias, registre, ETAT (sections 11 à 13), scripts, `A_DEPOSER/`, prompts de `src/ia/prompts/`, archive de session ; ce JOURNAL, `Handoff.md` et `STACK.md` du wiki.
+**Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `e4d213c..019ad28` (6 fichiers : rapports de vérification et de copie, 2 handoffs, en `.md` et `.pdf` ; audit préalable : 0 motif sensible). **Local, non commité :** médias, registre, ETAT (sections 11 à 13), scripts, `A_DEPOSER/`, prompts de `src/ia/prompts/`, archive de session. **Wiki :** ce JOURNAL, `Handoff.md` et `STACK.md` commités puis poussés à la clôture (`master`, sans `--force`).
 
 ---
 
