@@ -78,6 +78,18 @@
 
 ---
 
+## 📍 REPRENDRE ICI — résumé au 06/12/2026 (nuit) — TELANDROID : vérification en lecture seule, deux lots copiés, garde de doublons exercée (comptages seulement)
+
+**Détail** : `JOURNAL.md` (entrée 2026-12-06 « TELANDROID »). *Résumé sans nom de fichier, sans adresse, sans chemin de média.*
+
+- **Fait** : vérification en lecture seule (aucun état plus récent que le 28/11 ; aucune valeur secrète dans les 6 fiches signalées) ; deux nouveaux lots copiés depuis le téléphone (lecture seule, jamais de suppression) : **163 fichiers copiés, 0 échec**, tailles et empreintes identiques à 163 sur 163 ; **3 contenus déjà connus** ont été détectés et non recopiés ; l'écart de 2 fichiers d'un lot ancien est identifié et traité (choix de hprzeta : lignes marquées « supprimées en local »).
+- **Chiffres** : registre de 2 299 lignes (2 274 présents, 21 supprimés en local, 3 doublons de contenu), toutes en fins de ligne CRLF ; lots locaux : 956, 1 043, 112, 33 et 130 fichiers ; boîte à idées inchangée (82 idées, 460 médias).
+- **Établi / non établi** : établi (mesuré) : la garde contre la recopie d'un contenu déjà connu fonctionne sur de vrais fichiers ; le script de synchronisation **trie le registre à chaque écriture** : 1 162 des 2 132 anciennes lignes ont changé de numéro (contenu inchangé), les numéros de ligne cités avant le 06/12 sont donc périmés. Non établi : la cause du retrait des 2 fichiers (hypothèse non prouvée) ; la transmission de l'audit des skills du 28/11 au projet concerné (aucune trace).
+- **Poussé** : dépôt de code, branche `Riemann_Lab_IA`, `e4d213c..019ad28` (rapports de la session, sans média ni secret). **Local, non commité** : médias, registre, ETAT, scripts, copies de dépôt ; ce Handoff, `JOURNAL.md` et `STACK.md` du wiki.
+- **Prochaines étapes** : (1) tri thématique des deux nouveaux lots et rattachement à la boîte à idées ; (2) transmission des documents de skills au projet concerné (à confirmer) ; (3) commit éventuel des rapports TELANDROID plus anciens, après audit ; (4) point sensible n° 9 de la sauvegarde (déjà noté ci-dessus) ; (5) **O12** : suivi dans `pdf/secur/ETAT_SECURITE_ZETA.md`.
+
+---
+
 ## 📍 REPRENDRE ICI — résumé au 06/12/2026 — sauvegarde chiffrée hors-Git (jeu 6) : réparée, envoyée, restauration prouvée (comptages seulement)
 
 **Détail** : `JOURNAL.md` (entrée 2026-12-06) et `STACK.md` (pipeline de sauvegarde). *Résumé sans adresse, sans phrase et sans chemin personnel ; le calcul des zéros n'a pas été touché.*

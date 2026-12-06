@@ -4980,6 +4980,24 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 **Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `28af0b6..13a352a`. **Local, non commité :** rapports de `pdf/archive/backup_20261206/` ; le prompt est dans `src/ia/prompts/` (local seulement).
 
+## 2026-12-06 — TELANDROID : vérification en lecture seule, copie brute de deux lots, garde de doublons exercée, écart R32 traité — code `019ad28`
+
+**Contexte.** Session en deux temps, sans toucher au téléphone en écriture : d'abord une vérification en lecture seule (demande de hprzeta), puis la copie brute de deux lots du téléphone (un lot de captures, un lot de vidéos). Aucun tri, aucun visionnage, aucun nom de média affiché.
+
+**Mesuré (vérification).** Aucun état ni handoff TELANDROID plus récent que le 28/11 (l'ETAT fait 197 lignes, non 181) ; 6 fiches de la boîte à idées signalées pour les mots « clé », « jeton » et « mot de passe » : 0 valeur, 0 IPv4, MAC ou e-mail, empreintes identiques à la copie du 28/11 ; un lot ancien compte 112 fichiers au lieu de 114 attendus, tout le reste du registre et de `brut/` est conforme.
+
+**Mesuré (copie).** Le lot de vidéos porte sur le téléphone un nom différent de celui annoncé (faute de frappe dans le nom du dossier du téléphone) : le script reçoit un **alias** (nom du téléphone → nom local) ; le lot ancien est retiré de la liste des lots pour qu'aucune ligne existante ne puisse passer en « disparu du téléphone ». `--dry-run` : 166 vus, 163 nouveaux, 3 contenus déjà connus, 861 Mo. Copie réelle : **163 fichiers (33 captures, 130 vidéos), 0 échec** ; tailles et empreintes identiques entre le disque, le registre et le téléphone (163 sur 163) ; 0 fichier partiel ; le téléphone compte les mêmes fichiers avant et après.
+
+**Mesuré (garde de doublons).** 3 des 166 fichiers avaient un contenu déjà au registre : ils sont notés `doublon_sha256` et non recopiés ; aucun fichier de `brut/` ne leur correspond. La garde, jamais exercée jusque-là, **fonctionne sur de vrais fichiers**.
+
+**Mesuré (registre).** 2 299 lignes (2 274 présents, 21 supprimés en local, 3 doublons), 100 % CRLF, 0 ancienne ligne modifiée **dans son contenu**. **Mais le script écrit le registre trié par chemin d'origine, alors que l'ancien fichier ne l'était pas : 1 162 des 2 132 anciennes lignes ont changé de numéro.** Le contrôle « lignes existantes inchangées » ne comparait que le contenu : l'ordre n'avait pas été comparé. Une table de correspondance (ancien → actuel) est dans l'ETAT TELANDROID, section 13.
+
+**Écart R32 (traité).** Deux lignes du lot ancien pointaient vers un fichier absent du disque ; leurs contenus existent déjà en local (même empreinte, même nom d'origine, même date) et les deux fichiers sont encore sur le téléphone. Hypothèse **non prouvée** : retrait volontaire le 28/11 après-midi. Choix de hprzeta : « option A » : les deux lignes passent à `supprime_local` (colonne `statut`, puis `copie_locale` à `non`), comparaison octet par octet avec la sauvegarde.
+
+**Non établi.** La cause du retrait des 2 fichiers ; la transmission à SKILLS ZETA de l'audit des skills du 28/11 (aucune trace locale) et de la fiche `grill-me` (dépôt manuel, non prouvable localement) ; le sens du « R12 » du prompt (R12 de l'ETAT SKILLS ZETA vise une autre question).
+
+**Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `e4d213c..019ad28` (6 fichiers : rapports de vérification et de copie, 2 handoffs, en `.md` et `.pdf` ; audit préalable : 0 motif sensible). **Local, non commité :** médias, registre, ETAT (sections 11 à 13), scripts, `A_DEPOSER/`, prompts de `src/ia/prompts/`, archive de session ; ce JOURNAL, `Handoff.md` et `STACK.md` du wiki.
+
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4985 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4985 lignes*
