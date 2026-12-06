@@ -4964,6 +4964,22 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 **Local, non commité.** Rapports O10 et O8b, Handoff sécurité, diagnostic privé, dossier `pdf/site/maj_site_20261115/` (diffs, captures `_apres`).
 
+## 2026-12-06 — Sauvegarde chiffrée hors-Git (jeu 6) : cause de l'échec trouvée, 3 correctifs, envoi réel et restauration testée — code `13a352a`
+
+**Symptôme.** Le jeu 6 de `zeta_backup_horsgit.sh` (secrets chiffrés par `gpg`, envoi manuel vers Proton) s'arrêtait après la saisie de la phrase de passe : `tar` ne trouvait pas un chemin de la liste. Le script affichait pourtant « Termine » (ligne finale sans condition), et `secrets_chiffres/` n'existait pas sur Proton : **aucune copie hors site des secrets n'avait été faite.**
+
+**Cause (prouvée).** `liste_ignores` appelait `git ls-files --others --ignored` **sans `-z`** : git écrit alors un nom accentué entre guillemets, avec le `à` en octal (`\303\240`), et `tar -T` ne retrouve pas le fichier. Seul 1 des 37 chemins avait un accent ; la ligne du jeu 4 (fichiers non suivis) avait déjà `-z`. Le fichier existait bel et bien : le test `test -e` sur les 37 chemins donne 1 manquant avec la liste actuelle, 0 avec `-z`.
+
+**Hypothèse erronée à moi, infirmée.** Je croyais que le menu était reparti en `[SIMULATION]` (son état par défaut) : l'en-tête `[ENVOI REEL]` de la capture du 06/12 l'a infirmée.
+
+**Correctifs, un à la fois, avec copie `.bak` et `diff` montré.** C1 : `-z` et `tr '\0' '\n'` dans `liste_ignores` (le jeu 8 en profite, défaut latent : ce nom contient « token », donc il était classé secret). C2 : pré-contrôle qui liste **tous** les chemins manquants d'un coup, avant de demander la phrase. C3 : le message final dépend du résultat réel (échec, simulation, rien lancé, succès) et le script sort en code 1 si un jeu échoue. Chacun testé sans envoi (`--dry`, bloc isolé avec faux chemins).
+
+**Mesuré.** Archive `secrets_20261206.tar.gz.gpg` sur Proton : **193 385 151 octets** (dont un zip de 173 Mo dans `secrets_local`) ; 37 fichiers du projet + `secrets_local` + `SECRET_LOCAL`. **Restauration testée** dans un dossier temporaire en droits 700 : **63 fichiers restaurés, 63 identiques aux originaux (`sha256`), 0 différent**, y compris le fichier accentué ; le dossier de test a été supprimé après accord. L'attendu « 64 » de ma première estimation oubliait l'exclusion volontaire de `__pycache__` (1 fichier de cache de `SECRET_LOCAL`) : le bon chiffre est 63.
+
+**Non établi.** La rotation (suppression des archives anciennes, on garde les 2 plus récentes) n'a pas été exercée : il n'y a qu'une archive. Le cron de 02h30 (`--auto`) n'inclut **pas** le jeu 6, par conception : la phrase de passe se saisit à la main. Le document privé du cluster dit encore « SECRET_LOCAL non sauvegardé » : sa correction (PDF, animation) reste à faire.
+
+**Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `28af0b6..13a352a`. **Local, non commité :** rapports de `pdf/archive/backup_20261206/` ; le prompt est dans `src/ia/prompts/` (local seulement).
+
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4884 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4985 lignes*

@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **1er décembre 2026** — voir « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
+> Mis à jour : **6 décembre 2026** — voir « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
 > l'état du 21/11 est archivé juste après ;
 > l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
@@ -75,6 +75,18 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 06/12/2026 — sauvegarde chiffrée hors-Git (jeu 6) : réparée, envoyée, restauration prouvée (comptages seulement)
+
+**Détail** : `JOURNAL.md` (entrée 2026-12-06) et `STACK.md` (pipeline de sauvegarde). *Résumé sans adresse, sans phrase et sans chemin personnel ; le calcul des zéros n'a pas été touché.*
+
+- **Cause trouvée** : la liste des fichiers ignorés par git était lue sans `-z` ; un seul nom accentué (sur 37 chemins) était écrit en octal et faisait échouer `tar`. Le script affichait pourtant « Termine ». **Aucune copie hors site des secrets n'existait** avant ce soir.
+- **Corrigé (3 correctifs, un à la fois, avec copie `.bak` et `diff`)** : `-z` ; pré-contrôle de tous les chemins avant la phrase de passe ; message final fidèle au résultat (code 1 si un jeu échoue). Code `13a352a`, **poussé sur `Riemann_Lab_IA` sans `--force`**.
+- **Mesuré** : archive chiffrée de 193 385 151 octets sur Proton ; **restauration testée** : 63 fichiers, 63 identiques (`sha256`), 0 différent ; dossier de test supprimé après accord.
+- **Établi / non établi** : la rotation des anciennes archives n'a pas été exercée (une seule archive) ; le cron de 02h30 n'inclut pas le jeu 6 (phrase manuelle, par conception).
+- **▶ À FAIRE** : (1) corriger le point sensible n°9 du document privé du cluster (PDF et animation), qui dit encore « non sauvegardé » ; (2) garder la phrase de passe hors de PC1 ; (3) refaire le jeu 6 après tout changement important de `secrets_local` ou du dossier d'inventaire privé.
 
 ---
 
@@ -1017,4 +1029,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-11-22 · 976 lignes — historique : voir JOURNAL.md*
+*Handoff.md · MAJ 2026-12-06 · 1032 lignes — historique : voir JOURNAL.md*
