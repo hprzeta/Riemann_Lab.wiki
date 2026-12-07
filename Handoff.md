@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **6 décembre 2026** — voir « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
+> Mis à jour : **7 décembre 2026** — voir « REPRENDRE ICI — résumé au 07/12/2026 » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 (nuit) » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
 > l'état du 21/11 est archivé juste après ;
 > l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
@@ -1049,4 +1049,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-12-06 · 1032 lignes — historique : voir JOURNAL.md*
+*Handoff.md · MAJ 2026-12-07 · 1052 lignes — historique : voir JOURNAL.md*

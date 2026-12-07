@@ -4986,7 +4986,7 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 **Non établi.** La rotation (suppression des archives anciennes, on garde les 2 plus récentes) n'a pas été exercée : il n'y a qu'une archive. Le cron de 02h30 (`--auto`) n'inclut **pas** le jeu 6, par conception : la phrase de passe se saisit à la main. Le document privé du cluster dit encore « SECRET_LOCAL non sauvegardé » : sa correction (PDF, animation) reste à faire.
 
-**Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `28af0b6..13a352a`. **Local, non commité :** rapports de `pdf/archive/backup_20261206/` ; le prompt est dans `src/ia/prompts/` (local seulement).
+**Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `28af0b6..13a352a`, puis `e4d213c` (5 captures de `pdf/archive/backup_20261206/captures/`). **Local, non commité :** les autres rapports de `pdf/archive/backup_20261206/` ; le prompt est dans `src/ia/prompts/` (local seulement).
 
 ## 2026-12-06 — TELANDROID : vérification en lecture seule, copie brute de deux lots, garde de doublons exercée, écart R32 traité — code `019ad28`
 
