@@ -4998,6 +4998,13 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 **Poussé (jamais `--force`).** Dépôt `Riemann_Lab_IA` : `e4d213c..019ad28` (6 fichiers : rapports de vérification et de copie, 2 handoffs, en `.md` et `.pdf` ; audit préalable : 0 motif sensible). **Local, non commité :** médias, registre, ETAT (sections 11 à 13), scripts, `A_DEPOSER/`, prompts de `src/ia/prompts/`, archive de session. **Wiki :** ce JOURNAL, `Handoff.md` et `STACK.md` commités puis poussés à la clôture (`master`, sans `--force`).
 
+## 2026-12-07 — TELANDROID : tri de 163 fichiers puis d'un nouveau lot, rangement, copie par numéro de lot — code `c131a6f`, `6597f9f`
+
+- Tri par thème et rattachement à la boîte à idées (85 idées) ; annonces de preuve de l'hypothèse de Riemann vues en vidéo : l'hypothèse reste conjecturée.
+- Constat : l'ancien script de tri réécrivait les index ; remplacé par un script qui ajoute seulement, avec simulation.
+- Constat : corriger le nom d'un dossier source avant de déplacer les fichiers aurait contourné la détection des doublons ; ordre respecté.
+- `zeta-scan-tel N` essayé en réel : 9 fichiers copiés, 0 échec.
+
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4985 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4985 lignes*

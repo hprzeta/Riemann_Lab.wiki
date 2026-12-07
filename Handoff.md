@@ -78,6 +78,14 @@
 
 ---
 
+## 📍 REPRENDRE ICI — résumé au 07/12/2026 — TELANDROID : tri de deux lots, rangement, copie par numéro de lot (comptages seulement)
+
+- 163 fichiers triés puis 9 d'un nouveau lot ; boîte à idées à 85 idées ; lots triés rangés à part (rien supprimé).
+- La copie depuis le téléphone prend désormais les numéros de lots (`zeta-scan-tel N`), avec simulation puis confirmation.
+- Un skill candidat proposé (réponses plus courtes), à examiner ; rien créé.
+- Code publié : `c131a6f`, `6597f9f` (`Riemann_Lab_IA`).
+- Suite : dépôts manuels dans claude.ai, relecture de quelques fiches avant tout dépôt complet.
+
 ## 📍 REPRENDRE ICI — résumé au 06/12/2026 (nuit) — TELANDROID : vérification en lecture seule, deux lots copiés, garde de doublons exercée (comptages seulement)
 
 **Détail** : `JOURNAL.md` (entrée 2026-12-06 « TELANDROID »). *Résumé sans nom de fichier, sans adresse, sans chemin de média.*
