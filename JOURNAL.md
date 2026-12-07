@@ -1,5 +1,5 @@
 > **Fichier :** JOURNAL.md · **Dossier :** wiki racine
-> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-12-01 (entrée guides de scripts) · 2026-11-28 soir (entrée traducteur de vidéo) · 2026-11-28 (entrée TELANDROID du 28/11) · 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
+> **Branche :** master · **Auteur :** hprzeta · **MAJ :** 2026-12-07 (entrée skills renommés) · 2026-12-01 (entrée guides de scripts) · 2026-11-28 soir (entrée traducteur de vidéo) · 2026-11-28 (entrée TELANDROID du 28/11) · 2026-11-22 (entrées du 05/10 et du 22/11) · 2026-11-21 (entrée du 21/11) · 2026-11-15 · 2026-11-11
 
 # Riemann_Lab — Journal de bord
 
@@ -8,6 +8,14 @@
 > `grep` ou demander à Claude de chercher dans ce fichier précis).
 >
 > Le plus récent est **en haut**. Format de pavé : `## AAAA-MM-JJ — HHhMM — titre — commit`.
+---
+
+## 2026-12-07 — 14h — Skills renommés avec le préfixe `riemann-` (D11) — `30faa7a`, `2e45777`
+
+- **Fait** : `skill-install-audit`, `zeta-video-digest` et `zeta-token-hygiene` deviennent `riemann-skill-install-audit`, `riemann-video-digest` et `riemann-token-hygiene` (v1.1, réponses et code courts).
+- **Branches** : `.claude/skills/` aligné sur les 4 branches (`e5fad9d`, `b7e8fb0`, `9724c60`), avec les reports oubliés du 28/11 et du 01/12.
+- **Reste** : import dans le compte claude.ai, colonne « compte » du manifeste, test `/skills` (A1, A6, A7, puis parties B et C).
+
 ---
 
 ## 2026-12-01 — 23h — Skills : colonne « compte » du manifeste remplie d'après la copie synchronisée du compte — aucun commit
@@ -5007,4 +5015,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 4985 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 5018 lignes*
