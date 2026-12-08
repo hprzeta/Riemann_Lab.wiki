@@ -82,7 +82,7 @@
 
 - **Publié :** durée du run v12 à T=100 000 = 9,2 min (250 zéros/s, ×2,58 contre v10), wiki `1e315d6`, site `62992c3` sur les 4 branches ; libellé du lien Hejhal & Odlyzko corrigé.
 - **Clos :** fiches TELANDROID relues et boîte à idées déposée dans les projets claude.ai ; D32 (renommage), D33 (§ 8), D34 (modèle v3.3) confirmées et deux PDF d'Odlyzko ouverts (déclaré par hprzeta).
-- **Ouvert :** mention « hors rescan » pour v14 (7,7 min hors rescan, 9,42 min au total ; v12 n'a pas de rescan, donc ×1,19 compare le même périmètre) ; formules du plancher (`Plancher-Hardware-Architecture` § 2, `plan_v6_riemann`) ; PDF publiés à régénérer ; remplacement d'un zip dans ZETA-TELANDROID ; rapport complet de la session à déposer dans TOOLS ZETA ; points R encore ouverts (skills, TELANDROID).
+- **Ouvert :** mention « hors rescan » pour v14 (7,7 min hors rescan, 9,42 min au total ; v12 n'a pas de rescan, donc ×1,19 compare le même périmètre) ; formules du plancher (`Plancher-Hardware-Architecture` § 2, `plan_v6_riemann`) ; PDF publiés à régénérer ; rapport complet de la session à déposer dans TOOLS ZETA ; points R encore ouverts (skills, TELANDROID).
 
 ## 📍 REPRENDRE ICI — résumé au 08/12/2026 — site et wiki corrigés et contrôlés
 

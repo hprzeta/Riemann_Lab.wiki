@@ -5036,7 +5036,7 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 - Durée v12 publiée : wiki `1e315d6`, site `62992c3` (4 branches).
 - Vérifié : ni `compute_zeros_v12.py` ni le journal du run v12 ne contiennent de rescan ; les 9,2 min (v12) et les 7,7 min hors rescan (v14) sont comparables.
-- Boîte à idées : fiches relues, rangée par dossier dans SKILLS ZETA ; un zip reste à remplacer dans ZETA-TELANDROID.
+- Boîte à idées : fiches relues, rangée par dossier dans SKILLS ZETA ; zip remplacé dans ZETA-TELANDROID.
 - Rapports de 11 h 50 et 13 h 53 présents dans SITE ZETA.
 - Déclaré par hprzeta : D32, D33, D34 confirmées ; les deux PDF d'Odlyzko s'ouvrent.
 
