@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **8 décembre 2026** — voir « REPRENDRE ICI — résumé au 08/12/2026 » (site et wiki) puis « REPRENDRE ICI — résumé au 07/12/2026 » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 (nuit) » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
+> Mis à jour : **8 décembre 2026** — voir « REPRENDRE ICI — résumé au 08/12/2026 (après-midi) » puis « REPRENDRE ICI — résumé au 08/12/2026 » (site et wiki) puis « REPRENDRE ICI — résumé au 07/12/2026 » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 (nuit) » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
 > l'état du 21/11 est archivé juste après ;
 > l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
@@ -77,6 +77,12 @@
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
 
 ---
+
+## 📍 REPRENDRE ICI — résumé au 08/12/2026 (après-midi) — durée v12 recalée, points clos et ouverts
+
+- **Publié :** durée du run v12 à T=100 000 = 9,2 min (250 zéros/s, ×2,58 contre v10), wiki `1e315d6`, site `62992c3` sur les 4 branches ; libellé du lien Hejhal & Odlyzko corrigé.
+- **Clos :** fiches TELANDROID relues et boîte à idées déposée dans les projets claude.ai ; D32 (renommage), D33 (§ 8), D34 (modèle v3.3) confirmées et deux PDF d'Odlyzko ouverts (déclaré par hprzeta).
+- **Ouvert :** mention « hors rescan » pour v14 (7,7 min hors rescan, 9,42 min au total ; v12 n'a pas de rescan, donc ×1,19 compare le même périmètre) ; formules du plancher (`Plancher-Hardware-Architecture` § 2, `plan_v6_riemann`) ; PDF publiés à régénérer ; remplacement d'un zip dans ZETA-TELANDROID ; rapport complet de la session à déposer dans TOOLS ZETA ; points R encore ouverts (skills, TELANDROID).
 
 ## 📍 REPRENDRE ICI — résumé au 08/12/2026 — site et wiki corrigés et contrôlés
 
@@ -1058,4 +1064,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-12-08 · 1061 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Handoff.md · MAJ 2026-12-08 · 1067 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

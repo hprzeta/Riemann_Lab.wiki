@@ -5032,4 +5032,14 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-08 (entrée corrections site et wiki) · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5035 lignes · 8 décembre 2026 (nom de réseau masqué) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+## 2026-12-08 — Après-midi : points clos et vérifications
+
+- Durée v12 publiée : wiki `1e315d6`, site `62992c3` (4 branches).
+- Vérifié : ni `compute_zeros_v12.py` ni le journal du run v12 ne contiennent de rescan ; les 9,2 min (v12) et les 7,7 min hors rescan (v14) sont comparables.
+- Boîte à idées : fiches relues, rangée par dossier dans SKILLS ZETA ; un zip reste à remplacer dans ZETA-TELANDROID.
+- Rapports de 11 h 50 et 13 h 53 présents dans SITE ZETA.
+- Déclaré par hprzeta : D32, D33, D34 confirmées ; les deux PDF d'Odlyzko s'ouvrent.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-08 (entrée après-midi) · MAJ 2026-12-08 (entrée corrections site et wiki) · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5045 lignes · 8 décembre 2026 (nom de réseau masqué) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
