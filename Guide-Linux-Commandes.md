@@ -1005,7 +1005,7 @@ msg = "Host {h} — CPU {c:.1f}%".format(h=hostname, c=cpu_pct)
 PYTHONNOUSERSITE=1 python3 script.py
 
 # Dans un script SSH lancé depuis PC1 (CMD_LINUX dans zeta_monitor.py) :
-CMD_LINUX = "PYTHONNOUSERSITE=1 python3 /home/hprzeta/projet_zeta/scripts/mon_script.py"
+CMD_LINUX = "PYTHONNOUSERSITE=1 python3 /home/<utilisateur>/projet_zeta/scripts/mon_script.py"
 ```
 
 ### OpenBSD — CPU via top (pas /proc/stat)
@@ -1566,7 +1566,7 @@ echo "=== PC4 ===" && ssh zeta-secure whoami
 >
 > `hprzeta` reste identique sur les 4 machines — ne pas le renommer par machine,
 > tout le cluster (`~/.ssh/config`, `zeta_monitor.py`, `zeta_tmux.sh`, cron de
-> backup, chemins `/home/hprzeta/...`) suppose ce nom unique partout.
+> backup, chemins `/home/<utilisateur>/...`) suppose ce nom unique partout.
 
 ### Désactiver l'auto-login (Debian/Ubuntu, PC2)
 
@@ -1828,4 +1828,4 @@ une garde a été ajoutée en tête du bloc déplacement — voir [[Diagnostic-W
 §9 et [[Guide-WireGuard-Acces-Distant]] §3.4 pour le détail et le diff complet.
 
 ---
-*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (§5 rotation de clé PC4, §6 capture et effacement, §8 DuckDNS, leçons) · 2026-11-11 (adresses masquées) · 2026-09-05 (§28 — diagnostic IPv6 vs VPN tiers, session Proton VPN du 05/09) · 1831 lignes*
+*Guide-Linux-Commandes.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (§5 rotation de clé PC4, §6 capture et effacement, §8 DuckDNS, leçons) · 2026-11-11 (adresses masquées) · 2026-09-05 (§28 — diagnostic IPv6 vs VPN tiers, session Proton VPN du 05/09) · 1831 lignes · 8 décembre 2026 (chemins personnels remplacés)*

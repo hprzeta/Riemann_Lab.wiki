@@ -27,7 +27,7 @@ Le projet tourne sur **Ubuntu 24.04.5 LTS** (PC1, mesuré le 11/11/2026) — con
 ## 2. Structure générale du projet
 
 ```
-/home/riemann/
+~/
 ├── projet_zeta/                         # Dossier principal
 │   ├── zeta_env/                        # Environnement virtuel Python
 │   ├── src/                             # Code source
@@ -118,4 +118,4 @@ Exécution : `python -m src.main` ou `./scripts/run_computation.sh`
 
 ---
 
-*Configuration-Materielle-Logicielle.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 11 novembre 2026 (compteur de lignes corrigé : 95 → 121 ; RAM et Ubuntu de PC1 corrigés d'après mesure du 11/11/2026) · 11 novembre 2026 (en-tête MAJ ; disque mesuré ; 8 workers) · 121 lignes*
+*Configuration-Materielle-Logicielle.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 11 novembre 2026 (compteur de lignes corrigé : 95 → 121 ; RAM et Ubuntu de PC1 corrigés d'après mesure du 11/11/2026) · 11 novembre 2026 (en-tête MAJ ; disque mesuré ; 8 workers) · 121 lignes · 8 décembre 2026 (chemins personnels remplacés)*

@@ -685,7 +685,7 @@ Script Python sur PC1 (`scripts/zeta_monitor.py`) qui interroge les 5 machines e
 
 ```python
 # Extrait zeta_monitor.py — commande SSH pour PC3 (Python 3.5)
-CMD_LINUX = "PYTHONNOUSERSITE=1 python3 /home/hprzeta/proj/monitor_agent.py"
+CMD_LINUX = "PYTHONNOUSERSITE=1 python3 /home/<utilisateur>/proj/monitor_agent.py"
 
 # Extrait — parsing CPU OpenBSD (top -b -n 1)
 # Ligne : "CPU:  2.3% user, ... 96.2% idle"
@@ -786,4 +786,4 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 789 lignes*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 789 lignes · 8 décembre 2026 (chemins personnels remplacés)*

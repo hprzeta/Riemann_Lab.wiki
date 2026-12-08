@@ -216,8 +216,8 @@ ssh -t zeta-secure "doas tar czf /tmp/zeta-secure-backup.tgz \
   /etc/doas.conf \
   /etc/rc.local \
   /etc/resolv.conf \
-  /home/hprzeta/.profile \
-  /home/hprzeta/.ssh/ \
+  /home/<utilisateur>/.profile \
+  /home/<utilisateur>/.ssh/ \
   /var/cron/tabs/hprzeta 2>/dev/null"
 
 scp zeta-secure:/tmp/zeta-secure-backup.tgz ~/projet_zeta/docs/archive/
@@ -471,4 +471,4 @@ python3 ~/projet_zeta/scripts/zeta_monitor.py
 - [[Guide-Linux-Commandes]]
 
 ---
-*Migration-PC4-Compaq-CQ58-20260816.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (chemin absolu remplacé par ~/, D38) · 2026-11-15 (note §7 clé privée remplacée) · 2026-08-16 · 474 lignes*
+*Migration-PC4-Compaq-CQ58-20260816.md · wiki racine · branche master · hprzeta · MAJ 2026-11-22 (chemin absolu remplacé par ~/, D38) · 2026-11-15 (note §7 clé privée remplacée) · 2026-08-16 · 474 lignes · 8 décembre 2026 (chemins personnels remplacés)*
