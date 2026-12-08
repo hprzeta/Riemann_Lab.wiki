@@ -5013,6 +5013,15 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 - Constat : corriger le nom d'un dossier source avant de déplacer les fichiers aurait contourné la détection des doublons ; ordre respecté.
 - `zeta-scan-tel N` essayé en réel : 9 fichiers copiés, 0 échec.
 
+## 2026-12-08 — Corrections du site et du wiki, contrôles, règle des seuils de contexte — code `86002f1`, wiki `d21159a`
+
+- Formules du wiki : GitHub retire le `\` devant la ponctuation ; 96 formules protégées dans 24 pages, rendu vérifié (aucune erreur détectée).
+- Nombres de zéros recalés sur les journaux de calcul : 10 142 à T=10 000 ; 138 069 à T=100 000 ; 30 manquants (et non 68) pour la v2. Constat : un « Turing COMPLET » dépend du N(T) attendu ; à T=10 000, une référence trop basse a masqué un zéro manquant.
+- Site : animations lisibles sur mobile (390 px), compteur de lignes calculé sur le fichier source ; compteurs, chemins personnels et liste des skills corrigés.
+- Contrôles : 13 pages servies identiques au dépôt ; 12 animations sans erreur ; 90 pages du wiki sans débordement à 390 px ; 154 liens externes testés, 2 PDF d'Odlyzko à vérifier (erreur de certificat depuis PC1).
+- `CLAUDE.md` : les seuils de contexte ne déclenchent plus ni commit ni push (4 branches).
+- Ouvert : durée du run v12 (8,8 min annoncées, 9,2 min dans le journal du 13/06).
+
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5018 lignes · 8 décembre 2026 (nom de réseau masqué)*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-08 (entrée corrections site et wiki) · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5027 lignes · 8 décembre 2026 (nom de réseau masqué)*

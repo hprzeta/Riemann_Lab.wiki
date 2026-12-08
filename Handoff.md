@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **7 décembre 2026** — voir « REPRENDRE ICI — résumé au 07/12/2026 » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 (nuit) » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
+> Mis à jour : **8 décembre 2026** — voir « REPRENDRE ICI — résumé au 08/12/2026 » (site et wiki) puis « REPRENDRE ICI — résumé au 07/12/2026 » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 (nuit) » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
 > l'état du 21/11 est archivé juste après ;
 > l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
@@ -75,6 +75,15 @@
 > `16b08d1`, `e981a60`, `e1ffb58`, `c1519f6`, `467508f`, `9a66372`, `17c54cf`,
 > `56bd559` (`Riemann_Lab_C`) · `fb18bcc`, `e7985fb`, `6e61540`, `2457a32`, `f4ed0cd`,
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
+
+---
+
+## 📍 REPRENDRE ICI — résumé au 08/12/2026 — site et wiki corrigés et contrôlés
+
+- **Publié :** code `Riemann_Lab_IA` `86002f1` (reporté sur les 3 autres branches) ; wiki jusqu'à `d21159a`, puis cette mise à jour.
+- **Fait :** formules du wiki, nombres de zéros, animations sur mobile, compteurs de lignes, liste des skills ; seuils de contexte sans commit ni push automatique (détail : `JOURNAL.md` du 08/12).
+- **Ouvert :** durée du run v12 à trancher ; 2 PDF externes à vérifier ; points TELANDROID et skills en attente de hprzeta.
+- **Prochaine action :** rien d'engagé ; la liste à jour est dans le Handoff local.
 
 ---
 
@@ -1049,4 +1058,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-12-07 · 1052 lignes — historique : voir JOURNAL.md*
+*Handoff.md · MAJ 2026-12-08 · 1061 lignes — historique : voir JOURNAL.md*
