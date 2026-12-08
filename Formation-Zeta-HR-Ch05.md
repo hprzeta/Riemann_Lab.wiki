@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$|e^{i\theta}|=1, \qquad |n^{-s}|=n^{-\sigma}, \qquad Z(t) = e^{i\theta(t)}\,\zeta\!\left(\tfrac12+it\right)\in\mathbb{R}$$
+```math
+|e^{i\theta}|=1, \qquad |n^{-s}|=n^{-\sigma}, \qquad Z(t) = e^{i\theta(t)}\,\zeta\!\left(\tfrac12+it\right)\in\mathbb{R}
+```
 
 **Statut :** le module $|e^{i\theta}|=1$ et $|n^{-s}|=n^{-\sigma}$ sont des **théorèmes prouvés**. Le caractère réel de $Z(t)$ est **prouvé** (conséquence de l'équation fonctionnelle, chapitre 11). Que $Z$ s'annule exactement aux ordonnées des zéros non triviaux de $\zeta$ sur la droite critique est **prouvé**. Que *tous* les zéros non triviaux de $\zeta$ soient sur cette droite (HR) reste une **conjecture**, seulement corroborée numériquement.
 
@@ -46,9 +48,13 @@ $$|\zeta(\sigma+it)| = \left|\sum_{n=1}^\infty n^{-s}\right| \le \sum_{n=1}^\inf
 
 **La fonction $Z(t)$ de Hardy.** Sur la droite critique $s=\tfrac12+it$, tous les termes $n^{-s}$ ont le même module $n^{-1/2}$ — seule leur phase diffère. On définit :
 
-$$\theta(t) = \arg\Gamma\!\left(\tfrac14+\tfrac{it}{2}\right) - \frac{t}{2}\ln\pi \qquad\text{(fonction thêta de Riemann-Siegel, détaillée au Chapitre 10)}$$
+```math
+\theta(t) = \arg\Gamma\!\left(\tfrac14+\tfrac{it}{2}\right) - \frac{t}{2}\ln\pi \qquad\text{(fonction thêta de Riemann-Siegel, détaillée au Chapitre 10)}
+```
 
-$$Z(t) = e^{i\theta(t)}\,\zeta\!\left(\tfrac12+it\right)$$
+```math
+Z(t) = e^{i\theta(t)}\,\zeta\!\left(\tfrac12+it\right)
+```
 
 Le choix précis de $\theta(t)$ (justifié par l'équation fonctionnelle, Chapitre 11) fait que $Z(t)$ est **réelle** pour $t$ réel, et $|Z(t)|=|\zeta(\tfrac12+it)|$. Ses zéros réels sont donc *exactement* les ordonnées des zéros de $\zeta$ sur la droite critique — détectables par simple **changement de signe**, sans aucune manipulation complexe.
 
@@ -82,4 +88,4 @@ Le choix précis de $\theta(t)$ (justifié par l'équation fonctionnelle, Chapit
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 85**
+**Nombre de lignes du fichier : 91** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

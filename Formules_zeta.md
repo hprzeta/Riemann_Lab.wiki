@@ -136,7 +136,7 @@ $$
 
 ### 5.3 Formulation matricielle (vectorisation GPU/CPU)
 
-Pour un tableau de points $\{t_k\}_{k=1}^{M}$ :
+Pour un tableau de points $`\{t_k\}_{k=1}^{M}`$ :
 
 $$
 Z(t_k) = 2 \sum_{n=1}^{N_{\max}} \frac{\cos\left[\theta(t_k) - t_k \ln n\right]}{\sqrt{n}}
@@ -594,13 +594,13 @@ $$
 
 ### 10.2 Distribution GUE (Wigner-Dyson)
 
-La conjecture de Montgomery (1973) affirme que $\{\delta_n\}$ suit la distribution GUE des matrices aléatoires :
+La conjecture de Montgomery (1973) affirme que $`\{\delta_n\}`$ suit la distribution GUE des matrices aléatoires :
 
 $$
 p(s) = \frac{\pi}{2} s \cdot e^{-\pi s^2 / 4}
 $$
 
-**Tracé dans v3** : histogramme de $\{\delta_n\}$ vs courbe théorique GUE.
+**Tracé dans v3** : histogramme de $`\{\delta_n\}`$ vs courbe théorique GUE.
 
 ---
 
@@ -609,10 +609,10 @@ $$
 Critère de complétude du calcul :
 
 1. Calculer $N_{\text{exact}}(T) = \lfloor\theta(T)/\pi\rfloor + 1 + \text{round}(S(T))$
-2. Compter $n_{\text{calc}} = |\{t_k \leq T\}|$
+2. Compter $`n_{\text{calc}} = |\{t_k \leq T\}|`$
 3. **Complet** $\iff n_{\text{calc}} = N_{\text{exact}}(T)$
 
-Appliqué aux points de contrôle $T \in \{T_{10\text{％}}, T_{25\text{％}}, T_{50\text{％}}, T_{75\text{％}}, T_{\max}\}$.
+Appliqué aux points de contrôle $`T \in \{T_{10\text{％}}, T_{25\text{％}}, T_{50\text{％}}, T_{75\text{％}}, T_{\max}\}`$.
 
 ### 11.1 Comptage vs position — pourquoi Vérif A réussit alors que Vérif B échoue
 
@@ -1420,7 +1420,7 @@ v12 introduit un algorithme d'affinage à 2 phases combinant la vitesse de `Z_rs
 
 | Phase | Fonction | Ordre | Coût | Cible |
 |---|---|---|---|---|
-| Phase 1 | Illinois `Z_rs_double` (C0+C1) | ~1.44 | ~0.015 ms | $\|b-a\| < 10^{-6}$ |
+| Phase 1 | Illinois `Z_rs_double` (C0+C1) | ~1.44 | ~0.015 ms | $`\lvert b-a\rvert < 10^{-6}`$ |
 | Phase 2 | Newton `Z_arb` × 2 | 2.0 (quadratique) | ~3.5 ms | $< 10^{-12}$ |
 
 ### Convergence Phase 1 — Illinois modifié
@@ -1759,4 +1759,4 @@ Objectif 1 reste validé. Test discriminant proposé (instrumentation
 `scan_arb.c`, $N$ calculé vs $N$ exact) non exécuté à ce jour.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · compteur corrigé le 11/11/2026 · 1 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (§1.3 : formule protégée, accolades et ℂ affichés) · 1762 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · compteur corrigé le 11/11/2026 · 1 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 1762 lignes*

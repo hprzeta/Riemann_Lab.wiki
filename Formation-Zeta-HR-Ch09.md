@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$\oint_\gamma f(z)\,dz = 2\pi i\sum_k \mathrm{Res}_{z_k}f, \qquad \mathrm{Res}_{z_0}f = \frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}\Big[(z-z_0)^n f(z)\Big]$$
+```math
+\oint_\gamma f(z)\,dz = 2\pi i\sum_k \mathrm{Res}_{z_k}f, \qquad \mathrm{Res}_{z_0}f = \frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}\Big[(z-z_0)^n f(z)\Big]
+```
 
 **Statut : théorème prouvé.**
 
@@ -28,7 +30,7 @@ Le coefficient de $(z-z_0)^{n-1}$ dans $g$ est exactement $a_{-1}$ (le résidu c
 
 $$\mathrm{Res}_{z_0}f = a_{-1} = \frac{g^{(n-1)}(z_0)}{(n-1)!} = \frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}\Big[(z-z_0)^nf(z)\Big]$$
 
-Le théorème des résidus lui-même s'obtient en décomposant le contour en petits cercles autour de chaque pôle (les chemins de liaison s'annulant deux à deux) et en appliquant le lemme des puissances $\oint(z-z_0)^k\,dz=2\pi i$ si $k=-1$, $0$ sinon.
+Le théorème des résidus lui-même s'obtient en décomposant le contour en petits cercles autour de chaque pôle (les chemins de liaison s'annulant deux à deux) et en appliquant le lemme des puissances $`\oint(z-z_0)^k\,dz=2\pi i`$ si $k=-1$, $0$ sinon.
 
 ---
 
@@ -47,7 +49,7 @@ Le théorème des résidus lui-même s'obtient en décomposant le contour en pet
 
 ### 🔴 Niveau Très Expert / Chercheur — M2/doctorat
 
-**Contre-exemple canonique — singularité essentielle.** $f(z)=e^{1/z}$ en $z_0=0$ : son développement est $e^{1/z}=\sum_{k=0}^\infty \dfrac{1}{k!\,z^k} = 1+\dfrac1z+\dfrac1{2!z^2}+\cdots$ — une **infinité** de puissances négatives non nulles. Aucun $n$ ne peut « nettoier » $f$ (le produit $z^n e^{1/z}$ reste explosif pour tout $n$ fini), donc la formule dérivée est **inapplicable**. Le résidu se lit néanmoins directement : c'est le coefficient de $1/z$, soit $\mathrm{Res}_{z=0}e^{1/z}=1$.
+**Contre-exemple canonique — singularité essentielle.** $f(z)=e^{1/z}$ en $z_0=0$ : son développement est $`e^{1/z}=\sum_{k=0}^\infty \dfrac{1}{k!\,z^k} = 1+\dfrac1z+\dfrac1{2!z^2}+\cdots`$ — une **infinité** de puissances négatives non nulles. Aucun $n$ ne peut « nettoier » $f$ (le produit $z^n e^{1/z}$ reste explosif pour tout $n$ fini), donc la formule dérivée est **inapplicable**. Le résidu se lit néanmoins directement : c'est le coefficient de $1/z$, soit $\mathrm{Res}_{z=0}e^{1/z}=1$.
 
 **Autres pièges.** Si le contour passe **sur** un pôle, l'intégrale devient une valeur principale de Cauchy (le théorème classique ne s'applique plus tel quel). L'**orientation** compte : un contour parcouru dans le sens horaire change le signe du résultat.
 
@@ -79,4 +81,4 @@ Le théorème des résidus lui-même s'obtient en décomposant le contour en pet
 
 *Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 82**
+**Nombre de lignes du fichier : 84** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

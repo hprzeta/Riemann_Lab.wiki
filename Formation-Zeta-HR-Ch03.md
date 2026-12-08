@@ -34,7 +34,9 @@ L'angle $\theta$ s'appelle l'**argument** de $z$, noté $\arg(z)$. Il se calcule
 
 **Règle de multiplication (admise ici, démontrée au chapitre 4 via la formule d'Euler) :**
 
-$$|z_1z_2| = |z_1|\,|z_2|, \qquad \arg(z_1z_2) = \arg(z_1)+\arg(z_2) \pmod{2\pi}$$
+```math
+|z_1z_2| = |z_1|\,|z_2|, \qquad \arg(z_1z_2) = \arg(z_1)+\arg(z_2) \pmod{2\pi}
+```
 
 **Exemple numérique vérifié (mpmath, dps=20).** $z_1=1+2i$, $z_2=3-i$ :
 
@@ -87,4 +89,4 @@ $$\arg(z_1)\approx1{,}10715,\quad \arg(z_2)\approx-0{,}32175,\quad \text{somme}\
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 90**
+**Nombre de lignes du fichier : 92** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

@@ -21,7 +21,7 @@ Tout ce qui précède convergeait vers ce niveau :
 
 - Niveau 0 → $e^{i\theta}$ sur le cercle unité
 - Niveau 1 → $\zeta(s) = \sum 1/n^s$ comme série
-- Niveau 2 → prolongement analytique de $\zeta$ à $\mathbb{C}\setminus\{1\}$
+- Niveau 2 → prolongement analytique de $\zeta$ à $`ℂ\setminus\{1\}`$
 - Niveau 3 → équation fonctionnelle via $\Gamma$ et Mellin
 
 Ici on étudie la **structure des zéros** de $\zeta(s)$, l'**hypothèse de Riemann**,
@@ -560,4 +560,4 @@ conjecture de Montgomery, statistiques GUE, corrélations entre zéros
 et connexion avec la physique quantique (matrices aléatoires).
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 563 lignes (compteur corrigé le 11 novembre 2026)*
+*Dernière mise à jour : 22 mai 2026 · 8 décembre 2026 (formules protégées pour le rendu GitHub) — 563 lignes (compteur corrigé le 11 novembre 2026)*

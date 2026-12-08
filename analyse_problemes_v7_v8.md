@@ -42,7 +42,7 @@ La phase 2 (116 bits, 2 limbes) reste le seul levier non exploité.
 | (64,  96) | 1+2 | 0,476 ms | ×0,93 | ❌ |
 | **(64, 80)** | **1+2** | **0,416 ms** | **×1,06** | **✅ optimal** |
 
-Précision finale ($\|Z\|_{\max}$) identique sur toutes les configs : $6{,}6 \times 10^{-4}$
+Précision finale ($`\lVert Z\rVert_{\max}`$) identique sur toutes les configs : $6{,}6 \times 10^{-4}$
 (biais structurel RS $\mathcal{O}(t^{-3/2})$, indépendant de la précision interne).
 
 ### Pourquoi prec=32 est plus lent que prec=64 ?
@@ -154,4 +154,4 @@ Voir aussi : [[Formules_zeta]] · [[analyse_problemes_v6_v7]] · [[STACK]]
 ---
 
 > **Fichier :** analyse_problemes_v7_v8.md · **Dossier :** wiki master
-> **Auteur :** hprzeta · **MAJ :** 11 juin 2026 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 157 lignes
+> **Auteur :** hprzeta · **MAJ :** 11 juin 2026 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 157 lignes

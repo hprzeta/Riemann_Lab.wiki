@@ -399,7 +399,7 @@ utilisent des résultats conditionnels à GRH.
 
 Une idée expérimentale : utiliser les zéros de $\zeta$ comme source de bits pseudo-aléatoires.
 
-**Principe :** les parties fractionnaires $\{t_n \cdot \log 2\}$ (où $t_n$ sont les zéros)
+**Principe :** les parties fractionnaires $`\{t_n \cdot \log 2\}`$ (où $t_n$ sont les zéros)
 semblent se distribuer uniformément — propriété liée à la conjecture de Montgomery/GUE.
 
 Ce PRNG est étudié dans la littérature comme test de l'hypothèse de normalité
@@ -576,7 +576,7 @@ graph TD
 | Loi de Wigner-Dyson | $P(\delta) \approx \frac{32}{\pi^2}\delta^2 e^{-4\delta^2/\pi}$ | Répulsion de niveaux des zéros |
 | Fonctions $L$ | $L(s,\chi) = \sum \chi(n)/n^s$ | Généralisation de $\zeta$ |
 | GRH | $\text{Re}(\rho_{L,\chi}) = \tfrac{1}{2}$ | HR pour toutes les fonctions $L$ |
-| PRNG ζ | $\{t_n \cdot \log 2\} \sim \mathcal{U}[0,1]$ | Aléatoire des zéros (conjectural) |
+| PRNG ζ | $`\{t_n \cdot \log 2\} \sim \mathcal{U}[0,1]`$ | Aléatoire des zéros (conjectural) |
 
 ---
 
@@ -591,4 +591,4 @@ graph TD
 | Zéros de $\zeta$ et primalité | AKS, Miller-Rabin sous GRH | Théorie algorithmique |
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 594 lignes (compteur corrigé le 11 novembre 2026)*
+*Dernière mise à jour : 22 mai 2026 · 8 décembre 2026 (formules protégées pour le rendu GitHub) — 594 lignes (compteur corrigé le 11 novembre 2026)*

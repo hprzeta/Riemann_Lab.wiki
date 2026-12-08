@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$f \text{ holomorphe sur un domaine simplement connexe } D \;\Longrightarrow\; \oint_\gamma f(z)\,dz = 0 \quad \forall\,\gamma \text{ fermé dans } D$$
+```math
+f \text{ holomorphe sur un domaine simplement connexe } D \;\Longrightarrow\; \oint_\gamma f(z)\,dz = 0 \quad \forall\,\gamma \text{ fermé dans } D
+```
 
 **Statut : théorème prouvé** (Cauchy 1825, version générale sans hypothèse de continuité de $f'$ due à Goursat 1900).
 
@@ -26,17 +28,19 @@ $$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\p
 
 Ces équations traduisent exactement la dérivabilité complexe en termes réels.
 
-**Exemple.** $f(z)=z^2$ est holomorphe sur tout $\mathbb{C}$ (polynôme). $\oint_\gamma z^2\,dz=0$ pour n'importe quel contour fermé.
+**Exemple.** $f(z)=z^2$ est holomorphe sur tout $\mathbb{C}$ (polynôme). $`\oint_\gamma z^2\,dz=0`$ pour n'importe quel contour fermé.
 
 ---
 
 ### 🟠 Niveau Expert — L3/M1/ingénieur
 
-**Esquisse de démonstration.** Sur un disque (simplement connexe), on construit une primitive $F(z)=\int_{z_0}^z f(w)\,dw$ en intégrant le long de segments ; les équations de Cauchy-Riemann garantissent que cette intégrale ne dépend pas du chemin choisi à l'intérieur du disque, donc $F$ est bien définie et $F'=f$. Pour un contour général, on triangule le domaine et on recolle (théorème de Goursat).
+**Esquisse de démonstration.** Sur un disque (simplement connexe), on construit une primitive $`F(z)=\int_{z_0}^z f(w)\,dw`$ en intégrant le long de segments ; les équations de Cauchy-Riemann garantissent que cette intégrale ne dépend pas du chemin choisi à l'intérieur du disque, donc $F$ est bien définie et $F'=f$. Pour un contour général, on triangule le domaine et on recolle (théorème de Goursat).
 
 **Vérification numérique (mpmath.quad, dps=25).**
 
-$$\oint_{|z|=1} z^2\,dz \approx 1{,}6\times10^{-32} + 3{,}8\times10^{-26}i \approx 0$$
+```math
+\oint_{|z|=1} z^2\,dz \approx 1{,}6\times10^{-32} + 3{,}8\times10^{-26}i \approx 0
+```
 
 à comparer à $\oint_{|z|=1}dz/z=2\pi i\ne0$ (Chapitre 7) : la différence entre les deux vient uniquement de la présence, ou non, d'une singularité à l'intérieur du contour.
 
@@ -50,7 +54,7 @@ $$\oint_{|z|=1} z^2\,dz \approx 1{,}6\times10^{-32} + 3{,}8\times10^{-26}i \appr
 
 > **📐 Exemple numérique**
 >
-> $\oint_{|z|=1}z^2\,dz \approx 0$ (calcul direct, dps=25), contre $\oint_{|z|=1}dz/z=2\pi i$ (Chapitre 7) — même contour, résultat opposé selon la présence d'une singularité intérieure.
+> $`\oint_{|z|=1}z^2\,dz \approx 0`$ (calcul direct, dps=25), contre $\oint_{|z|=1}dz/z=2\pi i$ (Chapitre 7) — même contour, résultat opposé selon la présence d'une singularité intérieure.
 
 > **⚠️ Piège / limite**
 >
@@ -74,4 +78,4 @@ $$\oint_{|z|=1} z^2\,dz \approx 1{,}6\times10^{-32} + 3{,}8\times10^{-26}i \appr
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 77**
+**Nombre de lignes du fichier : 81** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

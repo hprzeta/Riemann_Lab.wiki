@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right), \qquad \psi(x) = x - \sum_\rho\frac{x^\rho}\rho - \ln(2\pi) - \frac12\ln(1-x^{-2})$$
+```math
+N(T) \approx \frac{T}{2\pi}\ln\!\left(\frac{T}{2\pi e}\right), \qquad \psi(x) = x - \sum_\rho\frac{x^\rho}\rho - \ln(2\pi) - \frac12\ln(1-x^{-2})
+```
 
 **Statut :** la formule de comptage $N(T)$ et la formule explicite sont des **théorèmes prouvés**. L'**Hypothèse de Riemann** (tous les $\rho$ ont $\mathrm{Re}(\rho)=1/2$) reste une **conjecture**, corroborée numériquement sur des milliards de zéros (dont ceux du LAB) mais jamais démontrée.
 
@@ -39,19 +41,21 @@ donc $\mathrm{Res}_\rho(\zeta'/\zeta)=m$ — **le résidu vaut exactement l'ordr
 | $50$ | $8{,}548$ | — |
 | $100$ | $28{,}127$ | — |
 | $1000$ | $647{,}741$ | — |
-| $100\,000$ | $138\,067{,}683$ | — |
+| $`100\,000`$ | $`138\,067{,}683`$ | — |
 
-Le premier zéro non trivial, retrouvé par `mpmath.findroot` sur $Z(t)$ à partir de $t_0=14$ : $\rho_1 = \tfrac12 + 14{,}134725\,i$ — cohérent avec LMFDB, et $\zeta(\rho_1)\approx-8\times10^{-27}+5\times10^{-26}i\approx0$.
+Le premier zéro non trivial, retrouvé par `mpmath.findroot` sur $Z(t)$ à partir de $t_0=14$ : $`\rho_1 = \tfrac12 + 14{,}134725\,i`$ — cohérent avec LMFDB, et $\zeta(\rho_1)\approx-8\times10^{-27}+5\times10^{-26}i\approx0$.
 
 ---
 
 ### 🔴 Niveau Très Expert / Chercheur — M2/doctorat
 
-**Piège vécu dans le LAB — l'importance du « e ».** La forme compacte $T/(2\pi)\ln(T/2\pi e) = T/(2\pi)[\ln(T/2\pi)-1]$ contient *implicitement* le terme $-T/(2\pi)$ des développements classiques de $N(T)$. **Documenté dans le `CLAUDE.md` du projet :** omettre ce « $e$ » conduit à une **sous-estimation de 64 % à $T=100\,000$** (valeur historiquement observée : $49\,346$ au lieu de $138\,067$ — le calcul ci-dessus confirme la valeur correcte $138\,067{,}68$).
+**Piège vécu dans le LAB — l'importance du « e ».** La forme compacte $T/(2\pi)\ln(T/2\pi e) = T/(2\pi)[\ln(T/2\pi)-1]$ contient *implicitement* le terme $-T/(2\pi)$ des développements classiques de $N(T)$. **Documenté dans le `CLAUDE.md` du projet :** omettre ce « $e$ » conduit à une **sous-estimation de 64 % à $`T=100\,000`$** (valeur historiquement observée : $`49\,346`$ au lieu de $`138\,067`$ — le calcul ci-dessus confirme la valeur correcte $`138\,067{,}68`$).
 
 **Critère de Turing (1953).** Pour vérifier rigoureusement qu'aucun zéro n'a été manqué jusqu'à hauteur $T$ (pas seulement par confiance dans $N(T)$ approché) :
 
-$$\int_{t_1}^{t_2} S(t)\,dt \;\le\; 2{,}3 + 0{,}128\ln\frac{t_2}{2\pi}, \qquad S(t)=\frac1\pi\arg\zeta\!\left(\tfrac12+it\right)$$
+```math
+\int_{t_1}^{t_2} S(t)\,dt \;\le\; 2{,}3 + 0{,}128\ln\frac{t_2}{2\pi}, \qquad S(t)=\frac1\pi\arg\zeta\!\left(\tfrac12+it\right)
+```
 
 Si cette inégalité est violée, il manque des zéros dans l'intervalle — c'est le fondement théorique de `valider_turing()` dans le LAB.
 
@@ -61,7 +65,7 @@ Si cette inégalité est violée, il manque des zéros dans l'intervalle — c'e
 
 > **📐 Exemple numérique**
 >
-> $N(100\,000)=138\,067{,}68$ (formule correcte, recalculée) contre $49\,346$ historiquement obtenu sans le « $e$ » (piège documenté du LAB). Premier zéro retrouvé par recherche de racine : $t=14{,}134725$, avec $\zeta(\tfrac12+it)\approx0$ à $10^{-26}$ près.
+> $`N(100\,000)=138\,067{,}68`$ (formule correcte, recalculée) contre $`49\,346`$ historiquement obtenu sans le « $e$ » (piège documenté du LAB). Premier zéro retrouvé par recherche de racine : $t=14{,}134725$, avec $\zeta(\tfrac12+it)\approx0$ à $10^{-26}$ près.
 
 > **⚠️ Piège / limite**
 >
@@ -85,4 +89,4 @@ Si cette inégalité est violée, il manque des zéros dans l'intervalle — c'e
 
 *Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 88**
+**Nombre de lignes du fichier : 92** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

@@ -153,7 +153,7 @@ $$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$$
 
 ### 2.2 Abscisse de convergence
 
-Toute série de Dirichlet possède une **abscisse de convergence** $\sigma_c \in \mathbb{R} \cup \{-\infty, +\infty\}$ telle que :
+Toute série de Dirichlet possède une **abscisse de convergence** $`\sigma_c \in \mathbb{R} \cup \{-\infty, +\infty\}`$ telle que :
 
 - La série converge pour $\text{Re}(s) > \sigma_c$
 - La série diverge pour $\text{Re}(s) < \sigma_c$
@@ -367,7 +367,7 @@ print("Graphique sauvegardé : niveau3_xi.png")
 
 ### 4.1 Énoncé
 
-Pour tout $s \in \mathbb{C} \setminus \{0, 1\}$, la fonction zêta satisfait :
+Pour tout $`s \in ℂ \setminus \{0, 1\}`$, la fonction zêta satisfait :
 
 $$\zeta(s) = 2^s \pi^{s-1} \sin\left(\tfrac{\pi s}{2}\right)\Gamma(1-s) \zeta(1-s)$$
 
@@ -559,7 +559,7 @@ graph TD
 | Concept | Formule | Rôle dans ζ |
 |---------|---------|-------------|
 | Fonction Gamma | $\Gamma(s) = \int_0^\infty t^{s-1}e^{-t} dt$ | Généralise $n!$ aux complexes |
-| Récurrence | $\Gamma(s+1) = s \Gamma(s)$ | Prolongement à $\mathbb{C}\setminus\{0,-1,-2,\ldots\}$ |
+| Récurrence | $\Gamma(s+1) = s \Gamma(s)$ | Prolongement à $`ℂ\setminus\{0,-1,-2,\ldots\}`$ |
 | Mellin | $\Gamma(s)\zeta(s) = \int_0^\infty \frac{t^{s-1}}{e^t-1} dt$ | Lien intégral entre $\Gamma$ et $\zeta$ |
 | Produit eulérien | $\zeta(s) = \prod_p \frac{1}{1-p^{-s}}$ | Connexion aux nombres premiers |
 | Éq. fonctionnelle | $\zeta(s) = 2^s\pi^{s-1}\sin(\tfrac{\pi s}{2})\Gamma(1-s)\zeta(1-s)$ | Symétrie autour de $\text{Re}(s)=\tfrac{1}{2}$ |
@@ -570,4 +570,4 @@ graph TD
 densité des zéros et théorème des nombres premiers.
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 573 lignes (compteur corrigé le 11 novembre 2026)*
+*Dernière mise à jour : 22 mai 2026 · 8 décembre 2026 (formules protégées pour le rendu GitHub) — 573 lignes (compteur corrigé le 11 novembre 2026)*

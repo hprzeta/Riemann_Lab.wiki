@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$\xi(s) = \frac12\,s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\frac{s}{2}\right)\zeta(s), \qquad \xi(s)=\xi(1-s)$$
+```math
+\xi(s) = \frac12\,s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\frac{s}{2}\right)\zeta(s), \qquad \xi(s)=\xi(1-s)
+```
 
 **Statut :** $\xi$ entière, d'ordre 1, et $\xi(s)=\xi(1-s)$ sont des **théorèmes prouvés**. Que tous les zéros de $\xi$ soient sur $\mathrm{Re}(s)=1/2$ (Hypothèse de Riemann) est une **conjecture** — vérifiée numériquement sur des milliards de zéros, jamais démontrée en général.
 
@@ -76,4 +78,4 @@ le produit portant sur tous les zéros non triviaux $\rho$ de $\zeta$ (comptés 
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 79**
+**Nombre de lignes du fichier : 81** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

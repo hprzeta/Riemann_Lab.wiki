@@ -79,10 +79,10 @@
 |      $Z(t)$      | **Fonction Z**                 | `Z(t)`                 | $e^{i\theta(t)}\zeta(\frac{1}{2}+it)$                                      |                            |
 |    $\theta(t)$   | **Thêta de Riemann**           | `\theta(t)`            | $\arg\Gamma(\frac{1}{4}+\frac{it}{2}) - \frac{t}{2}\log\pi$                |                            |
 |      $S(t)$      | **Fonction S**                 | `S(t)`                 | $\frac{1}{\pi}\arg\zeta(\frac{1}{2}+it)$                                   |                            |
-|      $N(T)$      | **Nombre de zéros**            | `N(T)`                 | $\text{card}\{\rho : 0 < \Im(\rho) \leq T\}$                                        |                            |
+|      $N(T)$      | **Nombre de zéros**            | `N(T)`                 | $`\text{card}\{\rho : 0 < \Im(\rho) \leq T\}`$                                        |                            |
 |     $\psi(x)$    | **Chebyshev psi**              | `\psi(x)`              | $\sum_{n \leq x} \Lambda(n)$                                               |                            |
 |  $\vartheta(x)$  | **Chebyshev theta**            | `\vartheta(x)`         | $\sum_{p \leq x} \log p$                                                   |                            |
-|     $\pi(x)$     | **Nombre premiers**            | `\pi(x)`               |  $\text{card}\{p \leq x : p \text{ premier}\}$                                       |                            |
+|     $\pi(x)$     | **Nombre premiers**            | `\pi(x)`               |  $`\text{card}\{p \leq x : p \text{ premier}\}`$                                       |                            |
 |  $\text{li}(x)$  | **Logarithme intégral**        | `\operatorname{li}(x)` | $\int_2^x \frac{dt}{\log t}$                                               |                            |
 |  $\text{Li}(x)$  | **Li offset**                  | `\operatorname{Li}(x)` | $\int_0^x \frac{dt}{\log t}$ (Cauchy PV)                                   |                            |
 |    $\Gamma(z)$   | **Gamma d'Euler**              | `\Gamma(z)`            | $\int_0^{\infty} t^{z-1}e^{-t}dt$                                          |                            |
@@ -95,11 +95,11 @@
 |    $L(s,\chi)$   | **L de Dirichlet**             | `L(s,\chi)`            | $\sum_{n=1}^{\infty} \frac{\chi(n)}{n^s}$                                  |                            |
 |   $\Lambda(n)$   | **Von Mangoldt**               | `\Lambda(n)`           | $\log p$ si $n=p^k$, 0 sinon                                               |                            |
 |     $\mu(n)$     | **Möbius**                     | `\mu(n)`               | $(-1)^k$ si $n$ produit de $k$ premiers distincts                          |                            |
-|   $\varphi(n)$   | **Euler totient**              | `\varphi(n)`           |  $\text{card}\{k \leq n : \gcd(k,n)=1\}$                                             |                            |
+|   $\varphi(n)$   | **Euler totient**              | `\varphi(n)`           |  $`\text{card}\{k \leq n : \gcd(k,n)=1\}`$                                             |                            |
 |     $\tau(n)$    | **Diviseurs**                  | `\tau(n)`              | Nombre de diviseurs de $n$                                                 |                            |
 |   $\sigma_k(n)$  | **Somme diviseurs**            | `\sigma_k(n)`          | $`\sum_{d \mid n} d^k`$ |  |
 |    $\omega(n)$   | **Nombre facteurs premiers**   | `\omega(n)`            | $`\sum_{p \mid n} 1`$ | (sans multiplicité) |
-|    $\Omega(n)$   | **Nombre facteurs avec mult.** | `\Omega(n)`            | $\sum_{p^a \| n} a$                                                        |                            |
+|    $\Omega(n)$   | **Nombre facteurs avec mult.** | `\Omega(n)`            | $`\sum_{p^a \Vert n} a`$                                                        |                            |
 |   $\lambda(n)$   | **Liouville**                  | `\lambda(n)`           | $(-1)^{\Omega(n)}$                                                         |                            |
 |     $\chi(n)$    | **Caractère**                  | `\chi(n)`              | Homomorphisme $(\mathbb{Z}/q\mathbb{Z})^\times \to \mathbb{C}^\times$      |                            |
 |     $\chi_0$     | **Caractère principal**        | `\chi_0`               | $\chi_0(n) = 1$ si $\gcd(n,q)=1$                                           |                            |
@@ -255,7 +255,7 @@
 |  $n^{\overline{k}}$ | **Pochhammer montant**           | `n^{\overline{k}}`        | $n(n+1)\cdots(n+k-1)$                                                    |
 | $\lfloor x \rfloor$ | **Partie entière (floor)**       | `\lfloor x \rfloor`       | Plus grand entier $\leq x$                                               |
 |  $\lceil x \rceil$  | **Partie entière (ceiling)**     | `\lceil x \rceil`         | Plus petit entier $\geq x$                                               |
-|       $\{x\}$       | **Partie fractionnaire**         | `\{x\}`                   | $x - \lfloor x \rfloor$                                                  |
+|       $`\{x\}`$       | **Partie fractionnaire**         | `\{x\}`                   | $x - \lfloor x \rfloor$                                                  |
 |     $x \bmod y$     | **Modulo**                       | `x \bmod y`               | Reste de la division                                                     |
 |     $\gcd(m,n)$     | **PGCD**                         | `\gcd(m,n)`               | Plus grand commun diviseur                                               |
 |  $\text{lcm}(m,n)$  | **PPCM**                         | `\operatorname{lcm}(m,n)` | Plus petit commun multiple                                               |
@@ -269,4 +269,4 @@
 | `$\#\{k \leq n : ...\}$` | "Cardinaux des $k \leq n$ avec ..."  |
 
 ---
-*Dernière mise à jour : 22 mai 2026 · 12 novembre 2026 (page renommée sans accent : D26) · 14 novembre 2026 (formules non rendues corrigées) — 272 lignes*
+*Dernière mise à jour : 22 mai 2026 · 12 novembre 2026 (page renommée sans accent : D26) · 14 novembre 2026 (formules non rendues corrigées) · 8 décembre 2026 (formules protégées pour le rendu GitHub) — 272 lignes*

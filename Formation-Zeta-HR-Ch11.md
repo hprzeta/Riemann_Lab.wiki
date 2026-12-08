@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$\zeta(s) = 2^s\pi^{s-1}\sin\!\left(\frac{\pi s}{2}\right)\Gamma(1-s)\,\zeta(1-s)$$
+```math
+\zeta(s) = 2^s\pi^{s-1}\sin\!\left(\frac{\pi s}{2}\right)\Gamma(1-s)\,\zeta(1-s)
+```
 
 **Statut : théorème prouvé** (Riemann, 1859).
 
@@ -32,7 +34,9 @@ $$\zeta(-1) = -\frac1{12} = -0{,}08333\ldots \qquad \zeta(-3)=\frac1{120}=0{,}00
 
 **Démonstration (esquisse — fonction thêta et transformée de Mellin).** On pose $\theta(t)=\sum_{n=-\infty}^\infty e^{-\pi n^2t}$, qui vérifie (formule sommatoire de Poisson) $\theta(t)=t^{-1/2}\theta(1/t)$. En définissant $\Phi(s)=\int_0^\infty t^{s/2-1}\frac{\theta(t)-1}{2}dt = \pi^{-s/2}\Gamma(s/2)\zeta(s)$, on découpe l'intégrale en $[0,1]\cup[1,\infty)$, on applique le changement de variable $t\to1/t$ sur $[0,1]$ et l'équation fonctionnelle de $\theta$ : on obtient
 
-$$\Phi(s) = \frac1{s(s-1)} + \int_1^\infty\left(t^{s/2-1}+t^{(1-s)/2-1}\right)\frac{\theta(t)-1}2\,dt$$
+```math
+\Phi(s) = \frac1{s(s-1)} + \int_1^\infty\left(t^{s/2-1}+t^{(1-s)/2-1}\right)\frac{\theta(t)-1}2\,dt
+```
 
 expression manifestement **symétrique** en $`s\leftrightarrow1-s`$. D'où $`\Phi(s)=\Phi(1-s)`$, soit (après multiplication par $`\tfrac12s(s-1)`$) $`\xi(s)=\xi(1-s)`$ (Chapitre 12).
 
@@ -72,4 +76,4 @@ expression manifestement **symétrique** en $`s\leftrightarrow1-s`$. D'où $`\Ph
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 75**
+**Nombre de lignes du fichier : 79** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

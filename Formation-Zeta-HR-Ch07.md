@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$\int_{\gamma} f(z)\,dz = \int_a^b f(\gamma(t))\,\gamma'(t)\,dt$$
+```math
+\int_{\gamma} f(z)\,dz = \int_a^b f(\gamma(t))\,\gamma'(t)\,dt
+```
 
 **Statut : définition** (l'intégrale de contour) **et théorèmes prouvés** (linéarité, invariance par reparamétrisation).
 
@@ -22,13 +24,17 @@ Un chemin $\gamma$ est une trajectoire dans le plan complexe : à chaque instant
 
 **Exemple : le cercle unité.** $\gamma(t)=e^{it}$, $0\le t\le2\pi$. Dérivée : $\gamma'(t)=ie^{it}$. Longueur :
 
-$$L(\gamma) = \int_0^{2\pi}|\gamma'(t)|\,dt = \int_0^{2\pi}|ie^{it}|\,dt = \int_0^{2\pi}1\,dt = 2\pi$$
+```math
+L(\gamma) = \int_0^{2\pi}|\gamma'(t)|\,dt = \int_0^{2\pi}|ie^{it}|\,dt = \int_0^{2\pi}1\,dt = 2\pi
+```
 
 (car $|ie^{it}|=|i|\cdot|e^{it}|=1\cdot1=1$, chapitre 5).
 
 **Cas d'une primitive.** Si $F'(z)=f(z)$ sur un ouvert contenant $\gamma$ :
 
-$$\int_\gamma f(z)\,dz = F(\gamma(b))-F(\gamma(a))$$
+```math
+\int_\gamma f(z)\,dz = F(\gamma(b))-F(\gamma(a))
+```
 
 Pour un chemin **fermé** ($`\gamma(a)=\gamma(b)`$) où $`F`$ existe globalement : $`\oint_\gamma f(z)\,dz=0`$.
 
@@ -42,7 +48,9 @@ $$\oint_{|z|=1} \frac{dz}{z} = 2\pi i \ne 0$$
 
 **Vérification numérique directe (mpmath.quad, intégration réelle du paramètre $t$, dps=25) :**
 
-$$\oint_{|z|=1}\frac{dz}{z} \approx (-1{,}2\times10^{-33}) + 6{,}283185307\,i \qquad(\text{soit } 2\pi i \text{ à } 10^{-33}\text{ près})$$
+```math
+\oint_{|z|=1}\frac{dz}{z} \approx (-1{,}2\times10^{-33}) + 6{,}283185307\,i \qquad(\text{soit } 2\pi i \text{ à } 10^{-33}\text{ près})
+```
 
 ---
 
@@ -78,4 +86,4 @@ $$\oint_{|z|=1}\frac{dz}{z} \approx (-1{,}2\times10^{-33}) + 6{,}283185307\,i \q
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 81**
+**Nombre de lignes du fichier : 89** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

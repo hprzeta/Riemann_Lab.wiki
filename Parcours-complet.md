@@ -10,7 +10,7 @@
 |--------|-------|---------------|-----------------|--------|
 | [🔢 0](niveau-0-prerequis) | Prérequis | Nombres complexes · Module · Argument · Cercle unité | $e^{i\theta} = \cos\theta + i\sin\theta$ | $Z(t) = e^{i\theta(t)}\zeta(\tfrac{1}{2}+it)$ |
 | [📈 1](niveau-1-series) | Séries | Suites · Convergence · Taylor · Série de Dirichlet | $e^x = \sum_{n=0}^{\infty} \dfrac{x^n}{n!}$ | $\zeta(s) = \sum_{n=1}^{\infty} \dfrac{1}{n^s}$, $\text{Re}(s)>1$ |
-| [🌀 2](niveau-2-analyse-complexe) | Analyse complexe | Holomorphie · Cauchy-Riemann · Intégrale de contour · Prolongement | $f(z_0) = \dfrac{1}{2\pi i}\oint \dfrac{f(z)}{z-z_0} dz$ | $\zeta(s)$ prolongée à $\mathbb{C}\setminus\{1\}$ |
+| [🌀 2](niveau-2-analyse-complexe) | Analyse complexe | Holomorphie · Cauchy-Riemann · Intégrale de contour · Prolongement | $f(z_0) = \dfrac{1}{2\pi i}\oint \dfrac{f(z)}{z-z_0} dz$ | $\zeta(s)$ prolongée à $`ℂ\setminus\{1\}`$ |
 | [🎯 3](niveau-3-gamma-dirichlet) | Gamma & Dirichlet | $\Gamma(s)$ · Récurrence · Mellin · Produit eulérien | $\Gamma(s)\zeta(s) = \int_0^\infty \dfrac{t^{s-1}}{e^t-1} dt$ | Équation fonctionnelle de $\zeta$ |
 | [ζ 4](niveau-4-zeta) | Zéros & Hardy | Zéros triviaux/non triviaux · HR · Fonction Z · Riemann-Siegel | $Z(t) = e^{i\theta(t)}\zeta(\tfrac{1}{2}+it) \in \mathbb{R}$ | Détection numérique des zéros |
 | [🏆 5](niveau-5-expert) | Expert | TNP · GUE · Fonctions $L$ · Cryptographie · Lean 4 | $\psi(x) = x - \sum_\rho \dfrac{x^\rho}{\rho} - \cdots$ | Distribution des premiers via les zéros |
@@ -117,4 +117,4 @@ $$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log(2\pi) - \frac{1}{2}\log
 | Niveau 4 | Niveau 5 | Zéros non triviaux → formule explicite → distribution des premiers → cryptographie |
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 120 lignes*
+*Dernière mise à jour : 22 mai 2026 · 8 décembre 2026 (formules protégées pour le rendu GitHub) — 120 lignes*

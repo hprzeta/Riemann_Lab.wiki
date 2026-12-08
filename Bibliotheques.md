@@ -659,7 +659,7 @@ Gain turbo mesuré : 26.6 min T=100k (vs 28.0 min sans turbo — gain ×1.05 seu
 
 | Phase | Fonction | Coût | Précision | Condition |
 |---|---|---|---|---|
-| Phase 1 | `Z_rs_double` (Illinois C, double natif) | **~0.015 ms/appel** | ~2e-16 | itérer jusqu'à $\|b-a\| < 10^{-6}$ |
+| Phase 1 | `Z_rs_double` (Illinois C, double natif) | **~0.015 ms/appel** | ~2e-16 | itérer jusqu'à $`\lvert b-a\rvert < 10^{-6}`$ |
 | Phase 2 | 2 Newton steps `Z_arb` (Arb/FLINT) | **~3.5 ms × 2** | $< 10^{-12}$ | 2 pas fixes |
 | Fallback | Illinois `Z_arb` classique | ~3.5 ms/iter | $< 10^{-12}$ | $t < 200$ ou signe incohérent |
 
@@ -969,4 +969,4 @@ synthèse mathématique).
 | Turing (1953) / Backlund (1914) — $N(T)=\theta(T)/\pi+1+S(T)$ | méthode exacte | Comptage exact validant/réfutant la complétude d'un run (`valider_turing()`, §19 ci-dessus) |
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · 4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅) · 6 juillet 2026 (§17 dédupliqué — dérivation SEUIL_1NEWTON renvoyée vers Formules_zeta §30, source canonique) · 8 août 2026 (§18 v16 — Z_arb précision fixe acb_dirichlet_hardy_z, headers FLINT vendorisés, Obj2 amélioré à 1.6 min) · 18 août 2026 (§19 — deux estimateurs N(T), piège de comparaison documenté) · 14 novembre 2026 (renvoi au skill préfixé riemann-) · **6 septembre 2026 (§20 — références théoriques du diagnostic déficit bas-t)** · 972 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · 4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅) · 6 juillet 2026 (§17 dédupliqué — dérivation SEUIL_1NEWTON renvoyée vers Formules_zeta §30, source canonique) · 8 août 2026 (§18 v16 — Z_arb précision fixe acb_dirichlet_hardy_z, headers FLINT vendorisés, Obj2 amélioré à 1.6 min) · 18 août 2026 (§19 — deux estimateurs N(T), piège de comparaison documenté) · 14 novembre 2026 (renvoi au skill préfixé riemann-) · **6 septembre 2026 (§20 — références théoriques du diagnostic déficit bas-t)** · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 972 lignes*

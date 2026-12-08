@@ -338,7 +338,7 @@ Prompts Claude Code des projets ZETA rangés dans `src/ia/prompts/` (393 .md, un
 **Résultat (mesuré).** 185 821 zéros bruts (concaténation des 8 `checkpoints/worker_*.csv`), 185 810 après déduplication : **11 supprimés**.
 - **7 doublons artificiels** : écart exactement 0, même racine trouvée par deux workers voisins (recouvrement de 0,5), un par frontière.
 - **4 paires réelles** : écarts 3,03e-3 (t = 4 926 490,100), 7,17e-3 (4 927 353,414), 7,24e-3 (4 958 530,097), 7,79e-3 (4 933 944,885). Confirmées par mpmath (`siegelz`, dps 30) : Z change de signe de part et d'autre d'un point intermédiaire de signe opposé, les deux racines raffinées indépendamment restent distinctes (écarts confirmés 3,028e-3 ; 7,169e-3 ; 7,241e-3 ; 7,787e-3). Zéros distincts réels : **185 814**.
-- **Comptage** (Backlund, $\theta$ asymptotique, facteur $e$, $S(T)$ ignoré, `_n_zeros_expected` non utilisé) : $N(b)-N(a)=185\,813{,}56$ ; déficit **+3,56** avant correction, **−0,44** après.
+- **Comptage** (Backlund, $\theta$ asymptotique, facteur $e$, $S(T)$ ignoré, `_n_zeros_expected` non utilisé) : $`N(b)-N(a)=185\,813{,}56`$ ; déficit **+3,56** avant correction, **−0,44** après.
 - **Motif v13 non reproduit** : 0 écart ≤ 0,0100 et 0 dans [0,0100 ; 0,0105[ (minimum 0,011474) ; dans le brut, aucun écart entre 0,0078 et 0,0115.
 
 **Déduit.** La validation Turing de v16 (« 9 800 393 manquants ») et le score LMFDB 0/20 sont des artefacts d'intervalle partiel (delta constant ≈ nombre de zéros avant 4,9M ; LMFDB comparé aux zéros n° 1 à 20).
@@ -5015,4 +5015,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 5018 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5018 lignes*

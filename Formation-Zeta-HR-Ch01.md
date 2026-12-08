@@ -49,19 +49,27 @@ Pourquoi $e^{-it\ln n}$ ne change-t-il jamais la taille ? Parce que pour tout r�
 
 **Conséquence immédiate :**
 
-$$\left|\frac{1}{n^s}\right| = n^{-\sigma}\cdot\underbrace{|e^{-it\ln n}|}_{=\,1} = n^{-\sigma}$$
+```math
+\left|\frac{1}{n^s}\right| = n^{-\sigma}\cdot\underbrace{|e^{-it\ln n}|}_{=\,1} = n^{-\sigma}
+```
 
 Le module du terme **ne dépend que de $\sigma$**, jamais de $t$. La partie imaginaire fait tourner le terme dans le plan complexe, mais ne change pas sa longueur.
 
 **Exemple numérique détaillé.** Prenons $n=2$, $s=2+3i$ (donc $\sigma=2$, $t=3$) :
 
-$$2^{-2} = 0{,}25, \qquad \ln 2 \approx 0{,}693147, \qquad -it\ln n = -i\cdot 3\cdot 0{,}693147 \approx -2{,}07944\,i$$
+```math
+2^{-2} = 0{,}25, \qquad \ln 2 \approx 0{,}693147, \qquad -it\ln n = -i\cdot 3\cdot 0{,}693147 \approx -2{,}07944\,i
+```
 
-$$e^{-2{,}07944\,i} = \cos(-2{,}07944) + i\sin(-2{,}07944) \approx -0{,}487 - 0{,}873\,i$$
+```math
+e^{-2{,}07944\,i} = \cos(-2{,}07944) + i\sin(-2{,}07944) \approx -0{,}487 - 0{,}873\,i
+```
 
 Terme complet :
 
-$$\frac{1}{2^{2+3i}} \approx 0{,}25\times(-0{,}487-0{,}8734i) \approx -0{,}1217 - 0{,}2184\,i$$
+```math
+\frac{1}{2^{2+3i}} \approx 0{,}25\times(-0{,}487-0{,}8734i) \approx -0{,}1217 - 0{,}2184\,i
+```
 
 *(valeur vérifiée par calcul direct en précision arbitraire : $`-0{,}12175 - 0{,}21835\,i`$, cohérente avec le calcul pas à pas ci-dessus.)*
 
@@ -83,7 +91,7 @@ $$\sum_{n=1}^{\infty} n^{-\sigma} < +\infty \iff \sigma > 1$$
 
 $$\left|\frac{1}{n^s}\right| = n^{-\sigma} \le n^{-(1+\delta)}$$
 
-Comme $\sum n^{-(1+\delta)}$ converge, le critère de Weierstrass donne la convergence **normale**, donc **uniforme**, de la série sur ce demi-plan. Une limite uniforme locale de fonctions holomorphes étant holomorphe, $\zeta(s)$ est **holomorphe** sur tout l'ouvert $\{\mathrm{Re}(s)>1\}$.
+Comme $\sum n^{-(1+\delta)}$ converge, le critère de Weierstrass donne la convergence **normale**, donc **uniforme**, de la série sur ce demi-plan. Une limite uniforme locale de fonctions holomorphes étant holomorphe, $\zeta(s)$ est **holomorphe** sur tout l'ouvert $`\{\mathrm{Re}(s)>1\}`$.
 
 **Théorie générale des séries de Dirichlet.** Pour une série $\sum a_n n^{-s}$ quelconque, il existe une **abscisse de convergence simple** $\sigma_c$ et une **abscisse de convergence absolue** $\sigma_a$, avec la relation générale :
 
@@ -95,7 +103,7 @@ Pour $\zeta(s)$ ($a_n=1$ pour tout $n$), on a $\sigma_c = \sigma_a = 1$ : il n'e
 
 ### 🔴 Niveau Très Expert / Chercheur — M2/doctorat
 
-**Unicité du prolongement (théorème d'identité).** La série ne définit $\zeta(s)$ que sur $\{\mathrm{Re}(s)>1\}$. Si une fonction holomorphe $f$ coïncide avec $\zeta$ sur un ouvert non vide, alors, par le théorème d'identité des fonctions analytiques, tout prolongement holomorphe de $\zeta$ à un domaine plus grand est **unique**. C'est ce qui légitime, aux chapitres 6 et 11, de continuer à appeler « $\zeta(s)$ » la fonction prolongée : il ne peut logiquement en exister qu'une seule.
+**Unicité du prolongement (théorème d'identité).** La série ne définit $\zeta(s)$ que sur $`\{\mathrm{Re}(s)>1\}`$. Si une fonction holomorphe $f$ coïncide avec $\zeta$ sur un ouvert non vide, alors, par le théorème d'identité des fonctions analytiques, tout prolongement holomorphe de $\zeta$ à un domaine plus grand est **unique**. C'est ce qui légitime, aux chapitres 6 et 11, de continuer à appeler « $\zeta(s)$ » la fonction prolongée : il ne peut logiquement en exister qu'une seule.
 
 **Non-bornitude dans la bande critique (théorème de Bohr–Landau, 1910).** Une fois le prolongement effectué (chapitres 6, 11), on démontre que $\zeta(s)$ n'est **pas bornée** dans toute bande verticale $\tfrac12<\sigma<1$ lorsque $|t|\to\infty$. Cela interdit toute convergence uniforme de la série de Dirichlet dans cette bande — même reformulée — et confirme qu'aucune « astuce » de sommation directe ne peut remplacer un véritable prolongement analytique.
 
@@ -109,7 +117,7 @@ Pour $\zeta(s)$ ($a_n=1$ pour tout $n$), on a $\sigma_c = \sigma_a = 1$ : il n'e
 >
 > *Second exemple — plus proche du LAB.* Prenons $n=3$ et $s=\tfrac12+it$ avec $t\approx14{,}134725$, l'ordonnée du **premier zéro non trivial** de $\zeta$ (valeur LMFDB, réutilisée aux chapitres 6 et 14). Ici $\sigma=1/2$, donc :
 > $$\left|\frac{1}{3^{s}}\right| = 3^{-1/2} = \frac{1}{\sqrt3} \approx 0{,}57735$$
-> indépendamment de $t$. Calcul complet (recalculé pour ce cours, dps=20) : $\theta = t\ln3\approx15{,}5286$ rad (soit $\approx2{,}9622$ rad modulo $2\pi$), d'où $1/3^{s} \approx -0{,}56809 - 0{,}10301\,i$ — module bien égal à $0{,}57735=3^{-1/2}$.
+> indépendamment de $t$. Calcul complet (recalculé pour ce cours, dps=20) : $\theta = t\ln3\approx15{,}5286$ rad (soit $\approx2{,}9622$ rad modulo $2\pi$), d'où $`1/3^{s} \approx -0{,}56809 - 0{,}10301\,i`$ — module bien égal à $0{,}57735=3^{-1/2}$.
 >
 > Valeur de référence : $\zeta(2)=\pi^2/6\approx1{,}644934$ (Euler, 1735) ; $\zeta(1)$ diverge (série harmonique).
 
@@ -139,4 +147,4 @@ Pour $\zeta(s)$ ($a_n=1$ pour tout $n$), on a $\sigma_c = \sigma_a = 1$ : il n'e
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 142**
+**Nombre de lignes du fichier : 150** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

@@ -25,15 +25,21 @@ $$\int_1^{100}\frac{dx}{x} = \ln(100) \approx 4{,}605 \qquad\text{(et ça contin
 
 **Démonstration rigoureuse (encadrement).** Soit $f(x)=x^{-\alpha}$, positive et **décroissante** sur $[1,+\infty[$. Pour tout entier $n\ge1$ et tout $x\in[n,n+1]$ : $f(n+1)\le f(x)\le f(n)$ (décroissance). En intégrant sur $[n,n+1]$ :
 
-$$f(n+1) \le \int_n^{n+1} f(x)\,dx \le f(n)$$
+```math
+f(n+1) \le \int_n^{n+1} f(x)\,dx \le f(n)
+```
 
 En sommant pour $n=1,\dots,N$, on obtient l'encadrement classique :
 
-$$\int_1^{N+1} f(x)\,dx \;\le\; \sum_{n=1}^{N} f(n) \;\le\; f(1) + \int_1^{N} f(x)\,dx$$
+```math
+\int_1^{N+1} f(x)\,dx \;\le\; \sum_{n=1}^{N} f(n) \;\le\; f(1) + \int_1^{N} f(x)\,dx
+```
 
 **Calcul de la primitive** de $x^{-\alpha}$ :
 
-$$\int_1^{X} x^{-\alpha}\,dx = \left[\frac{x^{1-\alpha}}{1-\alpha}\right]_1^{X} = \frac{X^{1-\alpha}-1}{1-\alpha}$$
+```math
+\int_1^{X} x^{-\alpha}\,dx = \left[\frac{x^{1-\alpha}}{1-\alpha}\right]_1^{X} = \frac{X^{1-\alpha}-1}{1-\alpha}
+```
 
 - **$\alpha>1$** : $1-\alpha<0$, donc $X^{1-\alpha}\to 0$ quand $X\to\infty$ ⟹ l'intégrale converge vers $\dfrac{1}{\alpha-1}$ ⟹ **la série converge**.
 - **$\alpha=1$** : $\int_1^X dx/x = \ln X \to +\infty$ ⟹ **la série harmonique diverge**.
@@ -41,7 +47,9 @@ $$\int_1^{X} x^{-\alpha}\,dx = \left[\frac{x^{1-\alpha}}{1-\alpha}\right]_1^{X} 
 
 En passant à la limite $N\to\infty$ dans l'encadrement (cas $\alpha>1$), on obtient un encadrement de $\zeta(\alpha)$ lui-même :
 
-$$\frac{1}{\alpha-1} \;\le\; \zeta(\alpha) \;\le\; \frac{\alpha}{\alpha-1}$$
+```math
+\frac{1}{\alpha-1} \;\le\; \zeta(\alpha) \;\le\; \frac{\alpha}{\alpha-1}
+```
 
 **Exemple numérique (recalculé, mpmath dps=20).** Pour $\alpha=2$, $N=10$ :
 
@@ -55,7 +63,9 @@ On vérifie bien $0{,}909091 \le 1{,}549768 \le 1{,}9$ : l'encadrement fonctionn
 
 **Développement asymptotique (Euler-Maclaurin).** Le cas $\alpha=1$ (série harmonique) admet un développement précis :
 
-$$H_N = \sum_{n=1}^{N}\frac{1}{n} = \ln N + \gamma + \frac{1}{2N} - \frac{1}{12N^2} + O\!\left(\frac1{N^4}\right)$$
+```math
+H_N = \sum_{n=1}^{N}\frac{1}{n} = \ln N + \gamma + \frac{1}{2N} - \frac{1}{12N^2} + O\!\left(\frac1{N^4}\right)
+```
 
 où $\gamma\approx0{,}5772156649$ est la **constante d'Euler-Mascheroni** (recalculée, dps=20).
 
@@ -63,9 +73,11 @@ où $\gamma\approx0{,}5772156649$ est la **constante d'Euler-Mascheroni** (recal
 
 $$H_{10^7} \approx \ln(10^7) + \gamma + \frac{1}{2\cdot10^7} \approx 16{,}695311$$
 
-**Lien avec la transformée de Mellin (teaser Chapitre 10).** En partant de $1/(e^x-1)=\sum_{n\ge1}e^{-nx}$ (série géométrique, $x>0$) et de $\int_0^\infty x^{s-1}e^{-nx}\,dx=\Gamma(s)/n^s$ (changement de variable $u=nx$ dans la définition de $\Gamma$), on somme sur $n$ et on obtient, pour $\mathrm{Re}(s)>1$ :
+**Lien avec la transformée de Mellin (teaser Chapitre 10).** En partant de $1/(e^x-1)=\sum_{n\ge1}e^{-nx}$ (série géométrique, $x>0$) et de $`\int_0^\infty x^{s-1}e^{-nx}\,dx=\Gamma(s)/n^s`$ (changement de variable $u=nx$ dans la définition de $\Gamma$), on somme sur $n$ et on obtient, pour $\mathrm{Re}(s)>1$ :
 
-$$\Gamma(s)\,\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x-1}\,dx$$
+```math
+\Gamma(s)\,\zeta(s) = \int_0^\infty \frac{x^{s-1}}{e^x-1}\,dx
+```
 
 C'est une seconde façon — indépendante de l'encadrement rectangles/aire — de voir $\zeta(s)$ comme une intégrale : elle prépare directement le rôle du facteur $\Gamma$ dans l'équation fonctionnelle (chapitres 10-11).
 
@@ -77,7 +89,9 @@ C'est une seconde façon — indépendante de l'encadrement rectangles/aire — 
 
 **Développement d'Euler-Maclaurin général.** Pour $\alpha\ne1$ :
 
-$$\sum_{n=1}^{N}\frac{1}{n^\alpha} = \frac{N^{1-\alpha}}{1-\alpha} + \zeta(\alpha) + \frac{1}{2N^\alpha} + \sum_{k=1}^{m}\frac{B_{2k}}{(2k)!}\,\frac{\Gamma(\alpha+2k-1)}{\Gamma(\alpha)}\,\frac{1}{N^{\alpha+2k-1}} + R_m$$
+```math
+\sum_{n=1}^{N}\frac{1}{n^\alpha} = \frac{N^{1-\alpha}}{1-\alpha} + \zeta(\alpha) + \frac{1}{2N^\alpha} + \sum_{k=1}^{m}\frac{B_{2k}}{(2k)!}\,\frac{\Gamma(\alpha+2k-1)}{\Gamma(\alpha)}\,\frac{1}{N^{\alpha+2k-1}} + R_m
+```
 
 où $B_{2k}$ sont les nombres de Bernoulli. **Piège asymptotique :** ce développement est une série **divergente** (asymptotique, non convergente) — il faut tronquer au terme optimal, jamais sommer indéfiniment (même mécanisme qu'au chapitre 10 pour la série de Stirling).
 
@@ -109,4 +123,4 @@ où $B_{2k}$ sont les nombres de Bernoulli. **Piège asymptotique :** ce dévelo
 
 *Mis à jour le 14 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 112**
+**Nombre de lignes du fichier : 126** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

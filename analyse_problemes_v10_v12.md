@@ -58,7 +58,7 @@ v12 remplace Brent/MPFR par un algorithme hybride à 2 phases basé sur Arb/FLIN
 
 | Phase | Fonction | Coût | Précision | Condition d'arrêt |
 |---|---|---|---|---|
-| **Phase 1** | `Z_rs_double` (C0+C1, double natif) | **~0.015 ms** | ~2e-16 | $\|b-a\| < 10^{-6}$ |
+| **Phase 1** | `Z_rs_double` (C0+C1, double natif) | **~0.015 ms** | ~2e-16 | $`\lvert b-a\rvert < 10^{-6}`$ |
 | **Phase 2** | 2 Newton steps `Z_arb` | **~3.5 ms × 2** | $< 10^{-12}$ | 2 pas fixes |
 | **Fallback** | Illinois Z_arb classique | ~3.5 ms/iter | $< 10^{-12}$ | si signe incohérent, $t < 200$ |
 
@@ -72,7 +72,7 @@ $$Z_{\text{rs}}(t) \approx 2 \sum_{n=1}^{N(t)} \frac{\cos(\theta(t) - t \ln n)}{
 
 - **Coût :** ~0.015 ms/appel (vs ~64 ms MPFR) → **×4 000 plus rapide**
 - **Précision :** ~2e-16 (limite IEEE 754 double)
-- **Objectif :** réduire le bracket de $\delta_0 = 0.010$ à $\|b-a\| < 10^{-6}$
+- **Objectif :** réduire le bracket de $\delta_0 = 0.010$ à $`\lvert b-a\rvert < 10^{-6}`$
 
 Convergence Illinois modifié (méthode de fausse position) :
 
@@ -193,4 +193,4 @@ $$\frac{21 \text{h}}{8.8 \text{min}} = \frac{1 260 \text{min}}{8.8 \text{min}} \
 
 ---
 
-*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 196 lignes*
+*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 196 lignes*

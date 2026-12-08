@@ -6,7 +6,9 @@
 
 ## Formule clé
 
-$$\eta(s) = \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^s} = (1-2^{1-s})\,\zeta(s)$$
+```math
+\eta(s) = \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^s} = (1-2^{1-s})\,\zeta(s)
+```
 
 **Statut : théorème prouvé.**
 
@@ -48,10 +50,10 @@ $$\zeta(s) = \frac{\eta(s)}{1-2^{1-s}}$$
 
 | Quantité | Valeur recalculée |
 |---|---|
-| $s_1 = 1+2\pi i/\ln2$ | $1{,}0 + 9{,}064720\,i$ |
+| $s_1 = 1+2\pi i/\ln2$ | $`1{,}0 + 9{,}064720\,i`$ |
 | $1-2^{1-s_1}$ | $\approx0$ (nul, comme attendu) |
 | $\eta(s_1)$ | $\approx0$ (nul **aussi** — forme $0/0$ indéterminée) |
-| $\zeta(s_1)$ (calcul direct) | $1{,}346584 + 0{,}109876\,i$ — **non nul** |
+| $\zeta(s_1)$ (calcul direct) | $`1{,}346584 + 0{,}109876\,i`$ — **non nul** |
 
 $\eta$ s'annule exactement là où le dénominateur s'annule, donnant une forme indéterminée $0/0$ dont la limite (calculée directement par prolongement de $\zeta$) est **non nulle**. Ces points ne sont donc *pas* des zéros de $\zeta(s)$ — piège classique des tentatives naïves de manipulation de l'équation.
 
@@ -83,4 +85,4 @@ $\eta$ s'annule exactement là où le dénominateur s'annule, donnant une forme 
 
 *Mis à jour le 12 novembre 2026 — hprzeta — [github.com/hprzeta/Riemann_Lab](https://github.com/hprzeta/Riemann_Lab)*
 
-**Nombre de lignes du fichier : 86**
+**Nombre de lignes du fichier : 88** — mis à jour le 8 décembre 2026 (formules protégées pour le rendu GitHub)

@@ -81,7 +81,7 @@ normalisé de deux zéros consécutifs peut être très petit à grand $t$.
   écarts dans [0,0100 ; 0,0105[. Les plus petits : 0,010094 (t = 3 044 156), 0,010096 (t = 1 573 834).
   Une coupure nette à 0,01 est la signature d'un seuil de déduplication.
 - **Ordre de grandeur [conjecture de Montgomery/GUE]** : $p(s)\sim\frac{\pi^2}{3}s^2$ pour $s\to0$, donc
-  $M_1(h)\approx\frac{\pi^2}{9}\,\alpha^3 N$ avec $\alpha=h/\bar\delta(t)$. Pour $h=0{,}01$, $t\approx3\times10^6$
+  $`M_1(h)\approx\frac{\pi^2}{9}\,\alpha^3 N`$ avec $\alpha=h/\bar\delta(t)$. Pour $h=0{,}01$, $t\approx3\times10^6$
   ($\bar\delta\approx0{,}48$) et $N\approx1{,}25\times10^6$ par segment : $\alpha\approx0{,}021$ et
   $M_1\approx12$ zéros par segment.
 - **Comparaison au run V16 T = 5M** [lu] : déficits par segment 51, 49, 16, 13, 10, 9, 14, 14. Les six segments à
@@ -107,7 +107,7 @@ sans rescan ; `calculs/v16_T4900000_4986000_T1b/`).
   signe de part et d'autre d'un point intermédiaire de signe opposé aux deux points extérieurs (signes − + −,
   + − +, − + −, − + −), et les deux racines, raffinées indépendamment, restent distinctes (écarts confirmés
   3,028e-3 ; 7,169e-3 ; 7,241e-3 ; 7,787e-3). Zéros distincts réels : 185 814.
-- **Mesuré — comptage :** $N(b)-N(a)=185\,813{,}56$ (Backlund, $\theta$ asymptotique, facteur $e$ dans
+- **Mesuré — comptage :** $`N(b)-N(a)=185\,813{,}56`$ (Backlund, $\theta$ asymptotique, facteur $e$ dans
   $T/2\pi e$, $S(T)$ ignoré). Déficit **+3,56** avant correction, **−0,44** après ajout des 4 zéros. Le nombre
   attendu n'a pas été modifié ; `_n_zeros_expected` (Weyl tronqué) n'a pas été utilisé.
 - **Mesuré — motif de v13 non reproduit :** dans le CSV dédupliqué, 0 écart ≤ 0,0100 et 0 dans
@@ -250,4 +250,4 @@ Statuts : **[mesuré]** résultat obtenu, **[hypothèse]** cohérent mais non d�
 
 ---
 
-*analyse_problemes_v16_v17.md · wiki racine · branche master · hprzeta · MAJ 2026-11-05 · 254 lignes*
+*analyse_problemes_v16_v17.md · wiki racine · branche master · hprzeta · MAJ 2026-11-05 · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 253 lignes*

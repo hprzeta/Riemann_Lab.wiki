@@ -16,7 +16,7 @@
 ## 🎯 Objectif de cette session
 
 Comprendre pourquoi $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ ne converge que pour $\text{Re}(s) > 1$,
-et comment l'**analyse complexe** permet de définir $\zeta(s)$ sur tout $\mathbb{C} \setminus \{1\}$.
+et comment l'**analyse complexe** permet de définir $\zeta(s)$ sur tout $`ℂ \setminus \{1\}`$.
 
 C'est la brique entre la définition élémentaire de $\zeta$ et ses propriétés profondes :
 - Les zéros non triviaux de $\zeta(s)$ vivent dans la bande $0 < \text{Re}(s) < 1$
@@ -246,7 +246,7 @@ La série géométrique converge pour $|z| < 1$ :
 
 $$\sum_{n=0}^{\infty} z^n = \frac{1}{1-z} \qquad \text{si } |z| < 1$$
 
-La fonction $\dfrac{1}{1-z}$ est, elle, holomorphe sur $\mathbb{C} \setminus \{1\}$ — donc sur un domaine
+La fonction $\dfrac{1}{1-z}$ est, elle, holomorphe sur $`ℂ \setminus \{1\}`$ — donc sur un domaine
 **bien plus grand** que le disque unité. C'est le **prolongement analytique** de la série.
 
 La série diverge pour $|z| \geq 1$, mais sa valeur "naturelle" reste $\frac{1}{1-z}$ — par exemple :
@@ -337,14 +337,16 @@ au sens du prolongement analytique.
 
 Une première façon d'étendre $\zeta(s)$ à $\text{Re}(s) > 0$, $s \neq 1$ :
 
-$$\zeta(s) = \frac{s}{s-1} - s \int_1^{\infty} \frac{\{x\}}{x^{s+1}} dx$$
+```math
+\zeta(s) = \frac{s}{s-1} - s \int_1^{\infty} \frac{\{x\}}{x^{s+1}} dx
+```
 
-où $\{x\} = x - \lfloor x \rfloor$ est la partie fractionnaire de $x$.
+où $`\{x\} = x - \lfloor x \rfloor`$ est la partie fractionnaire de $x$.
 Cette formule converge pour $\text{Re}(s) > 0$ et coïncide avec la série pour $\text{Re}(s) > 1$.
 
 ### 4.3 Équation fonctionnelle de Riemann ⭐
 
-Le prolongement à **tout** $\mathbb{C} \setminus \{1\}$ est donné par l'équation fonctionnelle :
+Le prolongement à **tout** $`ℂ \setminus \{1\}`$ est donné par l'équation fonctionnelle :
 
 $$\zeta(s) = 2^s \pi^{s-1} \sin\left(\frac{\pi s}{2}\right) \Gamma(1-s) \zeta(1-s)$$
 
@@ -516,11 +518,11 @@ graph TD
 | Cauchy-Riemann | $\partial_x u = \partial_y v$, $\partial_y u = -\partial_x v$ | Condition équivalente à l'holomorphie |
 | Théorème de Cauchy | $\oint_\gamma f dz = 0$ | Régularité globale des fonctions holomorphes |
 | Formule intégrale | $f(z_0) = \frac{1}{2\pi i}\oint \frac{f(z)}{z-z_0} dz$ | Base du prolongement analytique |
-| Prolongement | Unicité de l'extension holomorphe | ζ(s) défini sur $\mathbb{C}\setminus\{1\}$ |
+| Prolongement | Unicité de l'extension holomorphe | ζ(s) défini sur $`ℂ\setminus\{1\}`$ |
 | Équation fonctionnelle | $\zeta(s) = 2^s\pi^{s-1}\sin(\tfrac{\pi s}{2}) \Gamma(1-s) \zeta(1-s)$ | Symétrie autour de Re(s) = 1/2 |
 | Pôle de ζ | $\text{Res}_{s=1} \zeta(s) = 1$ | Seule singularité de ζ sur $\mathbb{C}$ |
 
 **Prochaine session :** Fonction Γ et séries de Dirichlet — vers la démonstration de l'équation fonctionnelle de $\zeta(s)$.
 
 ---
-*Dernière mise à jour : 22 mai 2026 — 526 lignes (compteur corrigé le 11 novembre 2026)*
+*Dernière mise à jour : 22 mai 2026 · 8 décembre 2026 (formules protégées pour le rendu GitHub) — 528 lignes (compteur corrigé le 11 novembre 2026)*
