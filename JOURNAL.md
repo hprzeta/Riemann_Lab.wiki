@@ -1070,7 +1070,7 @@ présents avant cette session) — voir liste complète dans le Handoff local.
 ## 2026-09-05 — 20h49 — Accès distant en déplacement : fausse piste opérateur mobile, vraie cause Proton VPN, `wg_auto.sh` v2 — commit `23dce34`
 
 **Contexte :** accès distant au cluster injoignable en déplacement (hotspot mobile
-`Port_Armel`). Diagnostic mené par étapes successives, avec un revirement de
+`[SSID]`). Diagnostic mené par étapes successives, avec un revirement de
 décision en cours de session — documenté ici tel quel, y compris la fausse piste,
 car la leçon méthodologique compte autant que la correction finale.
 
@@ -1087,7 +1087,7 @@ backup pris avant neutralisation), réactivation du service et du dispatcher.
 
 ### 2. Diagnostic IPv6 — fausse piste initiale
 
-Test du tunnel depuis le hotspot (`Port_Armel`, confirmé par le wiki comme étant
+Test du tunnel depuis le hotspot (`[SSID]`, confirmé par le wiki comme étant
 le hotspot mobile lui-même, pas un réseau distinct) : `ping [WG_PC4]` en échec,
 aucune IPv6 globale sur `wlp2s0` (`ip -6 addr` ne montrait que du `fe80::`
 lien-local), DNS `AAAA` de `[DDNS_PC4]` pourtant cohérent et à jour.
@@ -5015,4 +5015,4 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5018 lignes*
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5018 lignes · 8 décembre 2026 (nom de réseau masqué)*

@@ -118,7 +118,7 @@ Avant l'arbre, comprendre la géographie complète (voir [[ORGANISATION_FICHIERS
 ├── Riemann_Lab.wiki/                    # Wiki (dépôt séparé — master)
 │
 ├── .claude/
-│   └── skills/                          # Skills versionnés (5 skills actifs)
+│   └── skills/                          # Skills versionnés (20 skills : 18 riemann-*, grilling, grill-me)
 │
 ├── CLAUDE.md                            # ⭐ Règles permanentes (4 branches sync)
 ├── CONTRIBUTING.md
@@ -241,4 +241,4 @@ Le wiki est un **dépôt séparé** (`master`). Toutes les pages sont à la raci
 
 ---
 
-*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 11 novembre 2026 (ajout de `scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`, 4 animations) · 11 novembre 2026 (en-tête MAJ ; `compute_zeros_v4_1.py` marqué historique, V17 désignée active) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 244 lignes*
+*Structure-Projet-Complet.md · wiki racine · branche master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (liens Étape-2/Étape-3 redirigés → Animations / Guide-Ollama-Pratique) · 11 novembre 2026 (ajout de `scripts_v17/`, `tests_v17/`, `tests_turing/`, `monitoring/`, 4 animations) · 11 novembre 2026 (en-tête MAJ ; `compute_zeros_v4_1.py` marqué historique, V17 désignée active) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 244 lignes · 8 décembre 2026 (liste des skills à jour)*

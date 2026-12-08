@@ -124,7 +124,7 @@ erreur de configuration manuelle future sur `/etc/hostname.wg0`.
 ### 4.1 Contexte
 
 Test de `wg_auto.sh` en mode déplacement, connexion via hotspot mobile
-(Port_Armel). Objectif : valider la bascule automatique maison/déplacement de
+([SSID]). Objectif : valider la bascule automatique maison/déplacement de
 PC1 en conditions réelles.
 
 ### 4.2 Principe — handshake vs transport de données
@@ -613,4 +613,4 @@ Et « supprimer un enregistrement » ne vaut que s'il est relu plus tard par `di
 - [[Guide-Linux-Commandes]] — §5 (rotation de clé), §6 (capture), §8 (DuckDNS), §18, §27-§28, commandes réseau
 
 ---
-*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (§10 mode n°6, §5.5 corrigé) · 2026-09-05 · 616 lignes*
+*Diagnostic-WireGuard-Hotspot.md · wiki racine · branche master · hprzeta · MAJ 2026-11-15 (§10 mode n°6, §5.5 corrigé) · 2026-09-05 · 616 lignes · 8 décembre 2026 (nom de réseau masqué)*
