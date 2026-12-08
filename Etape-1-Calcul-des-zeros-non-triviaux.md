@@ -15,7 +15,7 @@ Calculer les 1000 premiers zéros non triviaux de $\zeta(s)$ sur la droite criti
 
 
 ## Statut actuel
-✅ **Optimisation v1 → V17 validée** (V17 en production depuis le 03/11/2026) — v1 : 206 zéros, crash à t≈432 · v2 : 10 142 zéros en 21h · v3 : 10 142 zéros en 47 mn · … · v12 : T=100k en 9.2 min (0 manquant) · v13 : T=5M — 10 016 377 zéros (96 manquants au journal de juin ; **97 retrouvés et fusionnés le 05/11/2026 → 10 016 474**) · v14 : T=100k en 7.7 min · **v15 : T=100k en 4.4 min — 🎯 Objectif 2 atteint (gains cumulés : voir « Gains cumulés à T égal »)** · v16 : T=100k en 1.6 min · **V17 : T=100k en 1,84 min (distribué PC1+PC2), 2 min 40 s (PC1 seul) ; T=400 000 : 640 526 zéros**.
+✅ **Optimisation v1 → V17 validée** (V17 en production depuis le 03/11/2026) — v1 : 206 zéros, crash à t≈432 · v2 : 10 142 zéros en 21h · v3 : 10 142 zéros en 47 mn · … · v12 : T=100k en 9.2 min (0 manquant) · v13 : T=5M — 10 016 377 zéros (96 manquants au journal de juin ; **97 retrouvés et fusionnés le 05/11/2026 → 10 016 474**) · v14 : T=100k en 7.7 min hors rescan · **v15 : T=100k en 4.4 min — 🎯 Objectif 2 atteint (gains cumulés : voir « Gains cumulés à T égal »)** · v16 : T=100k en 1.6 min · **V17 : T=100k en 1,84 min (distribué PC1+PC2), 2 min 40 s (PC1 seul) ; T=400 000 : 640 526 zéros**.
 
 ## Résultats obtenus
 
@@ -421,7 +421,7 @@ Levier : **cache statique** des termes Riemann-Siegel pré-calculés, initialis�
 
 | Run | T | Vitesse | Durée | Turing |
 |---|---|---|---|---|
-| v14 | 100 000 | 299 z/s | **7.7 min** | ✅ 20/20 |
+| v14 | 100 000 | 299 z/s | **7.7 min** hors rescan | ✅ 20/20 |
 
 Gain vs v13 : **×1.10**
 
@@ -529,4 +529,4 @@ Le jeu V13 (10 016 377 zéros) avait 96 manquants au journal de juin ; la somme 
 - [[Formules_zeta]] · [[Bibliotheques]]
 
 ---
-*Dernière mise à jour : **12 novembre 2026** (phrase du rescan alignée sur V17.md ; lien LMFDB en www) · 11 novembre 2026 — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) · 12 novembre 2026 (page renommée sans accent : D26) — 532 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Dernière mise à jour : **12 novembre 2026** (phrase du rescan alignée sur V17.md ; lien LMFDB en www) · 11 novembre 2026 — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) · 12 novembre 2026 (page renommée sans accent : D26) — 532 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan)*

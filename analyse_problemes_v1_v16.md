@@ -119,7 +119,7 @@ LMFDB et causait des faux 16/20). v14 précompute `log(n)` et `1/\sqrt n\)` dans
 tableaux statiques (`log_n_cache`, `isqrt_n_cache`, 33 KB, tient en cache L2,
 initialisés une fois par worker post-fork) — remplace ~100 cycles/terme
 (`log()`+`sqrt()`) par ~4 cycles (lecture L2). **Cumulé v12→v14 : 9.2 min → 7.7 min
-(×1.19, T=100k).**
+(×1.19, T=100k, hors rescan).**
 
 *(Détail complet : `analyse_problemes_v13_v15.md` §1-2.)*
 
@@ -342,7 +342,7 @@ T=100000 réels.
 | v10 (W=8 forcé) | 23.7 min | 97.1 z/s | ×1.12 vs v9 | 138 069 | ✅ COMPLET | — | `c9fad76` |
 | v12 (Illinois hybride) | 9.2 min | 250 z/s | ×2.58 vs v10 | 138 069 | ✅ COMPLET | 20/20 | `f0e8430` |
 | v13 (T_SEUIL=65) | 8.50 min | 271 z/s | ×1.08 vs v12 | 138 069 | ✅ COMPLET | 20/20 | `77efd10` |
-| v14 (cache RS) | 7.7 min | 299 z/s | ×1.10 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `d4b3611` |
+| v14 (cache RS) | 7.7 min hors rescan | 299 z/s | ×1.10 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `d4b3611` |
 | v15 (SEUIL_1NEWTON=20k) | 4.4 min | 517 z/s | ×1.93 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `adf5d2a` |
 | **v16 (Z_arb précision fixe)** | **1.6 min** | **1407 z/s** | **×2.75 vs v15** | **138 069** | **✅ COMPLET** | **20/20** | `00abe5c` |
 
@@ -413,4 +413,4 @@ T=100000 réels.
 
 ---
 
-*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (formules non rendues corrigées) · 416 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (formules non rendues corrigées) · 416 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan)*

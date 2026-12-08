@@ -90,7 +90,7 @@ $$
 | v11 | Cache (fa, fb) scan→Brent : étape intermédiaire, sans script dédié (corrigé le 11/11/2026) | — | — | Évite 2 évaluations redondantes (~3–5 % du coût, `analyse_problemes_v10_v12` §2) |
 | v12 | Illinois hybride 2-phases `illinois_refine_arb` | **9.2 min** ✅ mesuré | **×313** | Phase 1 gratuite |
 | v13 | `T_SEUIL_PETIT_T`=65 + rescan des segments en déficit (à ne pas confondre avec le « v13 OS » planifié au §7) | 8.50 min | — | Complétude (run T=5M) |
-| v14 | Cache RS `log_n` / `isqrt_n` | 7.7 min | — | ×1.10 vs v13 |
+| v14 | Cache RS `log_n` / `isqrt_n` | 7.7 min hors rescan | — | ×1.10 vs v13 |
 | v15 | 1 seul Newton pour $t \geq 20000$ | **4.4 min** | — | ×1.93 vs v13 · Objectif 2 atteint |
 | v16 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | **1.6 min** | — | ×2.75 vs v15 |
 | V17 | Pipeline durci : `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket` | **1,84 min** distribué PC1+PC2 · 2 min 40 s PC1 seul | — | Fiabilité (pas un gain de vitesse) |
@@ -285,4 +285,4 @@ Phase cloud     ──► OS + cloud spot (AWS c5.4xlarge, ~0.34 $/h)
 
 ---
 
-*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan)*

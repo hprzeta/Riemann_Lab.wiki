@@ -217,7 +217,7 @@ Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65\text{–}77$ (z
 | Version | Durée | Vitesse | Gain vs v13 | Zéros | Turing | LMFDB |
 |---|---|---|---|---|---|---|
 | v13 | 8.50 min | 271 z/s | — | 138 069 | ✅ COMPLET | 20/20 |
-| v14 | 7.7 min | 299 z/s | ×1.10 | 138 069 | ✅ COMPLET | 20/20 |
+| v14 | 7.7 min hors rescan | 299 z/s | ×1.10 | 138 069 | ✅ COMPLET | 20/20 |
 | **v15** | **4.4 min** | **517 z/s** | **×1.93** | **138 069** | **✅ COMPLET** | **20/20** |
 
 ### 4.2 Tableau récapitulatif Avant/Après/Gain
@@ -228,7 +228,7 @@ Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65\text{–}77$ (z
 | Coût Z_rs_double | ~100 cycles/terme | **~4 cycles/terme (L2)** | idem v14 | **×25 par terme** |
 | Newton steps (t≥20k) | 2 | 2 | **1** | **−1 appel Z_arb** |
 | Appels Z_arb (t≥20k) | 4 | 4 | **2** | **×2** |
-| Durée T=100k | 8.50 min | 7.7 min | **4.4 min** | **×1.93** |
+| Durée T=100k | 8.50 min | 7.7 min hors rescan | **4.4 min** | **×1.93** |
 | Vitesse | 271 z/s | 299 z/s | **517 z/s** | **×1.91** |
 | Zéros manquants | 0 ✅ | 0 ✅ | **0 ✅** | = |
 | LMFDB | 20/20 ✅ | 20/20 ✅ | **20/20 ✅** | = |
@@ -304,4 +304,4 @@ permettra d'investiguer avec un STEP réduit dans le temps économisé.
 
 ---
 
-*analyse_problemes_v13_v15.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-07-04 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 307 lignes*
+*analyse_problemes_v13_v15.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-07-04 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 307 lignes · 8 décembre 2026 (v14 : durée précisée hors rescan)*

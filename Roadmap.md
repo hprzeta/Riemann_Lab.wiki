@@ -69,7 +69,7 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v11 | — | gain marginal (~3–5 %) | cache (fa, fb) scan→Brent : étape intermédiaire, absorbée dans v12 (pas de script dédié) | 2026-06 |
 | v12 | 9.2 min | ×2.58 vs v10 | Illinois hybride 2 phases (`Z_rs_double` + 2 Newton `Z_arb`) | 2026-06-13 |
 | v13 | 8.50 min | — | `T_SEUIL_PETIT_T`=65, rescan des segments en déficit, run T=5M | 2026-06-17/27 |
-| v14 | 7.7 min | ×1.10 vs v13 | cache RS `log_n`/`isqrt_n` | 2026-07-04 |
+| v14 | 7.7 min hors rescan | ×1.10 vs v13 | cache RS `log_n`/`isqrt_n` | 2026-07-04 |
 | v15 | 4.4 min | ×1.93 vs v13 | 1 seul Newton pour t ≥ 20 000 → Objectif 2 atteint | 2026-07-04 |
 | v16 | 1.6 min | ×2.75 vs v15 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | 2026-08-08 |
 | **V17** | **1,84 min** (distribué PC1+PC2) · 2 min 40 s (PC1 seul) | durcissement, pas un gain de vitesse | `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé | **2026-11-03** (prod.) |
@@ -204,4 +204,4 @@ Une fois l'agent autonome opérationnel :
 
 ---
 
-*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 207 lignes · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 207 lignes · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan)*
