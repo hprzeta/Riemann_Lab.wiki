@@ -88,7 +88,7 @@ $$
 | v9 | Brent C/mpfr + IQI | ~26–28 min | ×103–111 | Raffinement Brent |
 | v10 | W=8 forcé + Brent grand t | **23.7 min** ✅ mesuré | ×122 | 8 workers HT |
 | v11 | Cache (fa, fb) scan→Brent : étape intermédiaire, sans script dédié (corrigé le 11/11/2026) | — | — | Évite 2 évaluations redondantes (~3–5 % du coût, `analyse_problemes_v10_v12` §2) |
-| v12 | Illinois hybride 2-phases `illinois_refine_arb` | **8.8 min** ✅ mesuré | **×720** | Phase 1 gratuite |
+| v12 | Illinois hybride 2-phases `illinois_refine_arb` | **9.2 min** ✅ mesuré | **×313** | Phase 1 gratuite |
 | v13 | `T_SEUIL_PETIT_T`=65 + rescan des segments en déficit (à ne pas confondre avec le « v13 OS » planifié au §7) | 8.50 min | — | Complétude (run T=5M) |
 | v14 | Cache RS `log_n` / `isqrt_n` | 7.7 min | — | ×1.10 vs v13 |
 | v15 | 1 seul Newton pour $t \geq 20000$ | **4.4 min** | — | ×1.93 vs v13 · Objectif 2 atteint |
@@ -110,7 +110,7 @@ $$
 ### Résultat mesuré v12
 
 ```
-T = 100 000 · 138 069 zéros · 0 manquant ✅ · 8.8 min · Turing COMPLET ✅
+T = 100 000 · 138 069 zéros · 0 manquant ✅ · 9.2 min · Turing COMPLET ✅
 Workers : 8 · Backend : Arb/FLINT + Illinois hybride 2-phases
 ```
 
@@ -141,9 +141,9 @@ Chemin spécial : t < 200 → mpmath_petit_t (LMFDB safe)
 ```
 Plancher absolu i7-7500U avec v12 :
 ┌────────────────────────────────────────────────────────────┐
-│  T=100 000 : 8.8 min ✅ mesuré                             │
+│  T=100 000 : 9.2 min ✅ mesuré                             │
 │  Plancher théorique (0 overhead) : ~6–7 min                │
-│  → Marge résiduelle : ~20%  (overhead Python, GIL, fork)   │
+│  → Marge résiduelle : ~24%  (overhead Python, GIL, fork)   │
 │  → Impossible de descendre sous ~6 min sur ce CPU          │
 └────────────────────────────────────────────────────────────┘
 ```
@@ -249,7 +249,7 @@ $$
 
 | Machine | FPU | T=100k (v12) | T=1M (v12) | T=1M (OS) |
 |---------|-----|-------------|-----------|----------|
-| i7-7500U (actuel) | 2 | **8.8 min** ✅ | ~37–47 h | ~2–4 h |
+| i7-7500U (actuel) | 2 | **9.2 min** ✅ | ~37–47 h | ~2–4 h |
 | Ryzen 7 8C/16T | 8 | ~2–3 min | ~10–15 h | ~30–60 min |
 | Cloud 16 vCPU | 16 | ~1 min | ~5 h | ~15–30 min |
 | Cloud 32 vCPU | 32 | ~30 s | ~2.5 h | ~8–15 min |
@@ -260,7 +260,7 @@ $$
 
 ```
 Phase actuelle  ──► v12 COMPLET ✅
-                    T=100k · 8.8 min · 0 manquant · Turing OK
+                    T=100k · 9.2 min · 0 manquant · Turing OK
                     → PLANCHER i7 ATTEINT
 
 Phase v13       ──► Odlyzko-Schönhage (OS) en local
@@ -285,4 +285,4 @@ Phase cloud     ──► OS + cloud spot (AWS c5.4xlarge, ~0.34 $/h)
 
 ---
 
-*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*
+*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

@@ -67,7 +67,7 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v9 | **26.6min** (turbo) | ~~×4 500~~ (non reproductible, corrigé le 11/11/2026) | `brent_refine_adaptive` C/mpfr 2 phases | 2026-06-12 |
 | v10 | 23.7 min | ×1.12 vs v9 | W=8 workers forcés (hyper-threading) | 2026-06-12 |
 | v11 | — | gain marginal (~3–5 %) | cache (fa, fb) scan→Brent : étape intermédiaire, absorbée dans v12 (pas de script dédié) | 2026-06 |
-| v12 | 8.8 min | ×2.69 vs v10 | Illinois hybride 2 phases (`Z_rs_double` + 2 Newton `Z_arb`) | 2026-06-13 |
+| v12 | 9.2 min | ×2.58 vs v10 | Illinois hybride 2 phases (`Z_rs_double` + 2 Newton `Z_arb`) | 2026-06-13 |
 | v13 | 8.50 min | — | `T_SEUIL_PETIT_T`=65, rescan des segments en déficit, run T=5M | 2026-06-17/27 |
 | v14 | 7.7 min | ×1.10 vs v13 | cache RS `log_n`/`isqrt_n` | 2026-07-04 |
 | v15 | 4.4 min | ×1.93 vs v13 | 1 seul Newton pour t ≥ 20 000 → Objectif 2 atteint | 2026-07-04 |
@@ -82,7 +82,7 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 |---|---|---|---|
 | v10 | ×1.6–1.9 | W=8 workers HT + cache (fa,fb) scan→Brent | réalisé : ×1.12 mesuré |
 | v11 | ×1.3 | Scan vectorisé AVX2 (4 pts simultanés) | non réalisé (la v11 effective est le cache (fa, fb), gain marginal) |
-| v12 | ×1.5–2 | Précision adaptative par t | remplacée par l'Illinois hybride 2 phases (8.8 min) |
+| v12 | ×1.5–2 | Précision adaptative par t | remplacée par l'Illinois hybride 2 phases (9.2 min) |
 
 **Cible Objectif 1 (< 5 min à T=100k) : atteinte dès v15 (4.4 min), largement dépassée par v16 (1.6 min) et V17 (1,84 min distribué).**
 
@@ -204,4 +204,4 @@ Une fois l'agent autonome opérationnel :
 
 ---
 
-*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 207 lignes*
+*Roadmap.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 207 lignes · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

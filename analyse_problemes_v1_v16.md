@@ -31,8 +31,8 @@ largement dépassée le 08/08/2026 (v16, 1.6 min).**
 | 3 | v4.1 → v5/v6 | Arb (`arb_fpwrap_cdouble_hardy_z`), STEP adaptatif | ×9 (T=10k) |
 | 4 | v6 → v7 | `prec_fast=64 bits` → 1 limbe → SIMD | ×4.2 (T=100k) |
 | 5 | v7 → v10 | Brent IQI + W=8 forcé | ×1.7 cumulé (T=100k) |
-| 6 | v10 → v12 | Illinois hybride 2-phases (Z_rs + Newton Arb) | ×2.69 (T=100k) |
-| 7 | v12 → v14 | T_SEUIL 200→65, TOL 1e-12, cache RS statique | ×1.14 cumulé (T=100k) |
+| 6 | v10 → v12 | Illinois hybride 2-phases (Z_rs + Newton Arb) | ×2.58 (T=100k) |
+| 7 | v12 → v14 | T_SEUIL 200→65, TOL 1e-12, cache RS statique | ×1.19 cumulé (T=100k) |
 | 8 | v14 → v15 | Phase 2 adaptative (SEUIL_1NEWTON=20k) | ×1.93 vs v13 (T=100k) |
 | **9** | **v15 → v16** | **Z_arb à précision fixe (`acb_dirichlet_hardy_z`)** | **×2.75 (T=100k)** |
 
@@ -103,8 +103,8 @@ base de toutes les versions suivantes (v12 à v16) :
 
 **Résultat :** l'essentiel du travail (convergence grossière) se fait sur la
 fonction quasi-gratuite ; la fonction coûteuse n'est appelée que 2 à 4 fois par
-zéro au lieu de dizaines d'itérations Brent complètes. **Gain ×2.69 vs v10, ×16.9
-en benchmark isolé de l'affinage seul (T=100k : 23.7 min → 8.8 min).**
+zéro au lieu de dizaines d'itérations Brent complètes. **Gain ×2.58 vs v10, ×16.9
+en benchmark isolé de l'affinage seul (T=100k : 23.7 min → 9.2 min).**
 
 *(Détail complet : `analyse_problemes_v10_v12.md`.)*
 
@@ -118,8 +118,8 @@ $`N_\text{RS}=3`$ termes, soit $`t \geq 65`$) et resserre `TOL_ARB` de $`10^{-9}
 LMFDB et causait des faux 16/20). v14 précompute `log(n)` et `1/\sqrt n\)` dans des
 tableaux statiques (`log_n_cache`, `isqrt_n_cache`, 33 KB, tient en cache L2,
 initialisés une fois par worker post-fork) — remplace ~100 cycles/terme
-(`log()`+`sqrt()`) par ~4 cycles (lecture L2). **Cumulé v12→v14 : 8.8 min → 7.7 min
-(×1.14, T=100k).**
+(`log()`+`sqrt()`) par ~4 cycles (lecture L2). **Cumulé v12→v14 : 9.2 min → 7.7 min
+(×1.19, T=100k).**
 
 *(Détail complet : `analyse_problemes_v13_v15.md` §1-2.)*
 
@@ -340,8 +340,8 @@ T=100000 réels.
 | v8 (prec_full=80b) | 50.5 min* | 45.6 z/s | ×1.06 vs v7 | 138 069 | ✅ COMPLET | — | — |
 | v9 (Brent C/mpfr) | 26.6 min | 86.5 z/s | ×1.80 vs v8 | 138 069 | ✅ COMPLET | — | `1c8c0ab` |
 | v10 (W=8 forcé) | 23.7 min | 97.1 z/s | ×1.12 vs v9 | 138 069 | ✅ COMPLET | — | `c9fad76` |
-| v12 (Illinois hybride) | 8.8 min | 261 z/s | ×2.69 vs v10 | 138 069 | ✅ COMPLET | 20/20 | `f0e8430` |
-| v13 (T_SEUIL=65) | 8.50 min | 271 z/s | ×1.04 vs v12 | 138 069 | ✅ COMPLET | 20/20 | `77efd10` |
+| v12 (Illinois hybride) | 9.2 min | 250 z/s | ×2.58 vs v10 | 138 069 | ✅ COMPLET | 20/20 | `f0e8430` |
+| v13 (T_SEUIL=65) | 8.50 min | 271 z/s | ×1.08 vs v12 | 138 069 | ✅ COMPLET | 20/20 | `77efd10` |
 | v14 (cache RS) | 7.7 min | 299 z/s | ×1.10 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `d4b3611` |
 | v15 (SEUIL_1NEWTON=20k) | 4.4 min | 517 z/s | ×1.93 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `adf5d2a` |
 | **v16 (Z_arb précision fixe)** | **1.6 min** | **1407 z/s** | **×2.75 vs v15** | **138 069** | **✅ COMPLET** | **20/20** | `00abe5c` |
@@ -413,4 +413,4 @@ T=100000 réels.
 
 ---
 
-*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (formules non rendues corrigées) · 416 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*
+*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (formules non rendues corrigées) · 416 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

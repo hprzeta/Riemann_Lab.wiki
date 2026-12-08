@@ -962,7 +962,7 @@ avant de lancer `zeta-distribute`. `nohup`/`setsid` ne protègent **pas** d'un v
 
 | Version | Temps | Vitesse | Turing | LMFDB | Commit | Algorithme clé |
 |---|---|---|---|---|---|---|
-| v12 | 8.8 min | 261 z/s | COMPLET ✅ | 20/20 | `f0e8430` | Illinois Z_rs_double + 2 Newton Arb |
+| v12 | 9.2 min | 250 z/s | COMPLET ✅ | 20/20 | `f0e8430` | Illinois Z_rs_double + 2 Newton Arb |
 | v13 | 8.50 min | 271 z/s | COMPLET ✅ | 20/20 | `77efd10` | T_SEUIL=65, TOL 1e-12 |
 | v14 | 7.7 min | 299 z/s | COMPLET ✅ | 20/20 | `d4b3611` | + cache log_n/isqrt_n 33 KB |
 | **v15** ⭐ | **4.4 min** | **517 z/s** | **COMPLET ✅** | **20/20** | `adf5d2a` | + SEUIL_1NEWTON=20k |
@@ -1058,4 +1058,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-12-08 · 1061 lignes — historique : voir JOURNAL.md*
+*Handoff.md · MAJ 2026-12-08 · 1061 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

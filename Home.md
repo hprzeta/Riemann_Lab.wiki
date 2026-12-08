@@ -76,7 +76,7 @@ Douze animations pédagogiques disponibles sur [GitHub Pages](https://hprzeta.gi
 ✅ Tests T40        6 zéros — précision ~10⁻¹⁵ — validés vs LMFDB
 ✅ Étape 1          V17 en production (03/11/2026) — 138 069 zéros à T=100 000 · Turing COMPLET ✅
                     T=400 000 : 640 526 zéros · T=5·10⁶ : 10 016 474 zéros (97 retrouvés le 05/11)
-                    Historique : v12 8.8 min · v15 4.4 min · v16 1.6 min (voir Étape 1)
+                    Historique : v12 9.2 min · v15 4.4 min · v16 1.6 min (voir Étape 1)
 ✅ Animations       12 animations pédagogiques GitHub Pages (8 en juin 2026 + 4 ajoutées depuis)
 ✅ Logo SVG         Logo animé (ζ doré, ligne critique Re(s)=½, 6 zéros pulsants) — juin 2026
 🔄 Étape 2          Visualisations avancées — 12 animations en ligne, graphiques 2D/3D à poursuivre
@@ -133,7 +133,7 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 | 10 | 49.773832477672 | 7.11e-15 ✅ |
 | … | T=10 000 | **10 142 zéros** — 2.3 min — Turing COMPLET ✅ |
 | … | T=100 000 v2 | **138 039 zéros** — 105.1 min — 30 manquants ❌ |
-| … | T=100 000 **v12** (13 juin 2026) | **138 069 zéros** — **8.8 min** — **0 manquant ✅** · ×16.9 vs v10 · Turing COMPLET ✅ |
+| … | T=100 000 **v12** (13 juin 2026) | **138 069 zéros** — **9.2 min** — **0 manquant ✅** · ×16.9 vs v10 · Turing COMPLET ✅ |
 | … | T=100 000 **V17 distribué PC1+PC2** (05/11/2026) | **138 069 zéros** — **1,84 min** — Turing COMPLET ✅ |
 | … | T=100 000 **V17 PC1 seul** (05/11/2026) | **138 069 zéros** — **2 min 40 s** |
 | … | T=20 000 **V17 distribué** (05/11/2026) | **22 491 zéros** — 0,53 min — Turing COMPLET ✅ |
@@ -167,4 +167,4 @@ $$N(T) \approx \frac{T}{2\pi}\ln\left(\frac{T}{2\pi e}\right)$$
 - [📖 Formule de Riemann–von Mangoldt](https://fr.wikipedia.org/wiki/Formule_de_Riemann-von_Mangoldt)
 
 ---
-*Dernière mise à jour : 12 novembre 2026 (liens des Étapes 2 à 4 corrigés) · 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) — 170 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*
+*Dernière mise à jour : 12 novembre 2026 (liens des Étapes 2 à 4 corrigés) · 11 novembre 2026 — V17 en production · T=100k : 138 069 zéros · T=5·10⁶ : 10 016 474 zéros · 12 animations · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) — 170 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

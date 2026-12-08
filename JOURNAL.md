@@ -5024,4 +5024,12 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-08 (entrée corrections site et wiki) · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5027 lignes · 8 décembre 2026 (nom de réseau masqué)*
+## 2026-12-08 — Note : durée du run v12 à T=100 000 corrigée
+
+- Source : `calculs/v12_T100000_20260613_071411/` : 9,20 min (552,1 s), 250,09 zéros/s.
+- Les entrées antérieures qui indiquent 8,8 min, 261 z/s et ×2,69 restent telles quelles ; valeurs corrigées : 9,2 min, 250 z/s, ×2,58 (23,7 / 9,2).
+- Dérivées recalculées : v13 ×1,08 vs v12 ; v12→v14 ×1,19 ; 21 h / 9,2 min ≈ ×137 (T différents, non comparable).
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-08 (entrée corrections site et wiki) · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5035 lignes · 8 décembre 2026 (nom de réseau masqué) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

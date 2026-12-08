@@ -496,9 +496,9 @@ de sa capacité de calcul.
 - [Rapport complet PDF](https://raw.githubusercontent.com/hprzeta/Riemann_Lab/Riemann_Lab_IA/pdf/optimisation/analyse_problemes_v2_v3_phase0.pdf)
 - [LMFDB — Zeros of ζ(s)](https://www.lmfdb.org/zeros/zeta/)
 - [Titchmarsh (1986) PDF — Rutgers](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) |
-- [Turing (1953) PDF — UMN/Odlyzko](https://www-users.cse.umn.edu/~odlyzko/doc/turing.zeta.pdf) |
+- [Hejhal & Odlyzko, « Alan Turing and the Riemann Zeta Function » (PDF) — UMN](https://www-users.cse.umn.edu/~odlyzko/doc/turing.zeta.pdf) |
 - [Odlyzko & Schönhage (1988) PDF — UMN officiel](https://www-users.cse.umn.edu/~odlyzko/doc/arch/fast.zeta.eval.pdf) |
 
 
 ---
-*Dernière mise à jour : 12 novembre 2026 (ancre du sommaire et lien LMFDB corrigés) · 12 juin 2026 — liens PDF corrigés (raw), statut mis à jour · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 504 lignes*
+*Dernière mise à jour : 12 novembre 2026 (ancre du sommaire et lien LMFDB corrigés) · 12 juin 2026 — liens PDF corrigés (raw), statut mis à jour · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 504 lignes · 8 décembre 2026 (libellé d’un lien corrigé)*

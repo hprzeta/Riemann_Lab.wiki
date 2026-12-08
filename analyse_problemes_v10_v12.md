@@ -152,8 +152,8 @@ double illinois_refine_arb(
 |---|---|---|---|
 | Zéros | 138 069 | **138 069** | = |
 | Manquants | 0 | **0 ✅** | = |
-| Durée | 23.7 min | **8.8 min** | **×2.69** |
-| Vitesse | 97.08 z/s | **~261 z/s** | **×2.69** |
+| Durée | 23.7 min | **9.2 min** | **×2.58** |
+| Vitesse | 97.08 z/s | **~250 z/s** | **×2.58** |
 | Gain vs v10 | — | — | **×16.9** (benchmark T=10k) |
 | ms/appel moyen | 64.09 ms | **~4.7 ms** | **×13.6** |
 | Turing-Backlund | COMPLET ✅ | **COMPLET ✅** | = |
@@ -161,7 +161,7 @@ double illinois_refine_arb(
 | Phase 1 utilisée | — | ~99.94 % | — |
 | Fallback t<200 | — | ~0.06 % | — |
 
-> Le gain ×16.9 est mesuré sur T=10k (25.8s v12 vs 434.5s v10 pur Z_arb). Le run T=100k mesure ×2.69 direct (23.7 → 8.8 min), différence expliquée par le profil de t : grand t dominant dans T=100k.
+> Le gain ×16.9 est mesuré sur T=10k (25.8s v12 vs 434.5s v10 pur Z_arb). Le run T=100k mesure ×2.58 direct (23.7 → 9.2 min), différence expliquée par le profil de t : grand t dominant dans T=100k.
 
 ### 4.3 Tableau récapitulatif Avant/Après/Gain
 
@@ -171,7 +171,7 @@ double illinois_refine_arb(
 | Coût moyen/zéro | ~64 ms | **~4.7 ms** | **×13.6** |
 | Phase 1 coût | ~10 ms | **~0.36 ms** | **×28** |
 | Phase 2 coût | ~54 ms | **~7 ms** | **×7.7** |
-| Durée T=100k | 23.7 min | **8.8 min** | **×2.69** |
+| Durée T=100k | 23.7 min | **9.2 min** | **×2.58** |
 | Gain benchmarké T=10k | — | — | **×16.9** |
 | Zéros manquants | 0 | **0 ✅** | = |
 | LMFDB | 19/20 | **20/20 ✅** | +1/20 |
@@ -179,7 +179,7 @@ double illinois_refine_arb(
 | Gain cumulé v1→vN | ×5 040 | — | — |
 
 **Gain global v1 → v12 mesuré T=100k :**
-$$\frac{21 \text{h}}{8.8 \text{min}} = \frac{1 260 \text{min}}{8.8 \text{min}} \approx \times 143$$
+$$\frac{21 \text{h}}{9.2 \text{min}} = \frac{1 260 \text{min}}{9.2 \text{min}} \approx \times 137$$
 
 ---
 
@@ -193,4 +193,4 @@ $$\frac{21 \text{h}}{8.8 \text{min}} = \frac{1 260 \text{min}}{8.8 \text{min}} \
 
 ---
 
-*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 196 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*
+*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 196 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

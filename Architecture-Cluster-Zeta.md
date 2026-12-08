@@ -57,7 +57,7 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 | Hostname | `zeta-lab` |
 | Alias SSH | `zeta-lab` (depuis les autres nodes) |
 | Rôle | Calcul principal · orchestration · git · wiki |
-| Pipeline | v12 · 8 workers · 8.8 min T=100k ✅ |
+| Pipeline | v12 · 8 workers · 9.2 min T=100k ✅ |
 
 ### 🟢 Node 2 — HP Compaq 8000 Elite (calcul secondaire)
 
@@ -379,7 +379,7 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 
 | Config | Workers | T=100k | T=1M v12 | T=1M OS |
 |--------|---------|--------|---------|--------|
-| zeta-lab seul | 8 HT | **8.8 min** ✅ | ~37–47 h | ~2–4 h |
+| zeta-lab seul | 8 HT | **9.2 min** ✅ | ~37–47 h | ~2–4 h |
 | zeta-lab + zeta-calc-second | 8+2=10 | ~7 min | ~30–35 h | ~2–3 h |
 | + zeta-backup stockage | — | — | — | — |
 
@@ -786,4 +786,4 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
 > **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 789 lignes · 8 décembre 2026 (chemins personnels remplacés)*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 789 lignes · 8 décembre 2026 (chemins personnels remplacés) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
