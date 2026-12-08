@@ -28,7 +28,7 @@ Ce produit encode la distribution des nombres premiers : chaque facteur correspo
 
 ### 1.3 Prolongement analytique
 
-$\zeta(s)$ se prolonge en une fonction méromorphe sur $\mathbb{C} \setminus \{1\}$, avec un **pôle simple en $s = 1$** de résidu 1.
+$\zeta(s)$ se prolonge en une fonction méromorphe sur $`ℂ \setminus \{1\}`$, avec un **pôle simple en $s = 1$** de résidu 1.
 
 ### 1.4 Équation fonctionnelle (symétrie $s \leftrightarrow 1-s$)
 
@@ -1759,4 +1759,4 @@ Objectif 1 reste validé. Test discriminant proposé (instrumentation
 `scan_arb.c`, $N$ calculé vs $N$ exact) non exécuté à ce jour.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · compteur corrigé le 11/11/2026 · 1 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 1762 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · compteur corrigé le 11/11/2026 · 1 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (§1.3 : formule protégée, accolades et ℂ affichés) · 1762 lignes*
