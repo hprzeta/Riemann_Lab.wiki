@@ -364,7 +364,7 @@ Levier : **remplacer le backend MPFR par Arb/FLINT double natif** dans un algori
 
 | Run | T | Zéros | Manquants | Durée | Vitesse | Turing |
 |---|---|---|---|---|---|---|
-| v12 + turbo | 100 000 | **~138 080** | **0 ✅** | **8.8 min** | **~261 z/s** | ✅ |
+| v12 + turbo | 100 000 | **138 069** | **0 ✅** | **8.8 min** | **~261 z/s** | ✅ |
 | v12 T=10k | 10 000 | 10 142 | 0 | 25.8 s | 392 z/s | ✅ |
 
 | Métrique | v10 turbo | v12 turbo | Gain |
@@ -529,4 +529,4 @@ Le jeu V13 (10 016 377 zéros) avait 96 manquants au journal de juin ; la somme 
 - [[Formules_zeta]] · [[Bibliotheques]]
 
 ---
-*Dernière mise à jour : **12 novembre 2026** (phrase du rescan alignée sur V17.md ; lien LMFDB en www) · 11 novembre 2026 — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) · 12 novembre 2026 (page renommée sans accent : D26) — 532 lignes*
+*Dernière mise à jour : **12 novembre 2026** (phrase du rescan alignée sur V17.md ; lien LMFDB en www) · 11 novembre 2026 — ajout v16 et V17 (T=400 000, 97 retrouvés à T=5·10⁶) · 4 juillet 2026 — v15 Phase 2 adaptative · 4.4 min · Objectif 2 ✅ · 12 septembre 2026 (correction rendu KaTeX) · 12 novembre 2026 (page renommée sans accent : D26) — 532 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*

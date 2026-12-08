@@ -62,7 +62,7 @@ v12 remplace Brent/MPFR par un algorithme hybride à 2 phases basé sur Arb/FLIN
 | **Phase 2** | 2 Newton steps `Z_arb` | **~3.5 ms × 2** | $< 10^{-12}$ | 2 pas fixes |
 | **Fallback** | Illinois Z_arb classique | ~3.5 ms/iter | $< 10^{-12}$ | si signe incohérent, $t < 200$ |
 
-Chemin `mpmath_petit_t` conservé pour $t < 200$ (LMFDB safe, 87 zéros sur 138 080).
+Chemin `mpmath_petit_t` conservé pour $t < 200$ (LMFDB safe, 87 zéros sur 138 069).
 
 ### 3.2 Phase 1 — Illinois Z_rs_double : bracket 1e-6
 
@@ -150,7 +150,7 @@ double illinois_refine_arb(
 
 | Indicateur | v10 (turbo) | v12 (turbo) | Gain |
 |---|---|---|---|
-| Zéros | 138 069 | **~138 080** | ≈ +11 |
+| Zéros | 138 069 | **138 069** | = |
 | Manquants | 0 | **0 ✅** | = |
 | Durée | 23.7 min | **8.8 min** | **×2.69** |
 | Vitesse | 97.08 z/s | **~261 z/s** | **×2.69** |
@@ -193,4 +193,4 @@ $$\frac{21 \text{h}}{8.8 \text{min}} = \frac{1 260 \text{min}}{8.8 \text{min}} \
 
 ---
 
-*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 196 lignes*
+*analyse_problemes_v10_v12.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-06-13 · 12 septembre 2026 (correction rendu KaTeX : \_ et \# — GitHub retirait le backslash en mode math) · note du 11/11/2026 (gains cumulés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 196 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*

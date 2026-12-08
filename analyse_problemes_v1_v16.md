@@ -340,7 +340,7 @@ T=100000 réels.
 | v8 (prec_full=80b) | 50.5 min* | 45.6 z/s | ×1.06 vs v7 | 138 069 | ✅ COMPLET | — | — |
 | v9 (Brent C/mpfr) | 26.6 min | 86.5 z/s | ×1.80 vs v8 | 138 069 | ✅ COMPLET | — | `1c8c0ab` |
 | v10 (W=8 forcé) | 23.7 min | 97.1 z/s | ×1.12 vs v9 | 138 069 | ✅ COMPLET | — | `c9fad76` |
-| v12 (Illinois hybride) | 8.8 min | 261 z/s | ×2.69 vs v10 | ~138 080 | ✅ COMPLET | 20/20 | `f0e8430` |
+| v12 (Illinois hybride) | 8.8 min | 261 z/s | ×2.69 vs v10 | 138 069 | ✅ COMPLET | 20/20 | `f0e8430` |
 | v13 (T_SEUIL=65) | 8.50 min | 271 z/s | ×1.04 vs v12 | 138 069 | ✅ COMPLET | 20/20 | `77efd10` |
 | v14 (cache RS) | 7.7 min | 299 z/s | ×1.10 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `d4b3611` |
 | v15 (SEUIL_1NEWTON=20k) | 4.4 min | 517 z/s | ×1.93 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `adf5d2a` |
@@ -413,4 +413,4 @@ T=100000 réels.
 
 ---
 
-*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (formules non rendues corrigées) · 416 lignes*
+*analyse_problemes_v1_v16.md · Riemann_Lab.wiki/master · hprzeta · MAJ 2026-08-08 · note du 11/11/2026 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (formules non rendues corrigées) · 416 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*

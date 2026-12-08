@@ -110,7 +110,7 @@ $$
 ### Résultat mesuré v12
 
 ```
-T = 100 000 · 138 080 zéros · 0 manquant ✅ · 8.8 min · Turing COMPLET ✅
+T = 100 000 · 138 069 zéros · 0 manquant ✅ · 8.8 min · Turing COMPLET ✅
 Workers : 8 · Backend : Arb/FLINT + Illinois hybride 2-phases
 ```
 
@@ -285,4 +285,4 @@ Phase cloud     ──► OS + cloud spot (AWS c5.4xlarge, ~0.34 $/h)
 
 ---
 
-*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes*
+*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*
