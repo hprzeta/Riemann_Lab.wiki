@@ -149,4 +149,4 @@ $$T_{\text{illinois}} \approx 138 069 \times 3.5 \times 126 \times 1.1 \text{ms}
 - [[Bibliotheques]] §12 — tous les runs T=100k
 
 ---
-*analyse_problemes_v5_v6.md · wiki racine · branche master · hprzeta · MAJ 2026-06-11 · 108 lignes*
+*analyse_problemes_v5_v6.md · wiki racine · branche master · hprzeta · MAJ 2026-06-11 · 152 lignes (compteur corrigé le 8 décembre 2026)*

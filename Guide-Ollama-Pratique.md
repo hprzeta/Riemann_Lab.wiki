@@ -244,4 +244,4 @@ Firefox et les fenêtres VS Code non essentielles, ou lancer le test depuis un t
 - `scripts/rag_monitor.py` — surveillance du vault (complémentaire, pas Ollama lui-même)
 
 ---
-*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-08-02 · 246 lignes*
+*Guide-Ollama-Pratique.md · wiki racine · branche master · hprzeta · MAJ 2026-08-02 · 247 lignes (compteur corrigé le 8 décembre 2026)*

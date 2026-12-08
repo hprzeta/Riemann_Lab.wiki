@@ -175,4 +175,4 @@ comme métadonnées de citation, pas comme corpus.
 - Code sur `inbox-ia` (branche publique) : vérification sécurité obligatoire avant tout push (§3.4).
 
 ---
-*etat_rag_brainvault_20260704.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 176 lignes*
+*etat_rag_brainvault_20260704.md · wiki racine · branche master · hprzeta · MAJ 2026-07-05 · 178 lignes (compteur corrigé le 8 décembre 2026)*

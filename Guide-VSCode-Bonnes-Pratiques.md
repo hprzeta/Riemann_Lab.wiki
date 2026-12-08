@@ -222,4 +222,4 @@ tmux source-file ~/.tmux.conf
 ```
 
 ---
-*Dernière mise à jour : 22 mai 2026 · 10 juin 2026 (leçons sessions 09-10 — PDF, tmux, raccourcis) — ~220 lignes*
+*Dernière mise à jour : 22 mai 2026 · 10 juin 2026 (leçons sessions 09-10 — PDF, tmux, raccourcis) — 225 lignes (compteur corrigé le 8 décembre 2026)*

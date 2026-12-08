@@ -126,4 +126,4 @@ double illinois_refine_adaptive(
 
 ---
 
-*maths_v7_ntermes_adaptatif.md · wiki racine · master · hprzeta · MAJ 2026-06-11 · ~120 lignes*
+*maths_v7_ntermes_adaptatif.md · wiki racine · master · hprzeta · MAJ 2026-06-11 · 129 lignes (compteur corrigé le 8 décembre 2026)*

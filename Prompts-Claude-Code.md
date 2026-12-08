@@ -152,4 +152,4 @@ déployer PC4 comme bastion WireGuard sous OpenBSD, rendre le cluster accessible
 
 ---
 
-*Prompts-Claude-Code.md · wiki racine · master · hprzeta · MAJ 2026-06-16 · ~145 lignes*
+*Prompts-Claude-Code.md · wiki racine · master · hprzeta · MAJ 2026-06-16 · 155 lignes (compteur corrigé le 8 décembre 2026)*

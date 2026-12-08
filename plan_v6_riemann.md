@@ -163,4 +163,4 @@ python -c "import ctypes; lib = ctypes.CDLL('./scan_arb.so'); print('OK')"
 
 ---
 
-*plan_v6_riemann.md · wiki racine · master · hprzeta · MAJ 2026-06-10 · ~130 lignes*
+*plan_v6_riemann.md · wiki racine · master · hprzeta · MAJ 2026-06-10 · 166 lignes (compteur corrigé le 8 décembre 2026)*

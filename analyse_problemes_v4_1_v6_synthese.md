@@ -151,4 +151,4 @@ $$N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + 1 + S(T) \approx 138 069 \text{ pou
 - [animation_ntermes_rs.html](https://hprzeta.github.io/Riemann_Lab/animation_ntermes_rs.html)
 
 ---
-*analyse_problemes_v4_1_v6_synthese.md · wiki racine · branche master · hprzeta · MAJ 2026-06-11 · 115 lignes*
+*analyse_problemes_v4_1_v6_synthese.md · wiki racine · branche master · hprzeta · MAJ 2026-06-11 · 154 lignes (compteur corrigé le 8 décembre 2026)*
