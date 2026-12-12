@@ -10,7 +10,7 @@
 > hors dépôt) — section « REPRISE ICI » — c'est lui qui contient le détail à jour.
 > Resynchronisé ce jour à titre de pointeur court.
 >
-> Mis à jour : **8 décembre 2026** — voir « REPRENDRE ICI — résumé au 08/12/2026 (après-midi) » puis « REPRENDRE ICI — résumé au 08/12/2026 » (site et wiki) puis « REPRENDRE ICI — résumé au 07/12/2026 » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 (nuit) » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
+> Mis à jour : **12 décembre 2026** — voir « REPRENDRE ICI — résumé au 12/12/2026 (soir) » puis celui du 12/12 (matin) puis « REPRENDRE ICI — résumé au 08/12/2026 (après-midi) » puis « REPRENDRE ICI — résumé au 08/12/2026 » (site et wiki) puis « REPRENDRE ICI — résumé au 07/12/2026 » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 (nuit) » (TELANDROID) puis « REPRENDRE ICI — résumé au 06/12/2026 » (sauvegarde chiffrée, jeu 6) puis « REPRENDRE ICI — résumé au 01/12/2026 » puis « REPRENDRE ICI — résumé au 28/11/2026 (soir) » puis celui du 28/11 (TELANDROID) ci-dessous ;
 > l'état du 21/11 est archivé juste après ;
 > l'état du 15/11 est archivé juste après ;
 > l'état du 14/11 puis celui du 11/11 sont archivés juste après ;
@@ -77,6 +77,13 @@
 > `e2859a1` (wiki). Aucune action bloquante en cours — chantier définitivement clos.
 
 ---
+
+## 📍 REPRENDRE ICI — résumé au 12/12/2026 (soir) — dossiers renommés, tri des fichiers non suivis (comptages seulement)
+
+- **Publié (troisième session) :** dossiers locaux renommés, un par projet claude.ai (`securite`, `skills`, `monito`, `reseau`, `clonage`, `debug`, `math` + `hr`, `backup` ; `rag` dans `vault`), chemins des ETAT à jour ; wiki `b1c4fc0`, code `Riemann_Lab_IA` jusqu'à `351237f`.
+- **Fait (quatrième session) :** 450 fichiers non suivis sous `pdf/` classés ; fichiers sensibles ajoutés aux exclusions git locales ; 70 rapports contrôlés par le détecteur puis déplacés hors du dépôt, sans suppression (empreintes identiques). Non suivis : 450 → 357. Aucun commit de code.
+- **Ouvert :** sort des 70 rapports déplacés et des 357 fichiers restants ; contrôle visuel des images non déclaré ; les points de l'entrée du matin restent ouverts.
+- **Prochaine action :** rien d'engagé sans OK de hprzeta ; la liste à jour est dans le Handoff local.
 
 ## 📍 REPRENDRE ICI — résumé au 12/12/2026 — contrôles, durées v14/v15 « hors rescan », formules du plancher, PDF d'analyse
 
@@ -1072,4 +1079,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-12-12 · 1075 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Handoff.md · MAJ 2026-12-12 (soir) · 1082 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*

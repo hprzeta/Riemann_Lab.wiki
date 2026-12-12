@@ -5053,4 +5053,14 @@ hostname `zeta-secure`, même IP `[IP_PC4]`, même rôle. Détail complet
 
 ---
 
-*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-12 (entrée reprise) · MAJ 2026-12-08 (entrée après-midi) · MAJ 2026-12-08 (entrée corrections site et wiki) · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5056 lignes · 8 décembre 2026 (nom de réseau masqué) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+## 2026-12-12 (soir) — Dossiers par projet, tri des fichiers non suivis — wiki `b1c4fc0`, code `351237f`
+
+- Troisième session : dossiers locaux renommés, un par projet claude.ai ; chemins des ETAT à jour ; commits `20984ab`, `477ef2b`, `e7ec22f`, `a45248f`, `1d09fba`, `9c38f32`, `351237f` ; wiki `b1c4fc0`.
+- Fichiers non suivis : 450, tous sous `pdf/`. Classement proposé : 70 à commiter, 232 à ignorer, 148 à laisser local. Exclusions proposées non appliquées, sauf celles des fichiers sensibles (23 fichiers, exclusions git locales, copie de sauvegarde faite).
+- Contrôle des 70 : motifs et valeurs réelles, test positif réussi, aucune image isolée ni zip ; 5 PDF contenant des images (6 images distinctes, probablement des emojis, déduit de leur taille).
+- Les 70 sont déplacés dans un dossier local hors du dépôt, arborescence conservée, empreintes SHA-256 identiques, aucun fichier suivi modifié. Non suivis : 357.
+- Limite : aucun OCR sur PC1, les images ne sont pas lues par le détecteur.
+
+---
+
+*JOURNAL.md · wiki racine · branche master · hprzeta · MAJ 2026-12-12 (entrée du soir) · MAJ 2026-12-12 (entrée reprise) · MAJ 2026-12-08 (entrée après-midi) · MAJ 2026-12-08 (entrée corrections site et wiki) · MAJ 2026-12-07 (entrée skills renommés) · MAJ 2026-12-07 (entrée TELANDROID) · MAJ 2026-12-06 nuit (entrée TELANDROID) · MAJ 2026-12-06 (entrée sauvegarde chiffrée, jeu 6) · MAJ 2026-11-22 (entrée skills tiers D17 ; entrées du 05/10 et du 22/11 ajoutées, D47 ; IPv6 de PC4 remplacées par [IPv6_PC4], D37) · 2026-11-21 (entrées du 21/11 ajoutées, dont TELANDROID) · 2026-11-15 · 2026-11-11 · 14 novembre 2026 (formules non rendues corrigées ; ligne vide avant le bloc $$ du diagnostic vitesse ; entrée du 14/11 ajoutée) · 2026-11-22 (entrée skills tiers, D17) · 8 décembre 2026 (formules protégées pour le rendu GitHub) · 5066 lignes · 8 décembre 2026 (nom de réseau masqué) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
