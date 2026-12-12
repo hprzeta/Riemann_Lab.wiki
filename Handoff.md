@@ -78,6 +78,14 @@
 
 ---
 
+## 📍 REPRENDRE ICI — résumé au 12/12/2026 — contrôles, durées v14/v15 « hors rescan », formules du plancher, PDF d'analyse
+
+- **Publié :** wiki `278f921` (v15 précisée « hors rescan », formules du plancher et de `plan_v6_riemann` recalculées, Handoff) ; code `Riemann_Lab_IA` `c6e49ea` (3 PDF d'analyse régénérés : v10→v12, v1→v16, v13→v15). Rendu en ligne du Plancher § 2 vérifié.
+- **Constaté (journaux du 04/07) :** v14 = 9,42 min avec rescan (7,7 min hors rescan) ; v15 = 5,39 min avec rescan (4,4 min hors rescan). L'Objectif 2 (T=100k < 5 min) n'est donc atteint **que hors rescan**. Formules du plancher : ≈ 73 s (et non 530 s) et ≈ 147 min (et non 8,8 min) ; la mesure v12 reste 9,2 min.
+- **Consigné après coup (08/12 après-midi) :** « hors rescan » v14 publié (wiki `29d7489`, site `b5fead4`) ; `zeta-scan-tel` accepte `N`, `CaptureLotN`, `ScreenLotN` (`bce68c4`) ; `CaptureLot3` copié (143 fichiers, sha256 conformes) ; récapitulatif PDF du site `9193650`.
+- **Ouvert :** le 8,50 min de v13 n'a pas de journal local à T=100k (rescan inclus ou non : non vérifié) ; § 4 du Plancher à relire (dépend de la formule corrigée) ; `scripts/build_pdf_riemann.sh` à corriger (lecteur `gfm` : tableaux coupés ; formules écrites à la syntaxe GitHub (dollar entouré d'accents graves) : échec de compilation) ; tri thématique des 143 fichiers de `CaptureLot3` (sur accord) ; points R encore ouverts ; rapports du jour à déposer dans SITE ZETA.
+- **Prochaine action :** rien d'engagé sans OK de hprzeta ; la liste à jour est dans le Handoff local.
+
 ## 📍 REPRENDRE ICI — résumé au 08/12/2026 (après-midi) — durée v12 recalée, points clos et ouverts
 
 - **Publié :** durée du run v12 à T=100 000 = 9,2 min (250 zéros/s, ×2,58 contre v10), wiki `1e315d6`, site `62992c3` sur les 4 branches ; libellé du lien Hejhal & Odlyzko corrigé.
@@ -1064,4 +1072,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-12-12 · 1067 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Handoff.md · MAJ 2026-12-12 · 1075 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
