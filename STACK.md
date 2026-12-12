@@ -410,7 +410,7 @@ npx flowise start   # http://localhost:3000
   - **Condition Obj2 : T=100k < 5 min. Écart résiduel v14 : 7.7 → 5 min.**
 - [x] **v15 — Phase 2 adaptative SEUIL_1NEWTON=20 000** — `#define SEUIL_1NEWTON 20000.0` ✅
   - biais_RS(20k) ≈ 6.4e-7 → erreur 1 Newton ≈ 4e-13 < tol · 87% des zéros T=100k bénéficient
-  - **Condition Obj2 atteinte le 2026-07-04 : T=100k = 4.4 min < 5 min ✅**
+  - **Condition Obj2 atteinte le 2026-07-04 : T=100k = 4.4 min hors rescan < 5 min ✅**
 - [x] **v16 — Z_arb à précision fixe** (`acb_dirichlet_hardy_z`, 64 bits, sans escalade) ✅
   - `arb_fpwrap_cdouble_hardy_z(flags=0)` escalade en interne 64→8192 bits visant ~1e-16
     (confirmé depuis le code source FLINT 3.3.1) — surdimensionné vs tol=1e-12 (~40 bits)
@@ -450,7 +450,7 @@ npx flowise start   # http://localhost:3000
 - [ ] Rapport `v5 → v4.1` : `pdf/optimisation/analyse_problemes_v5_v4_1.pdf`.
 
 ### Objectif 2 — agent IA autonome (**DÉMARRAGE — condition Obj1 atteinte le 04/07/2026**)
-- [x] **Condition préalable : T=100k < 5 min** — atteinte le 04/07/2026 avec v15 (4.4 min),
+- [x] **Condition préalable : T=100k < 5 min** — atteinte le 04/07/2026 avec v15 (4.4 min hors rescan),
       **améliorée le 08/08/2026 avec v16 (1.6 min)** ✅
 - [ ] Anthropic Skilljar : Claude Code 101 → MCP intro/avancé → Subagents → Agent Skills.
 - [ ] MCP → connexion GitHub / wiki.
@@ -535,7 +535,7 @@ Speedup Arb vs mpmath : ×27 (0.77 ms vs 21.13 ms, mesuré `benchmark_arb_vs_mpm
 | **v13 PC1 seul** | **8.50 min ✅** | **×1.08 vs v12** | **138 069** | **T_SEUIL_PETIT_T 200→65 · TOL_ARB 1e-9→1e-12 · scan_arb C** | `77efd10` |
 | **v13 distribué PC1+PC2** | **8.50 min mur ✅** | **×148 vs v1 (brut, T différents)** | **138 069** | **zeta_distribute.py · pivot N(T) marge −15% · Turing COMPLET** | `98de98e` |
 | **v14 (cache log_n/isqrt_n)** | **7.7 min ✅** hors rescan | **×1.10 vs v13** | **138 069** | **Cache RS statique 33 KB · init post-fork · Phase 2 inchangée (2 Newton early-exit)** | `d4b3611` |
-| **v15 (SEUIL_1NEWTON=20k)** | **4.4 min ✅** | **×1.93 vs v13 · ×286 vs v1 (brut, T différents)** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
+| **v15 (SEUIL_1NEWTON=20k)** | **4.4 min hors rescan ✅** | **×1.93 vs v13 · ×286 vs v1 (brut, T différents)** | **138 069** | **Phase 2 adaptative : 1 Newton si t≥20k (87% des zéros T=100k) · LMFDB 20/20** | `adf5d2a` |
 | **v16 (Z_arb précision fixe 64 bits) ⭐** | **1.6 min ✅** | **×2.75 vs v15 · ×787.5 vs v1 (brut ; à T égal ×7 490, voir Etape-1)** | **138 069** | **`acb_dirichlet_hardy_z` fixe 64 bits (vs `arb_fpwrap` escalade ~1e-16) · LMFDB 20/20 · Turing COMPLET** | `00abe5c` |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7). Swappiness déjà à 10 lors du run sans turbo.*

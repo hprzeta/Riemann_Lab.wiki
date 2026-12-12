@@ -61,12 +61,14 @@ $$
 | $t_{\text{appel}}$ | durée par appel Arb/Illinois | ~0.5–1.1 ms selon $t$ |
 | $W$ | workers parallèles | 8 |
 
-**Exemple mesuré v12** (t moyen ≈ 50 000, 8 workers) :
+**Application numérique** (t moyen ≈ 50 000, 8 workers) :
 
 $$
-T_{\text{total}} \approx \frac{138 000 \times 9 \times 0.47 \text{ms}}{8} \approx 530 \text{s} \approx \mathbf{8.8 \text{min}} \checkmark
+T_{\text{total}} \approx \frac{138 000 \times 9 \times 0.47 \text{ms}}{8} \approx 73 \text{ s}
 $$
 
+> ⚠️ **Correction du 12/12/2026.** Le calcul donne ≈ 73 s, et non 530 s : cette formule (Illinois seul) ne reproduit **pas** la mesure v12 (**9,2 min = 552 s**, 250 z/s, soit ≈ 32 ms par zéro et par worker contre ≈ 4,7 ms ici). L'écart (facteur ≈ 7) vient *vraisemblablement* du scan et de la Phase 2 (Newton Arb), non mesurés séparément : **hypothèse**.
+>
 > ℹ️ GPU, RAM et swap **n'apparaissent pas** dans cette formule :
 > le goulot est purement **sériel par zéro**.
 
@@ -91,7 +93,7 @@ $$
 | v12 | Illinois hybride 2-phases `illinois_refine_arb` | **9.2 min** ✅ mesuré | **×313** | Phase 1 gratuite |
 | v13 | `T_SEUIL_PETIT_T`=65 + rescan des segments en déficit (à ne pas confondre avec le « v13 OS » planifié au §7) | 8.50 min | — | Complétude (run T=5M) |
 | v14 | Cache RS `log_n` / `isqrt_n` | 7.7 min hors rescan | — | ×1.10 vs v13 |
-| v15 | 1 seul Newton pour $t \geq 20000$ | **4.4 min** | — | ×1.93 vs v13 · Objectif 2 atteint |
+| v15 | 1 seul Newton pour $t \geq 20000$ | **4.4 min hors rescan** | — | ×1.93 vs v13 · Objectif 2 atteint |
 | v16 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | **1.6 min** | — | ×2.75 vs v15 |
 | V17 | Pipeline durci : `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket` | **1,84 min** distribué PC1+PC2 · 2 min 40 s PC1 seul | — | Fiabilité (pas un gain de vitesse) |
 
@@ -285,4 +287,4 @@ Phase cloud     ──► OS + cloud spot (AWS c5.4xlarge, ~0.34 $/h)
 
 ---
 
-*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 288 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan)*
+*Plancher-Hardware-Architecture.md · wiki racine · branche master · hprzeta · MAJ 2026-11-11 · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 290 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan) · 12 décembre 2026 (formule du mur de latence : résultat recalculé)*

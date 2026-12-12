@@ -770,7 +770,7 @@ int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;
 | v12 | 9.2 min | 250 z/s | 2 Newton Z_arb (early-exit naturel t>50k) |
 | v13 | 8.50 min | 271 z/s | idem + T_SEUIL_PETIT_T=65 |
 | v14 | 7.7 min hors rescan | 299 z/s | v13 + cache log_n/isqrt_n |
-| **v15** | **4.4 min** | **517 z/s** | v14 + SEUIL_1NEWTON=20k |
+| **v15** | **4.4 min hors rescan** | **517 z/s** | v14 + SEUIL_1NEWTON=20k |
 
 **Condition Objectif 2 atteinte le 4 juillet 2026 : T=100k < 5 min ✅**
 
@@ -903,7 +903,7 @@ run réel T=10000, puis intégration revalidée à T=100000) :
 
 | Version | Temps | Vitesse | Algorithme Phase 2 |
 |---|---|---|---|
-| v15 | 4.4 min | 517 z/s | SEUIL_1NEWTON=20k, `arb_fpwrap` |
+| v15 | 4.4 min hors rescan | 517 z/s | SEUIL_1NEWTON=20k, `arb_fpwrap` |
 | **v16** | **1.6 min** | **1407 z/s** | v15 + `acb_dirichlet_hardy_z` 64 bits fixe |
 
 **Gain v15→v16 : ×2,75** (T=100 000, 138 069/138 069 zéros, Turing-Backlund COMPLET,

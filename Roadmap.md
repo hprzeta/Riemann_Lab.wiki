@@ -70,7 +70,7 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v12 | 9.2 min | ×2.58 vs v10 | Illinois hybride 2 phases (`Z_rs_double` + 2 Newton `Z_arb`) | 2026-06-13 |
 | v13 | 8.50 min | — | `T_SEUIL_PETIT_T`=65, rescan des segments en déficit, run T=5M | 2026-06-17/27 |
 | v14 | 7.7 min hors rescan | ×1.10 vs v13 | cache RS `log_n`/`isqrt_n` | 2026-07-04 |
-| v15 | 4.4 min | ×1.93 vs v13 | 1 seul Newton pour t ≥ 20 000 → Objectif 2 atteint | 2026-07-04 |
+| v15 | 4.4 min hors rescan | ×1.93 vs v13 | 1 seul Newton pour t ≥ 20 000 → Objectif 2 atteint | 2026-07-04 |
 | v16 | 1.6 min | ×2.75 vs v15 | `acb_dirichlet_hardy_z`, précision fixe 64 bits | 2026-08-08 |
 | **V17** | **1,84 min** (distribué PC1+PC2) · 2 min 40 s (PC1 seul) | durcissement, pas un gain de vitesse | `consolider()`, journal d'échecs, checkpoints atomiques, `_elargir_bracket`, rescan décalé | **2026-11-03** (prod.) |
 
@@ -84,7 +84,7 @@ $$T_{\text{total}} \approx \frac{N(T) \cdot \bar{n}_{\text{iter}} \cdot t_{\text
 | v11 | ×1.3 | Scan vectorisé AVX2 (4 pts simultanés) | non réalisé (la v11 effective est le cache (fa, fb), gain marginal) |
 | v12 | ×1.5–2 | Précision adaptative par t | remplacée par l'Illinois hybride 2 phases (9.2 min) |
 
-**Cible Objectif 1 (< 5 min à T=100k) : atteinte dès v15 (4.4 min), largement dépassée par v16 (1.6 min) et V17 (1,84 min distribué).**
+**Cible Objectif 1 (< 5 min à T=100k) : atteinte dès v15 (4.4 min hors rescan), largement dépassée par v16 (1.6 min) et V17 (1,84 min distribué).**
 
 ---
 

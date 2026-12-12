@@ -447,7 +447,7 @@ $\text{biais-RS}(20\text{k}) \approx 6.4\text{e-7} \Rightarrow \text{erreur 1 Ne
 
 | Run | T | Vitesse | Durée | Turing |
 |---|---|---|---|---|
-| v15 | 100 000 | 517 z/s | **4.4 min** | ✅ 20/20 |
+| v15 | 100 000 | 517 z/s | **4.4 min hors rescan** | ✅ 20/20 |
 
 Gain vs v13 : **×1.93**
 

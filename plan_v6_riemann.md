@@ -120,10 +120,10 @@ ce goulot par 7.5 → gain global ×3–5 sur le temps total.
 ## Plancher théorique
 
 $$
-T_{\text{plancher}} = \frac{N(T) \cdot n_{\text{iter,Illinois}} \cdot t_{\text{Illinois,C}}}{W} = \frac{138 000 \times 6 \times 85 \text{ms}}{8} \approx 8.8 \text{min}
+T_{\text{plancher}} = \frac{N(T) \cdot n_{\text{iter,Illinois}} \cdot t_{\text{Illinois,C}}}{W} = \frac{138 000 \times 6 \times 85 \text{ ms}}{8} \approx 8\,800 \text{ s} \approx 147 \text{ min}
 $$
 
-Avec Illinois_C à 85 ms/appel (mesuré) et W=8. Le plancher absolu est ~9 min.
+Avec Illinois_C à 85 ms/appel (valeur mesurée à t ≈ 10 000 avec Z_mpfr, backend remplacé depuis par Arb) et W=8, le calcul donne **≈ 147 min**. **Correction du 12/12/2026** : le « 8.8 min » d'origine était une erreur d'unité (8 800 s) et le « plancher absolu ~9 min » ne découlait pas de la formule. Mesure de référence : v12 = 9,2 min à T=100 000 (voir `Plancher-Hardware-Architecture` § 2).
 
 ---
 
@@ -163,4 +163,4 @@ python -c "import ctypes; lib = ctypes.CDLL('./scan_arb.so'); print('OK')"
 
 ---
 
-*plan_v6_riemann.md · wiki racine · master · hprzeta · MAJ 2026-06-10 · 166 lignes (compteur corrigé le 8 décembre 2026)*
+*plan_v6_riemann.md · wiki racine · master · hprzeta · MAJ 2026-06-10 · 166 lignes (compteur corrigé le 8 décembre 2026) · 12 décembre 2026 (formule du plancher : résultat recalculé)*

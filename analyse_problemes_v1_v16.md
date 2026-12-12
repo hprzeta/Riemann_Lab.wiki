@@ -21,7 +21,7 @@ l'ensemble dans une seule trajectoire et développe en détail la transition la 
 récente (v15 → v16), conformément à la structure des rapports précédents.
 
 **Gain global mesuré : v1 → v16 ≈ ×78 650** (21h → 1.6 min, T=100 000 zéros).
-**Condition Objectif 2 (T=100k < 5 min) : atteinte le 04/07/2026 (v15, 4.4 min),
+**Condition Objectif 2 (T=100k < 5 min) : atteinte le 04/07/2026 (v15, 4.4 min hors rescan),
 largement dépassée le 08/08/2026 (v16, 1.6 min).**
 
 | Étape | Version | Levier principal | Gain vs étape précédente |
@@ -145,7 +145,7 @@ $`10^{-12}`$ dès $`t \gtrsim 16\,000`$ :
 économisant chacun 1 appel `Z_arb`). **Piège confirmé et documenté :** réduire à 1
 Newton pour *tout* $`t`$ donne LMFDB 14/20 (erreur $`1.75\times10^{-6}`$ à
 $`t\approx65`$) — la règle adaptative est impérative, pas une optimisation
-optionnelle. **Gain v15 vs v13 : ×1.93 (T=100k : 8.50 min → 4.4 min). Condition
+optionnelle. **Gain v15 vs v13 : ×1.93 (T=100k : 8.50 min → 4.4 min hors rescan). Condition
 Objectif 2 (T=100k < 5 min) atteinte le 04/07/2026.**
 
 *(Détail complet, dérivation mathématique complète : `analyse_problemes_v13_v15.md`
@@ -343,7 +343,7 @@ T=100000 réels.
 | v12 (Illinois hybride) | 9.2 min | 250 z/s | ×2.58 vs v10 | 138 069 | ✅ COMPLET | 20/20 | `f0e8430` |
 | v13 (T_SEUIL=65) | 8.50 min | 271 z/s | ×1.08 vs v12 | 138 069 | ✅ COMPLET | 20/20 | `77efd10` |
 | v14 (cache RS) | 7.7 min hors rescan | 299 z/s | ×1.10 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `d4b3611` |
-| v15 (SEUIL_1NEWTON=20k) | 4.4 min | 517 z/s | ×1.93 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `adf5d2a` |
+| v15 (SEUIL_1NEWTON=20k) | 4.4 min hors rescan | 517 z/s | ×1.93 vs v13 | 138 069 | ✅ COMPLET | 20/20 | `adf5d2a` |
 | **v16 (Z_arb précision fixe)** | **1.6 min** | **1407 z/s** | **×2.75 vs v15** | **138 069** | **✅ COMPLET** | **20/20** | `00abe5c` |
 
 *v9 : gain turbo ×1.05 seulement — bottleneck MPFR/mémoire (vs ×1.63 pour v7).*
@@ -356,7 +356,7 @@ T=100000 réels.
 | v9 (turbo) | 26.6 min | ×4 500 |
 | v10 (turbo) | 23.7 min | ×5 040 |
 | v13 distribué PC1+PC2 | 8.5 min mur | ×20 000+ |
-| v15 (PC1 local) | 4.4 min | ×28 600+ |
+| v15 (PC1 local) | 4.4 min hors rescan | ×28 600+ |
 | **v16 (PC1 local)** | **1.6 min** | **×78 650+** |
 
 ---

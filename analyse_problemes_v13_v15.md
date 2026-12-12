@@ -218,7 +218,7 @@ Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65\text{–}77$ (z
 |---|---|---|---|---|---|---|
 | v13 | 8.50 min | 271 z/s | — | 138 069 | ✅ COMPLET | 20/20 |
 | v14 | 7.7 min hors rescan | 299 z/s | ×1.10 | 138 069 | ✅ COMPLET | 20/20 |
-| **v15** | **4.4 min** | **517 z/s** | **×1.93** | **138 069** | **✅ COMPLET** | **20/20** |
+| **v15** | **4.4 min hors rescan** | **517 z/s** | **×1.93** | **138 069** | **✅ COMPLET** | **20/20** |
 
 ### 4.2 Tableau récapitulatif Avant/Après/Gain
 
@@ -228,7 +228,7 @@ Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65\text{–}77$ (z
 | Coût Z_rs_double | ~100 cycles/terme | **~4 cycles/terme (L2)** | idem v14 | **×25 par terme** |
 | Newton steps (t≥20k) | 2 | 2 | **1** | **−1 appel Z_arb** |
 | Appels Z_arb (t≥20k) | 4 | 4 | **2** | **×2** |
-| Durée T=100k | 8.50 min | 7.7 min hors rescan | **4.4 min** | **×1.93** |
+| Durée T=100k | 8.50 min | 7.7 min hors rescan | **4.4 min hors rescan** | **×1.93** |
 | Vitesse | 271 z/s | 299 z/s | **517 z/s** | **×1.91** |
 | Zéros manquants | 0 ✅ | 0 ✅ | **0 ✅** | = |
 | LMFDB | 20/20 ✅ | 20/20 ✅ | **20/20 ✅** | = |
@@ -238,7 +238,7 @@ Erreurs de $10^{-6}$ à $1.75 \times 10^{-6}$ pour $t \approx 65\text{–}77$ (z
 
 $$\frac{21 \text{h}}{4.4 \text{min}} = \frac{1 260 \text{min}}{4.4 \text{min}} \approx \times 28 600$$
 
-**Condition Objectif 2 atteinte le 04/07/2026 : T=100k = 4.4 min < 5 min ✅**
+**Condition Objectif 2 atteinte le 04/07/2026 : T=100k = 4.4 min hors rescan < 5 min ✅** (rescan inclus, d'après les journaux du 04/07 : v14 9.42 min, v15 5.39 min)
 
 ### 4.4 Commits
 

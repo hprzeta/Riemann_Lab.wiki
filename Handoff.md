@@ -81,8 +81,8 @@
 ## 📍 REPRENDRE ICI — résumé au 08/12/2026 (après-midi) — durée v12 recalée, points clos et ouverts
 
 - **Publié :** durée du run v12 à T=100 000 = 9,2 min (250 zéros/s, ×2,58 contre v10), wiki `1e315d6`, site `62992c3` sur les 4 branches ; libellé du lien Hejhal & Odlyzko corrigé.
-- **Clos :** fiches TELANDROID relues et boîte à idées déposée dans les projets claude.ai ; D32 (renommage), D33 (§ 8), D34 (modèle v3.3) confirmées et deux PDF d'Odlyzko ouverts (déclaré par hprzeta).
-- **Ouvert :** mention « hors rescan » pour v14 (7,7 min hors rescan, 9,42 min au total ; v12 n'a pas de rescan, donc ×1,19 compare le même périmètre) ; formules du plancher (`Plancher-Hardware-Architecture` § 2, `plan_v6_riemann`) ; PDF publiés à régénérer ; rapport complet de la session à déposer dans TOOLS ZETA ; points R encore ouverts (skills, TELANDROID).
+- **Clos :** fiches TELANDROID relues et boîte à idées déposée dans les projets claude.ai ; D32 (renommage), D33 (§ 8), D34 (modèle v3.3) confirmées et deux PDF d'Odlyzko ouverts (déclaré par hprzeta) ; mention « hors rescan » pour v14 publiée (wiki `29d7489`, site `b5fead4`, vérifiée en ligne).
+- **Ouvert :** formules du plancher (`Plancher-Hardware-Architecture` § 2, `plan_v6_riemann`) ; PDF publiés à régénérer ; rapport complet de la session à déposer dans TOOLS ZETA ; points R encore ouverts (skills, TELANDROID).
 
 ## 📍 REPRENDRE ICI — résumé au 08/12/2026 — site et wiki corrigés et contrôlés
 
@@ -971,7 +971,7 @@ avant de lancer `zeta-distribute`. `nohup`/`setsid` ne protègent **pas** d'un v
 | v12 | 9.2 min | 250 z/s | COMPLET ✅ | 20/20 | `f0e8430` | Illinois Z_rs_double + 2 Newton Arb |
 | v13 | 8.50 min | 271 z/s | COMPLET ✅ | 20/20 | `77efd10` | T_SEUIL=65, TOL 1e-12 |
 | v14 | 7.7 min | 299 z/s | COMPLET ✅ | 20/20 | `d4b3611` | + cache log_n/isqrt_n 33 KB |
-| **v15** ⭐ | **4.4 min** | **517 z/s** | **COMPLET ✅** | **20/20** | `adf5d2a` | + SEUIL_1NEWTON=20k |
+| **v15** ⭐ | **4.4 min hors rescan** | **517 z/s** | **COMPLET ✅** | **20/20** | `adf5d2a` | + SEUIL_1NEWTON=20k |
 
 **Gain global v1 → v15 : ×28 600+** (21h → 4.4 min)
 
@@ -1064,4 +1064,4 @@ Toujours utiliser `int n_newton = (t_curr < SEUIL_1NEWTON) ? 2 : 1;`
 
 ---
 
-*Handoff.md · MAJ 2026-12-08 · 1067 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Handoff.md · MAJ 2026-12-12 · 1067 lignes — historique : voir JOURNAL.md · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
