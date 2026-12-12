@@ -69,23 +69,23 @@ Et une garde permanente : **secret → nulle part** (ni repo, ni wiki, ni chat, 
 
 ---
 
-## 3b. PDF locaux hors git : `pdf/cluster/` et `pdf/script/`
+## 3b. PDF locaux hors git : `pdf/reseau/` et `pdf/monito/`
 
 Ces deux dossiers du dépôt de code sont **locaux, hors git**, car ils contiennent des **adresses réseau**
 (IP internes, IP publique, domaine DDNS).
 
 - **Mécanisme** : `.git/info/exclude` du clone (fichier local, non versionné — donc invisible sur GitHub),
-  ligne 21 `pdf/script/` et ligne 22 `pdf/cluster/`. Même schéma que `md/` (local, hors git via `.git/info/exclude`).
+  lignes 31 à 33 `pdf/monito/*`, `!pdf/monito/script_public/` et `pdf/reseau/`. Même schéma que `md/` (local, hors git via `.git/info/exclude`).
 - **Aucune règle dans le `.gitignore` versionné** : un clone neuf n'a pas ces exclusions.
-- **Ne jamais retirer la ligne 22** : elle protège aussi `doc_zeta_secure_cluster_enrichi.pdf` et
+- **Ne jamais retirer la ligne 33** : elle protège aussi `doc_zeta_secure_cluster_enrichi.pdf` et
   `doc_zeta_secure_cluster_enrichi_cartes_20261004.pdf` (IP, DDNS, e-mail).
 
 **Exceptions poussées**
 
 | Fichier | Lieu | Comment |
 |---|---|---|
-| `Guide_Distribution_PC1PC2_Riemann_Lab.pdf` | `pdf/cluster/` | contrôlé le 18/10/2026 (texte + rasterisation des 12 pages) ; ajouté avec `git add -f` |
-| `Guide_Scripts_Cluster_Zeta_AAAAMMJJ_public.pdf` | `pdf/script_public/` | version publiable (IP et domaine DDNS remplacés par des placeholders), générée par `scripts/build_pdf_guide_scripts_public.py` depuis le `.md` privé ; dossier **distinct** de `pdf/script/`, donc non exclu |
+| `Guide_Distribution_PC1PC2_Riemann_Lab.pdf` | `pdf/reseau/` | contrôlé le 18/10/2026 (texte + rasterisation des 12 pages) ; ajouté avec `git add -f` |
+| `Guide_Scripts_Cluster_Zeta_AAAAMMJJ_public.pdf` | `pdf/monito/script_public/` | version publiable (IP et domaine DDNS remplacés par des placeholders), générée par `scripts/build_pdf_guide_scripts_public.py` depuis le `.md` privé ; sous-dossier de `pdf/monito/`, réintégré par l’exception `!pdf/monito/script_public/`, donc non exclu |
 
 **Règle** : toute publication d'un PDF de ces dossiers passe par le skill `riemann-security-review`
 **et** un contrôle visuel (rasteriser chaque page et la regarder : `pdftotext` ne lit pas le texte
@@ -166,4 +166,4 @@ Workflow : `git checkout inbox-ia` → déposer les fichiers → `commit` + `pus
 - [[Bonnes-Pratiques-Claude-Code]] — gestion du contexte / tokens
 
 ---
-*ORGANISATION_FICHIERS.md · wiki racine · branche master · hprzeta · MAJ 2026-10-18 · 169 lignes*
+*ORGANISATION_FICHIERS.md · wiki racine · branche master · hprzeta · MAJ 2026-12-12 · 169 lignes*
