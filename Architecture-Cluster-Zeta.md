@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-12-14 (matériel PC1, PC2, PC4, PC5 relevé ; système de PC3 corrigé) ; 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-12-14 (matériel PC1, PC2, PC4, PC5 relevé ; système de PC3 corrigé ; CUDA de PC1, réseau et services de PC3) ; 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
 
 # 🖥️ Architecture Cluster Zêta — 5 machines en réseau local
 
@@ -52,7 +52,7 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 | CPU | Intel Core i7-7500U · 2C/4T HT · 2.7–3.5 GHz |
 | RAM | 16 Go DDR4 (15 Gio visibles) + 16 Go swap `/mnt/data` |
 | DD | HDD SATA 1 To |
-| GPU | NVIDIA GTX 960M · 4 Go VRAM · CUDA 12.2 |
+| GPU | NVIDIA GTX 960M · 4 Go VRAM · CUDA : `nvcc` 12.0, CuPy 12.9, pilote jusqu'à 13.0 |
 | IP locale | *(interne, non divulguée)* ✅ |
 | User | `riemann` |
 | Hostname | `zeta-lab` |
@@ -88,7 +88,7 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 | CPU | AMD Athlon II X2 215 · 2C · 2.7 GHz · 64 bits |
 | RAM | 6 Go DDR2 667 MHz (2 × 2 Go + 2 × 1 Go, 4 slots pleins, capacité max 8 Go) — 5,7 Go visibles, mesuré le 11/11/2026 |
 | DD | 250 Go Hitachi |
-| Réseau | Realtek RTL810xE · **100 Mbit/s** · `enp1s0` |
+| Réseau | Marvell 88E8071 · **1 Gbit/s** · `enp2s0` |
 | IP locale | *(interne, non divulguée)* ✅ |
 | Méthode IP | Fixe — NetworkManager `manual` (connexion `zeta-backup-LAN3`), depuis 23/08/2026 |
 | DNS | résolveurs du FAI (harmonisés 23/08/2026) |
@@ -337,7 +337,7 @@ rsync -avz ~/projet_zeta/config/  zeta-calc-second:~/projet_zeta/config/
 
 ```bash
 # Services déjà déployés sur zeta-backup (session 15/06) :
-# chrony (NTP), rsyslog, dnsmasq (.lan), zeta_monitor.sh
+# chrony (NTP), rsyslog, zeta_monitor.sh — dnsmasq (.lan) inactif au 14/12/2026
 
 # Installer rclone (si pas encore fait)
 curl https://rclone.org/install.sh | sudo bash
@@ -788,6 +788,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-12-14 (inventaire matériel) ; 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-12-14 (inventaire matériel ; CUDA, réseau PC3, dnsmasq) ; 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 793 lignes · 8 décembre 2026 (chemins personnels remplacés) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 14 décembre 2026 (inventaire matériel : RAM de PC1, disques de PC2, système de PC3, fiche de PC5)*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 793 lignes · 8 décembre 2026 (chemins personnels remplacés) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 14 décembre 2026 (inventaire matériel : RAM de PC1, disques de PC2, système de PC3, fiche de PC5) · 14 décembre 2026 (CUDA de PC1, carte réseau et dnsmasq de PC3)*
