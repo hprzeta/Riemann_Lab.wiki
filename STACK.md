@@ -112,6 +112,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 | Swap actuel | 16 GB (conservé après upgrade — encore utile sous charge 8 workers) |
 | GPU affichage | Intel HD Graphics 620 |
 | GPU calcul | NVIDIA GeForce GTX 960M — 4 GB VRAM |
+| Disque système | HDD SATA 1 To |
 | CUDA | 12.0 / 12.2 — Compute Capability 5.0 (< 6.0 → NVRTC non supporté) |
 | OS | Ubuntu 24.04, VSCode, Python 3.12 |
 
@@ -133,7 +134,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 
 ### Stockage — vault RAG (Objectif 2)
 
-> **SSD Micron 1100 256 Go (`Micron_1100_MTFDDAK256TBN`, S/N `1702155DE7AA`)
+> **SSD Micron 1100 256 Go (`Micron_1100_MTFDDAK256TBN`)
 > — EN SERVICE depuis le 22 juin 2026.** Disque de remplacement après le rejet
 > du SSD 3,8 To ci-dessus (modèle différent, capacité réelle confirmée :
 > 256 GB / 238,47 GiB). SMART : `PASSED`, 89 % lifetime remaining, 1991 h
@@ -166,7 +167,7 @@ git checkout Riemann_Lab_Test # Tests ponctuels
 | `zeta-calc-second` | HP Compaq 8000 Elite CMT · CM HP 3647h | Core2Duo E8400 3 GHz | 8 GB DDR3 (4 × 2 GB ; 7,6 Gi visibles, mesuré le 11/11/2026) | Gigabit ETH | Nœud calcul auxiliaire |
 | `zeta-backup` | Acer Aspire M3203 · CM RS780HVF (DMI, mesuré le 11/11/2026) | AMD Athlon II X2 215 2.7 GHz | 6 GB DDR2 (2 × 2 GB + 2 × 1 GB ; 5,7 Go visibles, mesuré le 11/11/2026) | 100 Mbit ETH · Linux Lite 3.8 (base Ubuntu 16.04.7) i686 (32 bits, **fin de support**) | Relais backup → ProtonDrive |
 | **`zeta-secure`** | **Compaq CQ58 Notebook PC — bastion VPN/pare-feu** | **Celeron B830 · 2C · 1.8 GHz** | **4 GB** | **ETH · OpenBSD 7.9 amd64** | **Point d'entrée VPN externe ✅** |
-| `zeta-monitor` | Compaq CQ57 Notebook PC | AMD série E (`k10temp`) | 2 GB | Debian 12 | Monitoring (`lm-sensors`) |
+| `zeta-monitor` | Compaq CQ57 Notebook PC | AMD E-300 · 2 cœurs (`k10temp`) | 2 GB | Debian 12 | Monitoring (`lm-sensors`) |
 
 > Renommage effectué le 2026-06-13 : `hp3647h` → `zeta-hp3647h` · `pcfix2` → `zeta-livermore8`.
 > PC4 `zeta-secure` ajouté le 2026-06-15 — bastion WireGuard IPv6, accessible depuis 4G.
@@ -749,4 +750,4 @@ entrée 2026-09-13 (suite)** ·
 **5 octobre 2026 (matériel, RAG, sauvegardes)** ·
 **14 novembre 2026 — formules non rendues corrigées sur 15 pages du wiki (commits wiki `382c030`, `c81894c`, `81b0311`, `1b608b2`, `85daa59`, `5da032d`), règle KaTeX n°5 (`$$` précédé d'une ligne vide), SSH de PC2 et PC4 mesuré en clé seule, test automatique V2 du site (local) ; détail [[JOURNAL]] entrée 2026-11-14** ·
 **15 novembre 2026 — sécurité du bastion : clé WireGuard de PC4 remplacée, mode de défaillance n°6 (enregistrement `A` périmé) documenté (wiki `6b317e2`), PC4 = disque dur mécanique (inventaire du 11/11), tableau des skills complété ; détail [[JOURNAL]] entrée 2026-11-15** ·
-STACK.md (hprzeta) · Mis à jour le 2026-12-06 nuit (TELANDROID : outil de synchronisation, deux lots copiés) · Mis à jour le 2026-12-06 (jeu 6 de la sauvegarde hors git : correctif et restauration testée) · Mis à jour le 2026-11-29 (O12 tunnel distant résolu) · Mis à jour le 2026-11-28 soir (outils locaux : traducteur de vidéo EN→FR) · Mis à jour le 2026-11-28 (outils locaux TELANDROID adaptés aux nouveaux noms de lots) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) · 15 novembre 2026 (tableau des skills complété : 8 skills manquants et `riemann-wireguard-diagnostic`) · 21 novembre 2026 (outils locaux du tri TELANDROID) · 22 novembre 2026 (skills tiers `grill-me` et `grilling`, D17) — 752 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (liste des skills à jour) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan)*
+STACK.md (hprzeta) · Mis à jour le 2026-12-14 (inventaire matériel PC1 et PC5 ; 753 lignes) · Mis à jour le 2026-12-06 nuit (TELANDROID : outil de synchronisation, deux lots copiés) · Mis à jour le 2026-12-06 (jeu 6 de la sauvegarde hors git : correctif et restauration testée) · Mis à jour le 2026-11-29 (O12 tunnel distant résolu) · Mis à jour le 2026-11-28 soir (outils locaux : traducteur de vidéo EN→FR) · Mis à jour le 2026-11-28 (outils locaux TELANDROID adaptés aux nouveaux noms de lots) · Mis à jour le 2026-11-12 (lien LMFDB, DOI Odlyzko-Schönhage corrigés) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 12 novembre 2026 (lien mort de Titchmarsh retiré) · 14 novembre 2026 (formules non rendues corrigées ; règle KaTeX n°5 ajoutée ; symboles `$$` et `$` de la note du 12/09 mis en code ; entrée du 14/11 ajoutée à la note de mise à jour) · 14 novembre 2026 (tableau des skills : `phase-c-illinois` renommé `riemann-phase-c-illinois`) · 15 novembre 2026 (note sur le stockage de PC4 ; DDNS sans enregistrement A ; entrée du 15/11 ajoutée à la note de mise à jour) · 15 novembre 2026 (tableau des skills complété : 8 skills manquants et `riemann-wireguard-diagnostic`) · 21 novembre 2026 (outils locaux du tri TELANDROID) · 22 novembre 2026 (skills tiers `grill-me` et `grilling`, D17) — 752 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (liste des skills à jour) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 8 décembre 2026 (v14 : durée précisée hors rescan)*

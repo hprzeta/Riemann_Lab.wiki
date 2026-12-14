@@ -1,5 +1,5 @@
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-12-14 (matériel PC1, PC2, PC4, PC5 relevé ; système de PC3 corrigé) ; 2026-08-30 (accès distant : rebond pur bastion §1 — voir [[Diagnostic-WireGuard-Hotspot]] §8 ; session réseau 23/08 — IP fixe PC2/PC3, nettoyage PC4, correction adresse IPv6 §11, §15)
 
 # 🖥️ Architecture Cluster Zêta — 5 machines en réseau local
 
@@ -27,7 +27,7 @@ Internet (4G / WiFi externe)
    │           │               │                  │              │
  PC1          PC2            PC3             [box SFR]         PC5
 zeta-lab   zeta-calc-     zeta-backup        CGNAT IPv4      zeta-monitor
-Ubuntu i7  second Debian  Ubuntu 14.04 i686  (WAN masqué)    Debian 12
+Ubuntu i7  second Debian  Ubuntu 16.04 i686  (WAN masqué)    Debian 12
 Orchestr.  Core2Duo       backup+log                          Monitoring
 client VPN                (log pending)                     (via bastion)
 
@@ -42,7 +42,7 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 
 ---
 
-## 2. Fiche technique des 3 machines
+## 2. Fiche technique PC1 à PC3
 
 ### 🔵 Node 1 — Portable i7 (machine principale)
 
@@ -50,7 +50,8 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 |-----------|--------|
 | OS | Ubuntu 24.04 LTS |
 | CPU | Intel Core i7-7500U · 2C/4T HT · 2.7–3.5 GHz |
-| RAM | 8 Go DDR4 + 16 Go swap `/mnt/data` |
+| RAM | 16 Go DDR4 (15 Gio visibles) + 16 Go swap `/mnt/data` |
+| DD | HDD SATA 1 To |
 | GPU | NVIDIA GTX 960M · 4 Go VRAM · CUDA 12.2 |
 | IP locale | *(interne, non divulguée)* ✅ |
 | User | `riemann` |
@@ -64,10 +65,10 @@ PC1 distant (client VPN) ──WireGuard──▶ PC4 bastion (concentrateur) �
 | Composant | Détail |
 |-----------|--------|
 | Modèle | HP Compaq 8000 Elite · carte mère HP 3647h |
-| OS | Debian 6.1 (Bookworm) · kernel 6.1.158-1 amd64 |
+| OS | Debian 12 (Bookworm) · kernel 6.1 amd64 |
 | CPU | Intel Core2Duo E8400 · **2C/2T** · 3.0 GHz · 64 bits |
-| RAM | DDR3 1333 MHz · jusqu'à **16 Go** (4 slots) |
-| DD | SATA 80 Go + IDE 500 Go |
+| RAM | 8 Go DDR3 1333 MHz (4 × 2 Go) · jusqu'à **16 Go** (4 slots) |
+| DD | SATA 80 Go + SATA 500 Go |
 | Réseau | Intel 82567LM-3 · **1 Gbit/s** filaire · `enp0s25` |
 | IP locale | *(interne, non divulguée)* ✅ |
 | Méthode IP | Fixe — NetworkManager `manual` (connexion `zeta-calc-second-LAN2`), depuis 23/08/2026 |
@@ -399,7 +400,7 @@ echo '0 2 * * * rclone copy ~/backup/ protondrive:hprzeta/Riemann_Lab/backup/ --
 | OS | OpenBSD 7.9 / amd64 |
 | CPU | Intel Celeron B830 @1.80GHz · dual-core · 64 bits |
 | RAM | 4 GB |
-| Disque | Hitachi 698 Go (`sd0`) |
+| Disque | HDD Hitachi 750 Go (698 Gio, `sd0`) |
 | IP locale | *(interne, non divulguée)* (`re0`) ✅ |
 | IP VPN | *(non divulguée)* (concentrateur WireGuard `wg0`) |
 | User | `hprzeta` |
@@ -607,7 +608,7 @@ Cron : `*/5 * * * * /etc/duckdns/duck.sh` — vérifié avec `crontab -l`.
 
 ```bash
 ssh zeta-calc-second   # → hprzeta@zeta-calc-second (PC2 Debian)
-ssh zeta-backup        # → hprzeta@zeta-backup (PC3 Ubuntu 14.04 i686)
+ssh zeta-backup        # → hprzeta@zeta-backup (PC3 Ubuntu 16.04.7 i686)
 ssh zeta-secure        # → hprzeta@zeta-secure (PC4 OpenBSD)
 ssh zeta-monitor       # → hprzeta@zeta-monitor (PC5 Debian, via bastion)
 ```
@@ -631,7 +632,7 @@ ssh hprzeta@zeta-monitor      # PC5 zeta-monitor (via ProxyJump PC4)
 Les scripts SSH changent la couleur de la barre tmux pour identifier visuellement la machine :
 - **Cyan/vert clair** → PC1 zeta-lab (Ubuntu, machine principale)
 - **Jaune/orange** → PC2 zeta-calc-second (Debian)
-- **Cyan clair** → PC3 zeta-backup (Ubuntu 14.04 i686)
+- **Cyan clair** → PC3 zeta-backup (Ubuntu 16.04.7 i686)
 - **Noir** → PC4 zeta-secure (OpenBSD — sobre, bastion)
 - **Bleu** → PC5 zeta-monitor (Debian, monitoring — cyan déjà pris par PC3)
 
@@ -673,7 +674,7 @@ Script Python sur PC1 (`scripts/zeta_monitor.py`) qui interroge les 5 machines e
 |---|---|---|---|---|
 | PC1 `zeta-lab` | Ubuntu 24.04 | `/proc/stat` natif | — | ✅ |
 | PC2 `zeta-calc-second` | Debian 12 | `/proc/stat` natif | — | ✅ |
-| PC3 `zeta-backup` | Ubuntu 14.04 (Python 3.5.2) | `/proc/stat` via `top` batch | `PYTHONNOUSERSITE=1` + `.format()` | ✅ |
+| PC3 `zeta-backup` | Ubuntu 16.04.7 (Python 3.5.2) | `/proc/stat` via `top` batch | `PYTHONNOUSERSITE=1` + `.format()` | ✅ |
 | PC4 `zeta-secure` | OpenBSD 7.9 amd64 | `top -b -n 1` (awk NF-1) | `len(p) >= 5`, idle=`p[-1]` | ✅ |
 | PC5 `zeta-monitor` | Debian 12 | `/proc/stat` natif | — | ✅ (ajouté 20/09/2026) |
 
@@ -759,6 +760,9 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 |-----------|--------|
 | Modèle | Compaq CQ57 Notebook PC |
 | OS | Debian 12 |
+| CPU | AMD E-300 APU · 2C |
+| RAM | 2 Go (1,5 Gio visibles) |
+| DD | HDD 320 Go |
 | IP locale | *(interne, non divulguée)* ✅ |
 | User | `hprzeta` |
 | Hostname | `zeta-monitor` |
@@ -784,6 +788,6 @@ alias zeta-cluster='bash ~/projet_zeta/scripts/zeta_tmux.sh'
 ---
 
 > **Fichier :** Architecture-Cluster-Zeta.md · **Dossier :** wiki (racine)
-> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
+> **Branche :** master (wiki) · **Auteur :** hprzeta · **MAJ :** 2026-12-14 (inventaire matériel) ; 2026-09-26 (ajout PC5 §18 ; purge des identifiants réseau — IPs, DDNS, IPv6, chemins de clés SSH — dans tout le document, cf. session du 26/09)
 
-*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 789 lignes · 8 décembre 2026 (chemins personnels remplacés) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
+*Architecture-Cluster-Zeta.md · wiki racine · branche master · hprzeta · MAJ 2026-09-26 · 12 novembre 2026 (lien vers le §18 corrigé) · 11 novembre 2026 (matériel de PC3 corrigé d'après mesure) · 12 novembre 2026 (pages renommées sans accents : liens mis à jour, D26) · 14 novembre 2026 (note « Provisoire » sur PasswordAuthentication, l. 203) · 793 lignes · 8 décembre 2026 (chemins personnels remplacés) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal) · 14 décembre 2026 (inventaire matériel : RAM de PC1, disques de PC2, système de PC3, fiche de PC5)*
